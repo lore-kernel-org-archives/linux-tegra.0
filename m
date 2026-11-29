@@ -1,78 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795959855;
-	b=MZLHCW5pxTetCLIiKV/sR0hBIHOBq8g1afe/qfRNlRwtXDCeQHBQiQWQp+pjcv8jmzLj
-	 rkV3b+TmFrBoBKliDWdzhyroNhMGDLK1ndCsaV3p1EaBmtX7s09FeN5+19AQdy6MtHDfi
-	 hLKxD8q1im4ibFamegmVKrNUtiOvLhXpisvJX+wu6r28/EHF4mFcuow8AD5BbKelbZvew
-	 oG0yng4ULTOo8J8N66X9C3cyu9Dol+fZjR/yzvIv/IK2ipNeg6U5LyMkpQ2+aTvJfplRU
-	 +1o++LDAz9IuHbwLpP8vWPa3BRZFMH5zoGkKrTjyoPSaS+0lTvwSnCIIm05dpwmrykQ==
+	t=1795961497;
+	b=FDU15Gb4ryR4LNKbzS2YvY89/asG/Na9sJJLvXiHEezBrcu2tENkCpO4R9sk8fOdaSVX
+	 t6kE1ofsM8ZK189q2TZSCNXAHySuqcATwEdU8cwZURDFgaci44UBvO5LSOWRSfq2UOUY1
+	 D2HvIQgYeg5Bu6BbKMaeXvOAMRe2NCQFxWa2H3BCpqRCTIcXzPOVZ2Ksb3CBmklwhY0TF
+	 n4c9ZuUG5T50UunL8aQ0TcCSuGILVw/RxjPCkwTBwSVp3x2cNTwUx4lIoZ1cg1ERfkUom
+	 nOTdKb8IFHv3oI0eQrfegfQEMzrDMr47T4go/m7jOsB6oLHbSadE8gUC4sn20qpcSUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795959855;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=9B7znLtIimRQjsZ0g7mAWwKxsuYXX//fPGsQMFeDJzI=;
-	b=wKKf1dJW8LI61ldYNJCRH1lRlG3AB25ewMzKkuEvm6m00mGDgGeBOLAi6fmzQwWeaKxz
-	 o2lGauYJW3BWM5YRPs6uCnOvQz0e6HvXYsDKDr/tD9jbUCxOiye4QXOh0P9mc0tYVGyI2
-	 Y5Cg4C1CgT3d4L2U3cOcEbcBR5cnhH5dOh0Ymw665uzP+NpM5L9zsuzZWyTxvrr3igFS0
-	 xGDcza9ct6OfeQ9OxpMcXxKTZH4G/e2hps1mB3MufDRzZ/sKPVv24jkjfABdLOEMTpoFl
-	 QJzNdvkhvpISUrHvfp9/29iiva1kS/6NDiYR2xB4057xgGnbXa5OQwnV+7G1J3kRtaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795961497;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
+	b=GC6mqHsAuakY2fHNJIJrG+mw6HuejB/+ojcA7RsUq+u6Iei74gSP5+D0T0Uuw0tJMBLj
+	 VDTqcTa3TvRHJPz3nynCfrSKahahxwDAqyQlXv/U3ysWONf0dw0G9FVd/SFDXHPtaEE8x
+	 h5sMKwAVtfQncsRhyxuFxs3w88ZV1tK5u9bVCKLOZz6LJGNjc8cg0ULjBVJ9Rcy2NzATk
+	 NiDIW/e6ZWC5VeRgUHCvtzDDYpzskA49W1f+/r8gaUEmgyax0bH4GVW7fviBtNIhcupAo
+	 r/3q9GFFP3qZioDYkj2JbywUzgvfPZTXc2S8rhynRCoSo9HqbDi94RBwJPcEOqBpRcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gaDezoII;
-	arc=none smtp.remote-ip=162.62.57.87
-Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com [162.62.57.87])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQdkhgZO;
+	arc=none smtp.remote-ip=74.125.227.131
+Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E3C606A32C;
-	Sun, 29 Nov 2026 13:44:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36E3C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B870606A325
+	for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 14:11:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B870606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=gaDezoII
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795959850; bh=9B7znLtIimRQjsZ0g7mAWwKxsuYXX//fPGsQMFeDJzI=;
-	h=From:To:Cc:Subject:Date;
-	b=gaDezoIIahulGHGxh6brXhDJtBbbtlvwimYKPVQ6+70DYGSbbeZzxjhJHtmACdFIk
-	 V0wir2NtYFUFuOxHuU9xNDEsLoRbpf7TLoc/cD7epJ02vA/PMyNzwcueRGsoJJAIcQ
-	 U+eWdtdeEMnj788vVDTM0IbZbmv20SXGh0+XYTzg=
-Received: from ws006419.mbzu.ae ([5.195.0.150])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id B06B6EF3; Sun, 29 Nov 2026 21:44:06 +0800
-X-QQ-mid: xmsmtpt1795959846tyf8puhdy
-Message-ID: <tencent_A7D12B6489AE96132560FAEF56E5517D5106@qq.com>
-X-QQ-XMAILINFO: MXNG7cDTzUMEcU0tppddvMVjCEMKpE3nPFm4Qd95as0n6/a8pAACQgG9soojsI
-	 IIebmCeOvMg/rvAmNZB7IX4XYDJ9gtuY5bpBGSFp4Z1D7hrXKwCPGNZO/e8IjiU4htiQL3wu4Goj
-	 vZRzJji9BaACmKrQbPt3aPX2WDl6WlZbZuaAMIPcyT2BOijLLAjI1RzxpVBwa/mwayZALTEwnEyf
-	 CWJv9USmIt10aUoB/IRrz5Vt42Enahb/PYrB9v+YplRxvO5naJvz/QpS5gD2xbWAfMygVTt4ouVJ
-	 ZQBXvZCpqHWmUWooiHZjXXi5arM01DbDCaG9rmTzR39/GO5AgnbmAPScInDEU+6l8zrqfx9yO3gc
-	 dFIJFZ/IgMDD+tl9IIX6UBvoOvLrbiQrCx95bzoK9oiDwRsBNJHhFcfJRBtwYLAAmKQgO1Wa/Ta5
-	 6tnDiEfRmoqpDbJyjjIa0OFaXVzOl6HY5lDW+Y3IMktzipSy63CbAqsW06yFifKKbLMC1nPwZ0tD
-	 +m/ZaoSFKqmWa3seBTVQy7lzEb7RTs5DZxt0zR5kc9zQWxmKW/S56zDkCoo+G92ErvDYEeFKt2Zl
-	 dzoeQldoR1w+J10Ffwq0u/OzesIrBCFhQOXoJ4eU5LHTViE5IXnBKTEkT/IUwVanLRO6zcU1jVjG
-	 txhJ2CMn0lDIrgXSf2SgHBnjymgsWVzAntZD6wxTzag4+hlJgvxit9E/Xaoin0+wSrH/0uezHQq7
-	 /iaTm6fty5x5beRikriaa4VZmVGXG/t2EDnpbsYUBkwYbNhuk9nO8sta9JYm8GikS1IpXscZrpi7
-	 t6NvJhWroROf1/CQONoZAGDfbK0vmNQHLmfTcVciKlff1jOXaPIqnsi5RcqGVRhgAJ5OQNp9qbGG
-	 ko65YtEf2el+SKmBf6V0yflcfd0gsgkPOW1bDW0Um8pym8dXpce4d4vTs0R2Ll0mAS6qpGNmEvqL
-	 rvJ17onjSaemw6H9B+eSSLLvJZO+D8wOzpUkWowEKO4dB43SyM0ehJQHzOdqpbErf8xaOJKY4T7T
-	 MDMM1ExrUNQPjouhy5QFNXuc/U/vnBsRlNtYXiUKhEN3rSysis/hHscc4wQ2PgYnnZ4OAlNOmtQL
-	 yko/FaxSOyKXND+S+VGrNBbXT9Cg==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-From: Jiawen Liu <1298662399@qq.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQdkhgZO
+Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so606026a91.1
+        for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 06:11:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795961496; x=1796566296; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
+        b=vQdkhgZOGd5PhefeblvTE3V6ZgAdJKft1HV8gvvCLwl0YvCsgtj+x0wv+lvT+pu3E+
+         4RtfgMZ0SDbjZaCE3CKSX4DVZ/gUzRsg2mEmTgopEtsoNrC5uGWkDpb+O0BcqZVTnLFf
+         Q09pS7a6wkCTqbQ8o8ZnQ9EpyJBL4jbab5VU+P2V2vgtlS8unku7NG1HA0EMxIevEbnN
+         A+uzLu1Ne1cGajl7jUIE9mS0znMrLYntjiI3mP2yshX/7du2t/619rANI3im7TrESICO
+         vycBHkp92f6iulXAYMjZh1WqWADsOT850WMCCqTY1eSVa/J+oXzfKzjzqMi2nw2oGMm9
+         oU3Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795961496; x=1796566296;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
+        b=G/ma7mWJc6qAhbv6lHCFsrTkX/VyGBIY1fdO3R4kRahlaQoltlD5KrQIohYI49iMvN
+         6gWRuT5JyQupv8eaYsRxuBOqD9KSgJWjXB5MG2tCpn/TqGHbcHEpeJP/LXkVh0tZ1no3
+         U6d2ce7SVn/Pq+dq2Rcf0BiaegCCTVzpePhQfkeXtnNMTuxm59osM5/CiBYdWiNggxjL
+         V43l2aQgorbqRmeBFGccgRs0Aw7dBSiTtwjvrvAxWVQKhKnnpHkRZH/o0PoB5klaOLog
+         jGbNA+VajcaYYirY1PoY8CZrL+YyWGtoYXlCrk0uqPVEAbSlVfnLB80SGFrbRX96CbeS
+         hzkw==
+X-Forwarded-Encrypted: i=1; AL+hErHjXmQ4WKipd0fx9oZuimeF+ni/RGzQT+2Zz7jKoBvdXqdUxtgo0C2hSmzDH1UMz1UWbecdXNbxMu9JAQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Y80GaOXJG/cgx4bjLNHFC1Pz2uvFgNP3S9mbIWvzwUeJTbFTu
+	n2M/m0kZB1r5ji27KfTg4Glhw6/3Y06SQw+Ju+FRXaTVni5F+Qf0crWH
+X-Gm-Gg: AZFdTZcDRMn5lMcGO5HoEfZXkJZG901sWOeBcd8QAM/h3JVYF659jHH7tRRWGwi6XaU
+	QOQv87/8yjE6QTD3MwOEFWAiNQba49Evvj7Cl+Q9tUDMXozXaN1JBxfb6K3bX6YjYOGkuWAJo6h
+	DtCkmdlyTsVdS/Iq4o+poYH0YEYSn9gjXz4B/txGDSWiv6SQ9kcHzsqsehDRzHGI56ZKLRNHjwo
+	IVbXFxbzxozhXFZyARdAY84cmscitvi/F9qk5hX9hzZ2QuMcgpM4lO1OKTraBH4K40L4Qs5zcUP
+	GWN5UhlJbNaJL1PlKe/7x46U7wiHjeHo1wsP7JkhEsVhRLbncF7HyuOxw6A2eXf9OVee8oIvHI7
+	mVzJmMBPPUr0A8N0JvvJFLIKaqaFaQkFNOFb9jZOgSrBgc2lBDxKPWBil/O18PtPtb5Sz2fA/hh
+	r//o4Y0TlmvtO35HVWnXzsIXv2woFunaom4Ojp95aGOwnVScSQaUtLaXuz17wuBRVnavJMzjmFS
+	YumOPEQKk7cNXbfxJY9P9u/ni+6sFOzA5/mJK6rdMh+2Xi0E9ef/I7eTqq5UaAWAhuH0WFB86Fo
+	HANNsRM3G9WRvBffr2fZK2vN9Vvr
+X-Received: by 2002:a17:90b:4d11:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b4d00bd2cemr20308476a91.51.1795961496535;
+        Sun, 29 Nov 2026 06:11:36 -0800 (PST)
+Received: from AERO17 ([64.118.149.232])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm50536755a91.4.2026.11.29.06.11.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 06:11:35 -0800 (PST)
+From: Pufan Jin <cyan2254650260@gmail.com>
+To: Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>
+Cc: Lukasz Luba <lukasz.luba@arm.com>,
 	Mikko Perttunen <mperttunen@nvidia.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/tegra: nvjpg: fix runtime PM setup in probe
-Date: Sun, 29 Nov 2026 17:44:06 +0400
-X-OQ-MSGID: <20261129134406.1541165-1-1298662399@qq.com>
-X-Mailer: git-send-email 2.34.1
+	Zhang Rui <rui.zhang@intel.com>,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Subject: [PATCH] thermal: tegra-bpmp: add hwmon sysfs support
+Date: Sun, 29 Nov 2026 22:11:29 +0800
+Message-ID: <20261129141129.365139-1-cyan2254650260@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,42 +103,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-devm_pm_runtime_enable() can fail after rolling runtime PM back to its
-disabled state. nvjpg_probe() ignored that failure and could register a
-Host1x client that was unable to resume for a channel submission.
+The tegra-bpmp-thermal driver registers thermal zones using the
+devm_thermal_of_zone_register() helper. However, the core of-thermal
+framework sets tzp->no_hwmon = true, which prevents the automatic creation
+of hwmon sysfs attributes for device tree defined thermal zones.
 
-Use the non-fallible pm_runtime_enable() after the client is registered,
-and disable runtime PM explicitly in nvjpg_remove() after Host1x and
-Falcon teardown.
+As a result, standard user-space hardware monitoring tools (such as
+lm-sensors) are unable to detect or display the BPMP thermal zones
+(e.g., CPU, GPU, AUX, PLL, and AO temperatures on Tegra186 / Jetson TX2).
 
-Fixes: 2e1fe44e06e3 ("drm/tegra: Add NVJPG driver")
-Signed-off-by: Jiawen Liu <1298662399@qq.com>
+Add a call to devm_thermal_add_hwmon_sysfs() for each successfully
+registered thermal zone device, matching the pattern used by other thermal
+sensor drivers (e.g., tegra30-tsensor.c).
+
+Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
 ---
- drivers/gpu/drm/tegra/nvjpg.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/thermal/tegra/tegra-bpmp-thermal.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/tegra/nvjpg.c b/drivers/gpu/drm/tegra/nvjpg.c
-index e302a8d1f6e7f..0b6a8467f5183 100644
---- a/drivers/gpu/drm/tegra/nvjpg.c
-+++ b/drivers/gpu/drm/tegra/nvjpg.c
-@@ -292,7 +292,7 @@ static int nvjpg_probe(struct platform_device *pdev)
+diff --git a/drivers/thermal/tegra/tegra-bpmp-thermal.c b/drivers/thermal/tegra/tegra-bpmp-thermal.c
+index 5ac1f63e16..c4051329e8 100644
+--- a/drivers/thermal/tegra/tegra-bpmp-thermal.c
++++ b/drivers/thermal/tegra/tegra-bpmp-thermal.c
+@@ -16,6 +16,8 @@
+ #include <soc/tegra/bpmp.h>
+ #include <soc/tegra/bpmp-abi.h>
  
- 	pm_runtime_use_autosuspend(dev);
- 	pm_runtime_set_autosuspend_delay(dev, 500);
--	devm_pm_runtime_enable(dev);
-+	pm_runtime_enable(dev);
++#include "../thermal_hwmon.h"
++
+ struct tegra_bpmp_thermal_zone {
+ 	struct tegra_bpmp_thermal *tegra;
+ 	struct thermal_zone_device *tzd;
+@@ -281,6 +283,7 @@ static int tegra_bpmp_thermal_probe(struct platform_device *pdev)
+ 		}
  
- 	return 0;
+ 		zone->tzd = tzd;
++		devm_thermal_add_hwmon_sysfs(&pdev->dev, tzd);
+ 		INIT_WORK(&zone->tz_device_update_work,
+ 			  tz_device_update_work_fn);
  
-@@ -308,6 +308,8 @@ static void nvjpg_remove(struct platform_device *pdev)
- 
- 	host1x_client_unregister(&nvjpg->client.base);
- 	falcon_exit(&nvjpg->falcon);
-+	pm_runtime_dont_use_autosuspend(&pdev->dev);
-+	pm_runtime_disable(&pdev->dev);
- }
- 
- static const struct dev_pm_ops nvjpg_pm_ops = {
 -- 
-2.34.1
+2.56.1
 
