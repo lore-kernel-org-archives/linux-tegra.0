@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795900567;
-	b=o3kRjg85V+kCSZwNAwRF4dVdTbFDmIDoJzJiF2RerocTCPNDuf0LMDGvpZn/Um7Hj5cm
-	 +WOfbJF6ULNVmHwFMTUJw9uPcp2o35LAUdtVRs1SLHC7j5eTVblQ8H8volML2ttnynX0p
-	 EemYEJbBm68z8cRTrCqafC4zkIEv34yeRaWpGF8D9ajDDMRZ03jT3OAGOp7jofzCzUmYW
-	 iN8IsFj9q7RAjoHbSqtVly6dAshgnPI4S6n894hHlVLdlhHtxB/HZgL5iuddMu/Nuwy0Z
-	 fDHJCNY1iQKaEAXfjSPUAa2GCXrzBWXRPbQ5OpZ/BZqLHwOl9qBdfVcPJiOVdLLJ9hg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795900567;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795937445;
+	b=bqFdNv0JmPrwj4e37MDhoUIsOrbkBmgXzbeWspxRug0v6sWZNURXRZCkScivTsqJVdnE
+	 QO93X+Qx334tuvDsQ3+uV1pvl/igpVnOIVMs4q11DfjKpEKekhu6kD+KL5LVCQg8tOOxO
+	 lcuBwEeWyTvO2fv2N06MiRNDCoSXEu1bkUVIZ129f/5lKwT2+kgG/5sv2rLvN26y2FM9q
+	 xntbeRu1fSXuCyWQ3Ft4a7hdp4dGvT/sBe8cerJ2RqHnnMlQZym0lQrLEiH1pbKiBSXJk
+	 pM77n7rbqlWgY7D0DA+u9U/Tpsax4sohOYeFNSs2JyTeiBvdlHjtV4g6PXIa9zVuD2g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795937445;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
+	b=IzN3uu2ejUKJICWr8ILzR+vb2hHkksekC8DD2bo4rjLiApgsYSqbjpqMbLoOtBTs3w8K
+	 lPlI6NGVn+7w9IXqk4hUGQKVjqEmX/SIUCvCrV1aLwyFoh7xwONNOnOZy8qGqREYuarUS
+	 SEeSujMyHhJkGNqDI0dgGoIbWaakZ5gAJPLCXslTspQhUufJr7JATW2pgvyHAIFaH4GSl
+	 UUl0ssWbdvVpsvoTI7CCKXOpYS1GiBYpGaImHSMQ4TVGSgqv455a8pSB91XZi5xLIp6vj
+	 IzDW2sinhwUUEW5EfpkoDEFCnCx2uiD56iU9APdeVdVxjyWPQFzFIbkH7FVqho4CWQA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSU73fuy;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02711606A31C;
+	Sun, 29 Nov 2026 07:30:44 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSU73fuy
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937444;
+	b=ihLj41T9KxGSoQf/vH4mLcl7yCcXw1p8UzBxarZRdb1XRc8PH6MeUUHjkTlyQoamKwQo
+	 gV5AiZZVCBSM8eGTqTJeOVfuIq71F1xZY5eF73k7TOM3M3hoLBRo4VRucNTeft4dT8/qU
+	 t1/4Kd9Ld2f9rpudJiA7fA30c25+rZIP3QNS9UONdyqiGoVjeGs7OIJFpAnmhbQ156NdG
+	 xOB6iUgnrn4nWel9ND9D/vwoFuavpUrBkqTE7VjyV+LXu6/oRXHegXmGlMCF8yBdBJqE6
+	 pb0X/SK8IXZ08XQV4ZXXvWRypO6ug4sfgYvLAFYDU5zGeXRMNFpRCcaLs4i2fuEpIng==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937444;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=76PjzAMN7eMk1VIKIHeFhW+GsyPoOfFkOqyVIXrrbYI=;
-	b=br2iZVk8sNgKJFZIoSrH/QhKx0TPtd8AqA6bgnEdMnQiEIxJcRV4SQiNE3fh0HmBe6aO
-	 5Idq0QowNPyPhURFBSnqFQmWZGuCUn3rX4JI5vI5zx6yyIKNK9MVOQ2u+UUfmtJoRWVRa
-	 GzdLZIpD8q+IdlCn/uCzXso9iZgTFD3ARzjRYBhnscgSRkUIypeP3LHvzk9DOJxdb1JC0
-	 CqF1jBdg2v7ikt6oyg66TkjUjqg2tYq8R7/vY5+mF+H/yCBJ32i+oY5yGlnWUtATZz/O1
-	 2U99pkMizkmwRAhvZgD9EoeGRcuA/ykc4ctRxA2Xa8U+OWieUWOo0z7kKqXCeYcvkQw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUvOc8SF;
-	arc=none smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
+	b=Sm+7KlbVcoxV93g1aoL5/DlDbvYMc1GJNQTMXiIw5YWo8dwiNXvLvcy5oXMRsWdTpbcj
+	 kPlXgl2zm7lOtAERGSsBMrxUPhEo/nOZYf9MJvJIMtOnRnSX21iAOdMBWKsQCMnFwyzAv
+	 pQIVzBMP+qnYzLqqFiw3HjIWTQio6vnYud+Dd+NoWk7+MR9lWxssmexd4oy9K3FTC+cdU
+	 32jjkbFJYTmpV6CI3Q5hJL356UyTSvvmrx68NnUjc0eub9Z+UrwptLyxFdDZZxKvoO78K
+	 pFqj9PNgLQ4HcRT9Yn3fimQZTT7bCcL6p25mCc6dXg8odZwdGTM+N+yihb6FxbDvogA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 538F8606A31C
-	for <linux-tegra@vger.kernel.org>; Sat, 28 Nov 2026 21:16:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 538F8606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mUvOc8SF
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6ba38c41804so10939180a12.3
-        for <linux-tegra@vger.kernel.org>; Sat, 28 Nov 2026 13:16:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795900566; x=1796505366; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=76PjzAMN7eMk1VIKIHeFhW+GsyPoOfFkOqyVIXrrbYI=;
-        b=mUvOc8SFxpIObBkbb9jXwYqsrnljMlLhHtLkkyiHuuNlTIwLzdctWaCV0C0tOgf8Wh
-         REtOsm3oRLM9eC9WeAUpcj8m89uksqNmMDnGJmrzni50TOieqf/XBUpyOcSPF3TyNrXT
-         rrleZ2UPdz9R+KeDmsi4ViuVv+PqZxdfp4EZZy1asXnx4GzR7vruBhu2ej8OCiNEVcGc
-         WioaJwyVy9DNC/vBXzlaK2XEuTPG0xap1BQAMwa+5RzNIt6uRKtuq7BLMG15KBRy0BMo
-         blwd+XQy78Vg0V/SK9cFLJCbCiS9sa5F7hzCE4Wdk6Kxvd4HUjNR6CtL53AluXNyzmgU
-         uMYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795900566; x=1796505366;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=76PjzAMN7eMk1VIKIHeFhW+GsyPoOfFkOqyVIXrrbYI=;
-        b=m7QHOAkUI2EIyGOzoCgEiYX2ioYrbFavHsp/I6D8MnHrS8FBgGZuPNvRQZwuMX0ZnH
-         8NOsxyEGGTSpGdiCIJA5/kNuhZszTAWt+pyqrrDLNiLkhg9lfzMeC749FWi7fm6GotXO
-         fhJcxCHa8llaxY2SUGe71D0DHgXiYDL+F0dxn5cdrxG54FJFmklW8TEB/H0htGPYst+w
-         4YYfi+0PTV4uAAEet+FVxVDDwcRaIDiBMHCszN+BQlFLHjZ9vH/KceARgY7BYapO10Az
-         t5tpKb1dNEb5l+8tdB9uXjQZ1EOGDQ7Gwh8mj7hg7+KAI6msiAU9llgm0agf4Nk+j4Ny
-         Alrg==
-X-Forwarded-Encrypted: i=1; AL+hErEMvo4n3Ui7ga8vd+YxMtw+dx/AnwIczVzc8QbBsvd9tT8PXIJmAdiAXJF+PSDOINFeyLLIiyUB4d2naw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Qr1d1UagpSclNVTBnkuTqza32tv+Yut5bKw7HzXCkqRF7J3+p
-	LSWo8y6rH90b3UUjxfhz+NqA/23jkG/mFYaSOVu1M/VjlInq2Do2H44I+Oaw7IGN
-X-Gm-Gg: AZFdTZeeyZlwhOzilZUWHUPzhZmrmrHCmSJPzqjWGkemDO6KWqY3LfqYAZt1vdhJbIW
-	6y7OiaQbgXjw/KiQs/dsg+j/WEFPcucwO+FJ6rdFu3zivHfk/LKPZBB2H2sMCAtONOKFIukW0AK
-	4jVV3AFIBirmtmmD7o+wpCvdiuyoqhTZsGHQDDKMT4dpG1ghPbuJSI3hgRuOaeINDCBzDJXIuR0
-	OnYhhm6GoCHnsmtQhH19SEhlTDkiUs8iBw8qdk1LBJW/044MiskHZoXkySvwVjZ4xQPyL3qO4tA
-	KDR4Bvi8FZw1AGGPxK+kvovoVG4FRC0weVsyzIHxtYYieVN7+TAEOIE5jVA6eRVJamG33xLJsU2
-	vQTaxL3Rc7wdjCXoAQBL7W2vnbVcoQzoDf6OmgQsCrCNgs+hwx4O387bjIh/QO+M8RNKhD8Wavd
-	1+FenyspgI/hULkGy0+SdrzMChOfVUxw5yY+P+dZbhO89vORyCBnqlkXLD+cW68KY5b6anueuYC
-	EZgM5FIEmXauVniBcVbV3stOZPlOpNl+noUUzG34QlQIWCm/BONFn4IXTaGUUU+PDLL7zT0XjNY
-	HIIs6jaTm8stqBvfEqWVYrzSA0Q2Kt4bj1EDhOok
-X-Received: by 2002:a05:6402:3645:b0:6ba:c85e:c0e0 with SMTP id 4fb4d7f45d1cf-6bac85ec268mr13837217a12.28.1795900565417;
-        Sat, 28 Nov 2026 13:16:05 -0800 (PST)
-Received: from [192.168.0.15] ([2a02:a312:c59b:a180:251a:f25f:80fa:af1d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1d49d992sm5606854a12.26.2026.11.28.13.16.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 13:16:04 -0800 (PST)
-From: Artur Kowalski <arturkow2000@gmail.com>
-Date: Sat, 28 Nov 2026 22:15:54 +0100
-Subject: [PATCH] drm/tegra: gem: Implement vmap and vunmap for in-kernel
- clients
+	by smtp.kernel.org (Postfix) with ESMTPS id 5EB1C1F00897;
+	Sun, 29 Nov 2026 07:30:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937444;
+	bh=uuUi70dSm+Ykbd5aGlcQypZvpcb8zi6qAYrKbu8CPVo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=bSU73fuy1IMNBqKg3lAKew9OB84URSR2j4G1oCXMMtqBfS3Pf/0+9IuJiR6h6hiTG
+	 P7xcGhG3m9EEg19TMkdwmcu83CD1PkiH6+6Yv4eBhGTv3RBrbwzOHJtR54MBoDeqaA
+	 StcbBXDPsggIQFxbj9fVJBcS1baG/5W4HQDsQBIK77AeU2H/uN1vzdmT04/r/4xA5Y
+	 54Qaikf7L/k/erLNDsBxJukdW88SsgxSWhqZ8FhFDLEhfXl9Tt4uypfx5oBgE//vUs
+	 FN3x3AWg4LyXWfy2zfRIHR1KKuH8aEUmdKgopDVIrS98PXArnkvXjYqvMPGrceOImZ
+	 jKq8OqeanSqKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id DF2674E390;
+	Sun, 29 Nov 2026 07:30:40 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:30:38 +0400
+Subject: [PATCH] media: cec: tegra: Disable the clock after unregistering
+ the adapter
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -93,115 +84,76 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-tegra-drm-map-v1-1-1f1a43f0ed8b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQ6CQAwG0Ks035omTP3DuYpxMTIVawKSDhISw
- t2Nunybt6KomxZEWuE6W7HXgEihIrSPNHTKlhEJUssxBGl40s4TZ++5TyOnk5x1n2tpdgdUhNH
- 1bsvvu1z/Lu/bU9vpm2DbPocdLGVxAAAA
-X-Change-ID: 20261128-tegra-drm-map-a729e4d02835
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+Message-Id: <20261129-s2p-d85-v1-1-a47d1802b2d7@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRygiuIhbKlLFAOoikcXfF8
+ kv+9wIIeSaBOgng6WThdYnQaQL91C0jKR6iwWSm0NpUSsymhhJVQQ4xtxrREsR68+T4+p6a9rc
+ cdqZ+f+dw3w9D3E1dawAAAA==
+X-Change-ID: 20261129-s2p-d85-6ef553b155be
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
  Jonathan Hunter <jonathanh@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
- Artur Kowalski <arturkow2000@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2578;
- i=arturkow2000@gmail.com; s=default; h=from:subject:message-id;
- bh=CEX4j6r+7ae+LjnvcBY5SSUj+nq+kGPPOkPBMq2bTck=;
- b=owGbwMvMwCVmYeTc/TaVxZzxtFoSQza3S9+fe3ITihMuh05gs6/a/u4hA/O+nXtf+t6Wqfurm
- iw7a/v5jlIWBjEuBlkxRRazh0JfeOZ5vd/wcmsnzBxWJpAhDFycAjCR3BqGvwJHlwXkfSv5rbzk
- e13JBHGmvJymm8qiG1ROH7VdxXaho5GRYem8JR41+569ecbRVi5nLdh8uH8hu/P2V0Ff5H9/veU
- 7ixcA
-X-Developer-Key: i=arturkow2000@gmail.com; a=openpgp;
- fpr=F60710C8D69E03A01A2801CD87A47D20C2709637
+Cc: Thierry Reding <treding@nvidia.com>, linux-tegra@vger.kernel.org, 
+ linux-media@vger.kernel.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937440; l=1505;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=BQV0KxIhb2eVSSOx6I7NPGeEUUBbsaBBRx4kY+UUC1Y=;
+ b=kS4Xo1gFud9OqnlL4YXtMxFn0LwaEAU97QUlbUsRtBZAGJk3Aa3LIggHfNVVaw4SwK+zvQW/6
+ JwguaViP3LCBxAPr8LnKPhWzXF9JehGtudqxr1vKEArZAaRvzjLHlo/
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-In-kernel DRM clients map their buffers with drm_client_buffer_vmap*(),
-which go through drm_gem_object_funcs.vmap. Tegra only implements vmap
-for exported dma-bufs, so drm_gem_vmap() fails with -EOPNOTSUPP and the
-drm_log client sets a mode but never draws anything.
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-Implement the GEM vmap/vunmap callbacks with the existing mapping
-helpers, and make the dma-buf callbacks use them.
+tegra_cec_remove() disables the CEC clock before it unregisters the
+adapter. If the adapter is enabled, cec_unregister_adapter() calls
+tegra_cec_adap_enable(false), which writes the CEC registers with the
+module clock already off.
 
-Signed-off-by: Artur Kowalski <arturkow2000@gmail.com>
+Unregister the notifier and the adapter first and disable the clock
+last.
+
+Fixes: 9d2d60687c9a ("media: tegra-cec: add Tegra HDMI CEC driver")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- drivers/gpu/drm/tegra/gem.c | 40 +++++++++++++++++++++++++---------------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/media/cec/platform/tegra/tegra_cec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
-index f76af733ea79..e52d2ee9f69c 100644
---- a/drivers/gpu/drm/tegra/gem.c
-+++ b/drivers/gpu/drm/tegra/gem.c
-@@ -293,9 +293,32 @@ static int tegra_bo_iommu_unmap(struct tegra_drm *tegra, struct tegra_bo *bo)
- 	return 0;
- }
- 
-+static int tegra_bo_vmap(struct drm_gem_object *gem, struct iosys_map *map)
-+{
-+	struct tegra_bo *bo = to_tegra_bo(gem);
-+	void *vaddr;
-+
-+	vaddr = tegra_bo_mmap(&bo->base);
-+	if (IS_ERR(vaddr))
-+		return PTR_ERR(vaddr);
-+
-+	iosys_map_set_vaddr(map, vaddr);
-+
-+	return 0;
-+}
-+
-+static void tegra_bo_vunmap(struct drm_gem_object *gem, struct iosys_map *map)
-+{
-+	struct tegra_bo *bo = to_tegra_bo(gem);
-+
-+	tegra_bo_munmap(&bo->base, map->vaddr);
-+}
-+
- static const struct drm_gem_object_funcs tegra_gem_object_funcs = {
- 	.free = tegra_bo_free_object,
- 	.export = tegra_gem_prime_export,
-+	.vmap = tegra_bo_vmap,
-+	.vunmap = tegra_bo_vunmap,
- 	.vm_ops = &tegra_bo_vm_ops,
- };
- 
-@@ -718,25 +741,12 @@ static int tegra_gem_prime_mmap(struct dma_buf *buf, struct vm_area_struct *vma)
- 
- static int tegra_gem_prime_vmap(struct dma_buf *buf, struct iosys_map *map)
+diff --git a/drivers/media/cec/platform/tegra/tegra_cec.c b/drivers/media/cec/platform/tegra/tegra_cec.c
+index cd0f38c88cb4..bd0342673997 100644
+--- a/drivers/media/cec/platform/tegra/tegra_cec.c
++++ b/drivers/media/cec/platform/tegra/tegra_cec.c
+@@ -452,10 +452,10 @@ static void tegra_cec_remove(struct platform_device *pdev)
  {
--	struct drm_gem_object *gem = buf->priv;
--	struct tegra_bo *bo = to_tegra_bo(gem);
--	void *vaddr;
+ 	struct tegra_cec *cec = platform_get_drvdata(pdev);
+ 
+-	clk_disable_unprepare(cec->clk);
 -
--	vaddr = tegra_bo_mmap(&bo->base);
--	if (IS_ERR(vaddr))
--		return PTR_ERR(vaddr);
--
--	iosys_map_set_vaddr(map, vaddr);
--
--	return 0;
-+	return tegra_bo_vmap(buf->priv, map);
+ 	cec_notifier_cec_adap_unregister(cec->notifier, cec->adap);
+ 	cec_unregister_adapter(cec->adap);
++
++	clk_disable_unprepare(cec->clk);
  }
  
- static void tegra_gem_prime_vunmap(struct dma_buf *buf, struct iosys_map *map)
- {
--	struct drm_gem_object *gem = buf->priv;
--	struct tegra_bo *bo = to_tegra_bo(gem);
--
--	tegra_bo_munmap(&bo->base, map->vaddr);
-+	tegra_bo_vunmap(buf->priv, map);
- }
- 
- static const struct dma_buf_ops tegra_gem_prime_dmabuf_ops = {
+ #ifdef CONFIG_PM
 
 ---
-base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
-change-id: 20261128-tegra-drm-map-a729e4d02835
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d85-6ef553b155be
 
 Best regards,
 --  
-Artur Kowalski <arturkow2000@gmail.com>
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
 
