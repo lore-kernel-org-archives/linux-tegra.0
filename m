@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795939006;
-	b=yFn4hJFPCM+8lh/YgijxzNRVrwykUQ7P82M/GcFv57y/nurpmCiJ8+zsw3xy1dZva5g+
-	 0apfYg6rh2Wfcth3lmgdWxz5MPrIL4V8QQj/AXx/SV30jKMaPwV93DH2UFd2sSJ6omi2l
-	 IwtUiaWZlUO1knl2tvwQXyPiLa/INkJgcQ33aLluVXRA8wJ7vVbIR5fTG/EX/XfAm2nDi
-	 ITW75nwt+rCQ+f7dUYD42vwMgR3M+AQIVpsPjwd1ldEHTYdBdmSx6WOHp/1ZCfz1HbR+5
-	 tuaNltGjhjoK1rfX1lh/+7JeJR1bsDlmZw6g0MVdE1h222HMd7Cvng67lnJNU+Gcfew==
+	t=1795949275;
+	b=ptmtDtb17GWjeSi0X8MmXPQC0nnMoLLsYRPaU+/5PqrlIK/ogHBChqA+r7D32M8EAxpr
+	 zCATb4KARV5TxtrL/zW6P240pMtlogbYXXWtPLG3B4yJw9JTcDkRdJi70FJIMzW56PtLn
+	 G1Li7LJrgrXyTXvmlrDRWn7t/q2qbsEXrWBR8gwRPvfkYYHXkh5V0/9XLt4ZxknOdw2Mn
+	 cMno2DfOtbT9WlMh9wSyJEqR4Vln5ci21JOM9GWbBidMd0UvKurxsFEbrmxKvBoLjXwHN
+	 wLYunu3GVm2jf7xvx6DA4LFoK4Mxsb/xVVtO/jWmq/6BLwEwcN1QgCX8lNanEygmbJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795939006;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795949275;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=P33nXzLvYl/JbUApLqpEWe7r/+xUXf9Ci1GYZl5yaYs=;
-	b=ZCx+XHmo0G57B8fZMCfSXoKkwYOGW3jiOGmoc64/JRLECV3ExpnFh3VwNe574nmO6/zk
-	 xSwQMB/482vA32+4wHZzQzZAnzeABkpkQIuqhM7dgrDhrFsQGE5CvcrYrZu2uL1OE6s0n
-	 kdjcRmuX2VEbK0p7y8Gwz9eZUDWqOqM6gs7EYzRZZVeGAT8uW/qmH4rM47LVAi7o1jykA
-	 Drsmo+ttkfFc7HjnjBf+4pn/eYw9XsTzN5sdOhS9H4q3dAAVHu3dszoguZgCaTnNRcvLg
-	 2BIYwVPhVIu+TlWgmehNFIeNgGCWLZCW6CRQfI3n/sO98zfL1JbJeNurxse9hckuI9w==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
+	b=XWXgunwbNeBjtMRAxC0OIZdhXlDSRRwUIU7zje1kb5zq9wFQbDeb3AfG5B43MCwCsCRf
+	 0OooTM2rpTBJnbeRJpUWbPOM/mSAQq4GPe9xLOT51im5BsfJ3xIC+RqdDbPapIhcuPf/W
+	 XQ80y5vj+n1rz10PkaScGJe2zEIVI07c2LotOPJXcXnz2eS9IYK5iCfddm5g6hRNywE/K
+	 hhhAv8aCjmRShA8RvLot6pe+0Q7Kr5AIk2FHY+cvBmUeM34hdtpCrsABIomBYCMY6uGpa
+	 pv361g2lLblj2A25a6lpQSwGV/YWGEi5AwByGHJNM3Sb91032o0vmWtzwRxDq0TskTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUx1t6kI;
-	arc=none smtp.remote-ip=209.85.167.171
-Received: from mail-oi1-f171.google.com (mail-oi1-f171.google.com [209.85.167.171])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jF7I6vOb;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D388606A31C
-	for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 07:56:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D388606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66CDF606A323
+	for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 10:47:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66CDF606A323
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VUx1t6kI
-Received: by mail-oi1-f171.google.com with SMTP id 5614622812f47-4d198f1a591so9310328b6e.2
-        for <linux-tegra@vger.kernel.org>; Sat, 28 Nov 2026 23:56:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jF7I6vOb
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so76636395e9.3
+        for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 02:47:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795939005; x=1796543805; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=P33nXzLvYl/JbUApLqpEWe7r/+xUXf9Ci1GYZl5yaYs=;
-        b=VUx1t6kImI5a4MjaY9pf8LNXprvnqcDI9I6BY9pfhFKOwyN4MgfFPAIBWB0w831c6G
-         tir9BzM/7tJFKwG2Ix00/JNW4reo/3fgsvNmufbKEGF2x4cSN90qSifJUlRnDoJo8avT
-         0Twoyo95prrcAy+KrLX7Zzy5zwSqozUTLBLsV6F1GFKTtusuBYrRkEkJJg0lhrCo5Tza
-         Y7mbyhYMPR6F+kKxK2Fz0bsNjFEuunrdtExc42FUgGSMIWotvVzeOpIFXNjKEf8ouE7S
-         GfjqYTkB2J44s9bIoLVNWjmLeHsR8p228eDq/9GzLYTtrJxW13nz3e1QobNTteWykpqS
-         WzjA==
+        d=gmail.com; s=20260707; t=1795949274; x=1796554074; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
+        b=jF7I6vObpSARyPcc7GXQkfSePqjpVb2TqCe/GP9cPcwE5p4THj0mcgato9tvt2MBS5
+         hOJPC/Ua8oZigGqUwZJLbfZxcKWTF+PGic7vbBmzpFYyZyzUIZobNXJ2AC+RPJgLET5U
+         VJP2DVyzjoCBxH6mYf5CCgwXg5XihK74BpySG9Tfxd5G1blNLSbJ0eQ8ZKDNuo1bG/nW
+         TP31FAv1CBtSQB5Rh1v1sTwyxQjXZ3wfITZ37N96TfBW1uqQ6E54Q1KAok2eUH89t08A
+         tayUvybcBAUz45EH2EnBBMLTwuq6RtrZdUmNtrTCWgXhgUz6Z3SOmcacA35hDUNpwcPO
+         PBBQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795939005; x=1796543805;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=P33nXzLvYl/JbUApLqpEWe7r/+xUXf9Ci1GYZl5yaYs=;
-        b=FhvD02qMWpO24702meoy7R2f4JgS3yHy02tI06VVBgcW/LxqcKxBPSPwYx7g8dGabh
-         Xq6NCjGLXRSY3VahXQeaztYdNur8muZU4TETIFtLl6ixzS9/TtzCQBFjna8Muq7vLdc1
-         40vD/B5WOPpKC1qHhP6WETE/yga1ZyPrGAp0wfu71ELNJbT8qFsKaTkvXyeGFDEHYvUd
-         M7/LzNESXiDWg40e4tvfoCUtgI28ceT4wmEYXpm6/Yn+OCNsFHtDcs4VVXEqIN1Odgit
-         g7clJzllFCDBU2iPyhTDCBmRXfQpLIhq/90l4vs+vW6uyKMy1OtEhwGhikjCczritE+n
-         ZSeA==
-X-Forwarded-Encrypted: i=1; AL+hErEigNFYsdVo/OLyHU0KPpuHBOtbe+Au1Oey+Bihck4qM/GbBjwfqJgue/VEdG+znOiPgxmm8yCT30MPHQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8C7YYpm/Rpj+Vy7xwDFnPLFJ+N3rhTbPgDwgqax2QDBhu4T8ol
-	GaX2nBD7SaC34gYOoLWuz4Ql3Azuor0nUKVKyWod8CCv7PPrcaA8v5vx
-X-Gm-Gg: AZFdTZcoSbHkezOGO8rVT/stwzXC5CWi7xiWnmQKsuL8DP2rFXeqLzKupH5BCvoiGwn
-	ZHllrDZUKLvZ+M1BmK4MWPHW8COt5rY2fXCS0q+2D/6ZVmKnZgAMDC8SRHiDo1YzwrXcwBzM8Th
-	gB0h5uJffoeXRtId8kd+iSgYqah+aN/x3UDKgXJKHVUgsYfuiraXwTDJ0H2+3euFHpBJOWnrwWY
-	cDOSyO0eAxdiUi065LqUlz+YxgiULgDQxYq0RYIBF5fl3GhsQcsj5pdfQVKRuueU47TJA8ItoHh
-	lqj9l3QTnT4s5Gj9QE0u62BKjQ7/mrKCqpJd3DNBybAgk9WVAiA/sCPDSuIdnZh94xO74WO7EsR
-	vXecKobjplN/3BUHv2UugZekAhCaMDhC54AWxvqkdPEI0UVZh+WDrzDSRZi4tVcvixt7VdfaU8Z
-	fxbhkwlGos3uFmmvVW0+1PV9q9FMSVKlwR/Ehi3VaGbDbT/8DCgNKKMSKEgMFa9Zg7os5eaB8+s
-	k6uAx6xKm58xLcPhPo9Ty6KOKKEmevFeGSS8htodaQduQNAOayjyqHof30/xYbwPrn9z+KIA3ys
-	+xI4EuN35chkD4L1ToPknR2fEv9OwhxDOU55nCeN8t9ayHzA+lzSZoVjNCIB9n7PNA72kml+eb7
-	bnBmswM9sjfCwAJ7ZriBm/FJeTLOdkTl9vTBN9Xh4nVG+g6ib6MRokKgzUTB16iXjxcW/aV0mfo
-	s6pHXhBFj9vIkF5cZ1E7Wz1xSR2aS/4NSBHplGACZyZpDlaGHWZyIuzw==
-X-Received: by 2002:a05:6808:4f0f:b0:567:c773:39ab with SMTP id 5614622812f47-57a0aa2ee51mr38536625b6e.39.1795939005534;
-        Sat, 28 Nov 2026 23:56:45 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-57a35055486sm21105639b6e.12.2026.11.28.23.56.44
+        d=1e100.net; s=20260707; t=1795949274; x=1796554074;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=feG89iBHqn4vEGVkaWia700k6TUfC3QeFFCdIzcfItE=;
+        b=TVrXE8CIXql531u791JNOAckEMTWrO75SVZS/JGovlX4v6fjOsx4z3brW3I07d/y6z
+         902GLiLRQlEx740SX2kdR9TnfNVRmAkJNUbuCp5GmG3fnNsonQNqa4Ecbp1q6WKCNY95
+         6o+HqF5Yy2xabKt7Ut6X3EaR90i/tY7t0SRtCYwBNb6t79ICnkSLXxFlGMW77XbK96Ah
+         j+YOwBaAzZX5/TigXoWYx4LwB8OEDMIzFUbVmIrfL7coX8NVDmRHU04hPHtdWxdCc8ft
+         idmSSL4Fo8jyoRJ5Wb9NeLw4J1zQMT7VKzB/5lxYmiGmeqdw11forZn9xcKw48jwoH+y
+         0v2w==
+X-Forwarded-Encrypted: i=1; AL+hErF9K2RkUQiRylcTwb5Kna+uAA99vB6jbdb5YQ9kphAorhf5YLWpEBJLYOcJhrlGGmnJmGMqUqXhPdJLMQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8W7aVDlGTRo/Vb3MvooKGpXnY3wx2OrTxIH4zQBLxAHCTqMZ9T
+	cmhSO+yAKD/cC/pbhjyYlrj5VrnqTFogDRrdXOnSxGmOCIIKV5TKGCn/
+X-Gm-Gg: AZFdTZdjeSro0aCcNqGtaBtdAhpdghwmvWirmqynv0Pc7wm8zN/OWXoMloIkEsr2E3r
+	53vhX4puOokh4lp06WeR7RXUx9Myu0yEOxh+t3uOnbbLede/pBA3IWDwrwk3tft6pUnJERZ2V9v
+	SHwyJvYALN8GP9Vxhq8JNmrholKQP0YjBcPpzgzesa+MUpsitfDlqPDjyrQxNBihg0JfzvRbIpM
+	nuWurzWBQskY4n6Aezdr+T9GNGST2XlZVYhl89XhEEvZlJyGGRVbn03Q+KNGXZMSem27EBJQrMK
+	olvHD5hTrVTEHxJ4WJNjwU+NC3jkW3utFCTfR0RtRg1hryjGQSKe79SlK+yBvU7cDET/295hxLs
+	JAIeIeDP0MZ8DAkXAGDmG+yOfVHIF2iQo8mHhDvM4roDerjqGBmSGgR5P/JNXP3IZtdDcOUDZbx
+	14XNMeG+M//rp3SbUPf0bYdjvl0FcC5l+ArxlsGsxJjrXiHDnP/X8mBLF4Ae5fOe/kK53kCCePW
+	zMoaptPwqrx73hwtmgKJzDDQ4zTwr2Y5b90f5XbsesY3Nlbq68u/BvIJCvK23En40QhDRDeLFib
+	L951P8Ufz4yu6q7HWly0lT7irYVp1cGYyJY3w5aWavjqlr7QyasLwKF/XUTnFkE47OU4QfwyEZu
+	X0bwFG9jKKA1O/lxJrnDm3q6KCMuPtyO+FF1nt7qYR+wxsQiIYRa7F9AN86r7N/dpVS15AeLO
+X-Received: by 2002:a05:600c:3b1d:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bb8881a890mr622690555e9.22.1795949273714;
+        Sun, 29 Nov 2026 02:47:53 -0800 (PST)
+Received: from DESKTOP-0KSTGNI.localdomain ([156.213.214.110])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9687sm941716655e9.10.2026.11.29.02.47.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 23:56:44 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sun, 29 Nov 2026 00:56:38 -0700
-Subject: [PATCH v2] mtd: rawnand: tegra: drain the IRQ before disabling the
- clock
+        Sun, 29 Nov 2026 02:47:53 -0800 (PST)
+From: Temitope obabi <obabitemitope765@gmail.com>
+To: thierry.reding@kernel.org,
+	mperttunen@nvidia.com
+Cc: airlied@gmail.com,
+	simona@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	rostedt@goodmis.org,
+	obabitemitope765@gmail.com
+Subject: Re: [PATCH] gpu: host1x: Remove unused host1x_channel_release tracepoint
+Date: Sun, 29 Nov 2026 12:46:42 +0200
+Message-ID: <20261129104642.611-1-obabitemitope765@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261114162006.3673-1-obabitemitope765@gmail.com>
+References: <20261114162006.3673-1-obabitemitope765@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -93,141 +104,12 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261129-submit-tegra-nand-irq-teardown-v1-v2-1-3bca5788d65c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42OSw7CMAwFr4KyxpCkUD4r7oG6cBPTGtEUklCKU
- O9OAmKP5M34WeP3EoE8UxD72Ut4Gjhw7xLo+UyYFl1DwDax0FKXSskNhHvdcYRIjUdw6CywvyV
- Eb/uHg0FBKU/lalfIot4akTxXTycePz+O1ZeT5EwmZnG+qDEQ1B6dafOqi3aZzUtHY8x5yyH2/
- vkpOajs+fXZ/tEnjQJt1huJdoVam0PTIV8Wpu9ENU3TG9+pB/4EAQAA
-X-Change-ID: 20261107-submit-tegra-nand-irq-teardown-v1-60f649303b8c
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Stefan Agner <stefan@agner.ch>, Lucas Stach <dev@lynxeye.de>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Boris Brezillon <bbrezillon@kernel.org>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-tegra@vger.kernel.org, stable@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
 
-On unbind or a late probe failure, the NAND clock is disabled before
-devres releases the IRQ. The handler signals command and DMA completion
-before its final write to the interrupt-status register, so it can still
-access the controller after the clock has stopped.
+Hi,
 
-Register the runtime PM cleanup before requesting the IRQ. Devres then
-frees the exclusive IRQ and waits for any running handler before dropping
-the PM reference, on both removal and probe failure.
+A gentle ping on this patch. It removes the host1x_channel_release
+tracepoint, which has no callers. Please let me know if you would like
+any changes.
 
-Fixes: d7d9f8ec77fe ("mtd: rawnand: add NVIDIA Tegra NAND Flash controller driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
-Changes in v2:
-- Manage runtime PM teardown with devres so the IRQ is drained first
-  without an explicit devm_free_irq(), as suggested by Miquèl.
-- Link to v1: https://patch.msgid.link/20261108-submit-tegra-nand-irq-teardown-v1-v1-1-2c570ad4a22c@gmail.com
----
- drivers/mtd/nand/raw/tegra_nand.c | 43 +++++++++++++++++++--------------------
- 1 file changed, 21 insertions(+), 22 deletions(-)
-
-diff --git a/drivers/mtd/nand/raw/tegra_nand.c b/drivers/mtd/nand/raw/tegra_nand.c
-index 199b3a8e552a..4f9c4aa75ed2 100644
---- a/drivers/mtd/nand/raw/tegra_nand.c
-+++ b/drivers/mtd/nand/raw/tegra_nand.c
-@@ -1143,6 +1143,15 @@ static int tegra_nand_chips_init(struct device *dev,
- 	return 0;
- }
- 
-+static void tegra_nand_disable_pm(void *data)
-+{
-+	struct device *dev = data;
-+
-+	pm_runtime_put_sync_suspend(dev);
-+	if (pm_runtime_force_suspend(dev))
-+		pm_runtime_disable(dev);
-+}
-+
- static int tegra_nand_probe(struct platform_device *pdev)
- {
- 	struct reset_control *rst;
-@@ -1180,13 +1189,19 @@ static int tegra_nand_probe(struct platform_device *pdev)
- 	 */
- 	pm_runtime_enable(&pdev->dev);
- 	err = pm_runtime_resume_and_get(&pdev->dev);
-+	if (err) {
-+		pm_runtime_disable(&pdev->dev);
-+		return err;
-+	}
-+
-+	err = devm_add_action_or_reset(&pdev->dev, tegra_nand_disable_pm, &pdev->dev);
- 	if (err)
--		goto err_dis_pm;
-+		return err;
- 
- 	err = reset_control_reset(rst);
- 	if (err) {
- 		dev_err(ctrl->dev, "Failed to reset HW: %d\n", err);
--		goto err_put_pm;
-+		return err;
- 	}
- 
- 	writel_relaxed(HWSTATUS_CMD_DEFAULT, ctrl->regs + HWSTATUS_CMD);
-@@ -1197,31 +1212,18 @@ static int tegra_nand_probe(struct platform_device *pdev)
- 	init_completion(&ctrl->dma_complete);
- 
- 	ctrl->irq = platform_get_irq(pdev, 0);
--	if (ctrl->irq < 0) {
--		err = ctrl->irq;
--		goto err_put_pm;
--	}
-+	if (ctrl->irq < 0)
-+		return ctrl->irq;
- 	err = devm_request_irq(&pdev->dev, ctrl->irq, tegra_nand_irq, 0,
- 			       dev_name(&pdev->dev), ctrl);
- 	if (err) {
- 		dev_err(ctrl->dev, "Failed to get IRQ: %d\n", err);
--		goto err_put_pm;
-+		return err;
- 	}
- 
- 	writel_relaxed(DMA_MST_CTRL_IS_DONE, ctrl->regs + DMA_MST_CTRL);
- 
--	err = tegra_nand_chips_init(ctrl->dev, ctrl);
--	if (err)
--		goto err_put_pm;
--
--	return 0;
--
--err_put_pm:
--	pm_runtime_put_sync_suspend(ctrl->dev);
--	pm_runtime_force_suspend(ctrl->dev);
--err_dis_pm:
--	pm_runtime_disable(&pdev->dev);
--	return err;
-+	return tegra_nand_chips_init(ctrl->dev, ctrl);
- }
- 
- static void tegra_nand_remove(struct platform_device *pdev)
-@@ -1233,9 +1235,6 @@ static void tegra_nand_remove(struct platform_device *pdev)
- 	WARN_ON(mtd_device_unregister(mtd));
- 
- 	nand_cleanup(chip);
--
--	pm_runtime_put_sync_suspend(ctrl->dev);
--	pm_runtime_force_suspend(ctrl->dev);
- }
- 
- static int __maybe_unused tegra_nand_runtime_resume(struct device *dev)
-
----
-base-commit: ec1e844b9486302a488abc03ea918db60709766e
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
-change-id: 20261107-submit-tegra-nand-irq-teardown-v1-60f649303b8c
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
-
+Thanks.
