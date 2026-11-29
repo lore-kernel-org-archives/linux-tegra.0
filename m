@@ -1,97 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961497;
-	b=FDU15Gb4ryR4LNKbzS2YvY89/asG/Na9sJJLvXiHEezBrcu2tENkCpO4R9sk8fOdaSVX
-	 t6kE1ofsM8ZK189q2TZSCNXAHySuqcATwEdU8cwZURDFgaci44UBvO5LSOWRSfq2UOUY1
-	 D2HvIQgYeg5Bu6BbKMaeXvOAMRe2NCQFxWa2H3BCpqRCTIcXzPOVZ2Ksb3CBmklwhY0TF
-	 n4c9ZuUG5T50UunL8aQ0TcCSuGILVw/RxjPCkwTBwSVp3x2cNTwUx4lIoZ1cg1ERfkUom
-	 nOTdKb8IFHv3oI0eQrfegfQEMzrDMr47T4go/m7jOsB6oLHbSadE8gUC4sn20qpcSUw==
+	t=1795969462;
+	b=A7bhVknFFb4VDY8BjHx2kdG39M7nsLcBeFtgFhSYUHemOHhHWKJ4y2ZHjwPI1chIiubx
+	 mVl1BdThYYMSZUMzL2OWao+mdCfI4OMWcsWsOxpcd994QU0tVNfAf+P2racfc3Cb85R27
+	 IiUkqbBirqAT92D0e0y7byXdYrh2qbMwxekpzHbwZeZCTfeiwUOPeiPvIKQy9+5ctlBU4
+	 D5wZPaPevoSYtwnuHwjFaNESXZumFxYv8QtDkiR5kub8WrIMcoAUaekO9ZiLnvsqVV9Hp
+	 69801fTS1VPHJcNW7HvIW10sdK7INgEw+UnBcH5LPe7zPHBMNI5mCw5WVjme5AmxT+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961497;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
-	b=GC6mqHsAuakY2fHNJIJrG+mw6HuejB/+ojcA7RsUq+u6Iei74gSP5+D0T0Uuw0tJMBLj
-	 VDTqcTa3TvRHJPz3nynCfrSKahahxwDAqyQlXv/U3ysWONf0dw0G9FVd/SFDXHPtaEE8x
-	 h5sMKwAVtfQncsRhyxuFxs3w88ZV1tK5u9bVCKLOZz6LJGNjc8cg0ULjBVJ9Rcy2NzATk
-	 NiDIW/e6ZWC5VeRgUHCvtzDDYpzskA49W1f+/r8gaUEmgyax0bH4GVW7fviBtNIhcupAo
-	 r/3q9GFFP3qZioDYkj2JbywUzgvfPZTXc2S8rhynRCoSo9HqbDi94RBwJPcEOqBpRcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795969462;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=4S1lCv5Miry143dm7CxmHR+Rp/cAEdlYtbuqjSgciuE=;
+	b=mNrt6MoCxt5y/6zvn14h0irNgsxij4Je+z6fuUDbkDRQO5/q5qzY8uf1K9QVRgX5LnTU
+	 Z8FNfjVOi0Jf55YzA9HQ5WhyXOBRsM1LdGTHOjdc6OhrbM5CaUDRBp0AflpKvCj4BN58b
+	 sR2HUbBUbDZiqxKopsgNPDKaEq9Mmg8yohO2TMPy9Iq4neU8i3m7irX/J2M5Vmh6LdDf8
+	 4W0umxRYcbJiXtrM2scDHwNgPPVJ+Mn445IXrhiXo+AohwXSseGnF8zM27woRziUZigXj
+	 kMKxXANg1P4loWqn9mCqGrp3UGv6b1yswNqqIsJ5J6uo355BZHdS1bSr6hJgixHe3xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQdkhgZO;
-	arc=none smtp.remote-ip=74.125.227.131
-Received: from mail-pj2-f3.google.com (mail-pj2-f3.google.com [74.125.227.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ShF2A1FP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B870606A325
-	for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 14:11:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B870606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2779606A31C;
+	Sun, 29 Nov 2026 16:24:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vQdkhgZO
-Received: by mail-pj2-f3.google.com with SMTP id 98e67ed59e1d1-3b509dc9d79so606026a91.1
-        for <linux-tegra@vger.kernel.org>; Sun, 29 Nov 2026 06:11:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795961496; x=1796566296; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
-        b=vQdkhgZOGd5PhefeblvTE3V6ZgAdJKft1HV8gvvCLwl0YvCsgtj+x0wv+lvT+pu3E+
-         4RtfgMZ0SDbjZaCE3CKSX4DVZ/gUzRsg2mEmTgopEtsoNrC5uGWkDpb+O0BcqZVTnLFf
-         Q09pS7a6wkCTqbQ8o8ZnQ9EpyJBL4jbab5VU+P2V2vgtlS8unku7NG1HA0EMxIevEbnN
-         A+uzLu1Ne1cGajl7jUIE9mS0znMrLYntjiI3mP2yshX/7du2t/619rANI3im7TrESICO
-         vycBHkp92f6iulXAYMjZh1WqWADsOT850WMCCqTY1eSVa/J+oXzfKzjzqMi2nw2oGMm9
-         oU3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795961496; x=1796566296;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hMQK6hDekOT4eZDPnbMXmd4oC5YLxMnx0UzZ3ZONtCs=;
-        b=G/ma7mWJc6qAhbv6lHCFsrTkX/VyGBIY1fdO3R4kRahlaQoltlD5KrQIohYI49iMvN
-         6gWRuT5JyQupv8eaYsRxuBOqD9KSgJWjXB5MG2tCpn/TqGHbcHEpeJP/LXkVh0tZ1no3
-         U6d2ce7SVn/Pq+dq2Rcf0BiaegCCTVzpePhQfkeXtnNMTuxm59osM5/CiBYdWiNggxjL
-         V43l2aQgorbqRmeBFGccgRs0Aw7dBSiTtwjvrvAxWVQKhKnnpHkRZH/o0PoB5klaOLog
-         jGbNA+VajcaYYirY1PoY8CZrL+YyWGtoYXlCrk0uqPVEAbSlVfnLB80SGFrbRX96CbeS
-         hzkw==
-X-Forwarded-Encrypted: i=1; AL+hErHjXmQ4WKipd0fx9oZuimeF+ni/RGzQT+2Zz7jKoBvdXqdUxtgo0C2hSmzDH1UMz1UWbecdXNbxMu9JAQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9Y80GaOXJG/cgx4bjLNHFC1Pz2uvFgNP3S9mbIWvzwUeJTbFTu
-	n2M/m0kZB1r5ji27KfTg4Glhw6/3Y06SQw+Ju+FRXaTVni5F+Qf0crWH
-X-Gm-Gg: AZFdTZcDRMn5lMcGO5HoEfZXkJZG901sWOeBcd8QAM/h3JVYF659jHH7tRRWGwi6XaU
-	QOQv87/8yjE6QTD3MwOEFWAiNQba49Evvj7Cl+Q9tUDMXozXaN1JBxfb6K3bX6YjYOGkuWAJo6h
-	DtCkmdlyTsVdS/Iq4o+poYH0YEYSn9gjXz4B/txGDSWiv6SQ9kcHzsqsehDRzHGI56ZKLRNHjwo
-	IVbXFxbzxozhXFZyARdAY84cmscitvi/F9qk5hX9hzZ2QuMcgpM4lO1OKTraBH4K40L4Qs5zcUP
-	GWN5UhlJbNaJL1PlKe/7x46U7wiHjeHo1wsP7JkhEsVhRLbncF7HyuOxw6A2eXf9OVee8oIvHI7
-	mVzJmMBPPUr0A8N0JvvJFLIKaqaFaQkFNOFb9jZOgSrBgc2lBDxKPWBil/O18PtPtb5Sz2fA/hh
-	r//o4Y0TlmvtO35HVWnXzsIXv2woFunaom4Ojp95aGOwnVScSQaUtLaXuz17wuBRVnavJMzjmFS
-	YumOPEQKk7cNXbfxJY9P9u/ni+6sFOzA5/mJK6rdMh+2Xi0E9ef/I7eTqq5UaAWAhuH0WFB86Fo
-	HANNsRM3G9WRvBffr2fZK2vN9Vvr
-X-Received: by 2002:a17:90b:4d11:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b4d00bd2cemr20308476a91.51.1795961496535;
-        Sun, 29 Nov 2026 06:11:36 -0800 (PST)
-Received: from AERO17 ([64.118.149.232])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405d135e9sm50536755a91.4.2026.11.29.06.11.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 06:11:35 -0800 (PST)
-From: Pufan Jin <cyan2254650260@gmail.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>
-Cc: Lukasz Luba <lukasz.luba@arm.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	Zhang Rui <rui.zhang@intel.com>,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH] thermal: tegra-bpmp: add hwmon sysfs support
-Date: Sun, 29 Nov 2026 22:11:29 +0800
-Message-ID: <20261129141129.365139-1-cyan2254650260@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ShF2A1FP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CEB71F00896;
+	Sun, 29 Nov 2026 16:24:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795969462;
+	bh=4S1lCv5Miry143dm7CxmHR+Rp/cAEdlYtbuqjSgciuE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ShF2A1FPk6vLrdSiThHk//SGsF54KEE4VTe1DrMCRueuSpR/NIk0dKDjq7yTRqbpk
+	 4//j39wcWsUfjDjdS7fkG5wcKgsSPuazLZTWHSjMw4Kt1z64kfEFNpgFRW2gjmAIGR
+	 gfmxCbkR2I5jpDpeCVuWxFxn4V1+lW7j+7cJLchJe/GVtHUoGc92o6M7qHLeDH5p7D
+	 gAdqvwVzqqHqNvSDgB8PJjdMPp0niXaBuDGG2VzhpfrH3LHW6/tzg88t0giuQZip73
+	 bOkb+TXbGlSl41vGk1oWXGN5g96ChCtTshbPbeG4c5Dd6VABGB8XB0NhWcUFu81Ln0
+	 PTSWalTXFi41g==
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: lpieralisi@kernel.org, kwilczynski@kernel.org, bhelgaas@google.com, 
+ linux-pci@vger.kernel.org, Manikanta Maddireddy <mmaddireddy@nvidia.com>
+Cc: robh@kernel.org, thierry.reding@kernel.org, jonathanh@nvidia.com, 
+ kishon@kernel.org, Frank.Li@kernel.org, vidyas@nvidia.com, 
+ cassel@kernel.org, den@valinux.co.jp, marco.crivellari@suse.com, 
+ andriy.shevchenko@linux.intel.com, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261102112719.4022633-1-mmaddireddy@nvidia.com>
+References: <20261102112719.4022633-1-mmaddireddy@nvidia.com>
+Subject: Re: [PATCH v3 00/10] PCI: tegra194: Fix EP and Root Port corner
+ cases
+Message-Id: <179596945606.39201.4695903616187823586.b4-ty@b4>
+Date: Sun, 29 Nov 2026 21:54:16 +0530
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -101,47 +63,47 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
 
-The tegra-bpmp-thermal driver registers thermal zones using the
-devm_thermal_of_zone_register() helper. However, the core of-thermal
-framework sets tzp->no_hwmon = true, which prevents the automatic creation
-of hwmon sysfs attributes for device tree defined thermal zones.
 
-As a result, standard user-space hardware monitoring tools (such as
-lm-sensors) are unable to detect or display the BPMP thermal zones
-(e.g., CPU, GPU, AUX, PLL, and AO temperatures on Tegra186 / Jetson TX2).
+On Mon, 02 Nov 2026 16:57:09 +0530, Manikanta Maddireddy wrote:
+> This series fixes a set of independent Tegra194/Tegra234 PCIe controller
+> issues found while testing Root Port and Endpoint flows.
+> 
+> The Root Port fixes tighten probe/remove and suspend/resume error handling:
+> propagate optional GPIO failures, check reset deassertion, avoid skipping
+> cleanup when no link came up, and enable the optional core monitor clock
+> only after link setup and final core clock rate selection.
+> 
+> [...]
 
-Add a call to devm_thermal_add_hwmon_sysfs() for each successfully
-registered thermal zone device, matching the pattern used by other thermal
-sensor drivers (e.g., tegra30-tsensor.c).
+Applied, thanks!
 
-Signed-off-by: Pufan Jin <cyan2254650260@gmail.com>
----
- drivers/thermal/tegra/tegra-bpmp-thermal.c | 3 +++
- 1 file changed, 3 insertions(+)
+[01/10] PCI: tegra194: Propagate REFCLK select GPIO errors
+        commit: 6436065dfdbb839d21733c6cf00cae026ed56c6d
+[02/10] PCI: tegra194: Check core reset deassertion
+        commit: 1a1d40cf77a33f792976908ba3ff561a115127ef
+[03/10] PCI: tegra194: Fix Endpoint PERST# IRQ suspend race
+        commit: c7ce437956e5650464d69ea2e730401b3d8b6cde
+[04/10] PCI: tegra194: Do not skip no-link Root Port remove cleanup
+        commit: a2122dfa15ef05293f901c1d4f2a619dcd26b0f8
+[05/10] PCI: tegra194: Check for 16 GT/s capability before programming
+        commit: 65bb1f7e35fe2ee53ba33ea7c8f4e0353926d00c
+[06/10] PCI: tegra194: Check for L1SS capability before programming
+        commit: 13e118878dfee5da5059549e26e0e348efba671d
+[07/10] PCI: tegra194: Always disable Tegra234 Endpoint L1.2
+        commit: 646722a95cbe093cf57e49bf41a8bb07b2a1ccea
+[08/10] PCI: tegra194: Guard Endpoint PLL-off error path
+        commit: 199f667352ff8d842adc702a726bf6c01be76794
+[09/10] PCI: tegra194: Enable core monitor clock after link setup
+        commit: 4593681828e5d53a9357a172baa893f3516648b2
+[10/10] PCI: tegra194: Reject zero MSI interrupt number
+        commit: 2d34e1bf377dff2cf9ab37fdfb56fa8f27fefcd5
 
-diff --git a/drivers/thermal/tegra/tegra-bpmp-thermal.c b/drivers/thermal/tegra/tegra-bpmp-thermal.c
-index 5ac1f63e16..c4051329e8 100644
---- a/drivers/thermal/tegra/tegra-bpmp-thermal.c
-+++ b/drivers/thermal/tegra/tegra-bpmp-thermal.c
-@@ -16,6 +16,8 @@
- #include <soc/tegra/bpmp.h>
- #include <soc/tegra/bpmp-abi.h>
- 
-+#include "../thermal_hwmon.h"
-+
- struct tegra_bpmp_thermal_zone {
- 	struct tegra_bpmp_thermal *tegra;
- 	struct thermal_zone_device *tzd;
-@@ -281,6 +283,7 @@ static int tegra_bpmp_thermal_probe(struct platform_device *pdev)
- 		}
- 
- 		zone->tzd = tzd;
-+		devm_thermal_add_hwmon_sysfs(&pdev->dev, tzd);
- 		INIT_WORK(&zone->tz_device_update_work,
- 			  tz_device_update_work_fn);
- 
+Best regards,
 -- 
-2.56.1
+மணிவண்ணன் சதாசிவம்
+
 
