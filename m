@@ -1,82 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796048681;
-	b=zG31aqlTQdvGyaL+c/le3HYcLqEL8euU0kw/otaFn2T33Zn7GfBWNz7nPlFDfhrU/1m+
-	 0y6y1ipDWobIF1zBSjgZ3Oe1HCAGpKOJV5rUojsUHI12Z6yceALZJ2JbppSyUHeEcEsI1
-	 qY90dR38SdZVY3ifgrPzz6bXN48R8q9phY874A0deswyeqLdc54Rxsmth6z+fM0SsIyMl
-	 YJAx35dPAa/U9JCQ1THC5Ht5BnbyXg+A6EGe3M8uXUSt/0GPFVAA0Iz0SFI3tLY0ow45c
-	 tGJSvz7XVDCIJkfiyhEW9GiTNrrK6NiPaCUqNx3zu5dvo0+ZaRolEv5URaahkrnrqEQ==
+	t=1796048683;
+	b=uqFOtJDwN4JkGfihyiQ9hgizd7Hm4TDgMKZQ/7xOO9N29e7Q+d/lfZ2hVw4l9QshGaj/
+	 p/dDw/eGaD1URbvoXGBlG2l/QcsjXP9lRXClB6NNaToWIvUlrtdwag3OrzXdHW8m8ThFy
+	 3NP2bigoduAwfWlwAj+E7YX5zRb0XxIRpxrYZvGdx99SNS3A2cJTeqN9JCCE8DK3+g2DJ
+	 MIb+B/GPtdgAqeH5yW/G4dZVxTT9T0kS6nVEe1Igp95BM/F+7Bj1lSCMtLZ/DZb2ghIE3
+	 7U7KTKZkOh8xJWPvgi7QVzzi8v8TOUFGP3sOch3rVaidy+BNGNb9XLPaf+AtIN0R5cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796048681;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796048683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
-	b=cs5vlH2a5Qcj3OalypNpsw1x4Q4SfQ9QvoskQlaP2EapdWErmZD4WKolJWG1NnbEqC2X
-	 Oqcuiwi2C1LqL7vFMlqgDVH+MZIewm6s2KWDr/2pIsvwAKGAaqiiID4zJNepS0vmNYAgb
-	 c7ko3Vbsq74FEzVqoj5rnOt3VUjd1ERIxRhdfC1S2ORan4rMBJs+oWnS7Od7malwhuVIF
-	 RYpvfHVFO6E+MFrUv1kiPGldRw2pK1qF2U0c9b3Gzqn+QpKGV3Sv84+j9gm7W2el5XpNt
-	 3yITAFj4aaIrbuMXJRUrjaqFBpBfKgPuxRvPyGnncYGqfoEQ+ECe73QmVLS40vthFSg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=oGyI3mjCRJl4Ncgy66VcflEEZY1ngHdfWzboDiG0l+Y=;
+	b=wBqH7U7ZBoLwvyiXz3C71zvExcb8TcI+bKLeMswyToy4pIhTrKMw50RHvYdoH8nztwKB
+	 8/+K4WtqLoWSChLEoTLxgVSfALlsIHwRaQP4zWKuoTZ7uaUWozS0L/UNGsrVAjc5c4iSE
+	 IBf5I/FrKC5vSBfgf7Zpx2q0zP+O28/w7LlR7MyCUmysdMTlj6+fR06fJIynLCXPXEsTC
+	 TDWbB5nGHfK3t1lRI34VMskWb66WLbxWoNMGY5L7wygODWr7IbNPe6IbzQDiJxRrBrnJr
+	 mHc0DlOwpzEGdufguvhp2qeH2O4HJCEtOCcE30g8DgMWFfOqRKRAbuVrNM5Zm/aoVEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C396Rhr2;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdvBQOy6;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BE0F606A32C
-	for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 14:24:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BE0F606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A53B606A320
+	for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 14:24:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A53B606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C396Rhr2
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4c84abcb549so416628f8f.1
-        for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 06:24:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VdvBQOy6
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so52398225e9.3
+        for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 06:24:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796048679; x=1796653479; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
-        b=C396Rhr2BkQe6RVrTkQSVPz0dT9o1YKJMDZctOJizvNwS/WoL/HYImnGzWiUfAzIxM
-         SK6mn4hXJHtmgKJISzEHAy3zZrUi1kxRSM7TdCLLD52OVFs/syA+nMJtH1a3CkSAsbgw
-         srkj9qut0JZ+XuMX+c1mWJciHnw+OdjUYp3jW94He1eDvXvHKPkubeneUqsGch+t8ZS/
-         1Oj4lD4+fSyCgdw8AAW0dapAHhJXLgbszbG7alQKXR8D0ibpW2OASCb/j5d3i0AY2hF8
-         dwNKzOx7BTE/bAnpjoQwHaiVbF1f5yDCi8G9r1UDEx4qPHJ6NcLbft6b3ijWocB2NEhn
-         w6Nw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796048679; x=1796653479;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796048681; x=1796653481; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=eeYIlvPgUoWVhVgxd6L8TvmDphMOy7gJl1h0U1j4Bfs=;
-        b=LpvpMPpV10M5QdddH19VUpODgXL3p9u39TWzEY+f621ESUc2Ni+TttGvRuGjyKQzmc
-         EXvbtHFDAQCsRegHM3Qd2FVN0UKcpxXp6lzDd9KLysqa8ZwjC7xZQqawe3e+xsCzHl9i
-         Bj9Q6owG3699THTHGcZBVDbQyMWUmJMJESeP4m2FlmXlXJM+ScnOxfghMslNpCp/wlJk
-         e0dK7d5cCx/Bo5sApGG8LXAubelhKoGf1uZ3eRg/waBjyZqEyLVi8Q5I518HWxxZ0LUK
-         5Om58U+YWPP7IfDC0DQk/l+lHJEv0B/BNZBRHEC1Xz7JzjXVgK6Eyp5+vdJ3MPzz65oM
-         3bTw==
-X-Forwarded-Encrypted: i=1; AL+hErHofCUQch7qPH3iRlfLabrV91F9uXqRG4FAQ65MLDnYtkHwkdnsqxTeU02GlEXX/cj68vbF06Hs9j9CnA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8nKr69UwU7KP+JPTRXvMBBlLnURPRMRxN1xiuR1O5LSS/AZEch
-	CnVJmDrVE4AHcTuPBk0FgKin6DWHaQHP+im91FTeYSEWWnW7cXqhvOjq
-X-Gm-Gg: AZFdTZcjWaxzKO5Mb8h5gM5u+VzYbbpGxrdHhNmP4ac1e3EKVK9KvK1r/HuYEX22W1b
-	Vn6VrOJRgCv8/FL9BYB6j8A3ERVDihd8QFIBbssczT2E2By3L4e4EO0/xVPygRRAz+6QaTcdJ91
-	TqF534twRqizOMOL8aB5DAxiPiBJqGroKQT6HrujxFOgI6F/VMCkNowL7JEf8fys7BQuMenICrU
-	7LdvBk1DY2OGeWJewmK7tS3+nu123NamzZZwQaTsZom6fwAayZ9B3t1VrTVR2q8iuaoI3+FCWzN
-	sYz4MQAV2GsTuXaIh8VT8l4nQQ1n8T5AnB6piSYVrddAd1ni9w7px2dgxWBm9HwT1iT0wxWNq8Q
-	SajMJb2/zqULEgFfaHOyDaC1n8pBdXsehyl+yCX7rakAiYRZTuEStyc8WEOz/sM5UIj7aD9uWnq
-	88I4Ts0LkT/jMBwBvpevQJN1mfP5u49klipFBnrDTVbHPv0W0Tp6jFdKcolx2QTUzrqttfMM1Wk
-	NfY97mrFcnLHOb77uvaev4WopmI4Hd/MCzmIC/eS5iCbZ2JbERSCJGIHg7nTT1sQ0It/Ez9dJ1K
-	Qx+CgVyb601/7opIHvOaRL4AI051oXPVhXzIcCR2dg==
-X-Received: by 2002:a05:6000:4704:b0:491:6a7:b4ac with SMTP id ffacd0b85a97d-4abb5eabd6bmr66754209f8f.56.1796048679259;
-        Mon, 30 Nov 2026 06:24:39 -0800 (PST)
+        bh=oGyI3mjCRJl4Ncgy66VcflEEZY1ngHdfWzboDiG0l+Y=;
+        b=VdvBQOy63H28IfT5exAQ+2E2fCQRPEWX0ZAtmldRFM6AadQwNqTKgA4YbkrhB8eVMa
+         tLLCuBxDgI63LjPMalO34VPcN+gFV955Ij4nbjDp/GrvT5ISUe3EZK6iHt7obzufhof4
+         90x2YE9J/vZiyvL8Tlmoetw4cl9RPah4/XqzuuNLliILGxeRJBLiTnp4FCBYroiqKzMF
+         AezFBsaNXVJlxgY/AWCbK+ojO/YhFDSYxLy1canAooUqdJpRKuJ9P2PghcPQSWtpO/8C
+         RJqZUgzwOmzDLXyFJBlSbMx+u8i/N0D29kFCp/EGzSz915mAQIOXm1VdmZkBxfwzk37o
+         UPxw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796048681; x=1796653481;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oGyI3mjCRJl4Ncgy66VcflEEZY1ngHdfWzboDiG0l+Y=;
+        b=RE7b68kecyi+FAcXMolJdmy8K5mpkvs+T6B0NLwy3HrZyyxDEFdE917GZ4+FHDzS9I
+         Co7glordJYiZPN3bPvpvWSDwmbTgRwWj8dk3waDg22i/xdCcwe+Cx6sFgJcRmjYN0Tz5
+         kpeGhKw81B8/UgQRbT3j2lXrSdp4chBseWjTUILQ7bTa8HjBLtlKVSR4KXV/Evij9hqB
+         VkRWfPlLE8BWruUtuHxgyGaFRKaHQjFZ3GlO+B4dTw4D5SjndEkK43f5vpL0BqQl+BBI
+         xCnuY0xv6jtDk+tc/52fIa2QX2PBpWr1Mf5nGhIReqo5gQzEm2sb3obaIM0UsTpMM5hy
+         BAfA==
+X-Forwarded-Encrypted: i=1; AL+hErHNYvlpSwY/oEbDxKxvvq8Cog8YS4ZQmWpv6pZkPgqQhjjAV5b6Zop1TiGOdSQSekw+x7My4yD3I1aQqQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8SMXLarb0uB5ocG/4VZ5kaFRigxhreELwqU9znw8AS7tCFG4UE
+	R60d7Q6KWNyHUSmjE6Gg+mOwDxfW+OPhipt4PypudD4QkEfJlMTp3DF7
+X-Gm-Gg: AZFdTZeVsbr+6wda42Q2UjsFkcTsjL9/Zd3/nXHxfJMGTvqRbsT8gDuFlITFtBjRHT7
+	nGk+3dacCOYIZLrREQ0TLTTimIfXHDW4D5PXzyDYHnMacaCdNnMFfJggB6wN8l0q5ntlEuTZkCz
+	ZjVyhhu/0bINi2b6UW935Lsg52gAfOsbAau2Qqq4uBC+8G7v7cgB3xlrc+I8g4OWFVW1HpEaPG8
+	AN81+93epczSNGbJnLk87DqCd8xblhtXeUszh9WB98UmK4FJ4sEqKpH6v7ZCq3Ig65o/TQgwFM4
+	IHKV6grgaTik+v7swFQ+DIFfN3DU3aiNr/J7zRGoBb3ERXAC09gZnZT8fPJGIV8e1wzM17wOsfc
+	wTWOtQ4TnWUDO2X/q+8neNF4QQnk4I2Sby8+SvT6ziBWeDrS/ZPJeWf/jqSDyEfnYpY8zlPgrE6
+	tJbzdSmnuKC9xf+bSTSxOnxbHIkiaGFDCmBPPgEheGkdxvbIul3G6BUDMob5HUtihQ4iSsEuvLx
+	6M1lAUqRfnOELkV6nav5LrTDKWKC55EbxK7TdisdxVfpA/49wHdkoXKgz/X5JItymBGnfc/1t0A
+	P1Vk+tDwpppVL6CJoe2LOiymySN2XmyrBr1m2QmYALJc3+ToOt82G0QRB1qCKqo=
+X-Received: by 2002:a05:600c:5303:b0:4ba:495c:2f5d with SMTP id 5b1f17b1804b1-4bb8880767amr619024695e9.9.1796048681328;
+        Mon, 30 Nov 2026 06:24:41 -0800 (PST)
 Received: from localhost.localdomain ([104.28.180.169])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm62407055f8f.56.2026.11.30.06.24.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm62407055f8f.56.2026.11.30.06.24.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 06:24:38 -0800 (PST)
+        Mon, 30 Nov 2026 06:24:41 -0800 (PST)
 From: Eli Gavril <eli.gavril@gmail.com>
 To: Dipen Patel <dipenp@nvidia.com>,
 	Linus Walleij <linusw@kernel.org>,
@@ -92,10 +93,12 @@ Cc: Kent Gibson <warthog618@gmail.com>,
 	linux-tegra@vger.kernel.org,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org
-Subject: [PATCH 0/3] hte, gpio: HTE timestamps in CLOCK_REALTIME on NVIDIA Tegra
-Date: Mon, 30 Nov 2026 16:24:32 +0200
-Message-ID: <20261130142435.1292201-1-eli.gavril@gmail.com>
+Subject: [PATCH 1/3] hte: add CLOCK_REALTIME-correlated timestamp to hte_ts_data
+Date: Mon, 30 Nov 2026 16:24:33 +0200
+Message-ID: <20261130142435.1292201-2-eli.gavril@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261130142435.1292201-1-eli.gavril@gmail.com>
+References: <20261130142435.1292201-1-eli.gavril@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -107,45 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-HTE supports the NVIDIA Tegra Generic Timestamping Engine (GTE), but
-only in the GTE's own counter time, not in CLOCK_REALTIME, so it cannot
-be used as is to timestamp a GNSS PPS. NVIDIA instead uses its
-out-of-tree nvpps driver [1], which reads the GTE through HTE but
-reports through its own character device rather than the GPIO API. This
-series adds CLOCK_REALTIME timestamps to HTE and the GPIO API.
+HTE providers report timestamps in their own counter's epoch, which
+consumers cannot convert to wall-clock time. Add an optional
+realtime_ns field for the timestamp correlated to CLOCK_REALTIME;
+providers that cannot provide it leave it 0.
 
-Patch 1 adds a CLOCK_REALTIME-correlated time to struct hte_ts_data,
-patch 2 fills it in the Tegra194 GTE driver, and patch 3 returns it when
-user space requests HTE and REALTIME together, which is rejected today.
-If a separate flag is preferred over combining the two, I can change it.
+struct hte_ts_data is allocated and used only inside the kernel, so
+the user-space ABI does not change.
 
-Tested on a Jetson Orin NX with a 1 Hz PPS for one hour, on 6.18 with
-this series and eba302268a01 ("timekeeping: Provide
-ktime_get_snapshot_id()"): no pulse was missed, and consecutive
-intervals differed by at most one 32 ns GTE tick in 91% of cases and by
-at most 96 ns overall. HTE alone, REALTIME alone and no clock flag
-behave as before, both there and with gpio-sim in QEMU.
+Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
+---
+ include/linux/hte.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-The series was developed with an LLM coding assistant (Claude Code,
-model Claude Opus 5.5), which drafted the code and messages; I reviewed
-and tested all of it.
-
-[1] https://gitlab.com/nvidia/nv-tegra/linux-nv-oot/-/tree/jetson_39.2.2_GA/drivers/nvpps
-
-Eli Gavril (3):
-  hte: add CLOCK_REALTIME-correlated timestamp to hte_ts_data
-  hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
-  gpiolib: cdev: report HTE timestamps in the CLOCK_REALTIME domain
-
- .../gpio/gpio-v2-get-line-ioctl.rst           |  3 ++-
- drivers/gpio/gpiolib-cdev.c                   | 21 ++++++++-----------
- drivers/hte/hte-tegra194.c                    | 12 ++++++++++-
- include/linux/hte.h                           |  3 +++
- include/uapi/linux/gpio.h                     |  4 +++-
- 5 files changed, 28 insertions(+), 15 deletions(-)
-
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+diff --git a/include/linux/hte.h b/include/linux/hte.h
+index 8289055061ab..076ad0a4ba84 100644
+--- a/include/linux/hte.h
++++ b/include/linux/hte.h
+@@ -44,11 +44,14 @@ enum hte_return {
+  * @seq: Sequence counter of the timestamps.
+  * @raw_level: Level of the line at the timestamp if provider supports it,
+  * -1 otherwise.
++ * @realtime_ns: Event time correlated to CLOCK_REALTIME in nanoseconds if the
++ * provider supports it, 0 otherwise.
+  */
+ struct hte_ts_data {
+ 	u64 tsc;
+ 	u64 seq;
+ 	int raw_level;
++	u64 realtime_ns;
+ };
+ 
+ /**
 -- 
 2.43.0
 
