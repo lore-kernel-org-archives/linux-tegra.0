@@ -1,44 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796026362;
-	b=PVzgM+lN0QWV220cGLXWvthDbtD4+2djNBAPgN7OyY9P5sf6BQj8xCnd7lNX2VN2eueD
-	 ym48LsVC1sKMX6fxk8PvULVLtvMo0OAZhm5ik/RMdioCXA/XtCC3QrLstzHCaFi/ImUkY
-	 mI312vS4E8gOuH1XkjjjJEwn5o9g3t0FnfgZZQYSrIEdm8KlVaoF0yiJv7w2q9znE8LfY
-	 2PVeRObUpzqL1pK3G3QajlS4CVFGr/0bY/vvWxSKlZ40HeYJExDN1CAxsRUaVtNF9WJbG
-	 TUKtNpMqv1WzEcTQdvjx9MmeC0NH3h7Zrj19++tR7HSITwzP/lRhD3hP6fLxy4lyzfw==
+	t=1796031386;
+	b=GVle7VFoFKpfiTIVEsRqWZFac5xKq3Ka5ZlXk1oxOAmUnVLYXPRTmgVL6xQrFK1fOdG5
+	 fJH6gunbue03+CUXnKkL5S5xXhFxzuyeCg6vIMJbiCuMQpHKki1WRB2X1d/i/d4OvAGOL
+	 OTIXJjo40zNSLglwgjv649tlp3ga1SxrwGsrAWEQysa8I9vyAYaxrHR2sHP+L/Behsm9B
+	 Wte+DqA6/35pcuZs/c6HjjbH4MYwJs+VMcODFD5tHsQqczGtQ7kCWs/yMOAIFqiDxLJae
+	 xgWdLoUvN7hHE6C/S6DZ0xxkB3OYyRydMeU5wyulbCGp9RGwFtYNLyPfE0d6Mn/9efA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796026362;
-	h=Received:DKIM-Signature:Mime-Version:Content-Type:Date:Message-Id:
-	 Subject:Cc:From:To:X-Mailer:References:In-Reply-To;
-	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
-	b=yWh+JZcIIEMm7eKvy2W6343VElQ3ToDP9t0a4QqwhqRVq9g8a+lqWHjUp2M5h5ePloum
-	 EL2RRLEyoifinIaLxXftu0nd+fLY+shGlGyEoBEQmXlKeHFRzcYmwKqnLAYdvhLTb3sM8
-	 /qG9G8C9+2tQAc4Sc9taaeuV5/drwmfN78CIZyhQl2fAcpqCDFVR4Z3FJfjk/uwDJj87b
-	 E5OtsH0Utsp3lJjF1lTv22Bz+T5eIY98amcU4x4TXoC3VUfh7vFbTJy2XAPpoXPEYAoqx
-	 YwdCmwhhlFdggYdSiJkkCz9tdTbiRaDGcADh03pbzNpJps5rOdxsMnfpMElEErvD6JA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796031386;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+	b=x+URQgX+PSZtRmR0PTy2EBiOXIpaFz/3C8FmWHp4l0fDDSXpQ5DSXHjcH9PfyWfpOKpE
+	 e7X9KFURfVOUNj2N7AOxqWGsawzwjHM8aHbMYxpxzfjWhU0qNuPqktGp/vpxpQ0wxsQ3r
+	 hoL2UsGYhCkMMmXOQGQnibvIrMWtxvKOFbVh8t0Nj8hdwNJRJrWKyBLEwAkt7MiwH2yFi
+	 NkVCscx5+BR9kiAWf3cmu5MG43bGYZunnpFLzo2/JHYVsl8upu0gBpPBOR4T/n17uc8K5
+	 iKi0LR/i1AfN+cAL2ZwRv6o/CAf4QfoxrKvd5NXJwZSUgt3D54H5l4Cmy3eiHrnMY6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3AA8D606A31C;
-	Mon, 30 Nov 2026 08:12:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73BCE606A33E
+	for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 09:36:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73BCE606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3960E1F00897;
-	Mon, 30 Nov 2026 08:12:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026361;
-	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=kucoXTY8hsfY+/VFMyKkA3PHBCnYyUvklRx5qoQTmH/cs3pizHHRab1o11Z3xfOJi
-	 f4I/QX2UXbAojqBtQQXMumpCadXkspkhAz1ceBuM5iM7Z8MTJ2Is2hR0h+hEgTayqG
-	 ixBn9G3e6H+I0QftNuMhcpUFNG/QfiHOfjqfUkKlukY/xiPKPzTdH0VcUwrTmqHVIf
-	 F+0CFtIcO15xAkhJpBex53XF6m6lSvgQx2GkhFe5sZuJQKtaTEzwUkbswneoP+gSfH
-	 YJjuUrA6QDFHQpAf240aGTdw8dAqOX0nkLU3PZCCTgIRJaZUufK3KVa6pg5kMupCZ0
-	 P/2wlTl5psrJg==
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l9spRbXP
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so92777645e9.1
+        for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 01:36:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796031385; x=1796636185; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=l9spRbXPZQqW7xYlyQhH/HoPFEwIjBhh3B6NoanF3Na5z/cQqN2F9nZ6vH0tmsF98i
+         s+l1XzpQL7TgUFWndJ14FjXyGgXke4y53UpRUdXcvKjc6NbYBIuruAdc5VDgPyzLOXDU
+         u5n4IRNFPoNOZ3JBND2eRl8mKKJYe2PSOLtnwdFhb5yyYBjZIm3bYEg3C9tasaHgLwXL
+         1Ccjf063zzy7eYCg+BXPr355zFixwUqpuY7yHXoJgavtzp7NsWwUVmuNxHMXFWyQ5JJD
+         Isj02VxFaGf4pQdnpB7+Ypn/snGQzPL10izcIiIJJzSjmtu7Rn95MlmBoKkd9LYurVtG
+         3vPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796031385; x=1796636185;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jFXSRwrRfRzERi0IU0veRbFEZDnMe5mBUrBtw7Yzy0s=;
+        b=hl8hTnTMosKtylDaURewT70uD2yZgy+fOzBpV2KtDqBEGhIoZ2UVQFYylMXBOsijok
+         zuNUPbDTNkpNq4dmfjslnuIwqBMHpq0c02RPq7HPPO0gNf7tKLAWiqPkY/I58Lp315kb
+         30uL6ys54mpKwVtkmVlwN66M+GUO3DaMTpzNWw9WlwRZ6FoGPz/ZOvMKvwfzHdjNzD8y
+         Vw0sBiZtQ1R/3Gg3tSAjZm2ar0US4tpK1UT0SwJAXOxQnN0dyixE3YiFjLVX7NtLmXjb
+         E6QrRHUuDwy9LlR8BDnbavgHT551grWb0wQjD8ClFkpLFDnxeac+JYCjr2WibPwvRw0c
+         KWCw==
+X-Forwarded-Encrypted: i=1; AL+hErEguOl8M4P4bH9oIdtjKopTiqVAIFxhSZ+MutNaLTKVQXmML/suh3ntG3e30fxeDoxG+CUVhAWXmlr6wg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z80njoYZdpo1w5z62qiZrbIr9v0qL3FMuB3F6jZ97+NsSIGAsKS
+	2/hVgVZyJqGvxTe5QTCh9+a3O7tGDDvo/UzyCdVCmndijQMYfzZc8IeX/jr8zbmNb9s=
+X-Gm-Gg: AZFdTZdlsf1S/Bqu+yw2K+vKZ1hTw/XoLjGln4HHe1wzsccof4gzeehkPJ3/9JSHmTi
+	rXDOvHG4hCTMrwXyTCRSqWX/Tx8yx43cc96HcnBq4W76Sp7pySDdbBIdQootlZLq87JvXoq08J7
+	2cCSBNkAW/8ok2pZmWrvNtJyH8J39lSW7mtZEzy1re06KSpw9GloNzkt3Sm5DnIHF3+v3tXeFpq
+	SDTgZOiTrK6jqYaNsDrN0t+sS4SU4bGppr7pylc4EHihkaRN2wr2219OQiTLFF91FTO1eGqvVny
+	kH1KTo1anBepo8zE1TS/KDJxkldb0YqeAdaDWuVN6cdkyAlP5TGEZGCxQfd6PIELbnuMY9baimr
+	68f8ULdHBTxu9/vCz57K9FNQuYxpKJJcG7OoriXaMEYfgHkOyXDJKIz/AikGlaBx2ipKAJ9YiJm
+	32HRI2NM3WH6By2MSUAt3+xpYA52P+5X1n5iLhlEXXRmFq+ldKX6VSlCvBCp+kQ22vwiE56/Wfk
+	QVKVykWTGUvT8ICsTPoq3JjDHkSWDh4V6tYJ5rb0il0mORnnwR7xGXOTzvjCvhzY2LtWqkcD6gy
+	cIIT9kecWGzulte+bVufwrxZbZKg2bq4qoAXSG/Q9Qurk6Ob7FLfTX3vHSAICziasmRc1jlyMmH
+	LOzviauL6WCi5S/WD1c/YtHtUuiu3qSlYoNLK
+X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bb887e265fmr623049935e9.3.1796031384768;
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
+Received: from localhost (p200300f65f125a08387e7f7fdd460e07.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:387e:7f7f:dd46:e07])
+        by smtp.gmail.com with UTF8SMTPSA id 5b1f17b1804b1-4bb90660cb4sm901500475e9.2.2026.11.30.01.36.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 01:36:24 -0800 (PST)
+Date: Mon, 30 Nov 2026 10:36:23 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Henrik Rydberg <rydberg@bitmath.org>, 
+	Svyatoslav Ryhel <clamor95@gmail.com>, linux-input@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
+Message-ID: <aw1DBJkxptRqqwJB@monoceros>
+References: <20261129-upstream-touch-max11936-v1-0-6f98b121b56b@tsv-stahl-riesa.de>
+ <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -47,99 +100,44 @@ List-Subscribe: <mailto:linux-tegra+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 30 Nov 2026 09:12:37 +0100
-Message-Id: <DN8E7IDQ3FMA.C1F6Q88WCQJV@kernel.org>
-Subject: Re: [PATCH 02/10] mtd: spi-nor: Use named initializers for
- spi_device_id
-Cc: <linux-mtd@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
- <linuxppc-dev@lists.ozlabs.org>, <imx@lists.linux.dev>,
- <linux-mips@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>, <linux-sunxi@lists.linux.dev>,
- <linux-tegra@vger.kernel.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <u.kleine-koenig@baylibre.com>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>,
- "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Vladimir Zapolskiy" <vz@mleia.com>, "Robert Jarzmik"
- <robert.jarzmik@free.fr>, "Alexander Usyskin"
- <alexander.usyskin@intel.com>, "Joern Engel" <joern@lazybastard.org>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
- <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
- Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Michal
- Simek" <michal.simek@amd.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Brian Norris" <computersforpeace@gmail.com>,
- "Kamal Dasu" <kamal.dasu@broadcom.com>, "Broadcom internal kernel review
- list" <bcm-kernel-feedback-list@broadcom.com>, "William Zhang"
- <william.zhang@broadcom.com>, "Anand Gore" <anand.gore@broadcom.com>,
- "Kursad Oney" <kursad.oney@broadcom.com>, "Florian Fainelli"
- <florian.fainelli@broadcom.com>, =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?=
- <rafal@milecki.pl>, "Ray Jui" <rjui@broadcom.com>, "Scott Branden"
- <sbranden@broadcom.com>, "Han Xu" <han.xu@nxp.com>, "Paul Cercueil"
- <paul@crapouillou.net>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Keguang
- Zhang" <keguang.zhang@gmail.com>, "Piotr Wojtaszczyk"
- <piotr.wojtaszczyk@timesys.com>, "Liang Yang" <liang.yang@amlogic.com>,
- "Neil Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman"
- <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>, "Martin
- Blumenstingl" <martin.blumenstingl@googlemail.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "AngeloGioacchino Del Regno"
- <angelogioacchino.delregno@collabora.com>, "Frank Li" <Frank.Li@nxp.com>,
- "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Chen-Yu Tsai" <wens@kernel.org>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Samuel Holland"
- <samuel@sholland.org>, "Stefan Agner" <stefan@agner.ch>, "Lucas Stach"
- <dev@lynxeye.de>, "Thierry Reding" <thierry.reding@kernel.org>, "Jonathan
- Hunter" <jonathanh@nvidia.com>, "Jacky Huang" <ychuang3@nuvoton.com>,
- "Shan-Chun Hung" <schung@nuvoton.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Linus Walleij" <linusw@kernel.org>, "Kyungmin
- Park" <kyungmin.park@samsung.com>
-X-Mailer: aerc 0.20.0
-References: <20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk>
- <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
-In-Reply-To: <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lgf5vtx7a63axtlk"
+Content-Disposition: inline
+In-Reply-To: <20261129-upstream-touch-max11936-v1-2-6f98b121b56b@tsv-stahl-riesa.de>
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Wed Nov 25, 2026 at 5:28 PM CET, Pawel Zalewski wrote:
-> Use a designated initializer for the spi_device_id fields which makes the
-> code more readable and consistent with how lists are initialized in the
-> rest of the kernel code base.
->
-> Put every list item on a new line and unify the list terminator to have
-> a single space between the brackets and no trailing comma.
+--lgf5vtx7a63axtlk
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [PATCH RFC 2/2] Input: add Maxim MAX11936 touchscreen driver
+MIME-Version: 1.0
 
-Honestly, this is old legacy code and it's not expected that there
-will be any new entries. And I'm not sure this improves readability.
-Since they don't use the data pointers, this is not really needed
-for the conversion, correct?
+On Sun, Nov 29, 2026 at 07:54:49PM +0100, Patrick Fischer wrote:
+> +#include <linux/mod_devicetable.h>
+> [...]
+> +#include <linux/spi/spi.h>
 
--michael
+<linux/spi/spi.h> already provides spi_device_is and of_device_id
+without the additional headers (and thus build dependencies) that
+<linux/mod_devicetable.h> gives you. So please drop the latter.
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Best regards
+Uwe
+
+--lgf5vtx7a63axtlk
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw0v9hIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/ikCwF/Qlkl1ihgjOQMaGJ59Z/918P8NrFzf02y
-+HtYgmkhg4fOhH/94WCjzPbV+YBKPjGhAYDN36VLSr1oRZtoRbNC9E6fda7Zvwoe
-R81eL27PB2EvKI3lJKaMPuXwnt4m/lp2Zk8=
-=CKVS
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNQ5QACgkQj4D7WH0S
+/k4f2ggAgrYCiVrReBClzX9tXpyN/Z1+tT/fvYHL7HQWZLv7l/P6RWMjxgt7F8NJ
+k6WiqxVTjM7xd9xKISGPsOfOgHcs7yvCosT+desh5mpes8TWqfRt1S36xwl67uKQ
+ab68V0iP/bG9Va/qdsjbcKeINVyUbhUXYzeVBmgH8Fwr0gVLmeftekGsviqb20P4
+qNW2iafXCeXZ4q+kEg1SAkKd74g1ANyLYW6P5mfIwLEltW+CelVBRTIH3u7Xcick
+b4n4/8Gn0qxffet34jwmLWGnWcwKapqIe1VFwrxHifW/9RhgKPxZrdKCnpjcJ8Vy
+7XbGYIDjOxstZMx97fD3DqKAlQbm8g==
+=2snB
 -----END PGP SIGNATURE-----
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68--
+--lgf5vtx7a63axtlk--
