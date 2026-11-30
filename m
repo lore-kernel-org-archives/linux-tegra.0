@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796007004;
-	b=hLNc9oUHahY3lFi+cBAYYk9b7gumJAQHwIXV3+9W3yVqw9oppYNEtxfYFo8RayiYx4cf
-	 64HIYATTeCIee1niyt239rEQSHl+nO9G/omoN5xwfyzYrLbvuaCX0U1Z5sHPhb0wSnefI
-	 CFxZK9VzrfTIPRw/bJB26lg3SHjWA6NTs5hA+IIroQ3Iu1m1m2NTPJPCHP37ua236cZMP
-	 xyg+clhW3cme1RfIWcxC+49qI6pw9ZQ8fkJsePYHT3j4Sp41EA3p1rzjbVJOQZHyOEjhb
-	 za4xX6K72pnBwBAHHr5ZHq1z2dEIiYBGDGRH5uvz3anM9mNIWNpP8iK/zZxOn9dI5fw==
+	t=1796007634;
+	b=lH7owjwiPqeGOk5q4L+tk/ayus1ORJ2umJ32x9ifFAnzAAut20NS/pHwW98jGEBacGKa
+	 XipFqv7+68Zj6C5zFMYte2FSvZFMZNyLi4E2M4DoV3juREwTKFdRbjhJM/Mvn8i0WW6Ac
+	 E+zoDR53TZRHc2P0GgV8uCfH9EQ50qrtM8gD8jrgA3UJMXbugoQRorWwtIQJCkrkHlYFI
+	 6rOiErf23IdJcb0ZYqWlAN0RFlPKlohQDn+Ia9G2BweKEv4tXNFClf0RVaQG+bKSRm7GD
+	 w7fdtXv2GRZvRZsfu2VJ2KvZgqZZcrSD+E1OCNxDB1f81RuPrEJcWcyuDctCys33mlw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796007004;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796007634;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
 	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -25,58 +25,57 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
-	b=fbV53XKLdBPkFsOL4TYqxvEb9eEBYQhqmDopnGQAjNGa9uKIZbFhN+9HZRc5NIozHm1e
-	 lILsX2C9c46WWtWcu//VUys0fPXK6bFVrT6+pvOfG6Bzt5abcG3XaZwgX7ka8f51uz/i2
-	 rT6wCKbygduFjXEfuXxTuvf0/fCSRTqEUN/Z4XuHB+1eyK/cNtA03Pv6fZ+FI6LAmnKZ6
-	 MykuNpQcik1Pc0O536UO8+QLtSnBOtPxYBHJL9L3THpvg0PuZMWgm/7+PUyOD0C7PhNu2
-	 wOl7cgcjP1GdArQ/d8weF0cyBQtvykh+s7sNwprDlRPIoHJ6JSrjwUY1L89AwfhhdaA==
+	bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
+	b=JgTffkwR5+qdCozv3VybPj5SJkmwpbjKerGciA1yhW/pkrH+G7mNqFld476je27Vi2KD
+	 8mX2+kvv4cvLyapPZ4+nkkIYmCb1S9o9sed5p2ttbZcsxjD134VihZZ5SZ7fHKOt6F6aq
+	 ocK3GnvfcOoVewAKKuV1X6/uub6+GjhP2lQ706sbPMAdYZ0nsZwoWaJTHqfLNqSE/fUqN
+	 CXGvUxqfBx8uOCq38PHSr5nCZR+CQMd+CnEbB5qt+EXOaq6KCDRaI6M/2D/+Ifv514o7p
+	 9613H/QHjhIu8XRXjDeREA6FFwYna5Fhfu+T2c0smEWwu9C9KvaCVRzY0Sx/FXsEuBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010053.outbound.protection.outlook.com [52.101.56.53])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="p/WkoQl2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.15
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010015.outbound.protection.outlook.com [52.101.201.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3858606A31C;
-	Mon, 30 Nov 2026 02:50:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3858606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4DD7606A31D;
+	Mon, 30 Nov 2026 03:00:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4DD7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=sVwWwsI+
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=p/WkoQl2
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=qnJGhq7XlzCrLpuu+TkVRZdXG+TQLUvqO/a4bxHg8a51durSbou6pXoCBLZ5immezt63lDEE7AnyXOk6i5qMwrMMBqU/ECJWG7w29Yro7SMlBl+ZIOPEcVvFSOgTPcOrtMltYNVdagb4Ou8C/cUaMt3JnyTWViTKuNHTKo/sPytsaOB3O2Vir/eAHsu+sSS8RHYFO7lvo5r1i/g29NXLB2sCt1Tvhjh6CW5l1Ggx7vvBDjJSxGBZVdN68Ifw2uR0/m0F8sbV5/UApK7D8Y0vzf7g7I+K2pm+1cFOexVUdgpZeD7u3DYu/P/Ur/l6Y0t8ER2x9LuHIRiM5jqw4tagrg==
+ b=ugJqy8sw6IHi2cSu8q7tKUleLIX9qSqX8pso3dNdLxA5JRL0yw4gpxX2/8DjAODBilKkIlrtpgcNuSRMpgie8e4OJWcVCs142vJAIVwKyIH4U0+NhQLS0015h2BtyV3ebae/8T0W0yqsuglsDHjQfmgh8cZoMJov5ZJa5Vnh35cGOD1Go5MEiyOC/3U/ltXeBva4xBsVpEQxhleO9vPmSIDlLBX9xKm998dI4T3Ucar4DAJG9/UY5F16L6NFgJm/C8jb5pGmn0JZwHd2QqHh+rHtwyHKke6bUFkkKwK4URY+M8OZgllmWCJvxLkK0uBUegnKQtW0moGdYqRU1CAhUA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=NcTzHS9PZKKsiERHBtX/2UxEUHegU8oklOAyySdKzXS7SJzcZpWLqn5pjYcQrWICl4lJXjtfwlxAbP8cYpsCPPBJutMNvOqL6/zUoo2UgPo3xD/KC6VmEUg4k5uSpH4nO5h0kn5rk8s7BsiJsdg+9sZ3NdpDiaX5bjYi79wZwBpdKVOHcOfCWgkPPgYEyTwryNRqNCnWTSt66NCI93rqaOl9BNCcqfbiWKW3PJB/tRRVp1YQoWEfs81TqLOpdGNbFAawpyrz0yl9Na1sYaMqTovnhws63fsxxmJTFO7qvq0+x+p88wTDkM9y6r+SscPB3caf3FxETCNaYD12S27q7g==
+ bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
+ b=fCGy6JyQ4IiJxIBIR46FJEzsZmQKYb1qQNkb/yZdcmNmeTc+/z/oPnfOW701yQ2spoJF3wa0aQ23jDWotUMjrIFc2Gm3wieBuokmtFoJjScSQvaMHPAaiJI8iwbJrF3XBIUnjI1BfhTFdDTv/r94pH6LnYNcwmSou/kFmW35xEULR3q0SPgj3g4HE8PgBQdkTcMMYjDy5/zObDoeZJPd3Nlgg8Krh8NH8y31qJts/TXhShaTrUMwC5xBKs8C4ltbEEQdnrdOC8sG/kPa8TQURp1g3kziQYjo2pTeJ0i8Hln66ZX/dRi9XKTEFN7obD0oHhLb1biVjkcjnAZ9WH44AA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1OcegBGgzMhyJHTOampE+sdhov0VIJOKfHBVYIjyRl0=;
- b=sVwWwsI+8SQe3Q6zTFgGkuFa8fjhRXgwbRLQ5SX78NBXZLKptcSKhhVvyf5phf2d8YQsZEDkWm2/fq90Q0VXM0N+JkEL/76nrv0diWoT/Tq4ayyeBbAFEv5OIWwkF7T2PkFeCZdMM9yfmXy0Gn/42EpXYUO2m6cM0zEIeK2XgucQYmS+lisbHXvgSyxX8RNBEV5zr7oBPUjShuonpxjq1ZK+G62jPXHVtwCA5tdhoGcUm1kaaAgK8K+bF4kRwg0Z7vbOO4ubkp8WI13T+ZRGpFO61f4FJhJleTiMUjdE6J0MuNF//GDsegKQd/n4fVhYHJh/7VEQGezVjN9C2hNzjg==
+ bh=5EtSkY/1QZ4SBVh0CogwSAaMEAQ5g7pDfieSUrEwb9s=;
+ b=p/WkoQl20CimDb9sU0sIDdfwl6ozdckTCSiGQ/gecPzgZL2nfH2FIbbec6MSk8jUsaqSct3McameirZ1Qc7TsNFrws5mv7Ae2gLfuW5DVUmuopQGUBQd7RY/rFNumqoAe/jYZV7Ov/Non6nI+ozUoc0/WMpBM2IGfejQrrsZRohCG5blIXZ6zu4oCyYfqme+SIf9yaaqB7E26IX1IyTSZC8VHa+AXU1y6PTZypAerRd2v9DX/d6g+mQlkGwx1NCdFaRadfZMLNvckHvsEEBeM8bvsZWvTyWrxmPCkhToTZ3kpIBxLwcQSZxbXHCClbOaXd16z5SMTe5qTW0H832Avg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by MN0PR12MB5762.namprd12.prod.outlook.com (2603:10b6:208:375::12) with
+ by DS6PR12MB176549.namprd12.prod.outlook.com (2603:10b6:8:468::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.6; Mon, 30 Nov
- 2026 02:49:55 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
+ 2026 03:00:29 +0000
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.007; Mon, 30 Nov 2026
- 02:49:55 +0000
+ 03:00:29 +0000
 From: Mikko Perttunen <mperttunen@nvidia.com>
 To: devicetree@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -84,24 +83,24 @@ Cc: devicetree@vger.kernel.org,
  Thierry Reding <thierry.reding@kernel.org>,
  Jonathan Hunter <jonathanh@nvidia.com>,
  Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
+ Jessica Zhang <jesszhan0024@gmail.com>, devicetree@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Svyatoslav Ryhel <clamor95@gmail.com>
 Subject:
- Re: [PATCH v8 10/12] drm/tegra: rgb: Parameterize configuration based on bus
- flags
-Date: Mon, 30 Nov 2026 11:49:52 +0900
-Message-ID: <svX-C4n9Q4q1h2CWE2nggA@nvidia.com>
+ Re: [PATCH v8 09/12] drm/tegra: Convert to use atomic versions of
+ drm_encoder_helper_funcs
+Date: Mon, 30 Nov 2026 12:00:26 +0900
+Message-ID: <7MvGXNT0TAGXvBavVSuwWQ@nvidia.com>
 In-Reply-To:
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
+ <CAPVz0n1Q85nGx3Aa1Vc8sxsX7cVdMqzk_G5R+5XMaMrLotQC-w@mail.gmail.com>
 References:
  <20261122081820.53199-1-clamor95@gmail.com>
- <kaWzD58LSXePk8E_XcD28g@nvidia.com>
- <CAPVz0n2S=LVqgXdQsFX-A3q92YNpEu-S_NWm5Sf1uYJexEEkhQ@mail.gmail.com>
+ <CAPVz0n1ZoMfPWKXSbLENDh9f8qxZbdbnvLxbiLxo8fZS-u5Etw@mail.gmail.com>
+ <CAPVz0n1Q85nGx3Aa1Vc8sxsX7cVdMqzk_G5R+5XMaMrLotQC-w@mail.gmail.com>
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TYCP286CA0233.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c7::19) To SJ2PR12MB9161.namprd12.prod.outlook.com
+X-ClientProxiedBy: TYCP286CA0011.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:26c::17) To SJ2PR12MB9161.namprd12.prod.outlook.com
  (2603:10b6:a03:566::20)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -113,165 +112,395 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MN0PR12MB5762:EE_
-X-MS-Office365-Filtering-Correlation-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS6PR12MB176549:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7f2ac785-9430-4753-57e6-08df4e8e174c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|23010399003|1800799024|7416014|376014|366016|6133799003|22082099003|18002099003|4143699003|56012099006|11063799006|261022075727099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|10067099003|261026121527099003;
+	BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|4143699003|11063799006|6133799003|261009223027099003|22082099003|18002099003|10063799003|3023799007|10067099003|56012099006|261028144727099003|261026121527099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261021121427099003|261021123027099003;
 X-Microsoft-Antispam-Message-Info:
-	sOvVXeQZzI1/FYBFhDpv/ZSh6Ds2u+0NXXyMyJtlQtVaY7Mtc7GilONaeqCCokSewzvnX+EjHhLJTn3LrIyhzaNRGc+EXirG2APdEskNjdAKhZYv1WIxqJ3WW0b9aIwT4YguTIOXoeOj0bw5+W43yxOjSLy5Fq2H07ns/ZF49kBQYDEfc+5IE0C4osdpExMLEU1SJBxmbh0qYmmvnaiPJPimwNTQrlMIZOdy6oq/bfYe4GWqaHdsxK8GcanpYaYbchl91Yge9eoJ9Lh6swiH38IEhN8DGiTUbVnDIiB3izbZ8etq+meGUS9ODPd3h2nNFwkjtP3L0628N5jN4oYdrTpqDmA7w5j2xUrz72IliMgoBVA0weO13QjW5QObRIurWIXtSuRtHWr5zBHWY8MXjidXVeP1KQWiRGg4kWPmj6Y/+RT1mgaZ4jXrMkos08C60YHsMaXTTmiltOuRuHZN99FWo7g07UHbmmzvvQDBUg6zZikUKqALzQzjGmUAmoqhYGMcb7cbgGfkBuo1x0a3Dt3ozvvWN8zzFlugKn+NdsVyLGvmQK6oIGCoJm4YUIM6jKtq+qIp89ocJzydjeSQRuUD2O5dWVj2QwDFi/v79sme4BQYgBJbZB4nhbAN42mcVQqXGEc5E9iUoJx2nmIi8XUp7nauYoO8ypuhNBJQBFE=
+	jVhm+HAuTxAsl/hnV6Mmdjqvbk9Kl72H10zBN8+AzslGLdn40iJJc1kE9hrS+tIFpr9/lJsEmd99sjU86aLIBV6OpBRUg8euAvitvM1IXFeF6+3HejvGh4heca47bu1gkIgfxk1eVW8/6WCTRz2Psy5V387XVwmIF3r4sQ27neJgnwnJmVnrceIeTVYHWQCRz+j8pBF1xSXwTdm+UhyQMfXFVDxUfkIpG5yMz4IiEOUxaLBveonRVV1qyXZcDr25lE33cB9oymDZ7zkkVsSR0XlQvCUKZNUPgyJ3uyOSzruBSPwRKnUhHOWrvK6PFv1Md+JzKf/9pGXLg+hjUnd4rJAPE7ZycA/M929ddqE3kct+ip2siNTdu1dfHSE2rVTx/HaBOcZbdLuZRNKFIjcn6btqxpBLHdG5OZXLbtbsQty3naoTxhAqYxibiHIywtUN+pr7BgTPr9mPWC2m9z9rqWPWRXUO0G/WY6aq0qq4Hn/jF4ffLzj8MG/ZTADXuI2WsSofTfcnYJXTCzybScExBIhImS+ID0CEU1J56ef/dpuzmYjSLQuJyqX8oDNOWS/1HLNQDPczP5yl8EgjZ4hHRmg+8SUK92f35B8Y1/xqOEKnFZ90TK90QYcOm2pi3BvQjZMRfU0dY0eRMnVUkMLs/YWhA18XyzRglrJiRUj2DRc=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(23010399003)(1800799024)(7416014)(376014)(366016)(6133799003)(22082099003)(18002099003)(4143699003)(56012099006)(11063799006)(261022075727099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(4143699003)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10063799003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261021121427099003)(261021123027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RXY3bnBBWWptZTZ0eXVxTVYzMURtSmZQemo1cEc3dk94RW5YVGZOSFEvZkRY?=
- =?utf-8?B?aDVHQlR4YjNwa0hldnNXaHgxM0hCaUxFSHlpTHdVV1Bsb05zamFEMGY4Q0ZK?=
- =?utf-8?B?T1lvbDFOOXd0ZWVrWlJ0RWN4NDkwUGxaektzZ1dMRWMxR2VoRElsWUszRG1M?=
- =?utf-8?B?YVQzQWMyaW5aY056ODZIQjJsN1FjMDNidkI3TGdmeGtOemNlVmZrc2w4elAr?=
- =?utf-8?B?TS9TdjN2Y2FIY2RQMG92ajNaSlo5bmVTOThuVmcxenpTYnJuRm02Q1pqWmoy?=
- =?utf-8?B?QnRMdmlFbHREQm5KNnVEbUJlMFZ4MmdYdXNSV3Q1VVZVZmU5R3p2c2FzTm0w?=
- =?utf-8?B?QmtxaVUvcHJQOUVsREFOUm45MDZyTFo4RVMzWTBkYlFOOFRBNkdWa0dZSTRR?=
- =?utf-8?B?VzJaLzl0cHh0eEdLY0xMRTRSVjBzc2lycml0aVdzKzBXWE5RbGN1RlQ4SGRu?=
- =?utf-8?B?YjM2L0JnS0wvYWw5cjhBOWpyQXN3MkVZVFh1bU80MGNjWkRkK05OdzBHNnVl?=
- =?utf-8?B?VFBpYWRsY3hEUldESHdLaThZdXJyT2gwVGNWaEJqZVlDaXZKWURIYmN3c01X?=
- =?utf-8?B?UEF0RXljRmFDMFRaSWdLMEQ4aEoyVEJBbmtGWW5CaVViMmhZbW9ZRVNDM1FY?=
- =?utf-8?B?S2RMcHJlYUN2MVp3Zm1vU0lOZWlIZlpldnI2LzZZQUxJaG5TZ0ZMbWZwS2NU?=
- =?utf-8?B?TlNDbW9sdG45cWFjU0hkUHhVZHM4NFBtblJaVnB4ZDNOKzZWd1Jpb1hETHN2?=
- =?utf-8?B?dUMxVk1COHlSTjQyeURqNGZzWXFuYWE0MzZCaWpobVl4TUVXc3N1UmxrdDRG?=
- =?utf-8?B?NXJXWlFWcVJGU3liTjV4TFVQZDNnUjJEdS9HWXJFL0tsVGk0by82NlBzaTMz?=
- =?utf-8?B?ZXpPQjQrWThrcGFhdXZNUVp0WFVuZDNRcFJtdGFWRUFOdHoydUg0RXhZSHIv?=
- =?utf-8?B?TXpPdlFNcWt5aDdzVm1ueVJWRDVBZ240QVd2L1gvWFI5bGZ4R0dWTXowajRE?=
- =?utf-8?B?V0NBMUVQYUJ3cW1IYlhQd3VuMzNnSlIyemppckRtSno2czd0UGZUQXM1bzY1?=
- =?utf-8?B?OXVGU29TQWFwR2RIcndUdDRFNW9aN1FQelhuUnYrdDBjeFdxQ00yZngxeHdB?=
- =?utf-8?B?MnF6WmFRT2pTeFpvNHIranBycGFaQmlKUDNBR1gxdkhqd1VZTkpFcUFjbStF?=
- =?utf-8?B?QkJoZEI4NTlJSFVMcUxDaXRpd3lxU2xlYWVBTnJncm5OWGxEUGd2UTcxWllp?=
- =?utf-8?B?MWFOOUl2UThQSnZmSE9tQjlQRVlwcCtqMVBURFloajZUREJjVnlOU0ZJMC9v?=
- =?utf-8?B?MHdwRFJWVDNGUEZlekV3OWs0WERxOWNKeC9INkpTbmo4bkpJd3FwUDlkYVBa?=
- =?utf-8?B?WHFCUUVEZXlvY3BJSFRYdFVuZk9jYVR0ZmVRb0RGYnV6QWhxdlRqS3ErMEJn?=
- =?utf-8?B?YjM4RW5lc1E3ZmMwWlZyakx3dmtnR3FPbVJvV3dZNjB0RHFyV2d5cVdhQndo?=
- =?utf-8?B?cHlFWENIMEYySUNkVk9EN3pxY1Z6MEg1QitTNjR5TlhkN0tKZW5CbVJtNWlS?=
- =?utf-8?B?VnEvb2FEOWFlOHVHbjB3cHgrUEpSbzk2M3BOYVVZWWU5bjhMdlRuTzhWNmto?=
- =?utf-8?B?UHJMdkc0YWd3aUFXMU4yeU9JUnNCZ1BMUE9reEVkaUpiWlVPdnNSZi82eVM2?=
- =?utf-8?B?MnpaTHRDVVRHLzNWY3FBMGpOQTZHVVRTdXJVanoxQm1KMFYyT2YvT3Z6Vk8y?=
- =?utf-8?B?WWEwNDluM295R3F3dUxleXNyY2k3NVNGS20xZEtldzJuTDdzUGgrQUIvZGlm?=
- =?utf-8?B?QVB1eDhDbk1hb2tkcUhxUnBlTnozL0Q5d1lLWGZvd0hIdStoYU5CK3lBR28r?=
- =?utf-8?B?SHlKSVB1ZUw1SWluRHp6TUF1NElmQ3RiSGZLRUdQbkt3OStWV0dSekRyUkFr?=
- =?utf-8?B?T1l4MmFPUjhNOHE1ZmZ3Z3pOb0ZZZ1pVeEFjanVyZkl6YlBIZFVJNzdMak1F?=
- =?utf-8?B?RkpqMEUrOTQ0aFlMTTdmaDFXOEI3ak5nRXVXWEorYlhzWjBGY1RHZm1UU0xT?=
- =?utf-8?B?VFhtaUFudVN5dXlBMWY4b3prK1VVaDJycGdudWwzcjlhc2JqaDlKZDZVOUpj?=
- =?utf-8?B?bTR6ZnJEbHcvQ01LZzdDNkJaWEl6aStCU3k4cDhtNFViYlg4TlRKQUY5cSsz?=
- =?utf-8?B?WjhvOVlDdXp5WEZpdDhyaGlVU2gyMFdEU1g4NFBnZzRBRERkZEh4eGZHS2kw?=
- =?utf-8?B?OXZRYkpsZTJjYVFuY0d0OXZXdStkQ1NYc2xWR3FQVkQ0ajJBcVhabFZTTC96?=
- =?utf-8?B?Znk4cEFIKzcvNG1tbU9RVDdoRUNva0o5SGZRTEcreWJPc01kSkdNYzJlMTFz?=
- =?utf-8?Q?7VVzdfhDN8udMVbIDhjutjvjx4fMHNz3zk6K1D4cQGHtT?=
-X-MS-Exchange-AntiSpam-MessageData-1: PvT7GF6eY5wVLQ==
+	=?utf-8?B?ZGpkRUJpUFFXQUpNblZ0My9vWFZmTk1LcWhSS040NmFubUZFN2dSZXpmYm5U?=
+ =?utf-8?B?TlVIeDgwY0praHRXamYxMFNhY3NkbXcvdWxDV1I3azNoR3ExbnMvY05Bc2hz?=
+ =?utf-8?B?RUxqUkd5QVgxOTZwNy9yaUNvY0NGc0xRY3hXT005cDZvOGxLeEw2dTF4d0xo?=
+ =?utf-8?B?YkFWdTU0amgrYk9WdG8wV1gyR0dVRjFuVmltTU44djRyeEtHQm5aOW90MUQv?=
+ =?utf-8?B?S3Q3VHl6ZHg2MXd4S1dFRXdVaVYwTVpKb1pQM1g1ZXU2VUt4SVdsTUhrNldn?=
+ =?utf-8?B?QU16ODhQdG40SFFhSXVrYkJsUTFzYUp1ZUUrWkpjZngyNCtHMk9mNnd0YkUr?=
+ =?utf-8?B?QjI4eUlUVUtTM2dQZERvMFBjYmxiTTBNeDhGNyt2a1NJL2k2UmNydG1vRGJh?=
+ =?utf-8?B?eGJxV0tXM0FnaDRyMkVJd0pjQ3drZUpwK0lTY2MxRXZpdzJ0YXlrTzNZSm5K?=
+ =?utf-8?B?SjZHSE4zcW94RXRvU2FybW5RZHRNQnJ2S3JVVHkvaldzVTFSTVNMY0ZsOE04?=
+ =?utf-8?B?ekVkbFMybzNPbTRncU1uRnZmTTcvOXhjSnA4bnBjZE5mTXJNRGs3a2U2NkZn?=
+ =?utf-8?B?SFpOdjFnaGxYNGYzdWQvS0hkZkRqZmhpUXNEaHRjUWhWVW0zR2l1YUhXVXps?=
+ =?utf-8?B?WUovNGlwdHB0TGVaa2tyR0RZeTBUSVVzV2dDWXNkUEp4clZHRHRUTjR6NmIv?=
+ =?utf-8?B?YkxWUHJkUkE5aXU1RkFlYkdJUWplWEFCcUJZS1ZCMVZ3VndlUURTOE16R0ND?=
+ =?utf-8?B?dUZzcnpXSnVpUVhTa2V3Mk9RZGl4cVA4eUtlKzJ1em84U1RDbVNOV0dXOXRH?=
+ =?utf-8?B?cnRlK3RaSm1PR0dXdVZ0T3dCdWNTL3EyYjhuVFBRUDZSemNOUm5iVnc4bFNi?=
+ =?utf-8?B?aFJrV3NmZzdiZElXWStOZEE2ZnhZdnVwekhENHU2ZVpVdzduQW5PQ2ZzZDli?=
+ =?utf-8?B?cUMvZDJveFBQRzViOUw1RVd4bFJGT0VqMmhUaC9WTXJSSkVyN2MwbS8wQllG?=
+ =?utf-8?B?WjVyWmYxMVpGSGJYc1RtbUxsQW0vUUJrN2psWkVkaEplcXAwNW1iMm5CQW1x?=
+ =?utf-8?B?SkJ2UTJLeXJlczZCdDBXY1JiYjBjT0RFcjRuWks5N1NWUHEzNWJLNnRpS2Rx?=
+ =?utf-8?B?Z2FQOFVyVlBpRUhrWFE0V2pRMG5IcW16ZEtTUEZUMHUyN29iNExoeXByTWkz?=
+ =?utf-8?B?V0toWDZ1VHU1ZDNnTG02bXVYY2orZGdhREN1T2Q2UnB0V0VLZHNZdldwd0Ri?=
+ =?utf-8?B?dlV6SUhmUTBMdU5FSmloNlFBQXp0ME5IQzRJVW90RHJqUStLZTA3UG1NUlJ0?=
+ =?utf-8?B?VExaSDVZREVzdDl3VHhiUnB2Y21mSzhQK084NXM0MXVzd3c1QlVXKzRDb25j?=
+ =?utf-8?B?UGRNQTc3V2hFRDlpTHBKVGl3QUlZQ3dELzFHK0hxSlRiSFBXQ0o4RFl3OHNH?=
+ =?utf-8?B?UVJFeVpZMEhqVFVFc21qT05yN05SOThSQlY1Ky9NSVJLd2F4UmIweG5lUWtF?=
+ =?utf-8?B?OGoydmt6eWREY1hvU3J5YzByR2d3eWhVS3dDb1lIZElYY1o1dExxVllmMWlH?=
+ =?utf-8?B?aGpSSkxkcXQxSGg4ZXgzOHNJYlYvZm5WcjRRWUJaZDJ6QmtNcEpOdnNab2NY?=
+ =?utf-8?B?UzRqdEJ2dGVEM29sK1RKTlJiZTlDTXFKNDVRZ3ZEeTI3OWZxUUUxRHZsT2pB?=
+ =?utf-8?B?VXpudjlwdjRuSUVEVHNqdm1EWVVjWjBiUmZSREdsRW5tOHlud3pMajk4RUw0?=
+ =?utf-8?B?cGttUHFGSGI4cVNiTVBtYU5TOS9LeVpOZUFUZTNTdVQ1dmpTcHhWbnhtNENo?=
+ =?utf-8?B?eDlkZlJGblZUVXhCMWZoM0phdEZrMDdTTzlmVlJaUTN6RE9CTWhRSFN1TExB?=
+ =?utf-8?B?SzRWSE03aWIyUzVRNmNkMW5RY1hiQVNFQ3VtUHRPZ3VKMnpTR0VxUFAvbTYx?=
+ =?utf-8?B?WUZ5UFJQczhYbCtHeVFIZVRZOFc2blpuRXp6T2g0QnpaVitBTVVITGluZ2FJ?=
+ =?utf-8?B?WnY4UCtrYjEzMUZDNS9oQWJkN1IrN3pTWEhRckhSN1NOWDRRTjFVRGlLc0Jv?=
+ =?utf-8?B?blBxVklDVUlSamovZFlneU9kVnNQRWx0d1dMT255a2xwUHBMNUxBKy90dHhL?=
+ =?utf-8?B?NHZtWHpxT2NXdE1YeXVRaVlYeEpabldUaEpyRkJJYXd1S1lKZ3BxMXpPSDdS?=
+ =?utf-8?B?L0lWR0hRODd5bEluSllOWWdyMnVwUlYrTVdJWXBJaFFDQTZQZTZEWnBYR0Mr?=
+ =?utf-8?B?Vmt3R2lnMjZzLzREbk9rQmxGc3kyeWxSSG92ZTR3WTRKWU1xUnlJWU8yWTJF?=
+ =?utf-8?B?UkNteW53SmlTSE9EVVJCbXJ4NFVwMmtsOHhac0RVVE4xVzBody9SM0NxRlEy?=
+ =?utf-8?Q?CdcuoVzgEt0672VaJL0XY9Kf6RJMGt5pyZQUN8poeTO6/?=
+X-MS-Exchange-AntiSpam-MessageData-1: OrbdU3qhPIfbJA==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e856cfbc-65ae-4385-359f-08df4e8c9d66
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7f2ac785-9430-4753-57e6-08df4e8e174c
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 02:49:55.5548
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 03:00:29.4306
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bi60e87WMjfOumGVmNihIiiXtRHiGW2D8V58W3r81mFk9vhqLsLaL2WSx2zFKNtnqaLrHbuZaNTUE6hQTZSyoA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5762
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1XykYtK/A2TnBeDv3Ws9WxeSEP4yf3scOhmF1oTamUx8Jgt3G6yskIjS3xoJZIt29n+XjrvJLH235HYTrmpiTQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS6PR12MB176549
 
-On Saturday, November 28, 2026 4:55=E2=80=AFPM Svyatoslav Ryhel wrote:
-> =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 14=
-:26 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
+On Friday, November 27, 2026 10:47=E2=80=AFPM Svyatoslav Ryhel wrote:
+> =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE 11=
+:17 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
 > >
-> > On Friday, November 27, 2026 6:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 11:21 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > >
-> > > > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=
-=BE 08:22 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
-> > > > >
-> > > > > On Sunday, November 22, 2026 5:18=E2=80=AFPM Svyatoslav Ryhel wro=
-te:
-> > > > > > Parameterize configuration based on bus flags passed from the b=
-ridge or
-> > > > > > panel. The list of supported flags includes now pixel clock pol=
-arity,
-> > > > > > display enable (DE) polarity, and data alignment.
-> > > > > >
-> > > > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > > > ---
-> > > ...
-> > > > > > +     /* configure DATA order and alignment */
-> > > > > > +     value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ORDER_RED_BLUE;
-> > > > > > +
-> > > > > > +     if (bus_flags & DRM_BUS_FLAG_DATA_LSB_TO_MSB)
-> > > > > > +             value |=3D DISP_ALIGNMENT_LSB;
-> > > > > > +     else
-> > > > > > +             value &=3D ~DISP_ALIGNMENT_LSB;
-> > > > >
-> > > > > DRM_BUS_FLAG_DATA_LSB_TO_MSB does not seem the correct thing to c=
-heck
-> > > > > here. According to the TRM, DISP_ALIGNMENT doesn't swap between L=
-SB/MSB
-> > > > > bit ordering in a classical way, instead:
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 0 (MSB)
-> > > > >   LD[23:0] =3D {R[1:0], G[1:0], B[1:0],
-> > > > >               R[7:2], G[7:2], B[7:2]};
-> > > > >
-> > > > >   // DISP_DATA_ALIGNMENT =3D 1 (LSB)
-> > > > >   LD[23:0] =3D {R[7:0], G[7:0], B[7:0]};
-> > > > >
-> > > > > I suppose MSB is more natural for 18-bit panels and LSB for 24-bi=
-t
-> > > > > panels depending on the layout. So the correct value depends on h=
-ow the
-> > > > > panel is wired to the SoC on the board. Hence, I think we should
-> > > > > describe this with a new property in device tree under rgb/dbi or
-> > > > > endpoint node. Something like 'nvidia,rgb888-wiring' for LSB? And
-> > > > > document that this means the above kind of wiring - not all RGB88=
-8
-> > > > > panels use it.
-> > > > >
-> > > >
-> > > > Ugh, why is this so confusing...
-> > > >
+> > =D0=BF=D1=82, 27 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
+07:24 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
 > > >
-> > > Using 'nvidia,rgb888-wiring' may be confusing since as you mentioned
-> > > not all RGB888 panels use it. I can add 'nvidia,data-alignment' to rg=
-b
-> > > properties and set 0 to msb (default) and 1 to lsb, or directly set
-> > > boolean `nvidia,data-alignment-lsb`. Let me know which is preferred.
+> > > On Sunday, November 22, 2026 5:18=E2=80=AFPM Svyatoslav Ryhel wrote:
+> > > > Switch to using the atomic versions of the enable() and disable()
+> > > > operations.
+> > > >
+> > > > This is required for acquiring the next bridge state without causin=
+g
+> > > > crashes, in order to properly set up the encoder.
+> > >
+> > > This is a bit vague. I'd make an explicit reference to RGB needing
+> > > access to the bridge state, which is not possible with the non-atomic
+> > > functions, and then explaining that DSI / HDMI / SOR are converted fo=
+r
+> > > consistency.
+> > >
 > >
-> > data-alignment is a very ambiguous name if one isn't deeply familiar
-> > with the hardware, hence I was thinking something a bit clearer would b=
-e
-> > better.
+> > Noted
 > >
-> > I agree nvidia,rgb888-wiring isn't the best either, but I'm not sure
-> > what would be the best choice here, off-hand.
+> > > >
+> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > ---
+> > > >  drivers/gpu/drm/tegra/dsi.c  | 20 +++++++++++++++-----
+> > > >  drivers/gpu/drm/tegra/hdmi.c | 20 +++++++++++++++-----
+> > > >  drivers/gpu/drm/tegra/rgb.c  | 23 +++++++++++++++++------
+> > > >  drivers/gpu/drm/tegra/sor.c  | 18 +++++++++++++-----
+> > > >  4 files changed, 60 insertions(+), 21 deletions(-)
+> > > >
+> > > > diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/ds=
+i.c
+> > > > index 6d6adc485e51e..cd61070072beb 100644
+> > > > --- a/drivers/gpu/drm/tegra/dsi.c
+> > > > +++ b/drivers/gpu/drm/tegra/dsi.c
+> > > > @@ -855,7 +855,8 @@ static void tegra_dsi_unprepare(struct tegra_ds=
+i *dsi)
+> > > >               dev_err(dsi->dev, "failed to suspend: %d\n", err);
+> > > >  }
+> > > >
+> > > > -static void tegra_dsi_encoder_disable(struct drm_encoder *encoder)
+> > > > +static void tegra_dsi_encoder_disable(struct drm_encoder *encoder,
+> > > > +                                   struct drm_atomic_commit *comm_=
+state)
+> > > >  {
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > > @@ -919,16 +920,25 @@ static int tegra_dsi_prepare(struct tegra_dsi=
+ *dsi)
+> > > >       return 0;
+> > > >  }
+> > > >
+> > > > -static void tegra_dsi_encoder_enable(struct drm_encoder *encoder)
+> > > > +static void tegra_dsi_encoder_enable(struct drm_encoder *encoder,
+> > > > +                                  struct drm_atomic_commit *comm_s=
+tate)
+> > > >  {
+> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
+sted_mode;
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > > +     struct drm_connector_state *conn_state;
+> > > >       struct tegra_dsi *dsi =3D to_dsi(output);
+> > > > +     struct drm_crtc_state *crtc_state;
+> > > > +     struct drm_connector *connector;
+> > > >       struct tegra_dsi_state *state;
+> > > > +     struct drm_display_mode *mode;
+> > > >       u32 value;
+> > > >       int err;
+> > > >
+> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
+tate, encoder);
+> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
+ connector);
+> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
+_state->crtc);
+> > > > +     mode =3D &crtc_state->adjusted_mode;
+> > > > +
+> > > >       err =3D tegra_dsi_prepare(dsi);
+> > > >       if (err < 0) {
+> > > >               dev_err(dsi->dev, "failed to prepare: %d\n", err);
+> > >
+> > > The function also uses encoder->crtc and tegra_dsi_get_state. Should
+> > > these be changed to conn_state->crtc and to_dsi_state(conn_state)?
+> > >
+> > > Similarly for HDMI / SOR.
+> > >
+> >
+> > I must have missed that. Good catch
 > >
 >=20
-> 'nvidia,disp-data-alignment' to match exact field name it refers to?
-> 'nvidia,rgb888-wiring' is too ambiguous as well.
+> encoder->crtc into conn_state->crtc is pretty straight forward, but
+> tegra_dsi_get_state() is more obscure to me, how should I approach it?
 
-How about nvidia,contiguous-rgb-pins? Or, we could go with an=20
-nvidia,rgb-pin-layout enum property with values "r8g8b8" and=20
-"r2g2b2r6g6b6".
+tegra_dsi_get_state() just calls to_dsi_state() which converts a struct=20
+drm_connector_state * into a struct tegra_dsi_state *; we have a struct=20
+drm_connector_state * from calling drm_atomic_get_new_connector_state(),=20
+so I think we can just call to_dsi_state() on that.
+
+We should also pass the struct tegra_dsi_state * into dsi_configure() so=20
+it doesn't need to call tegra_dsi_get_state() either.
 
 >=20
+> > > > @@ -1059,8 +1069,8 @@ static const struct drm_encoder_funcs tegra_d=
+si_encoder_funcs =3D {
+> > > >  };
+> > > >
+> > > >  static const struct drm_encoder_helper_funcs tegra_dsi_encoder_hel=
+per_funcs =3D {
+> > > > -     .disable =3D tegra_dsi_encoder_disable,
+> > > > -     .enable =3D tegra_dsi_encoder_enable,
+> > > > +     .atomic_disable =3D tegra_dsi_encoder_disable,
+> > > > +     .atomic_enable =3D tegra_dsi_encoder_enable,
+> > > >       .atomic_check =3D tegra_dsi_encoder_atomic_check,
+> > > >  };
+> > > >
+> > > > diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/h=
+dmi.c
+> > > > index e8c4347f09e69..a78279810dd82 100644
+> > > > --- a/drivers/gpu/drm/tegra/hdmi.c
+> > > > +++ b/drivers/gpu/drm/tegra/hdmi.c
+> > > > @@ -1166,7 +1166,8 @@ tegra_hdmi_connector_helper_funcs =3D {
+> > > >       .mode_valid =3D tegra_hdmi_connector_mode_valid,
+> > > >  };
+> > > >
+> > > > -static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder=
+)
+> > > > +static void tegra_hdmi_encoder_disable(struct drm_encoder *encoder=
+,
+> > > > +                                    struct drm_atomic_commit *comm=
+_state)
+> > > >  {
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > > @@ -1209,18 +1210,27 @@ static void tegra_hdmi_encoder_disable(stru=
+ct drm_encoder *encoder)
+> > > >               dev_err(hdmi->dev, "failed to suspend: %d\n", err);
+> > > >  }
+> > > >
+> > > > -static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder)
+> > > > +static void tegra_hdmi_encoder_enable(struct drm_encoder *encoder,
+> > > > +                                   struct drm_atomic_commit *comm_=
+state)
+> > > >  {
+> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
+sted_mode;
+> > > >       unsigned int h_sync_width, h_front_porch, h_back_porch, i, re=
+key;
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > >       struct tegra_hdmi *hdmi =3D to_hdmi(output);
+> > > > +     struct drm_connector_state *conn_state;
+> > > > +     struct drm_crtc_state *crtc_state;
+> > > >       unsigned int pulse_start, div82;
+> > > > +     struct drm_connector *connector;
+> > > > +     struct drm_display_mode *mode;
+> > > >       int retries =3D 1000;
+> > > >       u32 value;
+> > > >       int err;
+> > > >
+> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
+tate, encoder);
+> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
+ connector);
+> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
+_state->crtc);
+> > > > +     mode =3D &crtc_state->adjusted_mode;
+> > > > +
+> > > >       err =3D host1x_client_resume(&hdmi->client);
+> > > >       if (err < 0) {
+> > > >               dev_err(hdmi->dev, "failed to resume: %d\n", err);
+> > > > @@ -1460,8 +1470,8 @@ tegra_hdmi_encoder_atomic_check(struct drm_en=
+coder *encoder,
+> > > >  }
+> > > >
+> > > >  static const struct drm_encoder_helper_funcs tegra_hdmi_encoder_he=
+lper_funcs =3D {
+> > > > -     .disable =3D tegra_hdmi_encoder_disable,
+> > > > -     .enable =3D tegra_hdmi_encoder_enable,
+> > > > +     .atomic_disable =3D tegra_hdmi_encoder_disable,
+> > > > +     .atomic_enable =3D tegra_hdmi_encoder_enable,
+> > > >       .atomic_check =3D tegra_hdmi_encoder_atomic_check,
+> > > >  };
+> > > >
+> > > > diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rg=
+b.c
+> > > > index 227a178f761bd..d48d498068ac8 100644
+> > > > --- a/drivers/gpu/drm/tegra/rgb.c
+> > > > +++ b/drivers/gpu/drm/tegra/rgb.c
+> > > > @@ -90,7 +90,8 @@ static void tegra_dc_write_regs(struct tegra_dc *=
+dc,
+> > > >               tegra_dc_writel(dc, table[i].value, table[i].offset);
+> > > >  }
+> > > >
+> > > > -static void tegra_rgb_encoder_disable(struct drm_encoder *encoder)
+> > > > +static void tegra_rgb_encoder_disable(struct drm_encoder *encoder,
+> > > > +                                   struct drm_atomic_commit *state=
+)
+> > > >  {
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_rgb *rgb =3D to_rgb(output);
+> > > > @@ -99,12 +100,22 @@ static void tegra_rgb_encoder_disable(struct d=
+rm_encoder *encoder)
+> > > >       tegra_dc_commit(rgb->dc);
+> > > >  }
+> > > >
+> > > > -static void tegra_rgb_encoder_enable(struct drm_encoder *encoder)
+> > > > +static void tegra_rgb_encoder_enable(struct drm_encoder *encoder,
+> > > > +                                  struct drm_atomic_commit *state)
+> > > >  {
+> > > > -     struct drm_display_mode *mode =3D &encoder->crtc->state->adju=
+sted_mode;
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_rgb *rgb =3D to_rgb(output);
+> > > > -     u32 value;
+> > > > +     struct drm_connector_state *conn_state;
+> > > > +     struct drm_crtc_state *crtc_state;
+> > > > +     struct drm_connector *connector;
+> > > > +     struct drm_display_mode *mode;
+> > > > +     u32 bus_flags, value;
+> > > > +
+> > > > +     /* Get mode flags */
+> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(state,=
+ encoder);
+> > > > +     conn_state =3D drm_atomic_get_new_connector_state(state, conn=
+ector);
+> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_stat=
+e->crtc);
+> > > > +     mode =3D &crtc_state->adjusted_mode;
+> > > >
+> > > >       tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enabl=
+e));
+> > > >
+> > > > @@ -201,8 +212,8 @@ static const struct drm_encoder_funcs tegra_rgb=
+_encoder_funcs =3D {
+> > > >  };
+> > > >
+> > > >  static const struct drm_encoder_helper_funcs tegra_rgb_encoder_hel=
+per_funcs =3D {
+> > > > -     .disable =3D tegra_rgb_encoder_disable,
+> > > > -     .enable =3D tegra_rgb_encoder_enable,
+> > > > +     .atomic_disable =3D tegra_rgb_encoder_disable,
+> > > > +     .atomic_enable =3D tegra_rgb_encoder_enable,
+> > > >       .atomic_check =3D tegra_rgb_encoder_atomic_check,
+> > > >  };
+> > > >
+> > > > diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/so=
+r.c
+> > > > index ebac9068b670f..45a9ea94c4355 100644
+> > > > --- a/drivers/gpu/drm/tegra/sor.c
+> > > > +++ b/drivers/gpu/drm/tegra/sor.c
+> > > > @@ -2203,7 +2203,8 @@ static void tegra_sor_hdmi_scdc_start(struct =
+tegra_sor *sor)
+> > > >       }
+> > > >  }
+> > > >
+> > > > -static void tegra_sor_hdmi_disable(struct drm_encoder *encoder)
+> > > > +static void tegra_sor_hdmi_disable(struct drm_encoder *encoder,
+> > > > +                                struct drm_atomic_commit *comm_sta=
+te)
+> > > >  {
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > > @@ -2244,13 +2245,17 @@ static void tegra_sor_hdmi_disable(struct d=
+rm_encoder *encoder)
+> > > >       host1x_client_suspend(&sor->client);
+> > > >  }
+> > > >
+> > > > -static void tegra_sor_hdmi_enable(struct drm_encoder *encoder)
+> > > > +static void tegra_sor_hdmi_enable(struct drm_encoder *encoder,
+> > > > +                               struct drm_atomic_commit *comm_stat=
+e)
+> > > >  {
+> > > >       struct tegra_output *output =3D encoder_to_output(encoder);
+> > > >       unsigned int h_ref_to_sync =3D 1, pulse_start, max_ac;
+> > > >       struct tegra_dc *dc =3D to_tegra_dc(encoder->crtc);
+> > > >       struct tegra_sor_hdmi_settings *settings;
+> > > > +     struct drm_connector_state *conn_state;
+> > > >       struct tegra_sor *sor =3D to_sor(output);
+> > > > +     struct drm_crtc_state *crtc_state;
+> > > > +     struct drm_connector *connector;
+> > > >       struct tegra_sor_state *state;
+> > > >       struct drm_display_mode *mode;
+> > > >       unsigned long rate, pclk;
+> > > > @@ -2259,7 +2264,10 @@ static void tegra_sor_hdmi_enable(struct drm=
+_encoder *encoder)
+> > > >       int err;
+> > > >
+> > > >       state =3D to_sor_state(output->connector.state);
+> > > > -     mode =3D &encoder->crtc->state->adjusted_mode;
+> > > > +     connector =3D drm_atomic_get_new_connector_for_encoder(comm_s=
+tate, encoder);
+> > > > +     conn_state =3D drm_atomic_get_new_connector_state(comm_state,=
+ connector);
+> > > > +     crtc_state =3D drm_atomic_get_new_crtc_state(comm_state, conn=
+_state->crtc);
+> > > > +     mode =3D &crtc_state->adjusted_mode;
+> > > >       pclk =3D mode->clock * 1000;
+> > > >
+> > > >       err =3D host1x_client_resume(&sor->client);
+> > > > @@ -2657,8 +2665,8 @@ static void tegra_sor_hdmi_enable(struct drm_=
+encoder *encoder)
+> > > >  }
+> > > >
+> > > >  static const struct drm_encoder_helper_funcs tegra_sor_hdmi_helper=
+s =3D {
+> > > > -     .disable =3D tegra_sor_hdmi_disable,
+> > > > -     .enable =3D tegra_sor_hdmi_enable,
+> > > > +     .atomic_disable =3D tegra_sor_hdmi_disable,
+> > > > +     .atomic_enable =3D tegra_sor_hdmi_enable,
+> > > >       .atomic_check =3D tegra_sor_encoder_atomic_check,
+> > > >  };
+> > > >
+> > > > --
+> > > > 2.53.0
+> > > >
+> > > >
 > > >
-> > > > > > +
-> > > > > >       tegra_dc_writel(rgb->dc, value, DC_DISP_DISP_INTERFACE_CO=
-NTROL);
-> > > > > >
-> > > > > >       tegra_dc_commit(rgb->dc);
-> > > > > > --
-> > > > > > 2.53.0
-> > > > > >
-> >
-> >
-> >
-> >
+> > >
+> > >
+> > >
 
 
 
