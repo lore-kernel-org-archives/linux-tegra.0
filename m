@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796038941;
-	b=BKsF45ztTut/ZFJT3eNtbFDU+w3M0eWcF2EYcbXPdB10nxrGdZj+o7Ui7rEBK1XoXTRW
-	 HJsH9R+nq5o8JZERA6eF8rmiZSdo5kokhTMfmS3iJVjpOqsjJLTxTRPZDxDDW6E2//zhk
-	 dS+Brnqg470XoxZIF3huZ7fNbiihWl4DZN3oSuvnLJt+l+DCQMX18e3wbgwQWecnquQT1
-	 8DnPH3eFn17w4lDbV+ZPN4ayQjDeG2Mgwzb3PX4yVwZTT0Fcm2NoDak19ZwyNIAjAY1/G
-	 YRHoyj2ZAf4IviGvVOgJEIVVEHaATYa8Ym2zcaix6vIb1yEMqkC0dQQRPlnG0ZVJ/mQ==
+	b=Wf/4thVk2rSyGyfrlnW5Huq8TPNJrhtyMCfmX21tl1x+iqf2DlH4FCgvksqNljYgmwrC
+	 64h0ESeeaZiw8uOaExbwMitddJmfWoLYiZEuzGF9fr3QddCF6HqcMv7n4i/KWjukEbJG1
+	 CoewWXVtGwxPUs3ex4a3omPqMlPmBETJM4W6jrN/HD4PqgwdQ8my+QRLzqzUxWmH/bP47
+	 /SJBI4y7y3Mjc/lqKXXhJ5WSXNAJeIPjGyp/nP68mj9PTOeSzwCo4ECmWrJWgwzn5Ce3C
+	 Cf/A/KYiRXSKKo1q4zwg3/ZCp5brMYwDluIA9q5mLk3xa89Ta/JQN7Dbbc3hkcFxJrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796038941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=icJCncEc6jkMKlCGYLsqGCMIoQln+/tXoYBptf+l5WI=;
-	b=wJ/M48XeyOnGUrL16eQecZY5h2pkH3AsjsZ9rFbNVX1vk2PLRQZOyS0BDACDhuqQrXkp
-	 N67FQLCKr49EkIjrkW1Grtc46Ft/AQYzeJWWqMcaa5OOOh1aojX0yoVUo/ocjYNXq8K/4
-	 YQ3Z0h1iPbg7wnbanNkrzGymzhfStwGSXO42pVF1JFzzFF79HyXeXB8/9EnyDsedqt1xk
-	 Ffy8QwNCibVeNTWsQGK/sVavBe+lsa5fjBhTuxU2+4Ua4HxHMYPZp7utU00ybMhWuZLqK
-	 UMrsg5y2BhY5Hh5KL5WKYgPVjHqihk1bz+DVR5bi/uj7oilP/ZY/g93Fh+T5eyCD73g==
+	bh=V5VzmLHkPjNpNkaIRwE8oMnjk71GQQdTGk/Pd8k4Pxs=;
+	b=5Ge4ZRZZqYOzEcYCvJ7yR+hZumC0HmkOlFtlOOH7uQKobzpwWf+/WczU8rQKvgsUxzFV
+	 +8me/mRBJ3mFON9OHqSKyQ+s5vt7kj6gOHWBXep+maPWs7jI9hKhguQj8aGKoMTHCmrSQ
+	 aj8NYhvNOdc7OgB2Y8IxclZKqjGDcpvuw0zBpccbht47rexKCMgKEqTLo2iZoM2F/z55t
+	 torT9Y/vCjulecFIMGVqklWQljtgNpYWHlb513knqLzIppVOn5Nv5S/v1ZN/Gq9XInfWC
+	 w1lOfoP7ot8Tsp2PRDjLSuurHG05tfDjbJJUBRx+RLSMdKpLwGGMbQDU3tjIMDlEG8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXQtcwkx;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4TCxceN;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C016606A333
-	for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 11:42:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C016606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86951606A334
+	for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 11:42:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86951606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rXQtcwkx
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c516a194350so585740466b.3
-        for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 03:42:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u4TCxceN
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4322d310e7so775817966b.0
+        for <linux-tegra@vger.kernel.org>; Mon, 30 Nov 2026 03:42:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796038938; x=1796643738; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796038940; x=1796643740; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=icJCncEc6jkMKlCGYLsqGCMIoQln+/tXoYBptf+l5WI=;
-        b=rXQtcwkxtKx9jvfpCn7U+a47h8d9hY49op/I1xE/vbqAib+chPCF5k/+FXuOdHbCYZ
-         kBxNBMDFcmfboaucMUC4Xp31YNFS+3TGpVYGWhU8B685A9K9ltc1XQvnGlpvMdHSipbM
-         M88lQQCUTsR6vR5UJvOCCCK7WfGvOa+p7LZnb78ZpcXYXw7jNYq8EVOiXQOWURO9DfvC
-         Yz7Xa84QooRMJbsC7aKuoNi4MN9fBr50tq5pDq+YxruBBVPkOSR5LkBApMv9PDn2IRG2
-         M8R8pzIZVqWu4NnE4+SZfiQkH3fU9fMXTJvcpvyGSHFccq8qGJy6wLJww1054qdYoGc/
-         ZTOg==
+        bh=V5VzmLHkPjNpNkaIRwE8oMnjk71GQQdTGk/Pd8k4Pxs=;
+        b=u4TCxceN8GZ4giTU6+UMa6kubeGN0uhi/p0kKaisyqFRp605QLtJZ+DzCWYFbi+9CQ
+         bxGczbHrQd/zBdHCRj6tMB/OkVPQO2FALOlubf8gyx8JA2//735zQ80tnC2N7xqdwdRX
+         W64wNtRjrHkVPUSMo9qvKYUEBBxvvhQnbWt33yBhkc0GzlYWNALD7Ps1nMwR49poh4Ko
+         jtRcwB5IgRRURnFbMb8vH2qsRBJYeQ8Daw7pX90M5KBEI+3/Va8U5qib3+IlttZDn2qU
+         tbcrA9KtzYMJW5EBFyOEEHHW4qVZO6F7STIvolXbOsK3aNaOcuN/623STN5pTSh5hYcS
+         aM6g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796038938; x=1796643738;
+        d=1e100.net; s=20260707; t=1796038940; x=1796643740;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=icJCncEc6jkMKlCGYLsqGCMIoQln+/tXoYBptf+l5WI=;
-        b=h9YQHbMQoeEmiT2sxYN/yeoP8GikaDGadu/H+JcULpjKsqpdTGl2a2lybBpRRApxxX
-         ODzqbLF+l3vpz2eE4D/xov3CK4g6smCRbmet3L0QNI4yq9ioUVue4bEyGFnQ31xJobQH
-         /Kadzrsff/t4BgbSVm2qS2FgafNut4HvAgSV0vQQCYwuVuLo/gyK2YJVZoT3STHF5lFk
-         jxAf/HsYs1P7oBWklaEYQ0paVhGYqKhTy717k05HADorU4BuzcKNsLTSddZEDOK8t7+p
-         ZLjjvuBbPy/z9qaFuhrmWvsieKmatQ4cvWWCPYLA7bKJLtc4uEjZdSnotGUXbTvI030A
-         zt5w==
-X-Forwarded-Encrypted: i=1; AL+hErHnolK2YzZcK61YZgRWwpLzoLKUbaQXG8n/xu+4MHxrpAgEm0HyoTjnO//vwmN6ExaYHZufeF0zcObSRg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8GG0Zl/iBE0i32HemDMIdQIwv7QF26EUvbCQtaU11GFxRkn+Ky
-	Qn0vZqfkhBrlo5H0ODKuOLwZR/sQvU+wNXwJeE3bHmSHZbBynHc1nkns
-X-Gm-Gg: AZFdTZdgoYzcRDd02EDOX5505csMaEbumQSd/C+VCYhJhbAOZxqWw8q7jxLLwfaBmom
-	P3NITr0aSuYQFFy8WLXcWeoUurzv658bmFj4R+Ye5oRUrpQIJho6/nBwSHjNYpaiMFNetTi3Ilg
-	CXcBXSzJ/NA6v32/B5SJZTxegdoZTDDwyrgoK/IdTUy6ZOpzy5V8ANFpY3yXEgdG/05bPWW47rs
-	GNjSQaQDEEsBmn2hL4uo7lGQQqo1/Z5sTg0uEbfOBtbelNaa7ZNlCpFt43mLHZSEZR0wjr/R1oX
-	09NSgS38hEfBc0Zn2jIH90edZrXieQU6WwiyaWorCR2Jc2Cg9DniXGfzVarXFZXjmvp+YKQzorC
-	676qm3eghc28lQsl5JMv34YyPXsWZpJl2ugPOdDC6ECypqAPLNDFWEeRdJ0aWhAl75ZosAAF8aD
-	Vd/Z45VPOkqzI60IdwTdEN6P/THmLWs4tZAA6G+wKPZQrDKiU+bugRMQKuiIPYMvm6qFqSBH/JQ
-	CTAAiBEfLAaXbMHzs2ffo9ozf0VSu+eN+OxsGoNJQ2zqBoaddmpC7ltL07n4XdfBjrC/zfYCwMw
-	WeDu0NBHe1XM3Zkhx25+mL4F3WZubj4LW2kWLwz2TIkMaVlsF8j0PDrNQGnAvQfuTtlTI/U+nh7
-	z3IX2JrZUgw==
-X-Received: by 2002:a17:907:e98a:b0:c51:9ab1:d1e8 with SMTP id a640c23a62f3a-c519ab1d4ccmr1350402166b.47.1796038938371;
-        Mon, 30 Nov 2026 03:42:18 -0800 (PST)
+        bh=V5VzmLHkPjNpNkaIRwE8oMnjk71GQQdTGk/Pd8k4Pxs=;
+        b=08paKToQArBL6mr/8dl6rqEG/rvjS42TirrQF78KwccTB5DjcXYiVXyofBrRE6clzb
+         K0lAoGTieujLD8m1pNa9tjdwXZh7jg2GAcZ5/64RzKbOi0BJVZAMS0FP1pHLstzUCYl5
+         SY6jg4KhqCNkDtMdlj0NdpO4bjnlvKDAQbKnKiv4lF5mx6vyzh8Uv6xJz8bQjmMPIoh1
+         rrDk7MSqLJfdbQ4hhiswWdN3fTkY92g93FxQKiUNR8LGqeR1N4IQpxRXQWpaJnfmpAAJ
+         +irOWN1oIDOiaJ9MLit0yaE2oUaN6YRNwKEYNqT+vnJLPYYRESRT4Phk8tbeypuHv4Bo
+         NDCA==
+X-Forwarded-Encrypted: i=1; AL+hErGzZbdvwXyyjD8EN5ucv+0VYQC+p8s+S1juFYzb3YjyQUi7MkfB5L4uyHcG0M8mmGk7ZsyKy3D138KHdw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dkuwtiO+nfogaP+WYFd+CJusBnClrWemb5UmI87hLfPMHkJCQ
+	p9NjdmokeQ6mij+p1xD1k4sQZyOlmBUD8x8LzA30Jjbpy9llz/WMFEef
+X-Gm-Gg: AZFdTZcLTF0glJ48/10XzPyLWec3cE4XM+CHDxenpdnvigOIXuprJOdzgjOJx1WhgrY
+	7wTWZRNhga21/uxuGTBDCabmRw0ylimYT3nGzdr+z4GcDcwJMEAFeo21K1NPOxxRp82TFXoMRmg
+	Q53GeqpyDxhXOVzCGoeBQ2sVXFpPHW1OYHtkuqIWAbv89KEW4BLIUoCr9FoG5sMJkjTOp9KIOY/
+	kzGYOMqeetSTf2FT1MbXR8k681zLsONckhEIddwuPAdVN8vqlE/Shc7Hi7QzvWX2/CD257OAczl
+	25KGFRF9ijuMXaYAOqjD37h8AvzTF7wn8SClGHphgan2eD7rTMKKUpOiPWrR+GvYebbuLQ68uKN
+	6J36F2X88AdP/N6cgZ7vVov7cZmFLJHrsnyTCLnegeDypQ4GHc2nmRGg9QWWyllzVC7oKcFByeR
+	PogxbfdeRr95dBD9G/boi/eQRvu6EuUWByenzNKaFKaA4/3EYzJ26rIqtKbvcjL4xXBsavUIvWH
+	0XKBXHAsjzlDTJOAQU7kTBEhiYPAzoVd0gV8ns3ty4zf/uVlhRAjVVYEY8g1UN6Zo3s2TwbEJCy
+	G9yC9rmE2oqGOXkZkZEyFZ8sprIxquZ+ErGR7UIHh0yAZGIg4RQB1iPN0E2JaQW9Mkyx7R8jTKv
+	HfgSk5fHKOw==
+X-Received: by 2002:a17:907:d1d:b0:c3f:8c92:3b51 with SMTP id a640c23a62f3a-c513a47e325mr2770971566b.4.1796038939866;
+        Mon, 30 Nov 2026 03:42:19 -0800 (PST)
 Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.16
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afc73d3sm1139733466b.64.2026.11.30.03.42.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 03:42:17 -0800 (PST)
+        Mon, 30 Nov 2026 03:42:19 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v9 01/13] drm: Add MIPI DBI bus support for MIPI DBI Type A and B
-Date: Mon, 30 Nov 2026 13:41:42 +0200
-Message-ID: <20261130114155.72920-2-clamor95@gmail.com>
+Subject: [PATCH v9 02/13] drm/panel: panel-hitachi-tx10d07vm0baa: Convert to use MIPI DBI bus
+Date: Mon, 30 Nov 2026 13:41:43 +0200
+Message-ID: <20261130114155.72920-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261130114155.72920-1-clamor95@gmail.com>
 References: <20261130114155.72920-1-clamor95@gmail.com>
@@ -115,467 +115,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MIPI DBI bus allows modeling DBI hosts and peripherals using the Linux
-driver model. DBI hosts are registered by their respective drivers. During
-registration, DBI peripherals are created from the device tree nodes
-provided by the host.
+Switch from a generic platform driver to a dedicated MIPI DBI Type B
+driver.
 
-DBI hosts expose operations that can be used by peripheral drivers to
-access associated devices.
-
-This implementation adds support for MIPI DBI Type A and Type B only.
-Type C support existing in drm_mipi_dbi.c was not altered. The framework
-is modeled to closely resemble the existing MIPI DSI setup for seamless
-integration.
-
-Suggested-by: Mikko Perttunen <mperttunen@nvidia.com> # preliminary sketch
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/gpu/drm/Makefile           |   2 +-
- drivers/gpu/drm/drm_mipi_dbi_bus.c | 265 +++++++++++++++++++++++++++++
- include/drm/drm_mipi_dbi_bus.h     | 148 ++++++++++++++++
- 3 files changed, 414 insertions(+), 1 deletion(-)
- create mode 100644 drivers/gpu/drm/drm_mipi_dbi_bus.c
- create mode 100644 include/drm/drm_mipi_dbi_bus.h
+ .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 32 ++++++++-----------
+ 1 file changed, 14 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/gpu/drm/Makefile b/drivers/gpu/drm/Makefile
-index 2c6bc093a923a..880f0dc930b85 100644
---- a/drivers/gpu/drm/Makefile
-+++ b/drivers/gpu/drm/Makefile
-@@ -166,7 +166,7 @@ obj-$(CONFIG_DRM_KMS_HELPER) += drm_kms_helper.o
- 
- obj-y			+= tests/
- 
--obj-$(CONFIG_DRM_MIPI_DBI) += drm_mipi_dbi.o
-+obj-$(CONFIG_DRM_MIPI_DBI) += drm_mipi_dbi.o drm_mipi_dbi_bus.o
- obj-$(CONFIG_DRM_MIPI_DSI) += drm_mipi_dsi.o
- obj-y			+= arm/
- obj-y			+= clients/
-diff --git a/drivers/gpu/drm/drm_mipi_dbi_bus.c b/drivers/gpu/drm/drm_mipi_dbi_bus.c
-new file mode 100644
-index 0000000000000..0c9b93d72021b
---- /dev/null
-+++ b/drivers/gpu/drm/drm_mipi_dbi_bus.c
-@@ -0,0 +1,265 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * MIPI DBI devices with command transport through parallel interface
-+ *
-+ * Copyright 2026 Mikko Perttunen <mperttunen@nvidia.com>
-+ * Copyright 2026 Svyatoslav Ryhel <clamor95@gmail.com>
-+ */
-+
-+#include <linux/err.h>
-+#include <linux/init.h>
+diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+index 83c2af1be9755..8c17132728807 100644
+--- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
++++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
+@@ -6,16 +6,14 @@
+ #include <linux/gpio/consumer.h>
+ #include <linux/media-bus-format.h>
+ #include <linux/module.h>
+-#include <linux/of_platform.h>
+-#include <linux/platform_device.h>
+-#include <linux/property.h>
 +#include <linux/of.h>
-+#include <linux/of_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/slab.h>
-+
-+#include <drm/drm_mipi_dbi.h>
+ #include <linux/regulator/consumer.h>
+ 
+ #include <video/mipi_display.h>
+ 
+ #include <drm/drm_mipi_dbi.h>
 +#include <drm/drm_mipi_dbi_bus.h>
-+
-+/**
-+ * DOC: overview
-+ *
-+ * There are three MIPI DBI implementation types:
-+ *
-+ * A. Motorola 6800-type parallel bus
-+ *
-+ * B. Intel 8080-type parallel bus
-+ *
-+ * C. SPI-type with three options:
-+ *
-+ *    1. 9-bit with the Data/Command signal as the ninth bit
-+ *    2. Same as above, except it is sent as 16 bits
-+ *    3. 8-bit with the Data/Command signal as a separate D/CX pin
-+ *
-+ * This library provides a framework for MIPI Display Bus Interface (DBI)
-+ * compatible display controllers using Type A and Type B. This
-+ * implementation closely matches existing DSI framework behavior to
-+ * allow seamless integration.
-+ *
-+ * Type C options 1 and 3 are covered by drm_mipi_dbi.c with
-+ * mipi_dbi_spi_init().
-+ */
-+
-+static int mipi_dbi_bus_probe(struct device *dev)
-+{
-+	struct mipi_dbi_driver *drv = to_mipi_dbi_driver(dev->driver);
-+	struct mipi_dbi_device *dbidev = to_mipi_dbi_device(dev);
-+
-+	if (!drv->probe)
-+		return 0;
-+
-+	return drv->probe(dbidev);
-+}
-+
-+static void mipi_dbi_bus_remove(struct device *dev)
-+{
-+	struct mipi_dbi_driver *drv = to_mipi_dbi_driver(dev->driver);
-+	struct mipi_dbi_device *dbidev = to_mipi_dbi_device(dev);
-+
-+	if (drv->remove)
-+		drv->remove(dbidev);
-+}
-+
-+static void mipi_dbi_bus_shutdown(struct device *dev)
-+{
-+	struct mipi_dbi_driver *drv = to_mipi_dbi_driver(dev->driver);
-+	struct mipi_dbi_device *dbidev = to_mipi_dbi_device(dev);
-+
-+	if (drv->shutdown)
-+		drv->shutdown(dbidev);
-+}
-+
-+static const struct bus_type mipi_dbi_bus_type = {
-+	.name = "mipi-dbi",
-+	.match = of_driver_match_device,
-+	.uevent = of_device_uevent_modalias,
-+	.probe = mipi_dbi_bus_probe,
-+	.remove = mipi_dbi_bus_remove,
-+	.shutdown = mipi_dbi_bus_shutdown,
-+};
-+
-+static void mipi_dbi_device_release(struct device *dev)
-+{
-+	of_node_put(dev->of_node);
-+	kfree(to_mipi_dbi_device(dev));
-+}
-+
-+static void mipi_dbi_device_unregister(void *data)
-+{
-+	struct device *dev = data;
-+
-+	of_node_clear_flag(dev->of_node, OF_POPULATED);
-+	device_unregister(dev);
-+}
-+
-+/**
-+ * devm_mipi_dbi_device_register() - create a managed peripheral MIPI DBI
-+ *				     Type A or B device.
-+ * @dev: device to tie the MIPI-DBI device lifetime to
-+ * @host: DBI host to which this device is connected
-+ * @np: device tree node associated with the panel MIPI DBI device
-+ *
-+ * This function is called by DBI host driver to create panel device.
-+ * It automatically calls mipi_dbi_device_unregister() when @dev is
-+ * unbound. It does not automatically free passed device node pointer,
-+ * it must be put manually.
-+ *
-+ * Returns:
-+ * A pointer to the newly created MIPI DBI device, or, an error pointer.
-+ */
-+struct mipi_dbi_device *
-+devm_mipi_dbi_device_register(struct device *dev, struct mipi_dbi_host *host,
-+			      struct device_node *np)
-+{
+ #include <drm/drm_modes.h>
+-#include <drm/drm_of.h>
+ #include <drm/drm_panel.h>
+ #include <drm/drm_probe_helper.h>
+ 
+@@ -25,7 +23,7 @@ static const struct regulator_bulk_data hitachi_tx10d07vm0baa_supplies[] = {
+ 
+ struct hitachi_tx10d07vm0baa {
+ 	struct drm_panel panel;
+-	struct mipi_dbi *dbi;
 +	struct mipi_dbi_device *dbidev;
-+	int ret;
-+
-+	if (!host || !host->dev || !host->dbi || !host->dbi->command ||
-+	    !host->ops || !host->ops->attach || !host->ops->detach || !np)
-+		return ERR_PTR(-EINVAL);
-+
-+	if (!of_device_is_available(np))
-+		return ERR_PTR(-ENODEV);
-+
-+	dbidev = kzalloc_obj(*dbidev);
-+	if (!dbidev)
-+		return ERR_PTR(-ENOMEM);
-+
-+	if (of_node_test_and_set_flag(np, OF_POPULATED)) {
-+		kfree(dbidev);
-+		return ERR_PTR(-EBUSY);
-+	}
-+
-+	dbidev->host = host;
-+	dbidev->dbi = host->dbi;
-+	device_initialize(&dbidev->dev);
-+	dbidev->dev.parent = host->dev;
-+	dbidev->dev.bus = &mipi_dbi_bus_type;
-+	dbidev->dev.release = mipi_dbi_device_release;
-+	device_set_node(&dbidev->dev, of_fwnode_handle(of_node_get(np)));
-+
-+	ret = dev_set_name(&dbidev->dev, "%s:%s", dev_name(host->dev), np->full_name);
-+	if (ret)
-+		goto put_device;
-+
-+	ret = device_add(&dbidev->dev);
-+	if (ret)
-+		goto put_device;
-+
-+	ret = devm_add_action_or_reset(dev, mipi_dbi_device_unregister,
-+				       &dbidev->dev);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	return dbidev;
-+
-+put_device:
-+	of_node_clear_flag(np, OF_POPULATED);
-+	put_device(&dbidev->dev);
-+	return ERR_PTR(ret);
+ 
+ 	struct regulator_bulk_data *supplies;
+ 	struct gpio_desc *reset_gpio;
+@@ -40,9 +38,10 @@ static inline struct hitachi_tx10d07vm0baa *to_hitachi_tx10d07vm0baa(struct drm_
+ ({ \
+ 	const u8 d[] = { seq }; \
+ 	struct drm_panel *panel = &(priv)->panel; \
++	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
+ 	struct device *dev = panel->dev; \
+ 	int ret; \
+-	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
++	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
+ 	if (ret) \
+ 		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
+ 	ret; \
+@@ -54,10 +53,6 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
+ 	struct device *dev = panel->dev;
+ 	int ret;
+ 
+-	priv->dbi = dev_get_drvdata(dev->parent);
+-	if (!priv->dbi)
+-		return -ENODEV;
+-
+ 	gpiod_set_value_cansleep(priv->reset_gpio, 1);
+ 
+ 	ret = regulator_bulk_enable(ARRAY_SIZE(hitachi_tx10d07vm0baa_supplies), priv->supplies);
+@@ -73,7 +68,7 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
+ 	usleep_range(10000, 11000);
+ 
+ 	return 0;
+-};
 +}
-+EXPORT_SYMBOL_GPL(devm_mipi_dbi_device_register);
-+
-+static void mipi_dbi_detach(void *data)
-+{
-+	struct mipi_dbi_device *dbidev = data;
-+
-+	dbidev->host->ops->detach(dbidev->host, dbidev);
-+	dbidev->attached = false;
-+}
-+
-+/**
-+ * devm_mipi_dbi_attach() - managed attach of peripheral DBI device to its MIPI
-+ *			    DBI Type A or B devices.
-+ * @dev: device to tie the MIPI-DBI device lifetime to
-+ * @dbidev: DBI peripheral
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int devm_mipi_dbi_attach(struct device *dev, struct mipi_dbi_device *dbidev)
-+{
-+	int ret;
-+
-+	if (dbidev->attached)
-+		return -EBUSY;
-+
-+	ret = dbidev->host->ops->attach(dbidev->host, dbidev);
-+	if (ret)
-+		return ret;
-+
-+	dbidev->attached = true;
-+	return devm_add_action_or_reset(dev, mipi_dbi_detach, dbidev);
-+}
-+EXPORT_SYMBOL_GPL(devm_mipi_dbi_attach);
-+
-+/**
-+ * mipi_dbi_write_buffer_multi() - mipi_dbi_command() w/ accum_err but for
-+ *				   MIPI DBI Type A and B
-+ * @ctx: context for multiple DBI transactions
-+ * @cmd: command to be sent
-+ * @data: buffer containing data to be transmitted
-+ * @len: size of transmission buffer
-+ *
-+ * Acts like mipi_dbi_command() for MIPI DBI Type C but for Types A and B
-+ * and deals with errors in a way that makes it convenient to make several
-+ * calls in a row.
-+ */
-+void mipi_dbi_write_buffer_multi(struct mipi_dbi_multi_context *ctx,
-+				 u8 cmd, const u8 *data, size_t len)
-+{
-+	struct mipi_dbi_device *dbidev = ctx->dbidev;
+ 
+ static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
+ {
+@@ -243,9 +238,9 @@ static const struct drm_panel_funcs hitachi_tx10d07vm0baa_panel_funcs = {
+ 	.get_modes = hitachi_tx10d07vm0baa_get_modes,
+ };
+ 
+-static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
++static int hitachi_tx10d07vm0baa_probe(struct mipi_dbi_device *dbidev)
+ {
+-	struct device *dev = &pdev->dev;
 +	struct device *dev = &dbidev->dev;
-+	int ret;
+ 	struct hitachi_tx10d07vm0baa *priv;
+ 	int ret;
+ 
+@@ -264,6 +259,9 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
+ 		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
+ 				     "Failed to get reset gpio\n");
+ 
++	priv->dbidev = dbidev;
++	mipi_dbi_set_drvdata(dbidev, priv);
 +
-+	if (ctx->accum_err)
-+		return;
-+
-+	ret = mipi_dbi_command_stackbuf(dbidev->dbi, cmd, data, len);
-+	if (ret < 0) {
-+		ctx->accum_err = ret;
-+		dev_err(dev, "sending dcs data %*ph failed: %d\n",
-+			(int)len, data, ctx->accum_err);
-+	}
-+}
-+EXPORT_SYMBOL(mipi_dbi_write_buffer_multi);
-+
-+/**
-+ * __mipi_dbi_driver_register() - register a driver for MIPI DBI Type A or B devices.
-+ * @drv: DBI driver structure
-+ * @owner: owner module
-+ *
-+ * Return: 0 on success or a negative error code on failure.
-+ */
-+int __mipi_dbi_driver_register(struct mipi_dbi_driver *drv, struct module *owner)
-+{
-+	drv->driver.bus = &mipi_dbi_bus_type;
-+	drv->driver.owner = owner;
-+
-+	return driver_register(&drv->driver);
-+}
-+EXPORT_SYMBOL_GPL(__mipi_dbi_driver_register);
-+
-+/**
-+ * mipi_dbi_driver_unregister() - unregister a driver for MIPI DBI Type A or B devices.
-+ * @drv: DBI driver structure
-+ */
-+void mipi_dbi_driver_unregister(struct mipi_dbi_driver *drv)
-+{
-+	driver_unregister(&drv->driver);
-+}
-+EXPORT_SYMBOL_GPL(mipi_dbi_driver_unregister);
-+
-+static int __init mipi_dbi_bus_init(void)
-+{
-+	return bus_register(&mipi_dbi_bus_type);
-+}
-+subsys_initcall(mipi_dbi_bus_init);
-+
-+static void __exit mipi_dbi_bus_exit(void)
-+{
-+	bus_unregister(&mipi_dbi_bus_type);
-+}
-+module_exit(mipi_dbi_bus_exit);
-+
-+MODULE_DESCRIPTION("MIPI DBI devices with command transport through parallel interface");
-+MODULE_LICENSE("GPL");
-diff --git a/include/drm/drm_mipi_dbi_bus.h b/include/drm/drm_mipi_dbi_bus.h
-new file mode 100644
-index 0000000000000..559793a31c0a1
---- /dev/null
-+++ b/include/drm/drm_mipi_dbi_bus.h
-@@ -0,0 +1,148 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * MIPI DBI devices with command transport through parallel interface
-+ *
-+ * Copyright 2026 Mikko Perttunen <mperttunen@nvidia.com>
-+ * Copyright 2026 Svyatoslav Ryhel <clamor95@gmail.com>
-+ */
-+
-+#ifndef __DRM_MIPI_DBI_BUS_H__
-+#define __DRM_MIPI_DBI_BUS_H__
-+
-+#include <linux/device.h>
-+#include <linux/module.h>
-+
-+struct device_node;
-+struct mipi_dbi;
-+struct mipi_dbi_device;
-+struct mipi_dbi_host;
-+
-+/**
-+ * struct mipi_dbi_host_ops - DBI bus operations for MIPI DBI Type A and B.
-+ * @attach: attach DBI device to DBI host
-+ * @detach: detach DBI device from DBI host
-+ */
-+struct mipi_dbi_host_ops {
-+	int (*attach)(struct mipi_dbi_host *host, struct mipi_dbi_device *dev);
-+	void (*detach)(struct mipi_dbi_host *host, struct mipi_dbi_device *dev);
-+};
-+
-+/**
-+ * struct mipi_dbi_host - DBI host device for MIPI DBI Type A and B.
-+ * @dev: driver model device node for this DBI host
-+ * @dbi: MIPI DBI interface
-+ * @ops: DBI host operations
-+ */
-+struct mipi_dbi_host {
-+	struct device *dev;
-+	struct mipi_dbi *dbi;
-+	const struct mipi_dbi_host_ops *ops;
-+};
-+
-+/**
-+ * struct mipi_dbi_device - DBI peripheral device for MIPI DBI Type A and B.
-+ *			    This structure describes a peripheral DBI device,
-+ *			    an endpoint for DCS commands and video data, and must
-+ *			    be paired with a DBI host device for MIPI DBI Type A
-+ *			    and B. This layout is built to closely resemble
-+ *			    the DSI framework.
-+ *
-+ *			    If your device is MIPI DBI Type C (with an SPI
-+ *			    control bus) and incorporates DBI within, you
-+ *			    should use the mipi_dbi_dev structure and Type C
-+ *			    framework from drm_mipi_dbi.c.
-+ * @dev: driver model device node for this peripheral
-+ * @dbi: MIPI DBI interface
-+ * @host: DBI host for this peripheral
-+ * @attached: the DBI device has been successfully attached
-+ */
-+struct mipi_dbi_device {
-+	struct device dev;
-+	struct mipi_dbi *dbi;
-+	struct mipi_dbi_host *host;
-+	bool attached;
-+};
-+
-+/**
-+ * struct mipi_dbi_multi_context - Context to call multiple MIPI DBI funcs in a row
-+ * @dbidev: Pointer to the peripheral MIPI DBI Type A and B device
-+ * @accum_err: Storage for the accumulated error over the multiple calls
-+ *	       Init to 0. If a function encounters an error then the error code
-+ *	       will be stored here. If you call a function and this points to a
-+ *	       non-zero value then the function will be a noop. This allows calling
-+ *	       a function many times in a row and just checking the error at the
-+ *	       end to see if any of them failed.
-+ */
-+
-+struct mipi_dbi_multi_context {
-+	struct mipi_dbi_device *dbidev;
-+	int accum_err;
-+};
-+
-+#define to_mipi_dbi_device(__dev)	container_of_const(__dev, struct mipi_dbi_device, dev)
-+
-+void mipi_dbi_write_buffer_multi(struct mipi_dbi_multi_context *ctx,
-+				 u8 cmd, const u8 *data, size_t len);
-+
-+/**
-+ * mipi_dbi_write_seq_multi() - transmit a command with payload
-+ *
-+ * This macro will print errors for you and error handling is optimized for
-+ * callers that call this multiple times in a row.
-+ *
-+ * @ctx: context for multiple DBI transactions
-+ * @cmd: command to be sent
-+ * @seq: buffer containing data to be transmitted
-+ */
-+#define mipi_dbi_write_seq_multi(ctx, cmd, seq...)				\
-+	do {									\
-+		static const u8 d[] = { seq };					\
-+		mipi_dbi_write_buffer_multi(ctx, cmd, d, ARRAY_SIZE(d));	\
-+	} while (0)
-+
-+struct mipi_dbi_device *
-+devm_mipi_dbi_device_register(struct device *dev, struct mipi_dbi_host *host,
-+			      struct device_node *np);
-+int devm_mipi_dbi_attach(struct device *dev, struct mipi_dbi_device *dbidev);
-+
-+/**
-+ * struct mipi_dbi_driver - DBI driver for MIPI DBI Type A and B.
-+ * @driver: device driver model driver
-+ * @probe: callback for device binding
-+ * @remove: callback for device unbinding
-+ * @shutdown: called at shutdown time to quiesce the device
-+ */
-+struct mipi_dbi_driver {
-+	struct device_driver driver;
-+	int (*probe)(struct mipi_dbi_device *dbi);
-+	void (*remove)(struct mipi_dbi_device *dbi);
-+	void (*shutdown)(struct mipi_dbi_device *dbi);
-+};
-+
-+static inline struct mipi_dbi_driver *
-+to_mipi_dbi_driver(struct device_driver *driver)
-+{
-+	return container_of(driver, struct mipi_dbi_driver, driver);
-+}
-+
-+static inline void *mipi_dbi_get_drvdata(const struct mipi_dbi_device *dbi)
-+{
-+	return dev_get_drvdata(&dbi->dev);
-+}
-+
-+static inline void mipi_dbi_set_drvdata(struct mipi_dbi_device *dbi, void *data)
-+{
-+	dev_set_drvdata(&dbi->dev, data);
-+}
-+
-+int __mipi_dbi_driver_register(struct mipi_dbi_driver *drv, struct module *owner);
-+void mipi_dbi_driver_unregister(struct mipi_dbi_driver *drv);
-+
-+#define mipi_dbi_driver_register(driver) \
-+	__mipi_dbi_driver_register(driver, THIS_MODULE)
-+
-+#define module_mipi_dbi_driver(__mipi_dbi_driver) \
-+	module_driver(__mipi_dbi_driver, mipi_dbi_driver_register, \
-+			mipi_dbi_driver_unregister)
-+
-+#endif /* __DRM_MIPI_DBI_BUS_H__ */
+ 	ret = drm_panel_of_backlight(&priv->panel);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to get backlight\n");
+@@ -272,9 +270,7 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "Failed to add panel\n");
+ 
+-	platform_set_drvdata(pdev, priv);
+-
+-	return 0;
++	return devm_mipi_dbi_attach(dev, dbidev);
+ }
+ 
+ static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
+@@ -283,14 +279,14 @@ static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, hitachi_tx10d07vm0baa_of_match);
+ 
+-static struct platform_driver hitachi_tx10d07vm0baa_driver = {
++static struct mipi_dbi_driver hitachi_tx10d07vm0baa_driver = {
+ 	.driver = {
+ 		.name = "panel-hitachi-tx10d07vm0baa",
+ 		.of_match_table = hitachi_tx10d07vm0baa_of_match,
+ 	},
+ 	.probe = hitachi_tx10d07vm0baa_probe,
+ };
+-module_platform_driver(hitachi_tx10d07vm0baa_driver);
++module_mipi_dbi_driver(hitachi_tx10d07vm0baa_driver);
+ 
+ MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
+ MODULE_DESCRIPTION("HITACHI TX10D07VM0BAA MIPI DBI Type B panel driver");
 -- 
 2.53.0
 
