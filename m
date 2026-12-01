@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796153029;
-	b=WG+F9UFoiTUIRXjjQhg4ga/fuSaM4hgid7Rkx47fhSZB3XslezRejxFKr1uKt3zW0Uie
-	 pPIHbKy+P6YNtRLn4MZtNrXIJS3OHQxY7uqECYErG4eFI59tp56qnJdPMxaqZNOCE+4m2
-	 xauP4IFcB0Uk6/aj9jtBRafvpoxS2Tyv0gsrzofaw9o/fruLHM+h8lllNoBzBSqeKdSD1
-	 nYptXd7sBKpCtmbvV33l8xTQR1hVWg/MG6HqksdW3zHWLu1VwpwWFRmVL/N5SbwErrcix
-	 Chmi/asZCE3/OyLyuQpklUHIqnNclkF87sIiSvCiByivUkn2x1WUhoPECwyFimCn+Sw==
+	t=1796153035;
+	b=oob7TvWkwoRUVcdPdmuLWkwUwFWQj22qQr9noB24nfoKO/gMdBLGctZSeOU3XmdlYgw1
+	 uRCVkX98ODVgQo+IhD77xutS7+PYDvlyCd3Ebp98buSYFZIdz/41G+tDFLEHwwNtN9AH9
+	 2xQbdpRGKy0i0xlK4jqhk49TZHurBkAydzRoVJ5S1MhS2bnZ6GC5SdTYF7qaMX3eRGBhI
+	 YilGmTwJxzOIvOv8/WdUGfRm/wXRJa8W0SznpdKU5ThzQtqHsZ8YPXY9mjtXVh7Pj/G/8
+	 RyJcxOXpsr+0f3lEbkx17AD4UjVh00FFWwvnI0EqqtHLhltIn6icNeox3/hNB3Cm92A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796153029;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796153035;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dT6RBETpnlTsNys/m4VB2MjeeyoG2cP1EKbnKKJOYo=;
-	b=V3ex5o18EOkYmW4fhuzNfA+m7k96RyH+MKEm/zvIjk/jgF0RLBBWsdaISgTYeUKnWqWF
-	 hpTHWYQgGZqKNg+f//bXxG3m8nCXz6xfRHBvmb8gKYpVyv9R6Zs0PGMyhTRYyJVVOJRze
-	 mwustW+wXmJQLrm2wF8YuAMhsEcGFDCu95XPxMZgWlnSzHxF2SohwthHRwv2kEQ8JPW7D
-	 lIFb2JPbPNorcf6nUyb/AtpRaSwyoStUTxD77sjt8rIDNMcV2kywMooUSLNtVCGaGVOuv
-	 LbHHXA30/TxxwWaGreieOSeEAg14TXr2dTySvOQjZ76Ge7AftVYqaEw0QlLFaDgGg2w==
+	bh=ginRYwmj62vvdWooMjbKmozJmFfqiq4hh0P2XvXudU4=;
+	b=yQDEkgW+CwxDT6TXZVnhYSHrs6ZaIDon7CAEIp2sZPnc3TnM0ftoLYuDgKejryxXrYTw
+	 qDpHDg53qnkwqb5gzqJRVf/AH2DF+UszWeMOsXFP6IN4JXG9r/bOZ6CeJlTtinav0RVrR
+	 eVIomAhr2G25gd+JK9O0kuBRX2rpBrLgWER+041zXMXp7O43o+mgb+QL74qf642Ra1vlc
+	 4FNYLNn/1V2G7vA1AoMQ02gs84SiTZW/luvPmF5WBbpJCwda6Fts8FTsgGItLrmYRI/8f
+	 /QQTx4NQDjuu/LCPcN77DX8+uBbiQtsAYg3bIiPtgGLSBTs+k2SCa60vWwJWe/0xPNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsJdfQIK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjiejBzJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7746606A330;
-	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A6E2606A32C;
+	Tue,  1 Dec 2026 19:23:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SsJdfQIK
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjiejBzJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796153029;
-	b=PhI2r67mbtksDulcA8euYyGKCDDdRJ3ivVbk6hEhK0214bA9ELhz4Mfy+V59/UwjlNAa
-	 q3gj/P1LADCHMWuOmUrHqpcTc7haKYC1Rjl+7mcVIL3yVSxyhA99l9Y7sAV5Fm08RsD/W
-	 xjGaRec6NretK48TGENuCmrGvlgyQhRwaBgdXuWcivXHR7Q/KbDghmDuaBfOlaIovPfqa
-	 xv0g+ZHqcDGpoV7PvNDyWz7vlxI2cIkN2KsknbNmQU20iv1yic/mbsguwp9r5fv8LtCid
-	 rXG5CCp1475qYtPeanjYyoEJbUrhFagg31vbODxakJMScg77g2My/TJyNTZMU4V7DDg==
+	t=1796153034;
+	b=wourXLP4tmyq0N4c2vFBY/AuHVHvhoqgaBDoeb2YAbzZzE5zSxH/TQhmxQHpevlq9tgi
+	 r05/QibZn+urucSwPGXeFQcARtdCQdpCh7AD5MXLhEXl3Zt8pN3KOw8tTaE/KCSdDrchs
+	 KLANHunHyayb4m++E+uBeQY4UF5A9tPkcXk62Rhu3IpPoDwOt2GmgiKcwa128R3y2nztz
+	 niQ3XZ5ihLifOOMqvhrxcyEc+0OdYSbmP4m3TuCwh5kHX4J9xD6qCVzjAAulNI4wnzdB4
+	 2O71K5GQdFpef6fF85gLb3ZCXq5JMRLWB4udhwpPCfGwPMAOJ11DN5kNJJOQrKiL9Bw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796153029;
+	c=relaxed/relaxed; t=1796153034;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dT6RBETpnlTsNys/m4VB2MjeeyoG2cP1EKbnKKJOYo=;
-	b=HFI1zkXpzHusyt9lUQaS9AIW4+NII9+Q5XctvSTubqNow1Lz2jkHiSrTkkxuj8tnjQAg
-	 P3s7hhVFYTRpuekcaxq9nhNN71zlTMv+WtxYCbA5u+IEAcjs5BH1tNYsyrN7SebdpuVwH
-	 kR+31HBQo2827L3wta6vTFOEYZzltDfFOt0/AFL6lWuiiFWc4kHT6BROaHBozuRQiAa73
-	 qw7/tbMLyPOSDQ2Euwm/csrpY04yL0Ldm86sZadsWuAJQO7WuxqwT364MYHbdnnzhyPIv
-	 da80sD+0AmQIcFi2M6Ur4k4cGjLPtUuGh1dllEvSHyKg8/+Ps/AgzsWk/i8SpSj+P2A==
+	bh=ginRYwmj62vvdWooMjbKmozJmFfqiq4hh0P2XvXudU4=;
+	b=1FddxBRUEGo8E3MEjTbanOUCxEYYSfLzzmQysY9cOdJTOHOsp+7BHhCWsPVwtB7JAL4p
+	 6jTyD9p8p139xD/xXag5TEkVsoqdQoWfWyDfbfn6DIYZ+EgwpvdbJyCSX1YbfXxB5wUqf
+	 speC31o3Jn+ju8qZqAlEaBpcu3pi3++HDAjwZOZivjrixG1BDce4qi0sLZBny4BoY6Fg8
+	 9WYx75hRiI4EN4OcFbXgx2bYyNEgNeHpO+g4ilznP80xhral9HVV7Wk1sF7LsQPYZuzlU
+	 bGBn0lNfffNppFw7E0XwjG1zvlKo2ewYAVx2NfdTsL0h+UDIoiTwZED5ofQYy4AsfCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C1E4B1F00926;
-	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 75D4B1F000C1;
+	Tue,  1 Dec 2026 19:23:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796153029;
-	bh=9dT6RBETpnlTsNys/m4VB2MjeeyoG2cP1EKbnKKJOYo=;
+	s=k20260515; t=1796153034;
+	bh=ginRYwmj62vvdWooMjbKmozJmFfqiq4hh0P2XvXudU4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=SsJdfQIKf19riYmrvh+q+FBdr6Fh5dL3yhb8wlpZHXWa4zN9NSFIMViJ2bGQEiCsT
-	 9O92CD6WF+9Yu7Vb9sijDvqIWHyvPJSxLx/r46cuab0Os7OqTPoC661QPCjjMy8nXN
-	 zKNIn++Aar3Y84Y8SYWT6BSg/XjX63Afm0L2QEeIcFIAxGLrlxcHDu0lMWQ+xgoZOP
-	 1bt7oCWOGQznq+gkT4oxpJgDQcLcoZMDYviCPz27q6eIvgJhb4gMWgq2i5ulkujc9u
-	 8f/AnYLrf6dl7tw8S9h58D5rEVGywhs91xfQ1i0xZ8UJSSnhMcjPMPRyE49tRyTbY/
-	 hjMOWMinJ/28w==
+	b=mjiejBzJQAQBqS4S2uifzgLdSyCH//fr7Ib1Ou0IHK3mJkNKCVf1BceyoFBTnw69b
+	 SWQz1wZKISDzGI5B6YOStwVV6cP6GVdU+YRpL/MVXXoLx6/ch26aaF1VHLoxIz/jQK
+	 +f40NWwAvMxji5C9+88eqdL0MKHzPCoFEk6klRXTBSG64GlzxwAIIgT/l9JxxpwN1T
+	 O1qBHeikcC1NmPCcTf+bsYWwUflCBxmDVYuhh6ONdxZ2WjP5QBH1bIw4/Pyy1b0sb7
+	 wNzG4tU7wXpHpM6EGUbv2dDPbXzTUDQ8z+gpUdSovd3lwHGSPc7qhD0WWcd9crhnDc
+	 hkxxu4rkslyIg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 522CA4EFDD;
+	by lkml.kernel.org (Postfix) with ESMTP id EBD054EFEA;
 	Tue,  1 Dec 2026 19:23:38 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 23:23:32 +0400
-Subject: [PATCH 1/6] ASoC: bcm: bcm63xx-pcm-whistler: Fix dma_desc leak and
- double free
+Date: Tue, 01 Dec 2026 23:23:36 +0400
+Subject: [PATCH 5/6] ASoC: rockchip: rockchip_pdm: Fix unbalanced clk
+ disable in remove
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-s2p-asoc-misc-v1-1-eda774714731@mbzuai.ac.ae>
+Message-Id: <20261201-s2p-asoc-misc-v1-5-eda774714731@mbzuai.ac.ae>
 References: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 In-Reply-To: <20261201-s2p-asoc-misc-v1-0-eda774714731@mbzuai.ac.ae>
 To: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
@@ -102,11 +102,11 @@ Cc: linux-sound@vger.kernel.org, patches@opensource.cirrus.com,
  Wentao Liang <vulab@iscas.ac.cn>, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1875;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796153016; l=1397;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=45+VV/iSU6nZtAgWVlzVl19ANgi8g8ALBtUp61WVENM=;
- b=WOeb4raj1+NaWTlf6jhhrg4SluYXkmvciYujrJ6I52XTybcD//rsW13jrsZBYrquZlm6lCkgI
- sKVSypqWHxKAYYceYrMbnQpptXJoW3oZMsmhAFAvJ0X8KCyugUJ6LsA
+ bh=udQq+DRU6zRewThOy2P14m7ln7Frw3nzQRgVnioaid0=;
+ b=xzyUyGpbocKx9zlqaNzBscvWC0NYYL/bB9+YIU9LQt/+G/yTxpREmod0kUO8r2YSKPENcC/Ed
+ yt0EthlV20kAKpR8QP+EB4ZJS2WfUwFS5iw2zvP5a3cRHHngONFUe7q
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -117,50 +117,37 @@ Content-Transfer-Encoding: 7bit
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-bcm63xx_pcm_hw_params() allocates a new i2s_dma_desc on every call and
-stores it as the DMA data of the CPU DAI. The PCM core allows
-hw_params to be called again in the SETUP and PREPARED states without
-a hw_free in between, so the descriptor from the previous call is
-overwritten and leaked.
+pdm->clk is enabled only by rockchip_pdm_runtime_resume() and disabled
+by rockchip_pdm_runtime_suspend(). rockchip_pdm_remove() disables
+runtime PM, calls rockchip_pdm_runtime_suspend() by hand if the device
+is not suspended yet, and then calls clk_disable_unprepare(pdm->clk)
+once more. The driver holds no enable on that clock at this point, so
+every unbind disables and unprepares it one time too many. The clk core
+warns that the clock is already disabled and already unprepared, unless
+another consumer still has it enabled.
 
-bcm63xx_pcm_hw_free() frees the descriptor but leaves the pointer in
-the DAI. hw_free can run again without a new allocation, for example
-when snd_pcm_hw_params() fails in snd_pcm_hw_refine() and calls the
-hw_free op from its error path. The stale pointer is then passed to
-kfree() a second time.
+Drop the extra call. The clk_disable_unprepare(pdm->hclk) that follows
+stays because it pairs with the clk_prepare_enable() in
+rockchip_pdm_probe().
 
-Keep the existing descriptor when hw_params is called again, and clear
-the DAI DMA data after the descriptor has been freed.
-
-Fixes: 88eb404ccc3e ("ASoC: brcm: Add DSL/PON SoC audio driver")
+Fixes: fc05a5b22253 ("ASoC: rockchip: add support for pdm controller")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
- sound/soc/bcm/bcm63xx-pcm-whistler.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ sound/soc/rockchip/rockchip_pdm.c | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/sound/soc/bcm/bcm63xx-pcm-whistler.c b/sound/soc/bcm/bcm63xx-pcm-whistler.c
-index a40f6bed69c6..3449525dfaf7 100644
---- a/sound/soc/bcm/bcm63xx-pcm-whistler.c
-+++ b/sound/soc/bcm/bcm63xx-pcm-whistler.c
-@@ -48,6 +48,10 @@ static int bcm63xx_pcm_hw_params(struct snd_soc_component *component,
- 	struct i2s_dma_desc *dma_desc;
- 	struct snd_soc_pcm_runtime *rtd = snd_soc_substream_to_rtd(substream);
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index a0a89f5bddd9..cc057b47b4d0 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -670,7 +670,6 @@ static void rockchip_pdm_remove(struct platform_device *pdev)
+ 	if (!pm_runtime_status_suspended(&pdev->dev))
+ 		rockchip_pdm_runtime_suspend(&pdev->dev);
  
-+	dma_desc = snd_soc_dai_get_dma_data(snd_soc_rtd_to_cpu(rtd, 0), substream);
-+	if (dma_desc)
-+		return 0;
-+
- 	dma_desc = kzalloc_obj(*dma_desc, GFP_NOWAIT);
- 	if (!dma_desc)
- 		return -ENOMEM;
-@@ -65,6 +69,7 @@ static int bcm63xx_pcm_hw_free(struct snd_soc_component *component,
- 
- 	dma_desc = snd_soc_dai_get_dma_data(snd_soc_rtd_to_cpu(rtd, 0), substream);
- 	kfree(dma_desc);
-+	snd_soc_dai_set_dma_data(snd_soc_rtd_to_cpu(rtd, 0), substream, NULL);
- 
- 	return 0;
+-	clk_disable_unprepare(pdm->clk);
+ 	clk_disable_unprepare(pdm->hclk);
  }
+ 
 
 -- 
 Git-157)
