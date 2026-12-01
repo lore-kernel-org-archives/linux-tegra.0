@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796141946;
-	b=GaS5mAY9gDpy9s06utRcx2rC67erHFez83XoBvzYxFKAXDR84gRkFgbrEs/vC/fBRAVq
-	 caBPVjPnmlKn9eVldHR1/8W2qFvRUnziX+nY6jyjxUm+0Fc8Tov22zlb6OoQptfRSi8M4
-	 4sJ9GS2s6pAN9oxltdxAYgrrHGOPyZSG4vhkRF3L0dXudXAbLLB6vI7d/EkMAE88vPI54
-	 FNdKFUHJgpim1BxGGihwOP/8s1L3aeUXpAnsBGwiZ0Cwuljidlov3CDedgEOt5qgHCGWU
-	 owWr7v8tF2JTp5dNgRtkeQpfRCVEj8vyftZ3QC7GQU8ydklk0QxlYxWk7ENTFSyDx1g==
+	t=1796141949;
+	b=qQJsWsSJ4ar8UxuP2xRPZGC/3FHSkgIaNsbC6nYs0/fYh6ZzpQj1yFxsd8CwGG/DTJ7f
+	 uLyrZhvywMYgqIaRyJYzdY/232gA46hkRJpsYkIY7FTLfaVwXFBHR3kTf0NOz5Xp3T7gb
+	 SKbrZzBUj/uBRQ4gHl5tYu+hCTGWsCfsyPXgaCu1LCa88xVb/lQjRw8Fb+9RcAQ/vYBY5
+	 CXUnNIRPHiM5G4CET04ytD7iwE9UpdpB+2cYchcO+ASB0cx9NwCtFdkPA8PM6OE+nSikJ
+	 CINyAW2tedoKwoXZQQAzrcNE7p3bqal29ykx96gDXWc3LR/o+tQseNehBYyDllviCAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796141946;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796141949;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key;
-	bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
-	b=w/gK3W6g+e5hs+XTcLI0tSnZDOqCKdY1Oxa/I1yDHkEkmqYWx7/ZrllrC53cRg4gKrak
-	 ev9gAmqNbb60cmg+y19usDlZiWCMcCMuplc/U1Nwm1JAvC9UmdcYsxB7O9Rs49EkEkVso
-	 rWVaO7jFYoUFHCXU78Ma5umeD66D+9UHd4GRd0+MSL0aIFZL+/LWusasLuK0Ixlww7hTW
-	 3orwRUsFL8cFpohnnrUyAlWO1jpM26SiXk9R+pSj3qb2IIu3SfBdRTMauAFEhMSGp/rAc
-	 /YAZ4GsXFpCFs0gOkhpA1Q4vO3Qxbha5OdrwvhtpJAmQp0vStPgd7zl+k+UXUUvJ4LA==
+	bh=T+8i/vEVJx3de7UOw9VyRxS3eNbeZeQ8Ayo5OyqtAqY=;
+	b=G2F/0+v7ns1VKSd4Q3asv6NDROzWD5VV2rVeiJh6m7B3CSEX4wqlVe1Fg0lZRUmDU4in
+	 ggQSj5fNK4Wl8tL92MlE4c7Vz0MN9yzkVHCbgWn9hE0bMMpsKKAPu0ZYx6sB+xtS4IKXu
+	 4OlkG+gsUPm6XuerQA2DdKj5qonZR9YXNF4eaYNi47XtkYtrBNkQ5s/+RB18V79btl5wf
+	 XhdGkTZqlk8OIfLZDrhuEmBLzadLZpHD7mTBEywenuBwb186M1PyrnZAO7H2L1UqZfenz
+	 bo4BvqsG4Q0ywoGVYKq1DVpvUppjpRDA6/sfCdTm7YnD/NZsKrUcnVh7Xx/eo8TpLpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=thegoodpenguin.co.uk;
 	spf=pass smtp.mailfrom=thegoodpenguin.co.uk;
-	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a4mT7Kcu;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H8sKSuT5;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64A62606A336
-	for <linux-tegra@vger.kernel.org>; Tue,  1 Dec 2026 16:19:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64A62606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C04360A261E
+	for <linux-tegra@vger.kernel.org>; Tue,  1 Dec 2026 16:19:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C04360A261E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=thegoodpenguin.co.uk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=a4mT7Kcu
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so97145915e9.3
-        for <linux-tegra@vger.kernel.org>; Tue, 01 Dec 2026 08:19:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=thegoodpenguin-co-uk.20260707.gappssmtp.com header.i=@thegoodpenguin-co-uk.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H8sKSuT5
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so152638915e9.1
+        for <linux-tegra@vger.kernel.org>; Tue, 01 Dec 2026 08:19:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141944; x=1796746744; darn=vger.kernel.org;
+        d=thegoodpenguin-co-uk.20260707.gappssmtp.com; s=20260707; t=1796141947; x=1796746747; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
-        b=a4mT7KcuX+K2i9TvtGu15nbXTvTKOOvdfPMM0G2KtP8mGFHFlS8y4Ayj2dxyZVM8sl
-         AO6J5u4C1Ae1f0ns6pGMOE4WaRrgZfV2vOV6D1OWnFgY6cwVU6RcaIlvquO2TZ06OYKF
-         xHYctmAEUcn40M7d+lcX7FliPf08HKZW3FAjE8aFiWWVe8sCUnA/ewhdqaUub3djdhRN
-         z14y5g4bJgcV9MBebYVyWz9C7TUTwo3lRvDgXOgSV0eIX3O2zj3ecsu8Sc/OtdysT4Xp
-         5XPyhfyg2/CHsFLNrgnbP8rkd4sXWGdWWJIWwggfQbF53pqiIywarf6z2p6RkX5f0bIY
-         IAGw==
+        bh=T+8i/vEVJx3de7UOw9VyRxS3eNbeZeQ8Ayo5OyqtAqY=;
+        b=H8sKSuT59jUri07WIieAyUYfw5m0TOB1ntED4TAoG2OCE6DkzvGZnmQgVr+cn/6Kjq
+         UTBxa4h0//QG9WbfXsLWfj+OtzqBnhoPlokdo4EHOgwCl0hVgbuILO2JVOalF8ckNTj9
+         UWOu2jk6dsn5eqTl+KRXh1oFKTCo59FlYOZCQgP/pEmrVs5nLlcoGETTTFTfBp2bLQDz
+         5ToVFlAb4h06GgWsbyatVl/gm13PEExvovkZLTfejQzkAr6nwN67onoKpcCdNiIiu1Wu
+         nSyVI1sp0E4C9kQXDUb6bMN8A+FlkN67HxGg2T28TKTRP9m782SSzFFlqEmwuWyl+Yhh
+         7siQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796141944; x=1796746744;
+        d=1e100.net; s=20260707; t=1796141947; x=1796746747;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LuCWJTXKuGjY2wYDjp/APb98HlEkQFU6OBoiqpWv68E=;
-        b=i+xHJ3vdasZt8Mjdi1SbFonUb92yB2pXCiEAKpDztys/az5N4uTAVb6L2hGPZakkxG
-         wEF5gWcIyKRzJChoF5XGFOdsJFcjNtjeOrwdIbTGYbtciMWBAJaitrDVJv3T08s6TtPI
-         JfMjGcNRv0ypgfJP4Rt62tOMHvIR4Kmten7xP+211X9wxYRFV2LJzkys2ALjgYDe1PE/
-         2dragGNLSCqk8Oh6u2qwgtMUEKGj4R0f+TXgtWR6BffxWW7sIDmLcws9VvjqHL6E9w/9
-         mAeP/uec1//zGZ0GeRV54jPszMYeluJ3nycQk4RQyYcoGFK0abg4D3Svl2GeBB8Ksrz1
-         Lxcw==
-X-Forwarded-Encrypted: i=1; AL+hErF9Tq5zEX9TZVz0JVnmOuQxNTw06MGCJiLyaXd3LHGEFBWLg/YBfpZxDDUegCyiyg7bKxkmq57HCvidcA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ZJ63sSUKJKMPnQbLjEK25334z+IFQcX4ts2XAhqiAK3aEPXfZ
-	OxTAJx0ST1fkK9P5TJuq9dFgQ2mAjM7bLX+BTwfM+SxQyMNGXBt4MHwq/zdmR7pvXwk=
-X-Gm-Gg: AZFdTZfZoK56kSzmUde5Lzk7ZimZRskt6ggrWQ5bYbFBTUcmMVSJkzKsRr+NEK3FH94
-	9GyupGvbP24RqCFgEYrCTR6WRFP1nR9nZKKc0uDYMgB+n8/H/+j4oieJZVzZJHQz23ANUiiBpan
-	QETrj3EBjtHvMxVx3sWWjpSWQG4SvtI3/8Eo7iGOZAXThJVMINmiSK1RsOuelMfE+TyI6GGBCON
-	L1pcNugI81jVX2PwowH5bBbRTG1qK1z9cDDPC8+VumQiQ8jpe2xMBbmuIdM7giwK7Fuq7ObmELq
-	XxCmV7bjdJGxOBz9niY7v4dkbk/DtG4LPKAgMMp596AlXYxcRgA0roz3rcUkWpMJ2QyX4ZtU3tO
-	LtoyJ9va4EuhqrIzAuJib+ktbs+mTRb0USl0IeHG+xvufDr708FErRBWop7cdHEOENHaO+3BwM4
-	f1tmAhdfYu1uzVki1rxaKkinuvxo2NLTU6ddYYNEs+zxvAY9WmqzfEilQKngb6JVYeKdzurDJUw
-	BsURagVywTHVwyf7UCtg2vNxsSuROTTj0QoE77ggqWVai4KyosiYhfzKSUakC3TCOZLvKtq0uEe
-	sarWQ8GEl0FsS8a8Sdh3uJudIgx+22FpywIAf9uIpjGpzXY/ZQ3FO2cK3eQUqi9OSb3vMhk984B
-	bEgAY
-X-Received: by 2002:a05:600c:470a:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bb8893071fmr723788415e9.24.1796141943794;
-        Tue, 01 Dec 2026 08:19:03 -0800 (PST)
+        bh=T+8i/vEVJx3de7UOw9VyRxS3eNbeZeQ8Ayo5OyqtAqY=;
+        b=AwFZjJBTOk0uVliJCEu+kPxD/Je+P42KjuX0EIwlCKIWxFX8SIM5Aky5C7U5HueYG1
+         jw7OQxy39+YXK6XJij8lW6DjhvWqDS2zAbuh9kNP8awUJJOVpnzCYJDm1A6ORTfuMqMH
+         t1auH42uCAXH51QYX8iuXMsLbRn7sfNecWueoeVMm8uGMItROQ9tDeVAiEVusM8y6lnM
+         yBr5OkDlae1LYHoTN+blFQ31IvpOX2PySlYw7jwL2z/9bCpTVkPsJV5XcRunm605PKTb
+         oIPL4eNCayT0zmchb+e8C6IRPqHle+2wHDsblsYya0l90bqwfMgFoOIz8fhsNC16iktX
+         BQwQ==
+X-Forwarded-Encrypted: i=1; AL+hErEmVRZ1XW6dFq1eUIY0+LgrguVi+sTQg547bE1Wea56Ez6bHaxjkvZSPriyecCJ8CWURMmYFwZSZrRFzQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z99M2TONODw6vBcJp6kps8NGpMf7zPH9fmC7/oFD/utSZCIYvuE
+	JWgKWI14ilPEMlBeoAzIBonWGowDfF2rETPp7HvarloATHIj5MKIehQEVjMzlhN1Us4=
+X-Gm-Gg: AZFdTZd3wMaHfFo7teMS69pKbORotMRslYJZGjNqpuKnSNLiPTGvSzEz7sE45AGyZGp
+	8JjvU4mgzndtHEFNsIFIXIuitbNO94ILLVJO3y+1kyxG9p4y0CaX3bIsJq3O11LMugriRHgZPR0
+	OB8FuxrVJz5F7oWHcT84kEQL8GvybpEf3E00i9B6fs0fOwhgqtqJdGFZSgcBCmQPrp9sppB7sfa
+	RLFqgW4OI+/uDb6B1dbvq/oVREJSihBFc8IYkEFFZsqk+dTufP9DAIjMpVO0N9RefTPyLxLLLAn
+	Wbo9WEmz4E9jviOd1oFxalUNg6pbYFqKxgGqcmNTiQ296+cvi1C9tyBr6YhWECaiTP6k3zEQTbD
+	e71yZeygcsohV60vXRCtIgA8W+QYKb5tcq98lL1wc31zk7oyu7uJrtiMWBViGBPOojpnybpLOdB
+	R2w5M+xkAmP9uEKR7JqRuzInQLf49ouIKoJBaZ4hGaPdQGe4LYPTXoVLACpwLb3boq9zwizIkyT
+	p0rVklLfXzZ9vpbaJ6R/MBryTx4IAZrI5/QnLxGNlSVOScu/+XQiinHKqMluvqtHJ4B4ovKtkku
+	PRjrvFWDj3soplR0HGWRQJeRhVpSamhwyeTHrc6J9neWSkbTqsP0m4TRCin91QGD/gSFNXvwlVt
+	ZktOT
+X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id 5b1f17b1804b1-4bb8880b88fmr743514305e9.10.1796141946842;
+        Tue, 01 Dec 2026 08:19:06 -0800 (PST)
 Received: from [10.42.0.1] ([2a00:23c7:1d1a:9c01:30e5:6d0:8d5d:1fe7])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a15absm945231845e9.9.2026.12.01.08.19.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 08:19:03 -0800 (PST)
+        Tue, 01 Dec 2026 08:19:06 -0800 (PST)
 From: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
-Date: Tue, 01 Dec 2026 16:18:47 +0000
-Subject: [PATCH v2 01/10] mtd: maps: pismo: Use named initializers for
- i2c_device_id
+Date: Tue, 01 Dec 2026 16:18:48 +0000
+Subject: [PATCH v2 02/10] mtd: spi-nor: Use named initializers for
+ spi_device_id
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261201-acpi-mtd-v2-1-e3323514e85b@thegoodpenguin.co.uk>
+Message-Id: <20261201-acpi-mtd-v2-2-e3323514e85b@thegoodpenguin.co.uk>
 References: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 In-Reply-To: <20261201-acpi-mtd-v2-0-e3323514e85b@thegoodpenguin.co.uk>
 To: Miquel Raynal <miquel.raynal@bootlin.com>, 
@@ -157,41 +157,136 @@ Cc: linux-mtd@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
  Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=911;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796141937; l=4243;
  i=pzalewski@thegoodpenguin.co.uk; s=20260430; h=from:subject:message-id;
- bh=P/I4FyG5cDodw96HqiXIt4Vu15aZo6QqwmTjAPbMRjI=;
- b=ckbuKzD9lcf4Fddd4NZXN3hWLrNx2v0NEAugrIyKiStmYj/H938LpBpQQ0DQuG1zFpn1pNryW
- cfGSHfBrP8OCo6uo8YWBY498pN0xyDVudo/mnLTy6nQBHGDb+bjIDpC
+ bh=uwFyeIOqSxnXTDpqm+P0tfpeT9Y5AHu4PRZoVNMT0bk=;
+ b=wAmgVlvTr0iQMelKj4NghJ7tEnx5b++Tw+fBPrPqgKOuB7iOGW5rpTpPjxHXIRg4WFEsondsd
+ c9ITPLnOytsCU1teMX3BHUE3eTjMzYAq+zbkiCyMlkH67E4YWTNkF9K
 X-Developer-Key: i=pzalewski@thegoodpenguin.co.uk; a=ed25519;
  pk=vHq4n9IonORH2GTzLv8r6CWAFHzgfBuNkQPXA8NSly0=
 
-Use a designated initializer for the i2c_device_id fields which makes the
+Use a designated initializer for the spi_device_id fields which makes the
 code more readable and consistent with how lists are initialized in the
 rest of the kernel code base.
 
-Unify the list terminator to have a single space between the brackets and
-no trailing comma.
+Put every list item on a new line and unify the list terminator to have
+a single space between the brackets and no trailing comma.
 
 Signed-off-by: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>
 Acked-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/mtd/maps/pismo.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/mtd/spi-nor/core.c | 77 +++++++++++++++++++++++++++++++++-------------
+ 1 file changed, 55 insertions(+), 22 deletions(-)
 
-diff --git a/drivers/mtd/maps/pismo.c b/drivers/mtd/maps/pismo.c
-index b0310fddcaa3..babb6d367623 100644
---- a/drivers/mtd/maps/pismo.c
-+++ b/drivers/mtd/maps/pismo.c
-@@ -250,8 +250,8 @@ static int pismo_probe(struct i2c_client *client)
- }
+diff --git a/drivers/mtd/spi-nor/core.c b/drivers/mtd/spi-nor/core.c
+index a04d22d2e2e1..a76c669000d8 100644
+--- a/drivers/mtd/spi-nor/core.c
++++ b/drivers/mtd/spi-nor/core.c
+@@ -3662,42 +3662,75 @@ static const struct spi_device_id spi_nor_dev_ids[] = {
+ 	 * hack around the fact that the SPI core does not provide uevent
+ 	 * matching for .of_match_table
+ 	 */
+-	{"spi-nor"},
++	{ .name = "spi-nor" },
  
- static const struct i2c_device_id pismo_id[] = {
--	{ "pismo" },
+ 	/*
+ 	 * Entries not used in DTs that should be safe to drop after replacing
+ 	 * them with "spi-nor" in platform data.
+ 	 */
+-	{"s25sl064a"},	{"w25x16"},	{"m25p10"},	{"m25px64"},
++	{ .name = "s25sl064a" },
++	{ .name = "w25x16" },
++	{ .name = "m25p10" },
++	{ .name = "m25px64" },
+ 
+ 	/*
+ 	 * Entries that were used in DTs without "jedec,spi-nor" fallback and
+ 	 * should be kept for backward compatibility.
+ 	 */
+-	{"at25df321a"},	{"at25df641"},	{"at26df081a"},
+-	{"mx25l4005a"},	{"mx25l1606e"},	{"mx25l6405d"},	{"mx25l12805d"},
+-	{"mx25l25635e"},{"mx66l51235l"},
+-	{"n25q064"},	{"n25q128a11"},	{"n25q128a13"},	{"n25q512a"},
+-	{"s25fl256s1"},	{"s25fl512s"},	{"s25sl12801"},	{"s25fl008k"},
+-	{"s25fl064k"},
+-	{"sst25vf040b"},{"sst25vf016b"},{"sst25vf032b"},{"sst25wf040"},
+-	{"m25p40"},	{"m25p80"},	{"m25p16"},	{"m25p32"},
+-	{"m25p64"},	{"m25p128"},
+-	{"w25x80"},	{"w25x32"},	{"w25q32"},	{"w25q32dw"},
+-	{"w25q80bl"},	{"w25q128"},	{"w25q256"},
++	{ .name = "at25df321a" },
++	{ .name = "at25df641" },
++	{ .name = "at26df081a" },
++	{ .name = "mx25l4005a" },
++	{ .name = "mx25l1606e" },
++	{ .name = "mx25l6405d" },
++	{ .name = "mx25l12805d" },
++	{ .name = "mx25l25635e" },
++	{ .name = "mx66l51235l" },
++	{ .name = "n25q064" },
++	{ .name = "n25q128a11" },
++	{ .name = "n25q128a13" },
++	{ .name = "n25q512a" },
++	{ .name = "s25fl256s1" },
++	{ .name = "s25fl512s" },
++	{ .name = "s25sl12801" },
++	{ .name = "s25fl008k" },
++	{ .name = "s25fl064k" },
++	{ .name = "sst25vf040b" },
++	{ .name = "sst25vf016b" },
++	{ .name = "sst25vf032b" },
++	{ .name = "sst25wf040" },
++	{ .name = "m25p40" },
++	{ .name = "m25p80" },
++	{ .name = "m25p16" },
++	{ .name = "m25p32" },
++	{ .name = "m25p64" },
++	{ .name = "m25p128" },
++	{ .name = "w25x80" },
++	{ .name = "w25x32" },
++	{ .name = "w25q32" },
++	{ .name = "w25q32dw" },
++	{ .name = "w25q80bl" },
++	{ .name = "w25q128" },
++	{ .name = "w25q256" },
+ 
+ 	/* Flashes that can't be detected using JEDEC */
+-	{"m25p05-nonjedec"},	{"m25p10-nonjedec"},	{"m25p20-nonjedec"},
+-	{"m25p40-nonjedec"},	{"m25p80-nonjedec"},	{"m25p16-nonjedec"},
+-	{"m25p32-nonjedec"},	{"m25p64-nonjedec"},	{"m25p128-nonjedec"},
++	{ .name = "m25p05-nonjedec" },
++	{ .name = "m25p10-nonjedec" },
++	{ .name = "m25p20-nonjedec" },
++	{ .name = "m25p40-nonjedec" },
++	{ .name = "m25p80-nonjedec" },
++	{ .name = "m25p16-nonjedec" },
++	{ .name = "m25p32-nonjedec" },
++	{ .name = "m25p64-nonjedec" },
++	{ .name = "m25p128-nonjedec" },
+ 
+ 	/* Everspin MRAMs (non-JEDEC) */
+-	{ "mr25h128" }, /* 128 Kib, 40 MHz */
+-	{ "mr25h256" }, /* 256 Kib, 40 MHz */
+-	{ "mr25h10" },  /*   1 Mib, 40 MHz */
+-	{ "mr25h40" },  /*   4 Mib, 40 MHz */
++	{ .name = "mr25h128" }, /* 128 Kib, 40 MHz */
++	{ .name = "mr25h256" }, /* 256 Kib, 40 MHz */
++	{ .name = "mr25h10" },  /*   1 Mib, 40 MHz */
++	{ .name = "mr25h40" },  /*   4 Mib, 40 MHz */
+ 
 -	{ },
-+	{ .name = "pismo" },
 +	{ }
  };
- MODULE_DEVICE_TABLE(i2c, pismo_id);
+ MODULE_DEVICE_TABLE(spi, spi_nor_dev_ids);
+ 
+@@ -3707,7 +3740,7 @@ static const struct of_device_id spi_nor_of_table[] = {
+ 	 * JEDEC READ ID opcode (0x9F). Use this, if possible.
+ 	 */
+ 	{ .compatible = "jedec,spi-nor" },
+-	{ /* sentinel */ },
++	{ }
+ };
+ MODULE_DEVICE_TABLE(of, spi_nor_of_table);
  
 
 -- 
