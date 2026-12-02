@@ -1,101 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.4
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796223197;
-	b=ZcKSdSiQZa+21f2uFCQ1Xhw1+/NCOhXvLRJALV5NH1GNxJObk2C3U5YmuqmT+6lhmCLv
-	 jf2EFciIHixPiAST+M6mNGocA9fw+Q42vZUwE4vspGFaRsOYjbp2ktetvLz0O0DWaKUsD
-	 GAk7yXsKKbSf4SyIMXwWBb2dcSX4ttjDLzkgbZnvkFU8FMQxEofhD3JxG1ZpYyY+tAs1t
-	 LdAW3d2XWz8K9KHCimgJzHovvwl2gtutiHkpvenWkWIlsS/acnhIz+BlE659E2liQChjI
-	 SN820LSObmpy5weTscPBBuQGrQRyAF4iG3SiGfybqzZO3SK3i0khmdnBIRIhOcnxnsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223197;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kB0Nika2/e11AnyEHb3i2El/monqidxxwgApIL30nfc=;
-	b=kZYRQMQdAtuMKAl3DU/jV2nxsoKJTdUJIayDKLd7eyq54iU9ufWG9OTvli+R/20NHZyC
-	 X1N2rnLhzRW0Q6R2uKYubXzAJnGKJOuEnv/E3ZSJy3NtTQUivIT9EX9+yTLkwQJG0Ezf3
-	 fNpQ8/gqfPeq556jLz7U9LMZeNln+cKUiCpuVjxW/sVX9YHMGYC/sjswNcVaYzD4qaAHI
-	 uVNv8AJM5q3VuTgAhullsiyUr5M73biKiedkRj8Q86ugNWZvpFQyTSWaMjwRRTIxEzLCA
-	 E6zj3OHhqu8HDTbwi3Ckwa8g2Oo+dhmPUHn7BA/Uv+ChKM4MW5Sn1hMdkiwsFAkFL/Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="L/FmatOz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.4
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012004.outbound.protection.outlook.com [40.93.195.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796225742;
+	b=VHjQy5puIGFPLiM/WQzdbqS0OAmNyKvXfq4J9qOneQkEtePrjkLFufyK8QLN4mCd311d
+	 KaJ9Itsz+cbWj701aPJODKQX3l4s64JyRNMbNiXkgEXv9S21e/Jaw+Ygj/tRYOMsetdcM
+	 bsu24L1cxs3OpvOU75miLiiiDIfm1QkQz7/0QqWurJoXQdGWUo/StNSmgLQ5hN4YQ0pst
+	 PysmL7XRqDqCpDn+7ZEKXRQfHpo6JFsifXfFHJ89odC3W7gzZM6RKEnlBdhMX32ees88o
+	 5Uj8xoZqygPn69V8E1sErVBqNVpXjNwrWq0IpxH2hKoqJQEpHK8gv0wLn8qKyvCDXdg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C+fLDSefdDMcAPTZXRRIFoP8qajXAhGogBrW8pZ5eGI=;
+	b=zid5bxasdIRQvv804ndvMsuTvQ8BcOUYsJvFa1E0Q8kmbAI+5drgWhW0avqoFsalzJg3
+	 SvNDXXCemX0VMjfL/28O4HiwEmDZ404LkrBcO5JYlf+Avz5p7o7YRn34PKbbeNyliN2yb
+	 uFKmSbQoX665NX8VRWv91bzo1l4Zmn62B2N92R3wx8h5vQm8b6TB1SobmknWehTT+osVu
+	 KimlsiMPAbkJZHbbCNhDsYCCUim3lfYj4Flwgl6VjmL5eSqToQuVmtLbVBd4Gma6Grcnb
+	 C+0aa/n3gFxgHdLqSX92osI1oObGCx4DZ3HfTsuhpGwL4KpKLabnoKtpxYujx6EGLdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ursulin.net;
+	spf=pass smtp.mailfrom=ursulin.net;
+	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=Vzewflnv;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8439606A323
-	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 14:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8439606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE2BD606A327
+	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 15:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE2BD606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=L/FmatOz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=lIt1qIjdB7AxULxjT1n5+gXcjci45EJmiKd85aS/CHcDEV8XgyiKr0F4BNFVoXYs45EY5NzXOa2beZ6tp46O4TypgFY0y1q/686eqCgZLlkaee+wEWHWltzGYDlm/TQ/VRzQ98G6OBQVQoFA+ylaiY1Rs1wtlJ7hPouCci6hU/YV6uQo5vB9+aSQgOEREbxdAyH4Na4p2gThcQ6VcAeHihiwp8j+IoJH5RUUbfMQIw7Nu5hZ9hYAlCV1AgQC7zRsNC6dEqnyTe8H6uNm1GfaRnCR7ewqoSAYhDPYfEOaVKBw+nyfgF+J5/lJRVgQsQa7uCkVbZ5dcX0sHeZXjA3CSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kB0Nika2/e11AnyEHb3i2El/monqidxxwgApIL30nfc=;
- b=x+7IKIrSWDQS1ubFpwg1wgaY8thsWU+ziqHU56SMIItuE/CErOJXKpy9ru0Q2L77FI7mK/K+LZkei0FUj4lI++2DBEQnXa54jJ+Gbv/2L2dN829Wm7oS4v1rSiGutirMiUJZWwvYtzr2McpjMAtnrNt4u9YD9MFQ2VxRtHDWoLJKf1PQvvQSYAkmNaQ98zxULLKoivcYpJYZGRXh6Uv6+Ex9XsFJGkEn6IFrn8fxc+aKgg/s7xYYT8op7ri+ygmt/OkLqrdTSRuYnoQNK4EPlZ+TIG87KS1ASM5gSDN9tsh9Wr0e8Or8zqJw21wblidfj/n6YJCwDFVUgQ5o6Q0Y/w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=lists.infradead.org
- smtp.mailfrom=nvidia.com; dmarc=pass (p=reject sp=reject pct=100) action=none
- header.from=nvidia.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kB0Nika2/e11AnyEHb3i2El/monqidxxwgApIL30nfc=;
- b=L/FmatOzJ1WgyyHkv0xhc2D0AEivUR1ciTsOppmWOuJMy79Nsf5TSVoMIfciWQ+HxsLbL5arAOKb6yzvILS0HdgsVO37eRw2k/3xqEUUk3DtSr8Gfw7m/J7J7r0+BgdFlaqR5YXinVn/OsuCr8umOYheVkYtURW9IBI1mya5pB2HYqBhKoCXFYhGTmGdBMRi2umAyp7zxsISBlEO+EWjVc07V9jDPYlRPNhN5DgrgbS6FtO8Jm7pNTxgcPSeVJ25qn22pLHTIfKJTLO0rJTD3YooEroiMht9otMwIbg1q3Z5bUVxMohw3qI9JIp7a5x2G30zS8mZeTGEPc70WQSkzA==
-Received: from BL1PR13CA0417.namprd13.prod.outlook.com (2603:10b6:208:2c2::32)
- by MW4PR12MB7432.namprd12.prod.outlook.com (2603:10b6:303:22d::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:53:07 +0000
-Received: from BN6PEPF00000072.namprd03.prod.outlook.com
- (2603:10b6:208:2c2:cafe::34) by BL1PR13CA0417.outlook.office365.com
- (2603:10b6:208:2c2::32) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 14:53:07 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN6PEPF00000072.mail.protection.outlook.com (10.167.248.199) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:53:06 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:52:44 -0800
-Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:52:42 -0800
-From: Jon Hunter <jonathanh@nvidia.com>
-Date: Wed, 2 Dec 2026 14:52:18 +0000
-Subject: [PATCH v2 2/2] phy: tegra: xusb-tegra186: Extend Tegra264 fuse
- calibration
+	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=Vzewflnv
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-48dee593f18so12645931f8f.3
+        for <linux-tegra@vger.kernel.org>; Wed, 02 Dec 2026 07:35:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ursulin.net; s=google; t=1796225740; x=1796830540; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C+fLDSefdDMcAPTZXRRIFoP8qajXAhGogBrW8pZ5eGI=;
+        b=VzewflnvLZI0PN7pC5Uk5TyGEpN9+wz5OEMjPITowFu6oFuDGIx23M1rDSbzj9LVVB
+         7cjPIr/VasettAEVG50oKYABuMUDFtOyhWKS/pB0CVzUXkbtqgnZ8EqSs428o87JPgeR
+         xB8lXqdCnWxwu892/JSs6OD+QxIuyvAgRC4UKX1YVbGICGOfuaIaisQtyq1HTxqzZLRz
+         Al1iL/6Ps2HsUdmxgRLSBSK8e8LCnLn2XRYViMT7zGYfaqWgt83FRLiNTTXGHtyg9khT
+         OJQfYeKPJKQXka9rRjaI8r4ffXZkUghdw2hXXYLuFnbirPGyfcpUHJLmc4JHrRN38zUk
+         y8jA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225740; x=1796830540;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C+fLDSefdDMcAPTZXRRIFoP8qajXAhGogBrW8pZ5eGI=;
+        b=azOhe5Yb1Y8BV0bVx7Qqy4um0o+2QDHOWV4fuzlNZTaY1ziuzT8BN28DNFMBFQufva
+         osrWQetM4qrkTbuDlk4gdSyfhxuiusaMcp9j9jUOpHEY189oNHZb5otz1tK0PLi5+5Sp
+         5t6g9snIYlcyYLM7Za9ccL50Wv4xoipGp80iIv1uADGdp/fZUY7TbcPa27oRjSAl3U6i
+         YohlEvHJL9dUp0cBjwAdnTIofZ7nJ/UW69lefWDmypJhKcwzCq+ZHP6O5Lutp9Q9ixV3
+         +XTDPt/RIAIuN4CfirHnAYXxb/8zbOD/AQ5JB9yq2W9g7K1ExOxikViesNITzPYIn9P5
+         WmLA==
+X-Forwarded-Encrypted: i=1; AL+hErGNwBvnWyaoDlSFDJRbaG3W6QPLHNAuMIqmWJcrxNL5AMXbifGdvTzIxAB67PPp1STbilqCeLg+Z63azg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/UJFeuADGJ/isqmUzirgLpfLCTb6MqDNQqdOSUCbBgtSRe1gxs
+	t/fCOAWMIbHgf+YtLGjCHZnTJC1i00e1luiT4VbQxUzrnbmZHq57HDZ3JiOP3KGDNhA=
+X-Gm-Gg: AZFdTZcdT3RBuvzqkvt2vh1Nte3pCqPNOHxUpJX9aDPnu9TPuEgAPPC59sDQJ2DDS9p
+	8eICAL59I8D6/+4/kZM67jjngHHAxauHTQE7BrWua40VYDHmCt4hDyrnO00ga4veSBydbrWXlTQ
+	wObtqwoTd/iS0lryhrsj1aY3SAB+HUYZ24YH82eouMfur0UI9Tj1ZScbrwMjw5YZ66vuxBAFplq
+	f+uGKEzJUWZGOICGlR/sbKkC3qfretehkPdNUH7m5/yX6s45lIAv/FYaHmOPl2Mp+AiygOjUok3
+	R20awEel3r6TSq4aRb2g3A2aRxbtDGA3NTfQe+iTB/i7tjynVubqqoIIH6zbPHoG3Fe2lshsPju
+	Ehjgu/F73lfP/ha2YVpfN66Swgi+V+YdYOf89CItk1jJsGpXLlhyRWa++vOHGCc43o8TXPFmkKj
+	5vv08nzbeH94np6CwJf1bgGl2KA7l/nK1J6fBb2/Ll4ZiuNe2y+5+vcmgE+AGmknjtOZwZVHUYJ
+	URlmm3tC5DgmaAGgw/tx7WdSLXiJbZwoZIYQA4GfuT8xap+qcwGtZmTUgqmZ07wQzlgN3pUZaea
+	pftl7STrMSUewLINUUYF/9A/H3wqzQPTixZcjWzRqKT8
+X-Received: by 2002:a05:6000:18ad:b0:4cc:2387:f571 with SMTP id ffacd0b85a97d-4cc2387f646mr5555283f8f.36.1796225739960;
+        Wed, 02 Dec 2026 07:35:39 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm74148907f8f.47.2026.12.02.07.35.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:35:39 -0800 (PST)
+Message-ID: <960beee6-4b99-4d23-874f-ba88ecef6df5@ursulin.net>
+Date: Wed, 2 Dec 2026 15:35:38 +0000
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,194 +92,644 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-tegra-phy-tegra264-v2-2-2ef15ed73f2c@nvidia.com>
-References: <20261202-tegra-phy-tegra264-v2-0-2ef15ed73f2c@nvidia.com>
-In-Reply-To: <20261202-tegra-phy-tegra264-v2-0-2ef15ed73f2c@nvidia.com>
-To: Thierry Reding <thierry.reding@kernel.org>, JC Kuo <jckuo@nvidia.com>,
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>
-CC: <linux-tegra@vger.kernel.org>, <linux-phy@lists.infradead.org>, Jon Hunter
-	<jonathanh@nvidia.com>, Wayne Chang <waynec@nvidia.com>
-X-Mailer: b4 0.16.1-dev
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN6PEPF00000072:EE_|MW4PR12MB7432:EE_
-X-MS-Office365-Filtering-Correlation-Id: 776271d7-de39-4e85-67ac-08df5083f9b8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|36860700016|1800799024|23010399003|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261022075727099003|261022105027099003|261022113327099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	S+MxdawF//Fsm/ahqO4vmvZROA09cjDJo6rqq8qX0yYRs5Q6YQqkzMhGRrMFqySuxRtqBncjQDTY6Ev3PjUG5oE/06DXpuoUgjh35Eh/FMLAROXqJ18ZdnoTftlqBygqncoFsML1NQu3OqUiZo9E7boZIwgI9HvUK474/BiFXxInSOyQejIj66bPENbjThSZLK8bYMMNmd1zIgThHPMWcheXO8i6IsgrflWp6Pmf1DUBtC1gS1cGaHwdORf1ZPH/eSnl7avCvwicU0ClDd9Laqp8eyZ3jA3h18RS7Ewowc++lEWuj90HKU3s2e0yq+1G8FKG9jXY/eKhvIbySw6DM7bIUMgISfNTlfnOaRe+gZ8BLOlO8Uz6sXIl0fawOc9cEqICsApirXEiRr/iyI/KtlZ/seWY2XyRAFuCghTuNfbKIoTNnuPh3Y45hEEQZOjcHymcVibFa9/on1Io2yeE4w0koD56AQGDfmyOY4mT8MqCyWPtbknwKAs6rsgZ5aIqNt63i4pEM7lKpX64Cjjchi1XCAG0TbxbyvWhnAKst5m4/Rof2fUQ09KQY44cDymxcDibPJzm4JWwV593C7P4QU+GmqphB9N/ZJw53SDDKPz5Pil+xYtvgBsJYKN+y6ZkRfniE+3LpR1zJaJHzzQH5GsR1SmmNhqJKvJFunIdds2mpY25tq+IVtaLc1XxAvRqFh9qXVhp9FeVu9WU037pWQ==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(36860700016)(1800799024)(23010399003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021121427099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	MakPkY0SqV/i3b/DfEnR286ygbXESSRa1sCViqpHbmBJzSBNFdkq6HpNkWfwPGLtXzXj3ZQtuPsu83TN28DCTnCJCl86CcMOM4l+mAJqinv7nhEpNEcR1RXuCqyX+N0e77mpi/6Og/JlYhekRLUpbqJoZhI8jeb0yi1Dw6+/W1+bhvzq79NI8/Esf/kkkS/tis3L6Oo2AueB0U8WRPh2lP7mj+XPXS4rlp6xe10AGkaSNUEWwObnCJWrdbT2W+bJHOpb09DUK0f06kYl8kLRiCChPpcqC8jLu3s4/8yARQuk8+bqj31c6K31uLwqI+d4++rRbxTrgpHLwqB7b5yb+bDE1zHn3ivah6z+ra25vQhzig9wtPzdOfjEMe60vNMx4k0ExfuoUqfCsEd1ZF0xDZksoG3WZSojYePZLrKfpXp2QStIeKh1FFVM316Gfxg7
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:53:06.8786
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 776271d7-de39-4e85-67ac-08df5083f9b8
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN6PEPF00000072.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7432
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
+ v2
+To: christian.koenig@amd.com, boris.brezillon@collabora.com,
+ phasta@mailbox.org, dakr@kernel.org, erhan.bilgili@gmail.com,
+ sumit.semwal@linaro.org, alessio.belle@imgtec.com,
+ luigi.santivetti@imgtec.com, thierry.reding@kernel.org, mperttunen@nvidia.com
+Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
+ linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
+References: <20261202143509.6903-1-christian.koenig@amd.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261202143509.6903-1-christian.koenig@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-From: Wayne Chang <waynec@nvidia.com>
 
-Add support for receiver offset and squelch offset calibration on
-Tegra264 to compensate for manufacturing variation in the USB2
-receivers. The receiver offset calibrates the receiver differential
-offset between D+ and D-, while squelch offset calibrates the squelch
-detector differential offset used to distinguish valid high-speed
-signaling from low-amplitude noise or idle. Each USB2 port has a 4-bit
-REC_OS (receiver offset) value and an 8-bit SQ_OS (squelch offset) value
-stored in fuses.
+On 02/12/2026 14:35, Christian König wrote:
+> The macro dma_fence_unwrap_for_each() is used to deep dive into fences in
+> chain and array containers.
+> 
+> To guarantee correct functionality it does this by keeping a reference to
+> chain elements in the iterator structure. But so far there was no well
+> defined cleanup procedure for the iterator when breaking out of the loop
+> early.
+> 
+> Some code implemented dropping the reference manually, but Erhan now found
+> another issue in an error path in amdgpu.
+> 
+> Fix this for good, provide a proper cleanup function which is
+> automatically used with a guard and remove the workarounds spread around
+> in the calling code.
+> 
+> v2: make the cleanup function inline (Boris), cleanup Tegra code and add
+>      another kerneldoc sentence about reference lifetime (Tvrtko)
+> 
+> There is a conflict with drm-xe-next Sashiko pointed out but that can
+> only be solved after pushing to drm-misc-next.
+> 
+> Signed-off-by: Christian König <christian.koenig@amd.com>
+> Reported-by: Erhan Bilgili <erhan.bilgili@gmail.com>
+> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
 
-Add a SoC data variable 'has_rec_sq_offsets' to indicate if the USB PHY
-supports the REC_OS and SQ_OS register fields. If the USB PHY supports
-these fields, then read REC_OS for ports 0-2 from FUSE_USB_CALIB_EXT_0
-and for port 3 from FUSE_USB_CALIB_EXT3_0 and read SQ_OS for all four
-ports from FUSE_USB_CALIB_EXT2_0. Apply these values to the corresponding
-fields in each port's USB2 pad-control register when powering on the PHY.
+LGTM as well.
 
-Signed-off-by: Wayne Chang <waynec@nvidia.com>
-Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
----
- drivers/phy/tegra/xusb-tegra186.c | 57 +++++++++++++++++++++++++++++++++++++++
- drivers/phy/tegra/xusb.h          |  1 +
- 2 files changed, 58 insertions(+)
+Reviewed-by: Tvrtko Ursulin <tvrtko.ursulin@igalia.com>
 
-diff --git a/drivers/phy/tegra/xusb-tegra186.c b/drivers/phy/tegra/xusb-tegra186.c
-index 82f5c6c8f6a8..9b1df22451e6 100644
---- a/drivers/phy/tegra/xusb-tegra186.c
-+++ b/drivers/phy/tegra/xusb-tegra186.c
-@@ -3,6 +3,8 @@
-  * Copyright (c) 2016-2022, NVIDIA CORPORATION.  All rights reserved.
-  */
- 
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
- #include <linux/delay.h>
- #include <linux/io.h>
- #include <linux/module.h>
-@@ -27,6 +29,9 @@
- 
- #define RPD_CTRL_SHIFT			0
- #define RPD_CTRL_MASK			0x1f
-+#define REC_OS_PAD_MASK			GENMASK(20, 17)
-+#define REC_OS_PAD3_MASK			GENMASK(3, 0)
-+#define SQ_OS_PAD_MASK			GENMASK(7, 0)
- 
- /* XUSB PADCTL registers */
- #define XUSB_PADCTL_USB2_PAD_MUX	0x4
-@@ -81,6 +86,10 @@
- #define  TERM_RANGE_ADJ(x)			(((x) & 0xf) << 3)
- #define  RPD_CTRL(x)				(((x) & 0x1f) << 26)
- 
-+#define XUSB_PADCTL_USB2_OTG_PADX_CTL3(x)	(0x94 + (x) * 0x40)
-+#define  REC_OS					GENMASK(12, 9)
-+#define  SQ_OS					GENMASK(21, 14)
-+
- #define XUSB_PADCTL_USB2_BIAS_PAD_CTL0		0x284
- #define  BIAS_PAD_PD				BIT(11)
- #define  HS_SQUELCH_LEVEL(x)			(((x) & 0x7) << 0)
-@@ -255,6 +264,8 @@ struct tegra_xusb_fuse_calibration {
- 	u32 hs_squelch;
- 	u32 *hs_term_range_adj;
- 	u32 rpd_ctrl;
-+	u32 *sq_os;
-+	u32 *rec_os;
- };
- 
- struct tegra186_xusb_padctl_context {
-@@ -935,6 +946,14 @@ static int tegra186_utmi_phy_power_on(struct phy *phy)
- 	value |= RPD_CTRL(priv->calib.rpd_ctrl);
- 	padctl_writel(padctl, value, XUSB_PADCTL_USB2_OTG_PADX_CTL1(index));
- 
-+	if (padctl->soc->has_rec_sq_offsets) {
-+		value = padctl_readl(padctl, XUSB_PADCTL_USB2_OTG_PADX_CTL3(index));
-+		value &= ~(REC_OS | SQ_OS);
-+		value |= FIELD_PREP(REC_OS, priv->calib.rec_os[index]);
-+		value |= FIELD_PREP(SQ_OS, priv->calib.sq_os[index]);
-+		padctl_writel(padctl, value, XUSB_PADCTL_USB2_OTG_PADX_CTL3(index));
-+	}
-+
- 	tegra186_utmi_pad_power_on(phy);
- 
- 	return 0;
-@@ -1520,6 +1539,43 @@ tegra186_xusb_read_fuse_calibration(struct tegra186_xusb_padctl *padctl)
- 
- 	padctl->calib.hs_term_range_adj = hs_term_range_adj;
- 
-+	if (soc->has_rec_sq_offsets) {
-+		u32 *sq_os, *rec_os;
-+
-+		sq_os = devm_kzalloc_objs(dev, u32, count);
-+		if (!sq_os)
-+			return -ENOMEM;
-+
-+		rec_os = devm_kzalloc_objs(dev, u32, count);
-+		if (!rec_os)
-+			return -ENOMEM;
-+
-+		for (i = 0; i < 3; i++)
-+			rec_os[i] = FIELD_GET(REC_OS_PAD_MASK, value >> (i * 4));
-+
-+		err = tegra_fuse_readl(TEGRA_FUSE_USB_CALIB_EXT3_0, &value);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "failed to read EXT3 calibration fuse\n");
-+
-+		dev_dbg(dev, "FUSE_USB_CALIB_EXT3_0 %#x\n", value);
-+
-+		rec_os[3] = FIELD_GET(REC_OS_PAD3_MASK, value);
-+
-+		err = tegra_fuse_readl(TEGRA_FUSE_USB_CALIB_EXT2_0, &value);
-+		if (err)
-+			return dev_err_probe(dev, err,
-+					     "failed to read EXT2 calibration fuse\n");
-+
-+		dev_dbg(dev, "FUSE_USB_CALIB_EXT2_0 %#x\n", value);
-+
-+		for (i = 0; i < count; i++)
-+			sq_os[i] = FIELD_GET(SQ_OS_PAD_MASK, value >> (i * 8));
-+
-+		padctl->calib.rec_os = rec_os;
-+		padctl->calib.sq_os = sq_os;
-+	}
-+
- 	return 0;
- }
- 
-@@ -1794,6 +1850,7 @@ const struct tegra_xusb_padctl_soc tegra264_xusb_padctl_soc = {
- 	.trk_hw_mode = true,
- 	.supports_lp_cfg_en = true,
- 	.has_per_pad_term = true,
-+	.has_rec_sq_offsets = true,
- };
- EXPORT_SYMBOL_GPL(tegra264_xusb_padctl_soc);
- 
-diff --git a/drivers/phy/tegra/xusb.h b/drivers/phy/tegra/xusb.h
-index 086bb2d09bda..61df37d79ca3 100644
---- a/drivers/phy/tegra/xusb.h
-+++ b/drivers/phy/tegra/xusb.h
-@@ -436,6 +436,7 @@ struct tegra_xusb_padctl_soc {
- 	bool trk_update_on_idle;
- 	bool supports_lp_cfg_en;
- 	bool has_per_pad_term;
-+	bool has_rec_sq_offsets;
- };
- 
- struct tegra_xusb_padctl {
+Regards,
 
--- 
-2.43.0
+Tvrtko
+
+> ---
+>   drivers/dma-buf/dma-buf.c                     |  5 +-
+>   drivers/dma-buf/dma-fence-unwrap.c            | 47 ++++++++--------
+>   drivers/dma-buf/st-dma-fence-unwrap.c         | 27 ++++------
+>   drivers/dma-buf/sync_file.c                   |  5 +-
+>   .../gpu/drm/amd/amdgpu/amdgpu_userq_fence.c   |  6 +--
+>   drivers/gpu/drm/imagination/pvr_sync.c        | 14 ++---
+>   drivers/gpu/drm/tegra/submit.c                | 21 +++-----
+>   drivers/gpu/drm/virtio/virtgpu_submit.c       |  7 +--
+>   include/linux/dma-fence-unwrap.h              | 54 +++++++++++++------
+>   9 files changed, 88 insertions(+), 98 deletions(-)
+> 
+> diff --git a/drivers/dma-buf/dma-buf.c b/drivers/dma-buf/dma-buf.c
+> index 5c6957f8839a..098d22d1a628 100644
+> --- a/drivers/dma-buf/dma-buf.c
+> +++ b/drivers/dma-buf/dma-buf.c
+> @@ -494,7 +494,6 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
+>   	struct dma_buf_import_sync_file arg;
+>   	struct dma_fence *fence, *f;
+>   	enum dma_resv_usage usage;
+> -	struct dma_fence_unwrap iter;
+>   	unsigned int num_fences;
+>   	int ret = 0;
+>   
+> @@ -515,7 +514,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
+>   						   DMA_RESV_USAGE_READ;
+>   
+>   	num_fences = 0;
+> -	dma_fence_unwrap_for_each(f, &iter, fence)
+> +	dma_fence_unwrap_for_each(f, fence)
+>   		++num_fences;
+>   
+>   	if (num_fences > 0) {
+> @@ -523,7 +522,7 @@ static long dma_buf_import_sync_file(struct dma_buf *dmabuf,
+>   
+>   		ret = dma_resv_reserve_fences(dmabuf->resv, num_fences);
+>   		if (!ret) {
+> -			dma_fence_unwrap_for_each(f, &iter, fence)
+> +			dma_fence_unwrap_for_each(f, fence)
+>   				dma_resv_add_fence(dmabuf->resv, f, usage);
+>   		}
+>   
+> diff --git a/drivers/dma-buf/dma-fence-unwrap.c b/drivers/dma-buf/dma-fence-unwrap.c
+> index 120fe0c2a75a..845a6fcaadcc 100644
+> --- a/drivers/dma-buf/dma-fence-unwrap.c
+> +++ b/drivers/dma-buf/dma-fence-unwrap.c
+> @@ -15,52 +15,54 @@
+>   #include <linux/sort.h>
+>   
+>   /* Internal helper to start new array iteration, don't use directly */
+> -static struct dma_fence *
+> -__dma_fence_unwrap_array(struct dma_fence_unwrap *cursor)
+> +static void __dma_fence_unwrap_array(struct dma_fence_unwrap *cursor,
+> +				     struct dma_fence **fence)
+>   {
+>   	cursor->array = dma_fence_chain_contained(cursor->chain);
+>   	cursor->index = 0;
+> -	return dma_fence_array_first(cursor->array);
+> +	*fence = dma_fence_array_first(cursor->array);
+>   }
+>   
+>   /**
+>    * dma_fence_unwrap_first - return the first fence from fence containers
+>    * @head: the entrypoint into the containers
+> - * @cursor: current position inside the containers
+> + * @fence: pointer to the resulting fence
+>    *
+>    * Unwraps potential dma_fence_chain/dma_fence_array containers and return the
+> - * first fence.
+> + * initialized cursor structure.
+>    */
+> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
+> -					 struct dma_fence_unwrap *cursor)
+> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
+> +					       struct dma_fence **fence)
+>   {
+> -	cursor->chain = dma_fence_get(head);
+> -	return __dma_fence_unwrap_array(cursor);
+> +	struct dma_fence_unwrap tmp;
+> +
+> +	tmp.chain = dma_fence_get(head);
+> +	__dma_fence_unwrap_array(&tmp, fence);
+> +	return tmp;
+>   }
+>   EXPORT_SYMBOL_GPL(dma_fence_unwrap_first);
+>   
+>   /**
+>    * dma_fence_unwrap_next - return the next fence from a fence containers
+>    * @cursor: current position inside the containers
+> + * @fence: pointer to the resulting fence
+>    *
+> - * Continue unwrapping the dma_fence_chain/dma_fence_array containers and return
+> - * the next fence from them.
+> + * Continue unwrapping the dma_fence_chain/dma_fence_array containers and update
+> + * the pointer to the resulting fence.
+>    */
+> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
+> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+> +			   struct dma_fence **fence)
+>   {
+> -	struct dma_fence *tmp;
+> -
+>   	++cursor->index;
+> -	tmp = dma_fence_array_next(cursor->array, cursor->index);
+> -	if (tmp)
+> -		return tmp;
+> +	*fence = dma_fence_array_next(cursor->array, cursor->index);
+> +	if (*fence)
+> +		return;
+>   
+>   	cursor->chain = dma_fence_chain_walk(cursor->chain);
+> -	return __dma_fence_unwrap_array(cursor);
+> +	__dma_fence_unwrap_array(cursor, fence);
+>   }
+>   EXPORT_SYMBOL_GPL(dma_fence_unwrap_next);
+>   
+> -
+>   static int fence_cmp(const void *_a, const void *_b)
+>   {
+>   	struct dma_fence *a = *(struct dma_fence **)_a;
+> @@ -119,8 +121,7 @@ EXPORT_SYMBOL_GPL(dma_fence_dedup_array);
+>   
+>   /* Implementation for the dma_fence_merge() marco, don't use directly */
+>   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+> -					   struct dma_fence **fences,
+> -					   struct dma_fence_unwrap *iter)
+> +					   struct dma_fence **fences)
+>   {
+>   	struct dma_fence *tmp, *unsignaled = NULL, **array;
+>   	struct dma_fence_array *result;
+> @@ -130,7 +131,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+>   	count = 0;
+>   	timestamp = ns_to_ktime(0);
+>   	for (i = 0; i < num_fences; ++i) {
+> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
+> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
+>   			if (!dma_fence_is_signaled(tmp)) {
+>   				dma_fence_put(unsignaled);
+>   				unsignaled = dma_fence_get(tmp);
+> @@ -164,7 +165,7 @@ struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+>   
+>   	count = 0;
+>   	for (i = 0; i < num_fences; ++i) {
+> -		dma_fence_unwrap_for_each(tmp, &iter[i], fences[i]) {
+> +		dma_fence_unwrap_for_each(tmp, fences[i]) {
+>   			if (!dma_fence_is_signaled(tmp)) {
+>   				array[count++] = dma_fence_get(tmp);
+>   			} else {
+> diff --git a/drivers/dma-buf/st-dma-fence-unwrap.c b/drivers/dma-buf/st-dma-fence-unwrap.c
+> index c5353b36f0e4..e754133afbdf 100644
+> --- a/drivers/dma-buf/st-dma-fence-unwrap.c
+> +++ b/drivers/dma-buf/st-dma-fence-unwrap.c
+> @@ -117,7 +117,6 @@ static void test_sanitycheck(struct kunit *test)
+>   static void test_unwrap_array(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *array;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -136,7 +135,7 @@ static void test_unwrap_array(struct kunit *test)
+>   	array = mock_array(2, f1, f2);
+>   	KUNIT_ASSERT_NOT_NULL(test, array);
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, array) {
+> +	dma_fence_unwrap_for_each(fence, array) {
+>   		if (fence == f1) {
+>   			f1 = NULL;
+>   		} else if (fence == f2) {
+> @@ -155,7 +154,6 @@ static void test_unwrap_array(struct kunit *test)
+>   static void test_unwrap_chain(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *chain;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -174,7 +172,7 @@ static void test_unwrap_chain(struct kunit *test)
+>   	chain = mock_chain(f1, f2);
+>   	KUNIT_ASSERT_NOT_NULL(test, chain);
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
+> +	dma_fence_unwrap_for_each(fence, chain) {
+>   		if (fence == f1) {
+>   			f1 = NULL;
+>   		} else if (fence == f2) {
+> @@ -193,7 +191,6 @@ static void test_unwrap_chain(struct kunit *test)
+>   static void test_unwrap_chain_array(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *array, *chain;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -215,7 +212,7 @@ static void test_unwrap_chain_array(struct kunit *test)
+>   	chain = mock_chain(NULL, array);
+>   	KUNIT_ASSERT_NOT_NULL(test, chain);
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, chain) {
+> +	dma_fence_unwrap_for_each(fence, chain) {
+>   		if (fence == f1) {
+>   			f1 = NULL;
+>   		} else if (fence == f2) {
+> @@ -234,7 +231,6 @@ static void test_unwrap_chain_array(struct kunit *test)
+>   static void test_unwrap_merge(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *f3;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -255,7 +251,7 @@ static void test_unwrap_merge(struct kunit *test)
+>   		goto error_put_f2;
+>   	}
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, f3) {
+> +	dma_fence_unwrap_for_each(fence, f3) {
+>   		if (fence == f1) {
+>   			dma_fence_put(f1);
+>   			f1 = NULL;
+> @@ -280,7 +276,6 @@ static void test_unwrap_merge(struct kunit *test)
+>   static void test_unwrap_merge_duplicate(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -293,7 +288,7 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
+>   		goto error_put_f1;
+>   	}
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, f2) {
+> +	dma_fence_unwrap_for_each(fence, f2) {
+>   		if (fence == f1) {
+>   			dma_fence_put(f1);
+>   			f1 = NULL;
+> @@ -313,7 +308,6 @@ static void test_unwrap_merge_duplicate(struct kunit *test)
+>   static void test_unwrap_merge_seqno(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *f3, *f4;
+> -	struct dma_fence_unwrap iter;
+>   	u64 ctx[2];
+>   
+>   	ctx[0] = dma_fence_context_alloc(1);
+> @@ -346,7 +340,7 @@ static void test_unwrap_merge_seqno(struct kunit *test)
+>   		goto error_put_f3;
+>   	}
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, f4) {
+> +	dma_fence_unwrap_for_each(fence, f4) {
+>   		if (fence == f3 && f2) {
+>   			dma_fence_put(f3);
+>   			f3 = NULL;
+> @@ -382,7 +376,6 @@ static void test_dedup_empty(struct kunit *test)
+>   static void test_unwrap_merge_order(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *a1, *a2, *c1, *c2;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -419,7 +412,7 @@ static void test_unwrap_merge_order(struct kunit *test)
+>   	 */
+>   	a2 = dma_fence_unwrap_merge(a1, c2);
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, a2) {
+> +	dma_fence_unwrap_for_each(fence, a2) {
+>   		if (fence == f1) {
+>   			f1 = NULL;
+>   			if (!f2)
+> @@ -446,7 +439,6 @@ static void test_unwrap_merge_order(struct kunit *test)
+>   static void test_unwrap_merge_complex(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5;
+> -	struct dma_fence_unwrap iter;
+>   
+>   	f1 = mock_fence();
+>   	KUNIT_ASSERT_NOT_NULL(test, f1);
+> @@ -481,7 +473,7 @@ static void test_unwrap_merge_complex(struct kunit *test)
+>   		goto error_put_f4;
+>   	}
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, f5) {
+> +	dma_fence_unwrap_for_each(fence, f5) {
+>   		if (fence == f1) {
+>   			dma_fence_put(f1);
+>   			f1 = NULL;
+> @@ -510,7 +502,6 @@ static void test_unwrap_merge_complex(struct kunit *test)
+>   static void test_unwrap_merge_complex_seqno(struct kunit *test)
+>   {
+>   	struct dma_fence *fence, *f1, *f2, *f3, *f4, *f5, *f6, *f7;
+> -	struct dma_fence_unwrap iter;
+>   	u64 ctx[2];
+>   
+>   	ctx[0] = dma_fence_context_alloc(1);
+> @@ -563,7 +554,7 @@ static void test_unwrap_merge_complex_seqno(struct kunit *test)
+>   		goto error_put_f6;
+>   	}
+>   
+> -	dma_fence_unwrap_for_each(fence, &iter, f7) {
+> +	dma_fence_unwrap_for_each(fence, f7) {
+>   		if (fence == f1 && f4) {
+>   			dma_fence_put(f1);
+>   			f1 = NULL;
+> diff --git a/drivers/dma-buf/sync_file.c b/drivers/dma-buf/sync_file.c
+> index 2166bbdf7e4a..51e4edb1f44e 100644
+> --- a/drivers/dma-buf/sync_file.c
+> +++ b/drivers/dma-buf/sync_file.c
+> @@ -296,7 +296,6 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+>   				       unsigned long arg)
+>   {
+>   	struct sync_fence_info *fence_info = NULL;
+> -	struct dma_fence_unwrap iter;
+>   	struct sync_file_info info;
+>   	unsigned int num_fences;
+>   	struct dma_fence *fence;
+> @@ -310,7 +309,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+>   		return -EINVAL;
+>   
+>   	num_fences = 0;
+> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence)
+> +	dma_fence_unwrap_for_each(fence, sync_file->fence)
+>   		++num_fences;
+>   
+>   	/*
+> @@ -335,7 +334,7 @@ static long sync_file_ioctl_fence_info(struct sync_file *sync_file,
+>   		return -ENOMEM;
+>   
+>   	num_fences = 0;
+> -	dma_fence_unwrap_for_each(fence, &iter, sync_file->fence) {
+> +	dma_fence_unwrap_for_each(fence, sync_file->fence) {
+>   		int status;
+>   
+>   		status = sync_fill_fence_info(fence, &fence_info[num_fences++]);
+> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> index b7cebe392108..e125d0580dae 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_userq_fence.c
+> @@ -643,7 +643,6 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
+>   			       struct drm_gem_object **gobj_read)
+>   {
+>   	int num_read_bo_handles, num_write_bo_handles;
+> -	struct dma_fence_unwrap iter;
+>   	struct dma_fence *fence, *f;
+>   	unsigned int num_fences = 0;
+>   	struct drm_exec exec;
+> @@ -663,7 +662,7 @@ amdgpu_userq_wait_count_fences(struct drm_file *filp,
+>   		if (r)
+>   			return r;
+>   
+> -		dma_fence_unwrap_for_each(f, &iter, fence)
+> +		dma_fence_unwrap_for_each(f, fence)
+>   			num_fences++;
+>   
+>   		dma_fence_put(fence);
+> @@ -758,7 +757,6 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
+>   	int num_read_bo_handles, num_write_bo_handles;
+>   	struct amdgpu_usermode_queue *waitq;
+>   	struct dma_fence **fences, *fence, *f;
+> -	struct dma_fence_unwrap iter;
+>   	int num_points, num_syncobj;
+>   	unsigned int num_fences = 0;
+>   	struct drm_exec exec;
+> @@ -784,7 +782,7 @@ amdgpu_userq_wait_return_fence_info(struct drm_device *dev, struct drm_file *fil
+>   		if (r)
+>   			goto free_fences;
+>   
+> -		dma_fence_unwrap_for_each(f, &iter, fence) {
+> +		dma_fence_unwrap_for_each(f, fence) {
+>   			r = amdgpu_userq_wait_add_fence(wait_info, fences,
+>   							&num_fences, f);
+>   			if (r) {
+> diff --git a/drivers/gpu/drm/imagination/pvr_sync.c b/drivers/gpu/drm/imagination/pvr_sync.c
+> index 936f840a5221..ef631008c809 100644
+> --- a/drivers/gpu/drm/imagination/pvr_sync.c
+> +++ b/drivers/gpu/drm/imagination/pvr_sync.c
+> @@ -205,12 +205,11 @@ pvr_sync_signal_array_push_fences(struct xarray *array)
+>   static int
+>   pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
+>   {
+> -	struct dma_fence_unwrap iter;
+>   	u32 native_fence_count = 0;
+>   	struct dma_fence *uf;
+>   	int err = 0;
+>   
+> -	dma_fence_unwrap_for_each(uf, &iter, f) {
+> +	dma_fence_unwrap_for_each(uf, f) {
+>   		if (pvr_queue_fence_is_native(uf))
+>   			native_fence_count++;
+>   	}
+> @@ -219,14 +218,7 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
+>   	if (!native_fence_count)
+>   		return drm_sched_job_add_dependency(job, f);
+>   
+> -	dma_fence_unwrap_for_each(uf, &iter, f) {
+> -		/* There's no dma_fence_unwrap_stop() helper cleaning up the refs
+> -		 * owned by dma_fence_unwrap(), so let's just iterate over all
+> -		 * entries without doing anything when something failed.
+> -		 */
+> -		if (err)
+> -			continue;
+> -
+> +	dma_fence_unwrap_for_each(uf, f) {
+>   		if (pvr_queue_fence_is_native(uf)) {
+>   			struct drm_sched_fence *s_fence = to_drm_sched_fence(uf);
+>   
+> @@ -238,6 +230,8 @@ pvr_sync_add_dep_to_job(struct drm_sched_job *job, struct dma_fence *f)
+>   		} else {
+>   			err = drm_sched_job_add_dependency(job, dma_fence_get(uf));
+>   		}
+> +		if (err)
+> +			break;
+>   	}
+>   
+>   	dma_fence_put(f);
+> diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
+> index 5db37856db12..7c8365fb9f1d 100644
+> --- a/drivers/gpu/drm/tegra/submit.c
+> +++ b/drivers/gpu/drm/tegra/submit.c
+> @@ -353,19 +353,15 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
+>   static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
+>   				  struct dma_fence *fence, u32 *num_waits)
+>   {
+> -	struct dma_fence_unwrap iter;
+>   	struct host1x *fence_host1x;
+>   	struct dma_fence *f;
+> -	int err = 0;
+> +	int err;
+>   
+>   	*num_waits = 0;
+>   
+> -	dma_fence_unwrap_for_each(f, &iter, fence) {
+> +	dma_fence_unwrap_for_each(f, fence) {
+>   		long wait_err;
+>   
+> -		if (err)
+> -			continue;
+> -
+>   		if (dma_fence_is_signaled(f))
+>   			continue;
+>   
+> @@ -378,26 +374,21 @@ static int submit_handle_in_fence(struct tegra_drm_context *context, struct host
+>   		wait_err = dma_fence_wait_timeout(f, true, msecs_to_jiffies(10000));
+>   		if (wait_err == 0) {
+>   			SUBMIT_ERR(context, "wait for syncobj_in timed out");
+> -			err = -ETIMEDOUT;
+> -			continue;
+> +			return -ETIMEDOUT;
+>   		} else if (wait_err < 0) {
+>   			/* In practice, -ERESTARTSYS */
+> -			err = wait_err;
+> -			continue;
+> -		} else {
+> -			err = 0;
+> +			return wait_err;
+>   		}
+>   	}
+>   
+> -	return err;
+> +	return 0;
+>   }
+>   
+>   static void submit_job_add_prefence(struct host1x_job *job, struct dma_fence *fence, u32 class)
+>   {
+> -	struct dma_fence_unwrap iter;
+>   	struct dma_fence *f;
+>   
+> -	dma_fence_unwrap_for_each(f, &iter, fence) {
+> +	dma_fence_unwrap_for_each(f, fence) {
+>   		u32 id, threshold;
+>   
+>   		if (dma_fence_is_signaled(f))
+> diff --git a/drivers/gpu/drm/virtio/virtgpu_submit.c b/drivers/gpu/drm/virtio/virtgpu_submit.c
+> index 6580ece65870..9771eff9b08e 100644
+> --- a/drivers/gpu/drm/virtio/virtgpu_submit.c
+> +++ b/drivers/gpu/drm/virtio/virtgpu_submit.c
+> @@ -59,16 +59,13 @@ static int virtio_gpu_do_fence_wait(struct virtio_gpu_submit *submit,
+>   static int virtio_gpu_dma_fence_wait(struct virtio_gpu_submit *submit,
+>   				     struct dma_fence *fence)
+>   {
+> -	struct dma_fence_unwrap itr;
+>   	struct dma_fence *f;
+>   	int err;
+>   
+> -	dma_fence_unwrap_for_each(f, &itr, fence) {
+> +	dma_fence_unwrap_for_each(f, fence) {
+>   		err = virtio_gpu_do_fence_wait(submit, f);
+> -		if (err) {
+> -			dma_fence_put(itr.chain);
+> +		if (err)
+>   			return err;
+> -		}
+>   	}
+>   
+>   	return 0;
+> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
+> index 7bfacdf79de2..31f9fdeddf28 100644
+> --- a/include/linux/dma-fence-unwrap.h
+> +++ b/include/linux/dma-fence-unwrap.h
+> @@ -8,10 +8,9 @@
+>   #ifndef __LINUX_DMA_FENCE_UNWRAP_H
+>   #define __LINUX_DMA_FENCE_UNWRAP_H
+>   
+> +#include <linux/dma-fence.h>
+>   #include <linux/types.h>
+>   
+> -struct dma_fence;
+> -
+>   /**
+>    * struct dma_fence_unwrap - cursor into the container structure
+>    *
+> @@ -32,27 +31,49 @@ struct dma_fence_unwrap {
+>   	unsigned int index;
+>   };
+>   
+> -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
+> -					 struct dma_fence_unwrap *cursor);
+> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
+> +/**
+> + * dma_fence_unwrap_cleanup - cleanup the cursor should we exit early
+> + * @cursor: current position inside the containers
+> + *
+> + * Drop the fence reference inside the cursor should we exit the unwrap loop
+> + * early.
+> + */
+> +static inline void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor)
+> +{
+> +	dma_fence_put(cursor->chain);
+> +}
+> +
+> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
+> +					       struct dma_fence **fence);
+> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+> +			   struct dma_fence **fence);
+> +
+> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
+> +#define __dma_fence_unwrap_for_each(fence, cursor, head)	\
+> +	for (struct dma_fence_unwrap cursor			\
+> +	     __cleanup(dma_fence_unwrap_cleanup)		\
+> +	     = dma_fence_unwrap_first(head, &(fence)); fence;	\
+> +	     dma_fence_unwrap_next(&cursor, &(fence)))
+>   
+>   /**
+>    * dma_fence_unwrap_for_each - iterate over all fences in containers
+>    * @fence: current fence
+> - * @cursor: current position inside the containers
+>    * @head: starting point for the iterator
+>    *
+>    * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
+>    * potential fences in them. If @head is just a normal fence only that one is
+>    * returned.
+> + *
+> + * Keeps a reference to the current chain node to ensure that the data structure
+> + * can't be freed while iterating over the fences in it. This reference is
+> + * automatically dropped when breaking out of the loop which will eventually
+> + * free up the current fence element.
+>    */
+> -#define dma_fence_unwrap_for_each(fence, cursor, head)			\
+> -	for (fence = dma_fence_unwrap_first(head, cursor); fence;	\
+> -	     fence = dma_fence_unwrap_next(cursor))
+> +#define dma_fence_unwrap_for_each(fence, head) \
+> +	__dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
+>   
+>   struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+> -					   struct dma_fence **fences,
+> -					   struct dma_fence_unwrap *cursors);
+> +					   struct dma_fence **fences);
+>   
+>   size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>   
+> @@ -68,12 +89,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>    * Returns NULL on memory allocation failure, a dma_fence object representing
+>    * all the given fences otherwise.
+>    */
+> -#define dma_fence_unwrap_merge(...)					\
+> -	({								\
+> -		struct dma_fence *__f[] = { __VA_ARGS__ };		\
+> -		struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];		\
+> -									\
+> -		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);	\
+> +#define dma_fence_unwrap_merge(...)				\
+> +	({							\
+> +		struct dma_fence *__f[] = { __VA_ARGS__ };	\
+> +								\
+> +		__dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);	\
+>   	})
+>   
+>   #endif
 
