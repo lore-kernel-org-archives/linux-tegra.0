@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796189264;
-	b=ARhTIW2QX2ysIp7p8tjjPPfVNT56MK+XIpIw2G/5dustNKUlTmXBjd685Fi4YNSaQKOp
-	 23JydJzUlYlNsUcfwhl+eMXiB14qtDANCx9+QOvSM3SNHLZfcKrSG1Pumm4SE0LOGEVmv
-	 MQ6Zaz8EJICX8JQdzdQDQ8WSwX/96sGbil6FUSNVLGtND1gvJuxBEDyZ+zK05YqTZVBUW
-	 /ZEq139DI44f3NTBapZd4eg79Gzhg5MavBEfD+0BnzoKDai1GRdL8MiLC0Bp1t/BpQa1G
-	 iFv6BGoqMxMAOd96hFypSFsLoE+YYU4J87W6teybT+gLTZOT34EkZsqlC3CbCGn4fug==
+	t=1796189270;
+	b=WWTFd2qdHhl7sw0Wxy2a099wOmpvVz6CYFPb7xTlqdz4NSic7/64LOuV06GarMC71nga
+	 QdpTraA0Tjga6zfuY7wglzNlUN2FViKKW4f5ll6bPz4uoT3C5RNO9Pz2cnEy98hRas/IN
+	 14rXnppnW6qQ7PW6fHoniUi0QWnRxnG+9maQ7U9a5fg8ZbchpXBEP15DIn+YRwdcUTFdv
+	 bq9Oyz4ziIomvGTuG1IWIojuk7hp3GBZY+lwx3UkPmsbBzsXz4AbIBWEqXxp26RtXILMA
+	 8SYW2gnYWF52hzM1MLTG9FMQW+0cBK5xDjiOXaNp96Fk8UMuqrU8sORb93dGenNQtyg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189264;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189270;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,61 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=SwzeyZEJKyqDivqnLWCls2m2OWdQd8YI9k+fnVZFK9I=;
-	b=PnTU7Fm8Pt4F3bjDKZtUmokitl5HA44qf7zGFUKlAVYXWr7uaRKdAEL6Kd2Jlwx1UWTM
-	 dDiis7SeHgLsGZ3xsfcdzHxoN1An+jUb1tDvbBexYH94gcvrzuBjb/cvsg9u1KmWPoGlQ
-	 W07l5GIJU/Y58yNi2UFfLV1FPjYUDmCO/hZOkjIgi18UBdQn7Ck1tIttrzf153DCjMOO5
-	 ljR4uByvv1mVqBwU/q5x4T9rdELtjdjyZ8vHK3s60EMMXwt+Pbm7WkvdUNCzCh8G3JcMv
-	 96zGme2OUXtrQR1Ypb5/WntIP4jLZvlCxJX40ZG3w1ebsEanEW5ofG6RKrPUoQyxPUg==
+	bh=Vh5bVsa4uDQ5dn/tWYLQvk+HFXqfQbjilrZlDq/m08w=;
+	b=M7X5P4Gp/S5lHK+1QJB+908xAnYmPMbwLjAlNyLgIfASq2aWtE/44zdYS9kB2T/NCg+2
+	 7m4MUzcUV+ixQO3Uo2IY12qpLaYhZZnL5Q0JMO+BfqnOVZt3hknuvmhPh41x36vA6q6rf
+	 +mVbo5N3BC4WkLD8D8IiniaRSV+l+rbnTtT7cBQcXOxm429PqPzyXjh4xS4AwPW0pqW4R
+	 ysndRlbDxfOb1588+9YGKqZPf9nZwT9rLN7ozpVVUYS3psSBSJZeAemuN27QXQIvZLDec
+	 7Rkv8Vhmalsv0flGg4K+jM4IgBmhBW3irO1XxbIfhO22weq6Rxuy+WOMOeSB+KyrDGw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=acIdD9TK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.10
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010010.outbound.protection.outlook.com [52.101.46.10])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i8IPOibR;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.32
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013032.outbound.protection.outlook.com [40.93.196.32])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349D9606A31A
-	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 05:27:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 349D9606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B9F606A322
+	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 05:27:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8B9F606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=acIdD9TK
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=i8IPOibR
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=H3TMuRbjbEpHtTR49APOk+0yeTuyNF6ApMShSss3UitmTc587Wb1hGuWMtuEjQxtdMbAnsXkxdYMCiJ4Eja2R4m4D9XxUqxymffblMxTEm21MZf8hRRdwBcdAfiKr0bLMHQN07VyTvc6HCz2OhFph6BbPOWHdbkiSGbpYN7H4zwIO7UG2yHtCDDkJswbxQ2C5lyHQJq7KoLtDKcvPFr7DGYeVRFr6TAOGDvif3VC4bczAGm1RaZg8ILj3fY/o8ElmhJvr9+cgP5kTVGa9hJVPpyuWzq/Au/W6G1013fKeQeX4+9Ya+wK21ibX0rvvlk6/3pmObH/G7v5sZivaW9IlA==
+ b=V2kVTnWFACYs1exAuHX43PKz+VlpqTA/B9LJ7NbymcUa4M7ZwGulSBwocGPpCFW1eAFqlhk1XNe79nrDvLsIk5bcG1c6sn0JBVK4ZSmHUjHDJaoqXHzdZ7nShaKvkPf6f7upywh1QZnVYn6XNOBwt8rH0pQXAOTuCtQincbjuqu4C7P3eT52ExI/JgFk6T1ehqBWuYxsKhuorw+0MXLIHn+RNmhawVLip2rzXNp+/U9TBRHCcj3F5WImO4sGasP6SCROUqEnmc4yOp0+WW8kNT2/Aoup38KDK4oBUf25hRYyyudONGoBgwTCg6BJKMMhcOsj1xJxniH9JnOQTni+tQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=SwzeyZEJKyqDivqnLWCls2m2OWdQd8YI9k+fnVZFK9I=;
- b=bUfrcmAj/4ky/bXaxpObyl5iHazJPx84dQVsh3h/CN0MM11jApF5a4bzm0o1HzqAj+zfoR1p0UPuooL4YUXNszNlBOCCyjgcxWh7erhiQbEqnlfikZ+eb7Pui47dSNkDvpb7aFuyoNUnQ+LuTpmRkfowBT4JKaAh4AJEHsT+X7oJL7Xoc9K/U2LXrMGLIzy0TCu8RnDvyrdOhbwEvNITy0mL1PH30lq4gmQJkIQxRtEs/tSWmj8n6A5ZIwvyRgDC3XMUe28aow5D/Edy0ldh2+EoAfAhlfUV05XLFzlYBK5U4gVNmjo556T9Qsr1mCoI7hUkiZ5aU/vY0D/53+7jHA==
+ bh=Vh5bVsa4uDQ5dn/tWYLQvk+HFXqfQbjilrZlDq/m08w=;
+ b=bNvWo9SVzRQzykKVfVcuu8FFZOex/oJq/MnDIp6aeHQl4vwP+q5Tt7z8Y11zAG0vJp5YzjnjGILdJbF0aHhehr1IVMLqylVjZZuse60sfmsB6DaPkF5F1hQSuom3pXjUDnQyWMLYfKqe4me0lwFZYDneXSCHlhTUGAusrn4dhm3GE8DSbJsDM7V/4ZdpjhYo1jcrGAoRncE0S9AHVzEol6+CK5xRwjSWuSsiTMShQIH0CcXqVQcl7p2YfZk00sMKz4x3fPcDId1qh5LMvC/0xZ5022ZPvA2Xj6toAX9I4J5XaR/nHUAoLyXOSE6iVcw/KVjF65NUwHIj+vYcgCA5Jw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SwzeyZEJKyqDivqnLWCls2m2OWdQd8YI9k+fnVZFK9I=;
- b=acIdD9TKyTODFThpCzWCC7HBAjGki/K5FRVQbDtDXK3CkvGzI6kHWh7sP50cb/5hKZ+qLdyoLFd2+i1m5mgUBH2pB/cNoUqkUKz0wCJxgsuC+nQu0ucr1vJ8sLMvn75tM/AQ+DFa2p84MjRqJekdnB2KPj/wQdfRDXPDf9ug0EYSZx+riA59i52l1tw60QxIQQBeTu4okAJ0EihvRDoYdAODzb0gC4R7AuIiSDAqAKt4v/MKgT2DPfSB5uFISUpViqZthiWz3tyoPiLH+/xncKBanmVCTfGk4QlzhRcTEoQO930xwnFE9/tpfAYyuObT3GHjbyLfLL4qLXjnTO5rsA==
+ bh=Vh5bVsa4uDQ5dn/tWYLQvk+HFXqfQbjilrZlDq/m08w=;
+ b=i8IPOibRPHouBxaZIbLWIXpM7t99wx8OHsM9mRXDM6abM3BBODaYgTsl2vYNGnfJeUyfJ++B35GC/XF8UxnIJXbkX9Aibwv7SYoUBYpRbLiSVJ4J42VG0N8eoDdeobpEiEVFOoMhwDO4xCgzysxctrtF3qKJriv8lm1GmsGCxVzVnDe1ykEbqbmYMgt9sOEOIMnQJEMeloqVyaeptDApNhcyQwTmlMuI1uCpqzXP8tNcI1lq4JMN4WoDEsvPRy5HmIhb/axWlKfl+VA6cea8CIEbeupkQCaAC5CKYHHU7isEdKd+mPIynrbrHn7rpzyT4U2w+8HqPz3CeeyL7rpErw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
  by DM4PR12MB5819.namprd12.prod.outlook.com (2603:10b6:8:63::22) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 05:27:38 +0000
+ 2026 05:27:41 +0000
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 05:27:38 +0000
+ 05:27:41 +0000
 From: Mikko Perttunen <mperttunen@nvidia.com>
-Date: Wed, 02 Dec 2026 14:24:33 +0900
-Subject: [PATCH 15/19] drm/nouveau: Add ACR loader and PMU firmware boot on
- GV11B
+Date: Wed, 02 Dec 2026 14:24:34 +0900
+Subject: [PATCH 16/19] drm/nouveau/gr: Wait for FECS watchdog timeout init
+ completion
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-nouveau-gv11b-v1-15-758af3553ef6@nvidia.com>
+Message-Id: <20261202-nouveau-gv11b-v1-16-758af3553ef6@nvidia.com>
 References: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
 In-Reply-To: <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
 To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
@@ -91,8 +91,8 @@ To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
 Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
  linux-tegra@vger.kernel.org, Mikko Perttunen <mperttunen@nvidia.com>
 X-Mailer: b4 0.16-dev
-X-ClientProxiedBy: TY6P286CA0005.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:3b8::13) To SJ2PR12MB9161.namprd12.prod.outlook.com
+X-ClientProxiedBy: TYCPR01CA0209.jpnprd01.prod.outlook.com
+ (2603:1096:405:7a::14) To SJ2PR12MB9161.namprd12.prod.outlook.com
  (2603:10b6:a03:566::20)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -105,537 +105,133 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DM4PR12MB5819:EE_
-X-MS-Office365-Filtering-Correlation-Id: 759fe417-92ce-4bf6-8a95-08df5034fa49
+X-MS-Office365-Filtering-Correlation-Id: 07444ec7-24a8-4a02-a292-08df5034fc6c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|10070799003|22082099003|10067099003|56012099006|261022075727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261022115727099003|261102123227099003|261028144727099003|261009223027099003|11063799006|18002099003|6133799003;
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|10070799003|22082099003|10067099003|56012099006|261022075727099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261022115727099003|261102123227099003|261028144727099003|261009223027099003|11063799006|18002099003;
 X-Microsoft-Antispam-Message-Info:
-	qYIo0RrJ0d0xaQWQgD1f8xlrNo0hjQ9946+YimpFN5iL+aIFjnVA/fFr0n6nz6qKQCkQSuxRKLx+YfjYXE7jgoeh+cT2GfWP2Men9p6hsGp3PqG43uIVjxGeCg/Oc8oZSnJTo6N9OmT+gdHkxhSpeVLhtarG2moca5OzD2TqI9YS/++PaTKEmegUQ918+zLQZ3/BPT7d5zBZUOGJw6itxvXkmubypYmP9Lc75+WU3WDwvyO7sk1OmvjRcrTNm3MWt5rDacHERi6wkK5YOE55nXgG0Xf76zzvOk8A1y6i8mqCKCDHvRiJyh/qFhiYnSMcaf/8fCb8BVcJMkCFnvC2GlsSWOZM0q59b7ZZGyDfeDXHWdxuUftU5f2KAKBHfl2ystppSPFsFjKx4xa1H9XR+upjhJ3P6xWc8I4Wr9zOjK7WVI8ovXHXD6zydXzXDYt5q1xdtU+ek3BSOpHVG3VJcDLLYV+fOU6Zho19XLV3zk/wJQ13AdC7ykIzetlASlrD4Yb2+rT6Exk9FzHM33nTm2Mb2hbTxZNETvjtmWqGBAopenDap+YRszVYhaGLJDFAjQReUqcrCObMggz3nh8ZGoq1PyGkfnC2bsmuVYa9g0pPkKMsXPJfBG2g9bY6Ia1YxJpyfVJfrfR47YfLbQmvTik23c57BD+WF1BJIT8MJWk=
+	2xxC7fj/dyOop4f8WJmvo95EDvbC3UdlQfrxBw8o1MTwF3MfhgWFylH8v1WVC6W6FmACYwd8Txi55kR60pYGeQVMol4a80N0bvFmIQotweYlaaETX/JLggRvmvDqSBEp5lxLciZsHlQjBv+BWq5M3xw9zuxoHkXhR52EBDt1+FvEg5ntOb2tIWz+0ta3Fc14SQ7oVRTARLmCRfagICqMYDyyQ4scENs/Y5oPeSdotzCGp1mL6smdoaoPzL9KwbnpGIT40Pbbw72GIEm3Yom7c/DnrM9to3Bc84OF+qploYcpjMMr2MrErazri3j7WnEhfx3TtKNgmukddn0M2tfx6NLTloE2AO8AtHMrCBct18MTZ45vgdgSgw/l4uHIb3MgjfFI3w86a1JKWn0lMoSfCDKBQormnlDJwBRRYgcPbDIhptNDroBErFs83z/OKFZbUE8SHZa0cre0ZIfflJolj7j6e1efITCDXcK03zEesl/UQhVM3cE75OvQ2ZT4jfuVXwHH6nB//2udHu1W4AssTxSVs2TPTCK5UktO/l7IwOkG79puTKaLo5rojIt3UxpMzzrpvqmgECpDpFoTEHZLeUDL3ZUDKKeKJC5ijiVu4jlTI9qJcOAHPqZ1rLj+WSLAd1UU/l6S8NLS2zVBfwT3CjpcYOOawAQvHNqbtrDb9mw=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(10070799003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022115727099003)(261102123227099003)(261028144727099003)(261009223027099003)(11063799006)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(10070799003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261022115727099003)(261102123227099003)(261028144727099003)(261009223027099003)(11063799006)(18002099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QVV1YXlWbGhFYUdaYWtJdlRqT0t0QTU2YjR0M0Fmd0l5SnN3Ym93TG5qeDJ2?=
- =?utf-8?B?UmZCbkloeWlJSXZCSjEwTTY5eTRWV04vSmpVL2lnQjRFaFJ2TWFXRzRIZUZl?=
- =?utf-8?B?bXlmMEZvVkx4VXBRbDk3ajdlT1VpZUEycHViVXdnblMxM3RIYnFpRzB6Q0sy?=
- =?utf-8?B?WjRsdlFYU053SVRaZjMzR2c3R2ZuMm1KaVFNVWMwemxDZVVkbWs0cW1iMUtX?=
- =?utf-8?B?UDFiSW9DNEVGbXB5N0xVY3dpUUlLMGNXZU4vR1hMZnhVQjVnUDh3MWFQL2dv?=
- =?utf-8?B?WE9uMVpkcHNwRFBpMm9IMHZhSk0xM3h4RjM5MUUxT3gvNGRkclZ1T1NmZzZ6?=
- =?utf-8?B?K281dSt6N1QxdGVsSERUYWx0eDQxNXptaEFkNDVnYUQzS2thUXV2Tkswc2s5?=
- =?utf-8?B?anFnMThlcENtaFdIbWVqMUVFdXJ0VHBRQUk1Z3owdG9HZXRYV1ZXRUd3TE9N?=
- =?utf-8?B?Z1NnMjRQZ0NNRkNBdy9maGRVSTR3cW85amhOL092S3NobjdhTi9pTXlTVHdy?=
- =?utf-8?B?U1lyOEhaVUMrdGM1bWdxd0I4RW55YUNVQmVMSVEvYXY2Y1ptTzJENUNYZm9a?=
- =?utf-8?B?L3o1OUMyR2J0cjFiMXg5VFpBYmFreTMyc0hBNlVkdHRuOWhya0kxRC8yS1lX?=
- =?utf-8?B?MkE2TWV5aks2azNWL2IvaEhYT293ZlhUVkVpUmlMYlJ5ZFFKT2NNVVJQZTVi?=
- =?utf-8?B?RkEzUDVqRnRUSnQrbWdSenVDVy9wS2NxdEZvNHNDTHVMaHVBR09WTExQbGJX?=
- =?utf-8?B?aVFweEhOdHNWdmJrd01uV1VhMnM2bXBJNGw4S2doaTRjYXg4OEtKWDVaeDJJ?=
- =?utf-8?B?Qk12TVI2WWxFczdXWGs4WW13dWE3RHBMZFVOMEc5UW1XNVNoZU9ZK1JDTTZP?=
- =?utf-8?B?a2hYakdUQ1N3a3BpUnZZNTA3akJ5Sy9Ia3k4OW1HSmozcUFYSjc4UE1DY0ZD?=
- =?utf-8?B?d1FBbmJvZUNJZEwwbXNtTEcxK3UvUVRKY1JQckNGWnhXVXlUZ0JCNitkdkl4?=
- =?utf-8?B?MXNvT1lEMzNpNHJRd0diTnpUc1NVOHZ6NDNQYTRpTUhZUzl2MUtYRm1VWHRN?=
- =?utf-8?B?cGdjY1lrL0FUbmlUSE40T1RNeXN0bUNKb3J5NTdKQW5zY0ladjN5VWd3L3N5?=
- =?utf-8?B?U25nT2dBUGIwWVhLOUVFSmJEQzlmQ3J0Y0dYOSs4RTMrOEQ2VFkxZjlVUHBV?=
- =?utf-8?B?Qk5UZ01vMDA3ZCtIUnhubC83d3o0Y2VVY2Z1bXVtL05EYnJ5NWtjOUpCTTg5?=
- =?utf-8?B?NTZVbFZmT2UxZnc5cVlCVGZSa3Z6ZDFYeCt1STBwOGhDSEJTWllTQVh4NDNK?=
- =?utf-8?B?OUVMbGxkT253a1RsMmxpVjN6Yi9ic1RZbTI5VWJVeGZ1OGhaaXNaeUF5ZytC?=
- =?utf-8?B?VlpHbHNCc1g0dDZGSU56L1ErTndpRUJTSWM1TU80dVEvdW5taDBlRDBpTmJE?=
- =?utf-8?B?L2tkZE12VEVRMjBSaHYzR2ZtQ1R6ckhnNFFqQzJwaHNYemJhV0tIRHpNRHQ5?=
- =?utf-8?B?QktodC9vRmgyT1hGM3BTU2lkVDVEckE0Yk5zNkpqaHh5WndsQ0dOTkxNTGVa?=
- =?utf-8?B?TmpMZVhBYlJmOTVRRWRDR3NsTzJZcWsrVDhiL1JXcGJzR0NkUUpMOXFwWFJn?=
- =?utf-8?B?dHlhOG5PUHgvSjVuSWlQckM5K3E0QWd4MDYybFV4bmwzekFNS2Y4V1p5NXVp?=
- =?utf-8?B?UitaVHRZOGNQRCs4VHVra2s3citxUVNSYmFWZkFDMWVHSEh6OEU4eUxNWVdm?=
- =?utf-8?B?dEFwb2Y0MTVQSmtpYjVJSjlGRnNNRlZqTVlwcUg5SVhKU0pIYndhZHNWdi9O?=
- =?utf-8?B?TTlXV1REZWF2NjVXMCtYV254TzA2UTdySkV2a2xKOG5WbTNhZEsrZWVpRThD?=
- =?utf-8?B?NzJoR21Ga1lEd1psTVR5dUdFbWE5NVBOQmx6U2V4TkdKYU1HT3FNVm4wK0tB?=
- =?utf-8?B?anpqS1REdXJVaHhJS1FGbHl6KzZOWkQwSkR2ZHJwV0w2YWN2Z0JnV1RJSGdP?=
- =?utf-8?B?UHRKK215dWZaTFBSM2w3UlJ6dmo2NE03YVNTTEpYaTRUQ1YzU2JSdUczS0hn?=
- =?utf-8?B?Q1BqN2h4WXVpaXVFNGdTYWNFVFVUVVl4ZUU4dmV1UlYxMWVPckp2L1Z0eWVO?=
- =?utf-8?B?cG9Md2FYN2FMa0JoYTEwenNyQVZsSWpuek1HbEJ2YlhrUjVua2R0TGpic0h3?=
- =?utf-8?B?VHZmYjRIVENGaldYaHcwR0E1b2NzQkdpd3dYMGMyY1Jka25kK3NFQmVQRlM5?=
- =?utf-8?B?OUNzVE9CQ0JPYkZOVU5OQ3JQdnpiK2JPcklVeDNRT0xXRDFnQnNNTDNsdzBZ?=
- =?utf-8?B?eGFGNWpZaEJBa0EwbzE5NzBaYTRjYXByallOeGkxazQyQzQ3cE8xQ21yU1B6?=
- =?utf-8?Q?3/WhAqCzVaT4hcTgd7LFetREtLJWKAyFYyMA3/EzVpvlq?=
-X-MS-Exchange-AntiSpam-MessageData-1: ahh8wfgOK6E2pw==
+	=?utf-8?B?VTFIMTNoQUxiU3pjeGhSM0dyc0drVWg4enNydloxMUt0NEQ0K3A1WDBpWFNl?=
+ =?utf-8?B?dXFwZzdqcUUySGtOa0N3WWZvRjdFZkVuUjRGSjU0M2FQdURtNDV1cDVmMHV2?=
+ =?utf-8?B?ak94VlhZaFNuTlhJd1Y4cHpjWk5uekRMYyt4RmZFTWRJRVAxMmI4cHZXdHlB?=
+ =?utf-8?B?WUFTZ3Y2Sm1aK3ZudzUvclh2N1VMSDIwbDB4RWg3ZmVDN1I2eFdFbVMyWkxK?=
+ =?utf-8?B?d3RES2hFUy9ENnMwekROdjg4WHRldVpIdWh6N2RXOGw5YkVUUzQ1eWRiWW9Z?=
+ =?utf-8?B?bGJ0WEpNY3ZXajRURHZoWGpoK3U2NVNQRUo2aGpiOSs4eWFrVHAvV0lWenRO?=
+ =?utf-8?B?S0RGQm94REpqUkhDSVhEeFpoOUZKdU5FRTdCVnE3TkNQZmQxdXdWV0FjL1N0?=
+ =?utf-8?B?bkNnVHppU2M1dTRldWJMNnF6R2FLbXYzV3FMbUdkbWswOEVhaVBUMFltMjE4?=
+ =?utf-8?B?eDArK1UvWTdFUUJWMDl0dWhsYVhxeUhyQjFBN2ZySWQxZXhlNGVWQWVmYS9D?=
+ =?utf-8?B?bkZPMDV5anpiY1pScUFFT1RkejVJTXE5VThYMjZZcFAyM0NhQWFqU3UySkQx?=
+ =?utf-8?B?OTU0dUFMYkpVYXQzSWdhVmVBK3JzNkZXSjVoWWZ1eEo0VHdtUVhDanVCa05T?=
+ =?utf-8?B?OGdxc29BemY1VHI2NkN6TU5JUUdDaS9URXVHZGpacmVRdVFPREhuUXpQNlpv?=
+ =?utf-8?B?SVlGZWFLN0srSXFVV2QzYTNqNC9LLzVCYUhWY0ExZC9ycWo5c3hGcTkxUW9Y?=
+ =?utf-8?B?VFhmNkExY204S3h1YmdTNzBtVGtkcGc2dkVpK2NidTZsQUIxa3owMzBhTk5X?=
+ =?utf-8?B?V2d3SkNOUVZScGVKTStnVC83MHZpWmpyeDdyYk5kSlBIZ2w0RUlCQ2JJa29D?=
+ =?utf-8?B?NTJicGErQzVZcGw0T0JjL1JtcjR0YkxxUmV5VVgwRVVYd1kxLzM0TGdqcWd1?=
+ =?utf-8?B?Q2dTbkM0cDc5TVo4VVdjVVQ3Y3ZtZmRXWDZiUjB2V1d1SDlHMmlSb281cnBQ?=
+ =?utf-8?B?R2g2c3Bzb0VRVDhRWFhZY0tvT1RSYjAyZGcwN1NUUjRoV1hpRTlZWjhCQUhW?=
+ =?utf-8?B?V2YwUk5YeU4yWTZIbkc4YUhjekxJVHRXQ3hJYnUxN2tMeDVGNCtLT2dUaTRL?=
+ =?utf-8?B?QXN6ckg5aFJrUGxCSkkvQ2FRaDlJZHpIZkRJM2JyTWZTSzdmWjN0aFM4S2Z5?=
+ =?utf-8?B?MndXQmdyRDFvekdXdFJBN1ZXTy80VVJUL1lqd0xwUEJMeGhuSTBHYzhCaGNV?=
+ =?utf-8?B?cnNxSDRsM1lYTTVwVzR2bGpxYTVpR2hXNElwQ3hIQVNhVHcvamRhZ3BQOUMx?=
+ =?utf-8?B?MHpuYTBqZWRQWTFBOEVmbGt6MHhxMDlzK3doRkVSTWpsV0MrcG8vUkE5bU5t?=
+ =?utf-8?B?MVV0UzdDOXZnUGdjdEhFYlVkYmloUGhjczB6TW5zNldtcStkT1IwSVFreGNY?=
+ =?utf-8?B?UFd1UU8wMmJtNERHTjZXa3d4dWRCeEVzcENqR2YvZ01oZG02b0FqdWFWTVJ1?=
+ =?utf-8?B?RHpVOTBoYThwZDNpdFBRWlUzNWJQK3puZWRBd0hka09CRXRPcWtPQlZ3VnM1?=
+ =?utf-8?B?OEJhRFRPbjQ1M0NNVStkOTUwL29wWmRuRUdxampsNjNMQzF2NTVnaGkyakV0?=
+ =?utf-8?B?T3BuU3preGhzRUx2STZmWTNRQ2ZKa2lmT2F3dmVsZmZEK2w4cnhCdExmOVJ4?=
+ =?utf-8?B?dGNGSEN2V00xQkF0d1pidllJUkNwaFRyNG5XN0d3UmI2bU5kWm4vQ05sZjg0?=
+ =?utf-8?B?a05FUzZNZ0xCSjY1aUtsaytldEltSjRuN3YwQkZtUjFQa2lNbG5RSVJsc3Js?=
+ =?utf-8?B?bjJCWVVHN1hKRnN4dmlZQjhLM2ZRUE9MZCthMkFqREFYekEvU24ya0xVWjlx?=
+ =?utf-8?B?dWdXd2Q5K2NDanFSNnVBYWwvblFTb3NFQUthY1BPckEyVDcxVXZDTzBmY3Ix?=
+ =?utf-8?B?dCt5RVUvZmVYRjNhMTFUT003Qk8xREh4V1Rta3UwSXNSbmpHT2ltb3NPaC80?=
+ =?utf-8?B?eTBpN3VXd1FMS0lpR3k3WEN2VGFMTlJLQ3hsbUc4VVl1bXM3VUtIcVkzd0Q0?=
+ =?utf-8?B?MUhlYjVocks4SWdDMkl2L2h4Z3VPYWswKzNVLzg5NE11TUZlcnVOeEhIMjhS?=
+ =?utf-8?B?N1VRdUcrWnVQM0ZWbHdRSkIraGxSanBFYUlzZEdJTTh4UXV0cXZFVTl2Zkd3?=
+ =?utf-8?B?N2c5MDNOcE5aNThLclJDTEhJRHlHcGpaLzc2d1pyamVwQ2FxYUVWa0hYM3g1?=
+ =?utf-8?B?N0NHZUl6aXFGREl2NFlNM2R6Y1FTYnova1NGdWk1SXg2TU9UUjNILzlQcS9a?=
+ =?utf-8?B?M3N2NTlaN0x3dEtDNjQxQU92dk02N3BqVDRieEo4MTVzN3lSWVJYd29jUjFO?=
+ =?utf-8?Q?en2Xlg4SIpO8hyBqEVHWOO0PlHg+GvJp8yQ/Q5JvQVpx3?=
+X-MS-Exchange-AntiSpam-MessageData-1: YyMF8JmTIeIJPA==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 759fe417-92ce-4bf6-8a95-08df5034fa49
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07444ec7-24a8-4a02-a292-08df5034fc6c
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:27:37.9167
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:27:41.4412
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: /szHqBhfg1c2sz9cn/LwQIa67pEvrQzma0/irJjF3XItCNB0UU3cBR+uuTZ6bOBmUnP6H7N4nWSw2qFJmuM9Ag==
+X-MS-Exchange-CrossTenant-UserPrincipalName: pgbuOsfZi/C1yFRfXfFanEXTSEXa/H+M0EYIc/fuzhIPelPQwKi8w0KGpoFlQ07QnL7JpQofqYf4EvpyljuKng==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5819
 
-Add support for ACR and PMU firmware boot on GV11B. Like GP10B, both the
-ACR loader and PMU firmware run on the PMU. GV11B reuses the GP102 WPR
-image layout with the PMU as bootstrap owner. The PMU firmware uses new
-boot arguments and a new initialization message.
+GV11B FECS acknowledges SET_WATCHDOG_TIMEOUT by writing 1 to mailbox 0.
+Without a wait, the next method can read that response as the main
+context size. Wait for the acknowledgement before querying context
+sizes and propagate a timeout to the caller.
 
 Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 ---
- drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h |   1 +
- drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h |   1 +
- drivers/gpu/drm/nouveau/nvkm/engine/device/base.c |   2 +
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild    |   1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c   |  11 +-
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c   |  71 +++++++++
- drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h    |   1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild    |   1 +
- drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c   |   6 +-
- drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c   |   3 +-
- drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c   | 185 ++++++++++++++++++++++
- drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h    |   5 +
- 12 files changed, 282 insertions(+), 6 deletions(-)
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c | 15 +++++++++++++--
+ drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h |  1 +
+ 2 files changed, 14 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h
-index 73d2a6ae9ab2..9f6b7387cd49 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/acr.h
-@@ -66,6 +66,7 @@ int gp102_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct
- int gp108_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
- int gp10b_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
- int gv100_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
-+int gv11b_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
- int tu102_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
- int ga102_acr_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_acr **);
- 
-diff --git a/drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h b/drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h
-index f57a3a5a288d..74f9037650ab 100644
---- a/drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h
-+++ b/drivers/gpu/drm/nouveau/include/nvkm/subdev/pmu.h
-@@ -52,6 +52,7 @@ int gm200_pmu_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct
- int gm20b_pmu_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_pmu **);
- int gp102_pmu_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_pmu **);
- int gp10b_pmu_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_pmu **);
-+int gv11b_pmu_new(struct nvkm_device *, enum nvkm_subdev_type, int inst, struct nvkm_pmu **);
- 
- /* interface to MEMX process running on PMU */
- struct nvkm_memx;
-diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-index c6ea6d415fe9..6b017eadad67 100644
---- a/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/engine/device/base.c
-@@ -2337,6 +2337,7 @@ nv140_chipset = {
- static const struct nvkm_device_chip
- nv15b_chipset = {
- 	.name = "GV11B",
-+	.acr      = { 0x00000001, gv11b_acr_new },
- 	.bar      = { 0x00000001, gv11b_bar_new },
- 	.bus      = { 0x00000001, gf100_bus_new },
- 	.fault    = { 0x00000001, gv100_fault_new },
-@@ -2346,6 +2347,7 @@ nv15b_chipset = {
- 	.ltc      = { 0x00000001, gp102_ltc_new },
- 	.mc       = { 0x00000001, gp10b_mc_new },
- 	.mmu      = { 0x00000001, gv11b_mmu_new },
-+	.pmu      = { 0x00000001, gv11b_pmu_new },
- 	.privring = { 0x00000001, gp10b_privring_new },
- 	.timer    = { 0x00000001, gk20a_timer_new },
- 	.top      = { 0x00000001, gk104_top_new },
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild
-index 5731f35b11e1..ad80d89e1f7d 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/Kbuild
-@@ -6,6 +6,7 @@ nvkm-y += nvkm/subdev/acr/gm20b.o
- nvkm-y += nvkm/subdev/acr/gp102.o
- nvkm-y += nvkm/subdev/acr/gp108.o
- nvkm-y += nvkm/subdev/acr/gv100.o
-+nvkm-y += nvkm/subdev/acr/gv11b.o
- nvkm-y += nvkm/subdev/acr/gp10b.o
- nvkm-y += nvkm/subdev/acr/tu102.o
- nvkm-y += nvkm/subdev/acr/ga100.o
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-index 084f28449e52..db76979406bc 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gp102.c
-@@ -74,7 +74,8 @@ gp102_acr_wpr_build_lsb(struct nvkm_acr *acr, struct nvkm_acr_lsfw *lsfw)
- }
- 
- int
--gp102_acr_wpr_build(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos)
-+gp102_acr_wpr_build_(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos,
-+		     enum nvkm_acr_lsf_id bootstrap_owner)
- {
- 	struct nvkm_acr_lsfw *lsfw;
- 	u32 offset = 0;
-@@ -86,7 +87,7 @@ gp102_acr_wpr_build(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos)
- 		struct wpr_header_v1 hdr = {
- 			.falcon_id = lsfw->id,
- 			.lsb_offset = lsfw->offset.lsb,
--			.bootstrap_owner = NVKM_ACR_LSF_SEC2,
-+			.bootstrap_owner = bootstrap_owner,
- 			.lazy_bootstrap = rtos && lsfw->id != rtos->id,
- 			.bin_version = sig->version,
- 			.status = WPR_HEADER_V1_STATUS_COPY,
-@@ -115,6 +116,12 @@ gp102_acr_wpr_build(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos)
- 	return 0;
- }
- 
-+int
-+gp102_acr_wpr_build(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos)
-+{
-+	return gp102_acr_wpr_build_(acr, rtos, NVKM_ACR_LSF_SEC2);
-+}
-+
- int
- gp102_acr_wpr_alloc(struct nvkm_acr *acr, u32 wpr_size)
- {
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c
-new file mode 100644
-index 000000000000..82f5c293dbe6
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/gv11b.c
-@@ -0,0 +1,71 @@
-+// SPDX-License-Identifier: MIT
-+#include "priv.h"
-+
-+#include <core/memory.h>
-+#include <nvfw/acr.h>
-+
-+static int
-+gv11b_acr_load_setup(struct nvkm_falcon_fw *fw)
-+{
-+	struct flcn_acr_desc_v1 *desc = (void *)&fw->fw.img[fw->dmem_base_img];
-+	struct nvkm_acr *acr = fw->falcon->owner->device->acr;
-+
-+	desc->ucode_blob_base = nvkm_memory_addr(acr->wpr);
-+	desc->ucode_blob_size = nvkm_memory_size(acr->wpr);
-+	desc->regions.no_regions = 1;
-+	desc->wpr_offset = 0;
-+	flcn_acr_desc_v1_dump(&acr->subdev, desc);
-+	return 0;
-+}
-+
-+static const struct nvkm_falcon_fw_func
-+gv11b_acr_load_0 = {
-+	.signature = gm200_flcn_fw_signature,
-+	.reset = gm200_flcn_fw_reset,
-+	.setup = gv11b_acr_load_setup,
-+	.load = gm200_flcn_fw_load,
-+	.load_bld = gp108_acr_hsfw_load_bld,
-+	.boot = gm200_flcn_fw_boot,
-+};
-+
-+static int
-+gv11b_acr_wpr_build(struct nvkm_acr *acr, struct nvkm_acr_lsf *rtos)
-+{
-+	return gp102_acr_wpr_build_(acr, rtos, NVKM_ACR_LSF_PMU);
-+}
-+
-+#if IS_ENABLED(CONFIG_ARCH_TEGRA_194_SOC)
-+MODULE_FIRMWARE("nvidia/gv11b/acr/bl.bin");
-+MODULE_FIRMWARE("nvidia/gv11b/acr/ucode_load.bin");
-+#endif
-+
-+static const struct nvkm_acr_hsf_fwif
-+gv11b_acr_load_fwif[] = {
-+	{ 0, gm200_acr_hsfw_ctor, &gv11b_acr_load_0, NVKM_ACR_HSF_PMU, 0, 0x10 },
-+	{}
-+};
-+
-+static const struct nvkm_acr_func
-+gv11b_acr = {
-+	.load = gv11b_acr_load_fwif,
-+	.wpr_parse = gp102_acr_wpr_parse,
-+	.wpr_layout = gp102_acr_wpr_layout,
-+	.wpr_alloc = gm20b_acr_wpr_alloc,
-+	.wpr_build = gv11b_acr_wpr_build,
-+	.wpr_patch = gp102_acr_wpr_patch,
-+	.wpr_check = gm200_acr_wpr_check,
-+	.init = gm200_acr_init,
-+};
-+
-+static const struct nvkm_acr_fwif
-+gv11b_acr_fwif[] = {
-+	{ 0, gm20b_acr_load, &gv11b_acr },
-+	{}
-+};
-+
-+int
-+gv11b_acr_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
-+	      struct nvkm_acr **pacr)
-+{
-+	return nvkm_acr_new_(gv11b_acr_fwif, device, type, inst, pacr);
-+}
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h
-index 4881c8ba3880..a401148bcace 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/acr/priv.h
-@@ -47,6 +47,7 @@ int gp102_acr_wpr_parse(struct nvkm_acr *);
- u32 gp102_acr_wpr_layout(struct nvkm_acr *);
- int gp102_acr_wpr_alloc(struct nvkm_acr *, u32 wpr_size);
- int gp102_acr_wpr_build(struct nvkm_acr *, struct nvkm_acr_lsf *);
-+int gp102_acr_wpr_build_(struct nvkm_acr *, struct nvkm_acr_lsf *, enum nvkm_acr_lsf_id);
- int gp102_acr_wpr_build_lsb(struct nvkm_acr *, struct nvkm_acr_lsfw *);
- int gp102_acr_wpr_patch(struct nvkm_acr *, s64);
- 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild
-index eafc9321a08a..3562d9882b0e 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/Kbuild
-@@ -13,3 +13,4 @@ nvkm-y += nvkm/subdev/pmu/gm200.o
- nvkm-y += nvkm/subdev/pmu/gm20b.o
- nvkm-y += nvkm/subdev/pmu/gp102.o
- nvkm-y += nvkm/subdev/pmu/gp10b.o
-+nvkm-y += nvkm/subdev/pmu/gv11b.o
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c
-index 2ed04da3621d..c23fb0a7676d 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gm20b.c
-@@ -140,7 +140,7 @@ gm20b_pmu_acr_init_wpr_callback(void *priv, struct nvfw_falcon_msg *hdr)
- 	return 0;
- }
- 
--static int
-+int
- gm20b_pmu_acr_init_wpr(struct nvkm_pmu *pmu)
- {
- 	struct nv_pmu_acr_init_wpr_region_cmd cmd = {
-@@ -181,7 +181,7 @@ gm20b_pmu_initmsg(struct nvkm_pmu *pmu)
- 	return gm20b_pmu_acr_init_wpr(pmu);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
+index c2a9dd9018b8..76f922e24284 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.c
+@@ -969,7 +969,7 @@ gf100_gr_fecs_discover_image_size(struct gf100_gr *gr, u32 *psize)
+ 	return -ETIMEDOUT;
  }
  
 -static void
-+void
- gm20b_pmu_recv(struct nvkm_pmu *pmu)
++static int
+ gf100_gr_fecs_set_watchdog_timeout(struct gf100_gr *gr, u32 timeout)
  {
- 	if (!pmu->initmsg_received) {
-@@ -197,7 +197,7 @@ gm20b_pmu_recv(struct nvkm_pmu *pmu)
- 	nvkm_falcon_msgq_recv(pmu->msgq);
+ 	struct nvkm_device *device = gr->base.engine.subdev.device;
+@@ -977,6 +977,15 @@ gf100_gr_fecs_set_watchdog_timeout(struct gf100_gr *gr, u32 timeout)
+ 	nvkm_wr32(device, 0x409800, 0x00000000);
+ 	nvkm_wr32(device, 0x409500, timeout);
+ 	nvkm_wr32(device, 0x409504, 0x00000021);
++	if (!gr->func->fecs.watchdog_timeout_ack)
++		return 0;
++
++	nvkm_msec(device, 2000,
++		if (nvkm_rd32(device, 0x409800) == 0x00000001)
++			return 0;
++	);
++
++	return -ETIMEDOUT;
  }
  
--static void
-+void
- gm20b_pmu_fini(struct nvkm_pmu *pmu)
- {
- 	/*TODO: shutdown RTOS. */
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c
-index d393bc540f86..1dcdca217079 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gp10b.c
-@@ -34,7 +34,8 @@ gp10b_pmu_acr_bootstrap_multiple_falcons_cb(void *priv,
- 		container_of(hdr, typeof(*msg), msg.hdr);
- 	return msg->falcon_mask;
- }
--static int
-+
-+int
- gp10b_pmu_acr_bootstrap_multiple_falcons(struct nvkm_falcon *falcon, u32 mask)
- {
- 	struct nvkm_pmu *pmu = container_of(falcon, typeof(*pmu), falcon);
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c
-new file mode 100644
-index 000000000000..49a99c96da71
---- /dev/null
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/gv11b.c
-@@ -0,0 +1,185 @@
-+// SPDX-License-Identifier: MIT
-+#include "priv.h"
-+
-+#include <core/memory.h>
-+#include <core/tegra.h>
-+#include <subdev/acr.h>
-+#include <nvfw/flcn.h>
-+#include <nvfw/pmu.h>
-+
-+struct gv11b_pmu_args {
-+	u32 freq_hz;
-+	u32 trace[3];
-+	u8 secure_mode;
-+	u8 raise_priv_sec;
-+	u8 pad[2];
-+	u32 gc6_ctx[3];
-+	u32 gc6_bsod_ctx[3];
-+	u32 super_surface[3];
-+	u32 flags;
-+};
-+
-+static void
-+gv11b_pmu_acr_bld_write(struct nvkm_acr *acr, u32 bld, struct nvkm_acr_lsfw *lsfw)
-+{
-+	const u64 base = lsfw->offset.img + lsfw->app_start_offset;
-+	const struct flcn_bl_dmem_desc_v2 desc = {
-+		.ctx_dma = FALCON_DMAIDX_UCODE,
-+		.code_dma_base = base,
-+		.non_sec_code_off = lsfw->app_resident_code_offset,
-+		.non_sec_code_size = lsfw->app_resident_code_size,
-+		.code_entry_point = lsfw->app_imem_entry,
-+		.data_dma_base = base + lsfw->app_resident_data_offset,
-+		.data_size = lsfw->app_resident_data_size,
-+		.argc = 1,
-+		.argv = lsfw->falcon->data.limit - sizeof(struct gv11b_pmu_args),
-+	};
-+
-+	nvkm_wobj(acr->wpr, bld, &desc, sizeof(desc));
-+}
-+
-+static void
-+gv11b_pmu_acr_bld_patch(struct nvkm_acr *acr, u32 bld, s64 adjust)
-+{
-+	struct flcn_bl_dmem_desc_v2 desc;
-+
-+	nvkm_robj(acr->wpr, bld, &desc, sizeof(desc));
-+	desc.code_dma_base += adjust;
-+	desc.data_dma_base += adjust;
-+	nvkm_wobj(acr->wpr, bld, &desc, sizeof(desc));
-+}
-+
-+static const struct nvkm_acr_lsf_func
-+gv11b_pmu_acr = {
-+	.flags = NVKM_ACR_LSF_DMACTL_REQ_CTX,
-+	.bld_size = sizeof(struct flcn_bl_dmem_desc_v2),
-+	.bld_write = gv11b_pmu_acr_bld_write,
-+	.bld_patch = gv11b_pmu_acr_bld_patch,
-+	.bootstrap_falcons = BIT_ULL(NVKM_ACR_LSF_PMU) |
-+			     BIT_ULL(NVKM_ACR_LSF_FECS) |
-+			     BIT_ULL(NVKM_ACR_LSF_GPCCS),
-+	.bootstrap_falcon = gm20b_pmu_acr_bootstrap_falcon,
-+	.bootstrap_multiple_falcons = gp10b_pmu_acr_bootstrap_multiple_falcons,
-+};
-+
-+static int
-+gv11b_pmu_initmsg(struct nvkm_pmu *pmu)
-+{
-+	struct {
-+		struct nvfw_falcon_msg hdr;
-+		u8 msg_type;
-+		u8 queue_index[5];
-+		u16 queue_size[5];
-+		u16 queue_offset;
-+		u16 sw_managed_area_offset;
-+		u16 sw_managed_area_size;
-+		u16 os_debug_entry_point;
-+		u8 dummy[18];
-+		u8 pad[2];
-+	} __aligned(4) msg;
-+	u32 offset;
-+	int ret;
-+
-+	ret = nvkm_falcon_msgq_recv_initmsg(pmu->msgq, &msg, sizeof(msg));
+ static bool
+@@ -1796,7 +1805,9 @@ gf100_gr_init_ctxctl_ext(struct gf100_gr *gr)
+ 	) < 0)
+ 		return -EBUSY;
+ 
+-	gf100_gr_fecs_set_watchdog_timeout(gr, 0x7fffffff);
++	ret = gf100_gr_fecs_set_watchdog_timeout(gr, 0x7fffffff);
 +	if (ret)
 +		return ret;
-+
-+	if (msg.hdr.unit_id != NV_PMU_UNIT_INIT ||
-+	    msg.msg_type != NV_PMU_INIT_MSG_INIT)
-+		return -EINVAL;
-+
-+	offset = msg.queue_offset;
-+	nvkm_falcon_cmdq_init(pmu->hpq, msg.queue_index[0], offset, msg.queue_size[0]);
-+	offset += msg.queue_size[0];
-+	nvkm_falcon_cmdq_init(pmu->lpq, msg.queue_index[1], offset, msg.queue_size[1]);
-+	offset += msg.queue_size[1];
-+	nvkm_falcon_msgq_init(pmu->msgq, msg.queue_index[2], offset, msg.queue_size[2]);
-+	return gm20b_pmu_acr_init_wpr(pmu);
-+}
-+
-+static int
-+gv11b_pmu_init(struct nvkm_pmu *pmu)
-+{
-+	struct nvkm_device *device = pmu->subdev.device;
-+	struct nvkm_device_tegra *tegra = device->func->tegra(device);
-+	struct nvkm_falcon *falcon = &pmu->falcon;
-+	struct gv11b_pmu_args args = {
-+		.freq_hz = clk_get_rate(tegra->clk_pwr),
-+		.secure_mode = true,
-+	};
-+	int ret;
-+
-+	ret = nvkm_falcon_get(falcon, &pmu->subdev);
-+	if (ret)
-+		return ret;
-+
-+	pmu->initmsg_received = false;
-+	ret = nvkm_falcon_pio_wr(falcon, (u8 *)&args, 0, 0, DMEM,
-+				 falcon->data.limit - sizeof(args), sizeof(args), 0, false);
-+	if (ret) {
-+		nvkm_falcon_put(falcon, &pmu->subdev);
-+		return ret;
-+	}
-+	nvkm_falcon_start(falcon);
-+	return 0;
-+}
-+
-+static void
-+gv11b_pmu_flcn_bind_inst(struct nvkm_falcon *falcon, int target, u64 addr)
-+{
-+	u32 phys = 4; /* VRAM */
-+
-+	if (target == 2)
-+		phys = 5; /* Coherent system memory */
-+	else if (target == 3)
-+		phys = 6; /* Noncoherent system memory */
-+
-+	gm200_pmu_flcn_bind_inst(falcon, target, addr);
-+	nvkm_falcon_wr32(falcon, 0xe00, phys); /* DMAIDX_UCODE */
-+	nvkm_falcon_wr32(falcon, 0xe08, phys); /* DMAIDX_PHYS_VID */
-+}
-+
-+static const struct nvkm_falcon_func
-+gv11b_pmu_flcn = {
-+	.disable = gm200_flcn_disable,
-+	.enable = gm200_flcn_enable,
-+	.reset_eng = gp102_flcn_reset_eng,
-+	.reset_wait_mem_scrubbing = gm200_flcn_reset_wait_mem_scrubbing,
-+	.debug = 0xc08,
-+	.bind_inst = gv11b_pmu_flcn_bind_inst,
-+	.bind_stat = gm200_flcn_bind_stat,
-+	.imem_pio = &gm200_flcn_imem_pio,
-+	.dmem_pio = &gm200_flcn_dmem_pio,
-+	.start = nvkm_falcon_v1_start,
-+	.cmdq = { 0x800, 0x820, 4 },
-+	.msgq = { 0x4c8, 0x4cc, 0 },
-+};
-+
-+static const struct nvkm_pmu_func
-+gv11b_pmu = {
-+	.flcn = &gv11b_pmu_flcn,
-+	.init = gv11b_pmu_init,
-+	.fini = gm20b_pmu_fini,
-+	.intr = gt215_pmu_intr,
-+	.recv = gm20b_pmu_recv,
-+	.initmsg = gv11b_pmu_initmsg,
-+};
-+
-+#if IS_ENABLED(CONFIG_ARCH_TEGRA_194_SOC)
-+MODULE_FIRMWARE("nvidia/gv11b/pmu/desc.bin");
-+MODULE_FIRMWARE("nvidia/gv11b/pmu/image.bin");
-+MODULE_FIRMWARE("nvidia/gv11b/pmu/sig.bin");
-+#endif
-+
-+static const struct nvkm_pmu_fwif
-+gv11b_pmu_fwif[] = {
-+	{ 0, gm20b_pmu_load, &gv11b_pmu, &gv11b_pmu_acr },
-+	{}
-+};
-+
-+int
-+gv11b_pmu_new(struct nvkm_device *device, enum nvkm_subdev_type type, int inst,
-+	      struct nvkm_pmu **ppmu)
-+{
-+	return nvkm_pmu_new_(gv11b_pmu_fwif, device, type, inst, ppmu);
-+}
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h
-index 2d0a8fa6f196..f885ac34277a 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/priv.h
-@@ -49,10 +49,15 @@ extern const struct nvkm_falcon_func gm200_pmu_flcn;
- void gm200_pmu_flcn_bind_inst(struct nvkm_falcon *, int, u64);
  
- extern const struct nvkm_pmu_func gm20b_pmu;
-+int gm20b_pmu_acr_init_wpr(struct nvkm_pmu *);
-+void gm20b_pmu_recv(struct nvkm_pmu *);
-+void gm20b_pmu_fini(struct nvkm_pmu *);
- void gm20b_pmu_acr_bld_patch(struct nvkm_acr *, u32, s64);
- void gm20b_pmu_acr_bld_write(struct nvkm_acr *, u32, struct nvkm_acr_lsfw *);
- int gm20b_pmu_acr_bootstrap_falcon(struct nvkm_falcon *, enum nvkm_acr_lsf_id);
- 
-+int gp10b_pmu_acr_bootstrap_multiple_falcons(struct nvkm_falcon *, u32);
-+
- struct nvkm_pmu_fwif {
- 	int version;
- 	int (*load)(struct nvkm_pmu *, int ver, const struct nvkm_pmu_fwif *);
+ 	/* Determine how much memory is required to store main context image. */
+ 	ret = gf100_gr_fecs_discover_image_size(gr, &gr->size);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h
+index 54f686ba39ac..351595966dd8 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h
++++ b/drivers/gpu/drm/nouveau/nvkm/engine/gr/gf100.h
+@@ -185,6 +185,7 @@ struct gf100_gr_func {
+ 	struct {
+ 		struct gf100_gr_ucode *ucode;
+ 		void (*reset)(struct gf100_gr *);
++		bool watchdog_timeout_ack;
+ 	} fecs;
+ 	struct {
+ 		struct gf100_gr_ucode *ucode;
 
 -- 
 2.56.1
