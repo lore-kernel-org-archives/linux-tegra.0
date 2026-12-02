@@ -1,62 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203927;
-	b=lQxiw/lAemzZb6imUB2nOdi65wlnNUWNKzW3YiQu0IDorbyLFzTW+6jCZJyfCq+F9qnr
-	 d3fjk4huqfjHQJOZF+7rh+0NXHDZkSJGLaSl4cxKe0ERqA8mUFmq1BJG5DcOhQ95VHDUK
-	 RPe2WJG3+ItPBICclvJaIPdCXoRAo/Tc+sPI0XUpe9/x/K0ljU6ytIUStCb6x6wbzkQ03
-	 J6gVuuscWd7xKwg7yDmhQN3yV0b0UPQEek4D3U+jGqZ+krn05FjlR1XtHAhVHohSgFA4f
-	 6Dyfl16UZz8RBd63dafhKEAxxDtBRCh/QrzJld7WrfczwASpLDfZ5sMKbH9up8BbOng==
+	t=1796204079;
+	b=IKzUfENo2ClaQGxRg0OslI24sTPI/Riwt4OQi6/rhUkjVVPjEQI+S2NJpQlRTdorZBC4
+	 fSPLhB++kf2sz4tUdFqXOd6h4XzHAZiP+kXnpLPIFG71vBfCcWC6Mj5TwEuAmScM+JwWL
+	 /PhUczFZMM9hEMquxOPL0JqE/Ak4LbGs+/+JUhVGCLIg/v8u+8F+njLZCUZ4hIqijCdiC
+	 +Z+w/5RRJ35g8LU7Jj0X7PUexj1ajOb5fwC9mcWKtlK6sXp8fG21T0kPO0sIlmHNfWbkb
+	 YaqfiCbJsYRMN6MCsRBUMK27CoMUUewe/VJWznXwmIxI8SmvPd60znArdTpFeW0LJLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203927;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204079;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=73OO3QDWGDtTlh32piAy7563JdmT+ICFw8/oN1tKjCo=;
-	b=rVuj7vbqxdzpW3ldTrO2QO3GICRwiE7e/7I2xAhuc8wBxMk5KIJRC5UXDoaknV6VaIpR
-	 PzzAoPNvoAbGBNRtOkquzA2jVcul5/o/IlA37xov5jpkw9IiqLZ6ZkcobHf/QjF2czeBZ
-	 MHNFGtmb16N3QwGQBI0unEswexk8UIuziuhMfv3C3n4nRQfpFvBwF4TZhc5X8x+AlmCVQ
-	 LsknYJx67ArHgouoniUar/W/nq1hQYv7OEff7XMXxNomNn4a9tFJf4tlGT4vzuDxu/h8a
-	 BnxNRkYbjuUTDuSZhFD0PcuJZ04rSgGyFPmhwYGJlDn/BTvXS01jND3+SHtCdvvv8Vw==
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=kwK2eZ3oEv1cCjRxRn5vlMfMqydRKOjgDtJqvwE0WKM=;
+	b=CDANadI0Ipttup8fyN8x8cE5hJbMcte3BRg4pEmvBq9RLrsLjANccxEwqEtFPnkIFlJv
+	 gN9gEwD7LuA/Qg7fRkUlK9C7CxsEDDhp66G6v46mvNK1YJBoCorbBQRcDsBIJVbrOwADS
+	 2tXTqZdpY/sOID31zuRMVy5UWj3ehta0JrAAKb6sj6vM14ytmM3Fjj2040kRvzg2jOtkN
+	 F4BfJsc7a/tL7ju/Iw4qWTUN3W10cgeykeEitIfBS/yG2FIKgmlUWQ3soQoAMCTmzusw9
+	 V/jqqpT47LplqhhcNl77vEU8XQo84UfCO36MjJSmTnfV3y1E5T54LdGLs8evvGsA+JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8ZVJW+Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/37nBpB";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 090D5606A333;
-	Wed,  2 Dec 2026 09:32:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1547606A32F;
+	Wed,  2 Dec 2026 09:34:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8ZVJW+Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6541F00897;
-	Wed,  2 Dec 2026 09:32:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/37nBpB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DC31F00899;
+	Wed,  2 Dec 2026 09:34:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203926;
-	bh=73OO3QDWGDtTlh32piAy7563JdmT+ICFw8/oN1tKjCo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=d8ZVJW+QgQmZ5wP3x118uL8yWYBOOttIQTyWvBS9Q73Xi61ot3qFmUFI+40TnOZHr
-	 jDTEYN+Ti+z9FGZ1Qc9cAoOBU6JBzqPUervKBRhmbqI1+Rfx+QaSmLIV5o7VhaPoJ1
-	 YPblrNiJ3pshslM0lo6euEIoFZ56jru2+X1qG/dLDli6Ew8LdIPfdXi70wjVu+k/1v
-	 0Kp4H18zfxZGIFVGTWQs9uK59o8nLUkM3cPyrP6k+u/pEsy9MeUCCkus9fOyOwyNWy
-	 5si6gDR+fiQj8lomcwnudOgwlXYV6vmNu8c0VWT6jVy1vTgAC2uUZSzgNBvNmMCKwc
-	 GX7vI1Av6KZkg==
+	s=k20260515; t=1796204079;
+	bh=kwK2eZ3oEv1cCjRxRn5vlMfMqydRKOjgDtJqvwE0WKM=;
+	h=From:To:Cc:Subject:Date;
+	b=D/37nBpBKB3oUL2nNn1/48TUFmU4xvEUSINjIgeBdX0H/596H0cmlDye+lwovNxG9
+	 2xZj4pnz6mBu6WjUTmA/nXrLl5NLmjOI2tDbGMW2Vj0iX75nUY2QAGlkGy71RYsdCQ
+	 UkX3KktQo0gFMweb+uxV5VwrNG/OyCy6GVukjvIqJigS+ntSDye43mg5evH+PlYbL0
+	 /dS8lxUzq3fBSVC7VV9pTcMMI80Fdbw2Q+8hdurLCWW7Lq3K+wJY73iO5EUl43GqRb
+	 ztgFUkXwQoi0NbJYhReNGSxRkBmudi9ucrEW9U0FcAT2KpXKaXrFGHrZHMDaALBeYj
+	 xsMKpA6Xa8I9Q==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Aneesh V <aneesh@ti.com>,
+	Benoit Cousson <b-cousson@ti.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	Christophe Kerello <christophe.kerello@foss.st.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Grant Likely <grant.likely@secretlab.ca>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
 	Jonathan Hunter <jonathanh@nvidia.com>,
-	Rosen Penev <rosenp@gmail.com>,
-	Dmitry Osipenko <digetx@gmail.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	linux-gpio@vger.kernel.org,
+	Joseph Lo <josephl@nvidia.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 05/12] pinctrl: tegra: Require at least one register bank in tegra_pinctrl_probe()
-Date: Wed,  2 Dec 2026 09:29:59 +0000
-Message-ID: <925fe53121a55db9d17afa509c97886ef5f7e93b.1796203691.git.lee@kernel.org>
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: [PATCH 0/8] memory: Fix Critical and High issues reported by Sashiko
+Date: Wed,  2 Dec 2026 09:33:47 +0000
+Message-ID: <cover.1796203994.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -66,37 +76,59 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tegra_pinctrl_probe() counts IORESOURCE_MEM resources without checking
-that at least one memory bank is present.  If a device tree node omits
-the reg property, pmx->nbanks is 0, pmx->regs is allocated as
-ZERO_SIZE_PTR, and tegra_pinctrl_resume() unconditionally dereferences
-pmx->regs[0] to flush writes.
+These issues were reported by Sashiko.
 
-Return -ENODEV from tegra_pinctrl_probe() if pmx->nbanks is 0.
+This series addresses all open Critical and High severity reports in
+the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
+fixes a devm lifetime use-after-free in of_update_property(), timer
+teardown and re-arm races during suspend/resume, child depopulation
+ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
+shifting/masking, __fls(0) undefined behaviour, and stale invalid
+custom_configs pointers.
 
-Fixes: a4873accca05 ("pinctrl: tegra: Flush pinctrl writes during resume")
-Closes: https://sashiko.dev/#/bug/linux-dc81d6b3-2c40-4253-b0f9-393c796e6adb
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pinctrl/tegra/pinctrl-tegra.c | 2 ++
- 1 file changed, 2 insertions(+)
+Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Aneesh V <aneesh@ti.com>
+Cc: Benoit Cousson <b-cousson@ti.com>
+Cc: Boris Brezillon <bbrezillon@kernel.org>
+Cc: Christophe Kerello <christophe.kerello@foss.st.com>
+Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: Grant Likely <grant.likely@secretlab.ca>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jean-Jacques Hiblot <jjhiblot@traphandler.com>
+Cc: Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Joseph Lo <josephl@nvidia.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-tegra@vger.kernel.org
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: Santosh Shilimkar <ssantosh@kernel.org>
+Cc: Thierry Reding <thierry.reding@kernel.org>
 
-diff --git a/drivers/pinctrl/tegra/pinctrl-tegra.c b/drivers/pinctrl/tegra/pinctrl-tegra.c
-index 51684c5dda34..62a19c6eda3a 100644
---- a/drivers/pinctrl/tegra/pinctrl-tegra.c
-+++ b/drivers/pinctrl/tegra/pinctrl-tegra.c
-@@ -903,6 +903,8 @@ int tegra_pinctrl_probe(struct platform_device *pdev,
- 		backup_regs_size += resource_size(res);
- 	}
- 	pmx->nbanks = i;
-+	if (!pmx->nbanks)
-+		return -ENODEV;
- 
- 	pmx->regs = devm_kzalloc_objs(&pdev->dev, *pmx->regs, pmx->nbanks);
- 	if (!pmx->regs)
+Lee Jones (8):
+  memory: atmel-ebi: Use non-devm allocations for of_update_property()
+  memory: tegra210-emc: Stop timers on suspend and prevent training
+    re-arm
+  memory: stm32_omm: Depopulate child devices before disabling clocks
+  memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
+  memory: stm32_omm: Avoid division by zero in req2ack calculation
+  memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
+  memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
+  memory: emif: Clear invalid custom_configs in get_device_details()
+
+ drivers/memory/atmel-ebi.c               | 40 +++++++++++++++++-------
+ drivers/memory/emif.c                    |  6 ++--
+ drivers/memory/stm32_omm.c               | 29 +++++++++++------
+ drivers/memory/tegra/tegra210-emc-core.c | 37 +++++++++++++++++-----
+ drivers/memory/tegra/tegra210-emc.h      |  2 ++
+ 5 files changed, 84 insertions(+), 30 deletions(-)
+
 -- 
 2.56.1.911.g883d8bcb20-goog
 
