@@ -1,100 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181462;
-	b=tsbkdMIYpHYbT/+BSoZpxHF57ED20thBVAk6pqeaLcqsTS1wEutGlOIGO5xssR3Y0OOa
-	 iQBe2xD9+genYPZop4ZqHrXtPw2H2GLnAWzBPlnV8vMs7+09cIqN77xlv9ItfZssF74cR
-	 btNSW+2lN7kIbD3LLY6vjk3Zdrsi8w6POnpjDH+sR8DoNGoPFDfeGzL1PK90sD6OlKRmT
-	 DHxX0V2T9zah49GXxQmhshrTWgRvJRbmxawgufXEMOWo2IEiUEoQZsswSOm4Z1+W1Uw6H
-	 H6B/tEnrSghKhy13bToCdrMimHftYHILcUJahQO0G4mwzVdqobjjblEPWRvGDHmV7yA==
+	t=1796183073;
+	b=KQWRA6hJ6wnv7guY1wTOI3HExm00ziw95jDsdNwXBx64xn2qlxGuCffrHe43iI21dW8n
+	 Xwwlh108xJwvm6ZvhxzC1BdcHPWZP3ibRxPZaifq1QthbmaSuhEde3iNydQZGHFarmbei
+	 g1PHvItR+v7ptXCR5/MhkCGDaqAGtRSSYyysd3s0yrCc6/RqF/bxuGUCDgJ4Xm2sXOkJ3
+	 5Jic7EncuSWjAuBrlNlx6J+h1hBa4AOSWNRLQ/3QkVthkAw9drAdFsCAVUFBILXbP8q/w
+	 sJ1aUQz5VvyaC3B7Uf1qZ2GTyFvcpKyEEX/hKjYq3WISlo1MOPTLc0TEs7hVT8gWisg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181462;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183073;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=MbPV6HWG8LJNXx6T0GXfBIHZ0bk/uFDrRxxnzp/Zwy0=;
-	b=sAATw4MqsS5tmQ8WsjzYukbgVVB+InB3D9BqgFTZuAI8Sr5qKkn3/+hbL70+f92s4BGH
-	 LeQ9KwVdVATCQajp72GIKuj/Mb/zVtwY49EO7JiexWu2JazjctD+N7YwqMvuSryMhua7V
-	 CsWsNNNpQtjUtOkJngMbCs/emEQkD79vLnkOOCrK3Ni5ICXu9YsKYTWYm6ynzmjSfQwAu
-	 X12jU0ozrHRoI6S0s8QMVYuI8NYAkebqdW6LIt5sxjM6ILcVx4FFUal5Ko+bPIG2Sbo0m
-	 QDwF+4SUf//jaJugjUHeP4RhTzFL+PTy3ZqkjGgmDo3dnz7XPvy8AKTRkiLQc1r6xhg==
+	bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
+	b=vlUXurDsttn9pC5ygbRAeRMwUngIiyODo/5SlKQlsTQrVKOg2CCZ3LV3tWp58GRaI/db
+	 cQp0FCV98ocp+w9qWMV7Cg/FUUw52IX/fXXNI7gKUo9r8NDCqsA1vm4BF5AoSvzNwdGMx
+	 GaFHL/JHuvIlIJ0BkJwl7WyfQNX5Yi7uNKXD68LF3GFEi/lBxAHdo/HngFQgSFF5seAQT
+	 hj/RKpHmC10fIlXDTP7Rj5fsdmBRaGuXm46gFqrjgeqApuLbvcC2CeWkL0r+7izLCcub/
+	 HUtT02uugM52ZEwShrORa4JhOwwKW7Q67eiig70R8Mh79s8tRnNjBXhCZt+T3NYLJ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoPr1+n+;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 148DC60A2620
-	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 03:17:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 148DC60A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AE88606A31A
+	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 03:44:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AE88606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QoPr1+n+
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so130988355e9.0
-        for <linux-tegra@vger.kernel.org>; Tue, 01 Dec 2026 19:17:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RYYlAY0e
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b10d24345dso114595247b3.3
+        for <linux-tegra@vger.kernel.org>; Tue, 01 Dec 2026 19:44:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181459; x=1796786259; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796183072; x=1796787872; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=MbPV6HWG8LJNXx6T0GXfBIHZ0bk/uFDrRxxnzp/Zwy0=;
-        b=QoPr1+n+coV1qKdN63JCOZysbsI2lSN4Rwt7ONZ4B0TM1lSONFeeavg41b6jmJRtDV
-         FuwawRJya0XVWOhsrrJMshMmBghwz6r51lPp2AJN1DSTd9pk32dE985/MeVp3Z8+KAL7
-         bJCW0gp39NdxEWRJ1S3vUINLaNcAhsuR0TngIGBSTGv9IAAd9KZi/zzy5+WCjzzjcpRF
-         J5GxqwvBRpQF9kVubjfCdijxkjI1951gqkbzB+wjFn6Q3z/w03WT2GKTfFXCiN2nLFh6
-         YnCkZCsvsKEV+0m9OJ5cumV0qh5J9szSa3xx1UGhXHsP7miR1QbmNxuik67bvcXBbLNh
-         G+lQ==
+        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
+        b=RYYlAY0e0L/Rqnf7ntoA/+/uU8hmDaw5OjKdtpyBrXsNs6bteCNWTOzsfRWJEx9Ly8
+         dfbFy8lGUrs951dWtzISN7BxahQ/3kdzqnv7tiSXs30N3NPywWXcv0bpdSOCbx1MFkGF
+         onbfWeqUFf5hADvlwqsAl7vnVNKyfcHTUnRc4elyZEm/6pac/0/WCJ2riZb9/YBTz35e
+         Md0V32xSqgJ9JI/knvjz0drZ/tpYZ2NXipqZAhMETDGnF2+1i+Vi+wbvI+re4IyELpyP
+         zA3xKtnIcPEGzF5GMg8mkRBOIG6hzH0QD+6N+0ex3LAynQXKxKfCQZOPHtHsr4kv7/cB
+         ujNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181459; x=1796786259;
+        d=1e100.net; s=20260707; t=1796183072; x=1796787872;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MbPV6HWG8LJNXx6T0GXfBIHZ0bk/uFDrRxxnzp/Zwy0=;
-        b=tRabyQ+86ZSudUomJheOJAD70um3qfWhey5lX2MUxCfVNfrwo1n9BmWTRBaPTRLxdf
-         HFXPLtnommnwzzYCZ5/3LF+ISdH+l5alF2p6FQwi3wTuXYZ4yCJNLmPNaYutmKDYlxsA
-         ygn+Ygiw+/eXDPNuEeEEQEKaqk01La625R1ZAdnFtBw+jUFupddDoCMINkHQ1/PSSDWI
-         cye4t72Pw9PpMVm+SfWsM9KjijJAwycPtR4AuuG7RcGzuW1mPLV8yzpTyWNrzQP8qtxk
-         1IU0LKNwjelnL1Yh0EwT16Zxk0mJwmPECP6jbCtFDTL5DIySq9bgjhS4jdE61tm7Qx3P
-         8XzQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrQgQGMVMIWXVfk78hhnPDTsfrbWvZ4Cz1uvvd6uVf8oOrwiC3d7rosVe7+Nz4rODAg841R5+j+kMfLQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8/vmuZTT+c9ZTUJwZHSSKqijgZUh3H+Hd/IO3tp95pdtgiMNY2
-	zj1jNZBXOdF5u27sARvlAf13Eh3NY7cXo7L+fOns5dqoqBlI7z0/FF8g
-X-Gm-Gg: AZFdTZfIFemmEBZiwh1CGLQYild6mFH2kt2ygtSzfZ/Go0RJvWPT5eOqxy4qIenHFx4
-	HCdrrf8zYoesTCZzgDQ2zlFFK+nblbekh3Rq91a4U4vn5OLYS3iOIU+FnBIO3kOFz43cKHdo0wS
-	qEt4obi0g0cWvaVo8fcqiiajpKNXCAWfGkoNzzuMdppAHE6G1QtnlyMSVJ48r99LKiRssVc7mVR
-	7vhUnfYS7ihDzIQm3xL3vSKiD5z+07jhiBA4pBySSGYjI1sBHv4JVPOsgAxJFTugjLcSSLKHx6/
-	Yaz5brQ7Ex/qCBmsc5xIjJFaZlpySGBE3o8AwmxvIxjGyLqlGnOFvFzPN/1zTOMyH+3Y/UBH84C
-	dpZP75gv4B9EzHu2HbV24sNbCQqDiuWeMZFrMzXeSiUawjkki+f2vy/MTh59CiAjDCmNTW9oZIk
-	MhXADlTDu9xKaY2L7MgLWr75llzlpiZDP5E7eox6M0Wxy1Nx0IWiUn5RUb3iHbStl0Bzvie0Sef
-	FMsV8twnGlU8KOroovApLXC0gtKCKzCSx9iCL+MZAUqhSl8snx5djjcPttOt3J1rB5cQTvif85L
-	CoPlAduSF1honZKA1Npef+qQQ4kAOmC1JL8Beg==
-X-Received: by 2002:a05:600c:4e87:b0:4a3:59c9:a758 with SMTP id 5b1f17b1804b1-4bb88922c81mr761159535e9.32.1796181459528;
-        Tue, 01 Dec 2026 19:17:39 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1050648415e9.10.2026.12.01.19.17.37
+        bh=5LStjpRdlsUQZ9fdHHXgSvA78Z770WF0LDZ37+oQGm0=;
+        b=opTr67mrFlvs9bcCx+Ydcp+iN/Bgi0vI8gUZD9EcbMw6A5WWeo/goVJNHjQxMjWxHH
+         JHM4jLiaQFCQOFI/COPUguEUmRiUeCRFiBb2fGEOdjASVZ8iUmOQQ9opvJKhb9Ra0ePo
+         Nc/Ml0T8LHODOSwSOSScUe6Vmna/nQwaYPWiBBbl0/xt0np6G5BdxMtsrif+KPDVMxHi
+         d7wZcsOPK0SYE3fmx/sDLnE8JGRrBmBTDRt/+DT5X3/11Jx+JOCCA4d2vB6dTp2Pm+Gg
+         Wy5l3bVsbhhoXkrGP99WgD0tqE+1dz7jxFB6BKbIpV/ssUia8VnX+l+KRZCpZLnpOlrl
+         SP/Q==
+X-Forwarded-Encrypted: i=1; AL+hErFLQNZHh4j/b8yjvuzuhervafziw6ZX3+pGCRLphZpZzTAsDQs78I22YTOoxXHPWcZofQszNTb6aesogQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/FLFE+x4suwLfkJgqQ7HUiftPG+KjqmxWjicVfZu7kaWlvl0qj
+	cwd6ANqgf9F4OMNBUthnvyFyxx5YKw0avnC6cfA7YWggB6CsotdDCqZw
+X-Gm-Gg: AZFdTZeO/XM4O8KlI95a7AJQQMIiexmYf/3S+iqpokZBP+kVI91jlZuNPOs5cwgSSJi
+	s3THXHis1O4aUSlqGhxGs0tEe0Yk4FKG91MwAU6bykWOBF7hYPdKoXYUHbcPgJ63XLxu2kgRhNR
+	qt38fUxRPARMvZuIPrONJFA3crPOpdbZmilOAzna4Q3owSKBo6LAo5Z8rljE0cRBcPNLOIpkXN2
+	zMAY93P14fKztBA/sSSps2DxuQYGaqhGnp4gp6BKr2gcpmd8qemomMw4XHMWeKowRq2B3CrZMaL
+	+p8Oz8oA3xWnLphyKXf89NZi/ta8lDXTb8CvgE7tK+X1MDbVXT37kWIqRmFUffNSesoONjuW1gF
+	g38kR/wJIh3Lt+842cvyZLN/G9Z5+MtSSF3YaFBImV+WHR9HhV8986QpzeTra/IF20yA9NPU7ZE
+	BcP3euimT3x/OhtSw+vkXVrRbotGgO3VD5gaPia74/iG6kSVEnEcgJutyR4TgrqGu7gclpq278y
+	6Em8YXtGU/SjF3V7Ugm1OMW3py/ifObwalFbVpwdwcRERzwjVqZDJa5pUBCXs+flZpKOEVnQPQ4
+	LQigtpJwQI9EgY9UiHjKBS4T4UwhVxj6TWbEKPB+ICRS3sbD6N+iHWjv0DCqwYQVFOFEAjXzTXG
+	6LFywUMH24t3FqITHidUwMKh0XyrKXtCdmMXXomk9xPdeCWJB
+X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b52044088dmr187629237b3.13.1796183072545;
+        Tue, 01 Dec 2026 19:44:32 -0800 (PST)
+Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb08csm149614867b3.24.2026.12.01.19.44.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:39 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	linux-sound@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: [RFC PATCH v2 2/3] ASoC: tegra: Initialise PCM hardware limits at boot for page size
-Date: Wed,  2 Dec 2026 03:17:28 +0000
-Message-ID: <20261202031733.1704898-3-ericcurtin17@gmail.com>
+        Tue, 01 Dec 2026 19:44:31 -0800 (PST)
+From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
+To: Pragnesh Papaniya <pragnesh.papaniya@oss.qualcomm.com>
+Cc: sudeep.holla@kernel.org,
+	cristian.marussi@arm.com,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	sibi.sankar@oss.qualcomm.com,
+	myungjoo.ham@samsung.com,
+	kyungmin.park@samsung.com,
+	cw00.choi@samsung.com,
+	digetx@gmail.com,
+	thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	andersson@kernel.org,
+	konradybcio@kernel.org,
+	rajendra.nayak@oss.qualcomm.com,
+	pankaj.patil@oss.qualcomm.com,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	amir.vajid@oss.qualcomm.com,
+	ramakrishna.gottimukkula@oss.qualcomm.com,
+	jia.yang@oss.qualcomm.com
+Subject: Re: [PATCH RFC 00/10] firmware: arm_scmi: vendors: Qualcomm Generic Vendor Extensions
+Date: Tue,  1 Dec 2026 22:42:54 -0500
+Message-ID: <20261202034358.38384-1-felipe.infante.de.castro@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031733.1704898-1-ericcurtin17@gmail.com>
-References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+In-Reply-To: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
+References: <20260724-rfc_v8_scmi_memlat-v1-0-cb732bcff1f4@oss.qualcomm.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -106,51 +124,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+Hi Pragnesh,
 
-tegra_pcm_hardware and tegra_dmaengine_pcm_config use PAGE_SIZE in their
-initialisers, which is not a constant expression with arm64 boot-time
-page size selection.
+A data point from a Microsoft Surface Laptop 7 15" (X1E-80-100, 64 GB),
+on a 7.3.6 kernel that carries this series (SCMI_QCOM_MEMLAT_DEVFREQ=y)
+with the stock x1e80100-microsoft-romulus15 device tree.
 
-Define both with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
-normal const initialiser for a fixed page size and otherwise fills them
-in once the page size is known at boot.
+Without the protocol@80 node under /firmware/scmi the memlat devices do
+not exist and memory bandwidth is capped near 50 GB/s. Adding only
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- sound/soc/tegra/tegra_pcm.c | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+	protocol@80 {
+		reg = <0x80>;
+	};
 
-diff --git a/sound/soc/tegra/tegra_pcm.c b/sound/soc/tegra/tegra_pcm.c
-index c490a9e66858..4fe019433f9a 100644
---- a/sound/soc/tegra/tegra_pcm.c
-+++ b/sound/soc/tegra/tegra_pcm.c
-@@ -24,7 +24,8 @@
- #include <sound/dmaengine_pcm.h>
- #include "tegra_pcm.h"
- 
--static const struct snd_pcm_hardware tegra_pcm_hardware = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
-+						tegra_pcm_hardware, {
- 	.info			= SNDRV_PCM_INFO_MMAP |
- 				  SNDRV_PCM_INFO_MMAP_VALID |
- 				  SNDRV_PCM_INFO_INTERLEAVED,
-@@ -34,13 +35,14 @@ static const struct snd_pcm_hardware tegra_pcm_hardware = {
- 	.periods_max		= 8,
- 	.buffer_bytes_max	= PAGE_SIZE * 8,
- 	.fifo_size		= 4,
--};
-+});
- 
--static const struct snd_dmaengine_pcm_config tegra_dmaengine_pcm_config = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_dmaengine_pcm_config,
-+						tegra_dmaengine_pcm_config, {
- 	.pcm_hardware = &tegra_pcm_hardware,
- 	.prepare_slave_config = snd_dmaengine_pcm_prepare_slave_config,
- 	.prealloc_buffer_size = PAGE_SIZE * 8,
--};
-+});
- 
- int tegra_pcm_platform_register(struct device *dev)
- {
+gives (STREAM-style test, 3 x 2 GiB arrays, huge pages, GB/s):
+
+	threads   read, without   read, with   triad, without   triad, with
+	   4          50.5          107.4          41.0            68.8
+	   6          48.6          116.5          39.4            72.2
+	  12          48.4          112.5          39.1            69.7
+
+One observation that may be useful: without memlat the DDR clock is not
+the limit. icc-bwmon already votes the top step under load, and pinning
+the DDR through the qcom_aoss debugfs file shows read bandwidth of 17.3,
+25.7, 32.3 and 50.4 GB/s at 768, 1555, 2092 and 4224 MHz, the last equal
+to the unpinned result. With memlat the "ddr" devfreq device reads
+4224 MHz in both cases, while "llcc" goes from 466 to 1066 MHz and
+"ddr-qos" from 1 to 100 under load. So on this board the missing part is
+LLCC and/or DDR_QOS scaling.
+
+Others have reported, in the Omarchy tracker (omacom/omarchy issue
+18254), a reset under GPU load and a black screen on a warm reboot into a
+kernel without the node (GMU HFI_H2F_MSG_GX_BW_PERF_VOTE timeouts) on a
+Yoga Slim 7x. I have not seen either yet and am now running the node
+daily.
+
+Is the node expected to go into the x1e80100 board files with this
+series, and is the warm-reboot behaviour known?
+
+Assisted-by: Claude Fable 5.2
+
+Thanks,
+Felipe
