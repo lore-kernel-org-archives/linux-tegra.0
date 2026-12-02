@@ -1,110 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227872;
-	b=ERQdRVhbF7XZjeUJkBOCel8jABcda48TL6rfksCsQsMvhL5tPP/8q6tF3xoarDtF/1t3
-	 /LWDoylnvumJR6g9zpwKtNRGXEaxTFTl5U4u06/gkDfyCdzdPmPx59TYQcEK1Yvyqi+Jz
-	 oOegfdDw+l3K+f2u/qVn36nzWEOIOnA0MJZ1jN6K9j3NwldNbt87kZSK/0vlqtXWP3+7O
-	 zJeHITcMvy+vR3rgqLUsakLf0MwHwIdgHNPLPlYYviiTRn0Ehkfkc/u21/hGI+QL7y+o7
-	 WTufBo0gw4xzoojEfi28HtKJzfnzJ9DaXMKcDAKdeOf+aHmpaOwg2jQwY4764f/xhfQ==
+	t=1796233220;
+	b=U9qAPLu4fRsOR0/Zno4JbCvnZObDP2oIpFAdZTOr7g6v2/fy1bcF1iXDN1lbB4K8yCIG
+	 wT4b4yM5G7tzq2i1QPDI3IbdlATjBJha68o64je338/Hhmg85tzwPaSZ/VjjYLPH+Bt8G
+	 wv3VldLkhXsc+bJkJytN7y8jLMiAhUVGNh/69UfNxS1OT7KeILd3uOmDY+gJjGmu2TeeY
+	 iuFTQ7SkYPchOlnmgqKJChSHQeRiM2cByGBj7KkLr6ZupBlSH8fALrC/Nw3UEkOtn6UGb
+	 6vm8oXFfO6Y+QFVGSwotMmaQfFGzvutcoLbvPXj+93FyTvIMx39bXqtlyKaWRZqZdgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227872;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=l1nIWUeQw7PEc6jdNssCYq9CtpsxAGroux+rKBac/I6UCvAfrh7VkpiwYLwOPJVomq/r
-	 bm8eZYJqc1FQImpCfbrT/ounkdSsPc9vkLtz0x1pod4JBbOpF/PH+ie0zwCtDG2s/VPQ8
-	 DWlcaqIZ5IwMgKle7TkQxY0CWKJ0ryHRam3LWeuQP++3h4D1qZOlQSrVkGJrW7OrnMIkE
-	 Oydqkrh0scEqqwrfiaVOYOtONAuyx4LzCP9qr1zkASQ/0F0v8u1/LlwltttOcNa9+mA1m
-	 OlXXmPscesQo8LSnsUYoUyoZZjJfqi7tSZNeINPfzHLuTOPwjGhAxhk7EQYzXnXeBjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233220;
+	h=Received:DKIM-Signature:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=smp7i7lPk7kFsx9aim33+zScfWG4XBXQK/E4qge+3d8=;
+	b=2qBfZWUo4JbgZOMMeOkZ4v613aiX5P5ny8cV0u+jspmE90Mkd81k83+LIP3AjkbLbGLj
+	 Au2lmClRQma4UlqeBPCnUI04bFcIqUV4AZQsgAUMpA1RiWtfLJVor7Dn2PzU7ABJJNrdw
+	 d/V+lHvdyrtKY8DagfeusyiKvQGWrllmCPbTiEnSe298MHf3pGirE8+GbsphXDBV7aj0N
+	 waAYNsphyr/+nDDp2k+w9Qy+A8NJlzjy81DxYh25kFIIyOp4fjRIDfPqbPWJIvmyPnMGQ
+	 GSBr5gEcQa0n/cXqzLasEq+vmAs6zXyMLvFXQ81GgqxCLVK6Qhnkm+01wvR2c3IHNdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="t/wqqgwM";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8t9vcIxs;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JeOO743K;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TkafhMIY;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHStV8nx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88DEA606A327
-	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 16:11:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88DEA606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C56606A32D;
+	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=t/wqqgwM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8t9vcIxs;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JeOO743K;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TkafhMIY
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5F3A220326;
-	Wed,  2 Dec 2026 16:11:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227862; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=t/wqqgwM8TgZU5jPJoXS7lNx5n2E7kKUQccgsazl5SlbI7u+XRJCzOECAC+rVFiZfuKmqD
-	OU5Ob8sjFqAxnTM6PPu1+x3T8NX4Ttpnl57iCZxJhNFsMwf+ZmNOpwe/uFi6sEv/HlN8fp
-	LY1Daq33NtNIxymTB55Xr/nDtWhjCBI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227862;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=8t9vcIxsntCJvGZ8LVimEAeXL38qAFNVJs2OsiYW+s15vaIJUZh3TBjp5MXDhGt4OQT4ID
-	f3F6/eACpY1wt1Aw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227861; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=JeOO743Kr7XQ58/xoT5Vm5xg3ekN0MVQ0BEhPA7GzbWpCO6Sqx7ZTG5A9Vaa/1qs8Kpt2/
-	0rIHn6pLZmAIvyGKXs7syF9cMmjzO23hfIlYxeQdz+S6HW5MyXlXDjn0fqIfaD4eDHPRvF
-	vwffE0J2Q7ZAG4FtiKz/Skoa0oWJKqc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227861;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=TkafhMIYo4YWWZMNCIE8e6EK2VtBG+arsJKEYGWjkcqnOi2cpAW22e17ARoZEqxGkfOBRk
-	xqrbogDP4UQ0w5Bg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E03D81348F;
-	Wed,  2 Dec 2026 16:11:00 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id /RFkLRRDEGvqTAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:11:00 +0000
-Date: Wed, 02 Dec 2026 17:11:00 +0100
-Message-ID: <877bhrwtm3.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Cc: perex@perex.cz,
-	tiwai@suse.de,
-	thierry.reding@kernel.org,
-	jonathanh@nvidia.com,
-	linux-sound@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda: tegra: Fix shortname truncation warning
-In-Reply-To: <20261202135512.3768-1-sreekuttan2156239@gmail.com>
-References: <20261202135512.3768-1-sreekuttan2156239@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHStV8nx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1DB9F1F00893;
+	Wed,  2 Dec 2026 17:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796233220;
+	bh=smp7i7lPk7kFsx9aim33+zScfWG4XBXQK/E4qge+3d8=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=PHStV8nx9FQ1tlt+pukeUyvAkEY7YS0BmWpoeFUrK5iy6S76mF0S/h5Ctdyl3QN33
+	 +NpniYOWx0KtkAdOGgpKMH9VDqjBesDsbng4igYzAE4gPTzhsC+o+ZidVlx3CzmqY2
+	 sCoF8lOsS/uabnHsCyJmABpfFbHunVelGFeOJ8sX3daVXezbfRs4yL+SkL/0Odbfjp
+	 SwIRL71Pv77KIw7oYUYENxnXYyePAwaOYTF4VvJ4m6IhCEUwGGBypFHxy0MoYk7QkQ
+	 YcScGo3F/Y3h+VEhuG4+W0UaMzxxVjx5XPf3UncB9aKzV8iNVw4zIEB1Y/yj8JAPwk
+	 lWg0vKLlS82MQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 39A393553AF4;
+	Wed, 02 Dec 2026 17:40:17 +0000 (GMT)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -113,47 +51,71 @@ List-Subscribe: <mailto:linux-tegra+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [RFC PATCH v2 2/3] ASoC: tegra: Initialise PCM hardware limits
+ at boot for page size
+From: Mark Brown <broonie@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Ryan Roberts <ryan.roberts@arm.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, linux-sound@vger.kernel.org, 
+ linux-tegra@vger.kernel.org
+In-Reply-To: <20261202031733.1704898-3-ericcurtin17@gmail.com>
+References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+ <20261202031733.1704898-3-ericcurtin17@gmail.com>
+Date: Wed, 02 Dec 2026 17:40:09 +0000
+Message-Id: <179623320980.888730.2440836235200116191.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1578; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=6WzXCYgsAaS8aTfh4smnyfnz8wTao8aVwarZLdvKkaI=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFwn99V4nmuhsVXtNuHF0SK8cYcjb85HpxG2W1iylv+
+ V0W7m/vKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwERaChkZeqqbjZ+ae84+YVf0
+ fcYhgzXnyxOyxPYl8G152n2qSSxyDyPDc5lOn16WX5VfA8+vvNas9VD0/5m2Y385Zt377XWhPeY
+ DDwA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Wed, 02 Dec 2026 14:55:12 +0100,
-Sreeraj S Kurup wrote:
+> tegra_pcm_hardware and tegra_dmaengine_pcm_config use PAGE_SIZE in their
+> initialisers, which is not a constant expression with arm64 boot-time
+> page size selection.
 > 
-> The shortname truncation check uses '>' instead of '>='.
-> 
-> When the source string length exactly matches the destination
-> buffer size, strscpy() truncates the string, but the warning
-> is not printed.
-> 
-> Use '>=' to correctly detect this truncation case.
-> 
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+> Define both with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
+> normal const initialiser for a fixed page size and otherwise fills them
+> in once the page size is known at boot.
 
-Applied to for-next branch.  Thanks.
+It would be easier to submit stuff like this once that macro is
+available...
 
+> -static const struct snd_pcm_hardware tegra_pcm_hardware = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
+> +						tegra_pcm_hardware, {
+>  	.info			= SNDRV_PCM_INFO_MMAP |
+>  				  SNDRV_PCM_INFO_MMAP_VALID |
+>  				  SNDRV_PCM_INFO_INTERLEAVED,
+> @@ -34,13 +35,14 @@ static const struct snd_pcm_hardware tegra_pcm_hardware = {
+>  	.periods_max		= 8,
+>  	.buffer_bytes_max	= PAGE_SIZE * 8,
+>  	.fifo_size		= 4,
+> -};
+> +});
 
-Takashi
+> -static const struct snd_dmaengine_pcm_config tegra_dmaengine_pcm_config = {
+> +static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_dmaengine_pcm_config,
+> +						tegra_dmaengine_pcm_config, {
+>  	.pcm_hardware = &tegra_pcm_hardware,
+>  	.prepare_slave_config = snd_dmaengine_pcm_prepare_slave_config,
+>  	.prealloc_buffer_size = PAGE_SIZE * 8,
+> -};
+> +});
+
+Especially for the preallocted buffer why doees it make sense to scale
+this with page size, is a system with 64k pages really more likely to
+play 8 times more audio?  It'd be good to check if the hardware is
+influenced by the MMU configuration here.
+
+-- 
+Mark Brown <broonie@kernel.org>
