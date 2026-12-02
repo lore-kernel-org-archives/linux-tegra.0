@@ -1,84 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214554;
-	b=ECWqP9z2NVS/GhWwC9bRf96bBCWanLfuh99DrVpRON5/0hb6LDw/OZkrvCiemFf28Fch
-	 0cieXe9Fd2DWV8Mopa5KFMAGFzKU3NVUeV/k0iNfekyF3SPivstDQiujuLzZP+TfflGmZ
-	 Vyr9bxt6RIgRmyUwcFwJXnB4ZC6+s2LuCpdYJxv5MQAwnFssUHpPoLcJJ7m2fgj+KO1VN
-	 q/XL7J+V4drngFIN8Jv4yOevTG9hJX7jXEOh0A60FbqK+DLWqEVUztT2WHPMQpO1koW29
-	 +/IxMatOsUKY5gl68wVYXGWh3f/zy+ZYi1EP4Eqn2zTH6Q918AvSESX6OfKFD2+qzpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214554;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
-	b=zlfYQSdJc8hNzXzaEs0CYvC7VfoNC/9b7S+U1LSnG4YPlmrEBdu15Uumrcy16JaWXFIY
-	 WSsd8J9J/UxKX6fEjfENij2Z7XQW49Y7ViHQfQg59T07PT/Xgmjo2XYROfBoLsF2t051I
-	 oDyH4MadVWD7Yn9cSxOIAnqU+QycsjXAlYmWDku5DVZJxeAR2WEC1k514EHIQMd3B/1Mm
-	 eD3QCM4Yn5rwwS2Exn+e57yHEB1viVkSkzc8h1pvTDJN8zUf3mEWdlkX/7sjpLPeNK4os
-	 9/5MynVs/K3l71RCYnxSLJspqnzxzXsWF/Z5vW/LA3nrq2wvS0fWxBiL9ywh3OJEP/Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.61
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796215405;
+	b=2OBKRip1ogZ6+SwQWr6fI7ECWERJ/wdNdxXuF8VnPhiLGwSKStHe3rVoayA2nhbxXXFL
+	 14SU27o9kbGE/8SolTewo0hQUQStmUHW96mYttat+pPDiTEPE6Snml5dn9VLv8pS2ZRb6
+	 +lh4A2ZPPhG75OsmY+CXVdz/QEuZBo9wHB9oCTVpzAF2uKBAlbWCWQqfArK8QBVmnCMZ1
+	 BeXJglg3jUE78vlqeSd12dNxQlELttBhh2IVv2Dw/4HGkshNw05RXAlfEmIdX1V2JsI97
+	 gQQVXenoe1PLOjqjGQUTCZ6NF7LZAQqogIJCjWCzT6zZC0gV9wZBiNVfn6EusmGpqAg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215405;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+	b=x//z8qU7HzFoCZFfkwNtm1Tk+fX4T+5HwVdQZHNX1+LucwePLBUKmFrQgkDCkntDv9Vt
+	 1cLw/siScIajvnQMD3ObUnJztEBX8IK6iR028Kw4Wum9IsaPX7QEp09l+fRDg5MiJRv+6
+	 PwMdJo5ih4hN9EX+D/bQ7eKUb1rC5ULfPlI8FZct0Z78Fgc69P6PHrhuNZ6N2B1AbPFhn
+	 XpB5x8N3M1tGqzyKUrz/D9s8gzjCkWSqR8ctwqnz++UVHMWeAsxwjb2FZ0ExMb3zYzewy
+	 vt/9ogbVd2nOtUTpsErTSyK0GfY//5R8Czs3+VSAyvJBYi7ovDONxtkJzr2vvsc2Zag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eDzfrRnt;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.61
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010061.outbound.protection.outlook.com [52.101.61.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5A92606A31A;
-	Wed,  2 Dec 2026 12:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A11B7606A322
+	for <linux-tegra@vger.kernel.org>; Wed,  2 Dec 2026 12:43:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A11B7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AnQMf+dr
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD9EA1F000C1;
-	Wed,  2 Dec 2026 12:29:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214553;
-	bh=R/VOeYQxYCJazqzdQMM+3t4n0Uovc8cZEIfIkDkVB7M=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=AnQMf+dr9lmBhK79r+xO/7joVcgjyjqQEAoeWOue4X40ZMcEIq3K77fFW7lJikjOJ
-	 caKELHxHMmaUYwxvWxwwmgfIKIgRDw/rr++aaIZVIdjHvolntL7+pauark8PV5r6Ld
-	 NhSkwmZORVHl7WeDyUD9qEXAuwEGkf+u6PG1/rnZiNCvE3UKvlVFjiNKs6QCCcXdwa
-	 uwzPn2mw2Buxv8k8Db33fta/CzKl+/mig5co6anMXgYBlYcNaP0kTSq1M14htyi58E
-	 3rX0SIJHDq/LwaRpha1bG6hm9LsnFdyFwr4g9ZT4cCcgOCIuzkqvSp220X3gct73CE
-	 2LmikxXQ+lTsw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 03/18] virt: coco: tsm: Remove the device from
- lookup before PCI teardown
-In-Reply-To: <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-4-aneesh.kumar@kernel.org>
- <awztUJSERsGu9P9M@yilunxu-OptiPlex-7050>
-Date: Wed, 02 Dec 2026 17:58:59 +0530
-Message-ID: <yq5a7bhr50j8.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=eDzfrRnt
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=dIpDg3V60Ncl04voDbFVVPydfG+VInIGwKrCVYlzZZMetRoai9cQfAv2VM0MbRJOMqYO4AB33zYUUKG4jC9ZVfD9swFz4RZe/J52mDJmc21ovXEr+NW9+cMWDb5ZJy0/BeSTEfOUsW/a9pFjTRUiGHQ2qgQqnSgygaVUXeNLVOYXBFB2PdJp1Ez/ILXFvSY7kKORH0mG7Nn8BZOS8JJD/KHP1BVAHnmyhJgEFDr0cqCAjR4m/EN9bT+cNvR9RcgBSW3+DvOsaX2itWHVwSsXKHaaHjUQK7+wUSdYd/ejmkxet8OQaXuHqUaDJjNc9iHeBkuwDVLCgQunmnrlgrt2wQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+ b=Pne2Qj6LXZYLKbGDEGVb53GUyTm/hNW4kITtcUujOF1GKsyQcnqK7pxowKBsKadn+O4GnmTrQ9PeS9D7pMWUL2pSze9sNSByaNKL9IS3n5s4mUIOp/A/ZWql4RmneBuB3oM5/M7Ja0DNIUw1f5ciyQ00ZoW9ft4ACo3Tn+gYD4WbwLgATqpRmFJeAv3m1jSC5J2FZ1DAoPJlGFwGwplAkmdE8mxUuX2h+uUT5LWZLFWJiPX1EKNyJn9ok5C7IE9TJU1xvquMPWEJbtKg1I++ab6kNmlhVUJpxfLvfI9fPpUKy6wBfypDgFqCPoC6/SQuZ91XWC0s3NSe2YdDqcYQeg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=jow94Hb1yBqew1NKa43LbJEgxJg0WQ3XRijQXUci1LM=;
+ b=eDzfrRntQu2eJbB+8W8d/g8Avs07pigPWYYeGAFHL1T8kGVG/BzMoLlhdMJmvh6vZ1R5DdwZ6oDivCVXDdb5lbp6NmnDd4nWvEKjpxV5SERPw5JGZM5xm3WSQSVOsJ7AefCbq+hnT0ZkNf0Fa+t7JbPxzZ+ZUzfFeqU3PU1llKk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by SA1PR12MB999108.namprd12.prod.outlook.com (2603:10b6:806:4a2::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:43:21 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 12:43:21 +0000
+Message-ID: <92c98226-d4d4-427b-9380-46256305ac5e@amd.com>
+Date: Wed, 2 Dec 2026 13:43:15 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dma-buf: improve robustness of dma_fence_unwrap_for_each
+To: Tvrtko Ursulin <tursulin@ursulin.net>, boris.brezillon@collabora.com,
+ phasta@mailbox.org, dakr@kernel.org, erhan.bilgili@gmail.com,
+ sumit.semwal@linaro.org, alessio.belle@imgtec.com,
+ luigi.santivetti@imgtec.com, thierry.reding@kernel.org,
+ mperttunen@nvidia.com, kraxel@redhat.com, gurchetansingh@chromium.org
+Cc: dri-devel@lists.freedesktop.org, imagination@lists.freedesktop.org,
+ linux-tegra@vger.kernel.org, virtualization@lists.linux.dev
+References: <20261201165600.9415-1-christian.koenig@amd.com>
+ <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <2c88704a-6b72-466e-8d82-a25c43219aed@ursulin.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: FR2P281CA0034.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:14::21) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -88,79 +101,191 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|SA1PR12MB999108:EE_
+X-MS-Office365-Filtering-Correlation-Id: f1ab6b64-74ad-4556-6f90-08df5071d89e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|18002099003|22082099003|921020|10067099003|56012099006|261028144727099003|261022075727099003|261021135927099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261102123227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	ikDlLFaEkg9hbcchfqunE2SqitEfgi8JyWABda1+j77v1j2PxKvvHqbg6GbQF4PrQECFi0g6AfjKTZal2DX33MmuriFRh4UfQPgIXbXs0ZmB4UQFakrV9ow4qL2mfGJxBk4psQm/mtF9UyYFYnD521RxoWhNE68z/552svGbiPN1IcLqpn1cGr9SNEIWbi+eToGORXiy59etMRr2YPeHP7GZUA+NOvC/XxUx3nUN3Pql9fjHg+uOULQqKj6WRJiO518xHiMQA/aV/y7UBo1Gh9ttM9Z4z/+ocGtoth+3uaW2cSWrObw3vumsFoQfpEFYwLhbaQ7ZaHFY0y9ZbVqbgLxFJZwybeVJfxMdelCt+1OvVbGrHoVDlpHlxVov8hOk6Z+VaQ9kNlvdBBWqW63QeGfsvXmw0jYctbf1rWy6XcsJTvcVujykLDFJqE192WYYrwGNhOuHYP3tGFvY0x761rUnI+JvHz97WvAH9Mvr+mZMB3i7638RznY5N1T97f+K8UV0OSpwBaoT6UNSKNi96UwjuDl4sl6U/XR2yWKsdc2Dbh7tqWYOzjPmhagR3O5JhQYORh0TevPzv/WeHEiIfE7LLvtHfwiJheTxtOpizXKgFGAEtfJHrzWof7a9QWH4jQPznKr30T0eytQ+Vv/tMdZjJWZ2i13tLwphKO+0bPX83RT525HeqNLC4uZ0laod+uvMjmNCNwXlsn/oxFHfHg==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261028144727099003)(261022075727099003)(261021135927099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?R0ppdGJGTDVBeVFNS2hRcTNseE0zc0Zzd2c1K0NMS1U1RkJETG0zSXRjVFVk?=
+ =?utf-8?B?SEdLQ0NOU0VHdmVFenBpUWVncCtLYkoxb0lCNmN4aU9Jd0dOOGRudGk1Tjd2?=
+ =?utf-8?B?Vk81Tm9Nd2ZLd1lpc0xhU3dZS3FmSHhpeWV4dFlQMG5OQWlxMmZmekFpSmhm?=
+ =?utf-8?B?c0tJempJSDR5eHkxVVFXNjl2MGtQWEFrdDRRT1AxMG9MVmRVbE9mTjdodTl1?=
+ =?utf-8?B?M0hDU09LellvSnlzUG43SFVMUjBKSk9YUWI4UDZmR2ZEcTc5MldjTmtaQ0x3?=
+ =?utf-8?B?SnB1Q2tFdXJZZEI2M0svam43WmY5aFRLUldLTjRJNUVCNlJ4LzJjb3g4THJ3?=
+ =?utf-8?B?V3Z5T2VYSU5QVTV4NEJuT2pCTmdkMi92THdqNFcwTVBXTTdTV2U2Q0hWSld6?=
+ =?utf-8?B?YW9ZWnl5eEZUUll4TzNGMDVTTTQxeG1rdWtsVEJsQThOMHBPY0RJNEFrTjRK?=
+ =?utf-8?B?Z2JwWWZsdWJlRTl6bVVVeFgwU1BRelhQalNlV25XbkhvMGl2UFd4R2huUWtm?=
+ =?utf-8?B?czRmNVR0L05VTU1GUTcyWGtwL3psVVRjRmtqelg1aVhQSEIxd3RuR3kveGor?=
+ =?utf-8?B?VzdYNjRyL0lzVWJPQWN5NmVJSnpYRm03ZzMyYUFKTjl4SWpqOFZWVHBuK28v?=
+ =?utf-8?B?UnJyQmUvV0hZZUVvWU9nNDE5WDJWcXV2RldMbEJlelppTnAwM1RiV25jUHQy?=
+ =?utf-8?B?by84WTZJUyt0alAwUUVXWjQ1aE1SY0s0YlBNZSthNWJKNXNWUGc3R2V6dnFa?=
+ =?utf-8?B?dURDUDRDOGs4NmpYN3k3M0lGZzBrNGcrL2JTSDNNV0RlbklqUFZVeklMaUNS?=
+ =?utf-8?B?dFdHVlNkb1U5K2hScVNCWTBTNUlJNHhiMTJTRWFLQ1pNR0lLSTBJZlR5UU5D?=
+ =?utf-8?B?Y2EwZEo2ck9MWUFkMmZsYlVoQ3hpdXB2YkFvY1R3ekxRTzZ1cVpzUnloQWVF?=
+ =?utf-8?B?WkVGQzBRSFJ5S1pmSytVcHc1LytpeTFLZElWY0kxWk82V05wYmE4emI2ay83?=
+ =?utf-8?B?RVFKZXUrMzRvcFdLQk1Lb1h5cjFWOHA3eUFHc0NrQTRDL2MrVDQ2Y1d1Rm90?=
+ =?utf-8?B?S290UEtvTGJqbUVwOTRiODFOdXY2RDRvR0tJZlFHaVZUSkp2dFVGa0VWWmk4?=
+ =?utf-8?B?Mk56ODZNWlY3Y28xWGFpSG1aMjRjZnNBZHhEdXpUSzVxM2kzUGZVQU9yQjRv?=
+ =?utf-8?B?Y3c2eGNaUHVXUURtdkZKL2hRa1RnY0V4S2d0M3dYUFJJaXVSWWYvMW9TR0lT?=
+ =?utf-8?B?NU5XdlhNak44RjhxY0ZLSzNLdmJXV1VBRVltNzd5eExUTEV5M3lrVkZLZHVW?=
+ =?utf-8?B?MVNacFVwUmkzcXZJTVo4Si9NdURmTkJPcy9NYmYvOENsRTRUbHNlQ3RwVHdk?=
+ =?utf-8?B?bHhiTFpjdSt4VUxtR2VVUTBQdWgySXp1NnJmYXhUOEllNEZ1b1ROOWNuU2tM?=
+ =?utf-8?B?VTZvb3dPeXFzL1VkZmNvNmNaaVRKOVc2eVc0bE5QR0lIcWdLOU9tL0NJTkhM?=
+ =?utf-8?B?ZWp3bGRqdzEvbVlmSWZkWmhLeTFsZnhVV010YUJOY2d6Zk5CRnBtUnFydGtu?=
+ =?utf-8?B?Y29qbm1PRnQxaldCcHcvWFZwWFBSeE5IaVhWVlVnQ1dreUNxdjVjUXppV2I0?=
+ =?utf-8?B?RXdJY0E4UlUyWUtINXdLQnZwR1h5cnhQMG1CSGVCM3N0akJPY0ZIaytvcjJO?=
+ =?utf-8?B?T3VnWUJyRkJjU1RqWjFDamdhY2Q1bUNXbjdCRXlDMUoyWEpyaXhVM1huWGhv?=
+ =?utf-8?B?amJVWkdlTnRNS1Q3aGdiclhrYW9XSkg2VXliY2k2SDNsdmVjVThtZ3lNWEZ0?=
+ =?utf-8?B?NTh1SCt5aW1Lb1d3THBGUTNURmZpLzU0UWtYV3YxMUVlMllFdDRKVko5K2lt?=
+ =?utf-8?B?WUx6UEh4b2VpZjZPdENyczlibDVKU0EzVE9FR0syWTRqeVduVmd3eGlpMEVu?=
+ =?utf-8?B?TW96SDlKd3BvUHZWV2oxZmVCVDkybDZEWTZML281TGRHNlkzWllsQUl1Q2gr?=
+ =?utf-8?B?bU5nSUU5eGNISUR6RzcrTUJneXpxWm5QSUxoekFPQ016SndSMkVVbEVIT3Mz?=
+ =?utf-8?B?RkM2ejVIVkhOUGtmTnBhZ1ZxSTUwNVlaZisrS0JGbnp0bTNGMzdMMUhZc01Y?=
+ =?utf-8?B?MS8zQWNoR2d2NFJESVp2eEo0SmptOFh2MUhQRU9leDFNZEw4c1JCTHZ0NDFo?=
+ =?utf-8?B?WkV0VVFUZzc2S2FrU2x1K2hMQWZnajlBZmpCUHJYZjN5S2VLaUVKZ3FhWVRZ?=
+ =?utf-8?B?ak84djVkOXp6OHMvdkVRdmkwWkljaWV1N3lxZ0tPMnpZR3ZMbk9pNU1kcndH?=
+ =?utf-8?Q?KEMMdTDuxdnX/rVWE8?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f1ab6b64-74ad-4556-6f90-08df5071d89e
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:43:20.9186
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Fgu2uCXpI5WpSR2ZHNLfyopSOHVl40IpJG58rpT4UmmiknTNg+N5u6HQBtF59Hl7
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB999108
 
-Xu Yilun <yilun.xu@linux.intel.com> writes:
+On 12/2/26 10:01, Tvrtko Ursulin wrote:
+> On 01/12/2026 16:55, Christian König wrote:
+...
+>> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor)
+>> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+>> +               struct dma_fence **fence)
+>>   {
+>> -    struct dma_fence *tmp;
+>> -
+>>       ++cursor->index;
+>> -    tmp = dma_fence_array_next(cursor->array, cursor->index);
+>> -    if (tmp)
+>> -        return tmp;
+>> +    *fence = dma_fence_array_next(cursor->array, cursor->index);
+>> +    if (*fence)
+>> +        return;
+>>         cursor->chain = dma_fence_chain_walk(cursor->chain);
+>> -    return __dma_fence_unwrap_array(cursor);
+>> +    __dma_fence_unwrap_array(cursor, fence);
+> 
+> Did something require changing the prototype to return via argument pointer? I can't spot it straight away and if really did not, isn't it nicer to keep returning as return value?
 
-> On Wed, Nov 25, 2026 at 01:41:06PM +0530, Aneesh Kumar K.V (Arm) wrote:
->> PCI connect looks up a TSM by ID under pci_tsm_rwsem. Previously,
->> pci_tsm_unregister() released that lock after tearing down PCI state
->> while the TSM was still in the class lookup. A racing connect could then
->> attach a new PCI context that the teardown would never see.
->> 
->> Remove the device from the class lookup before pci_tsm_unregister() that
->> destroy their contexts. Drop the device reference only after PCI
->> teardown completes.
->> 
->> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
->> Cc: Alexey Kardashevskiy <aik@amd.com>
->> Cc: Jason Gunthorpe <jgg@ziepe.ca>
->> Cc: Lukas Wunner <lukas@wunner.de>
->> Cc: linux-coco@lists.linux.dev
->> Fixes: 3225f52cde56 ("PCI/TSM: Establish Secure Sessions and Link Encryption")
->> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->> ---
->>  drivers/virt/coco/tsm-core.c | 20 +++++++++++++-------
->>  1 file changed, 13 insertions(+), 7 deletions(-)
->> 
->> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
->> index 3e45b58183e2..863e2f5bb166 100644
->> --- a/drivers/virt/coco/tsm-core.c
->> +++ b/drivers/virt/coco/tsm-core.c
->> @@ -56,8 +56,8 @@ static struct tsm_dev *alloc_tsm_dev(struct device *parent)
->>  	return no_free_ptr(tsm_dev);
->>  }
->>  
->> -static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->> -						 struct pci_tsm_ops *pci_ops)
->> +static int tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->> +				     struct pci_tsm_ops *pci_ops)
->>  {
->>  	int rc;
->>  
->> @@ -66,13 +66,12 @@ static struct tsm_dev *tsm_register_pci_or_reset(struct tsm_dev *tsm_dev,
->>  	if (rc) {
->>  		dev_err(tsm_dev->dev.parent,
->>  			"PCI/TSM registration failure: %d\n", rc);
->> -		device_unregister(&tsm_dev->dev);
->> -		return ERR_PTR(rc);
->> +		return rc;
->>  	}
->>  
->>  	/* Notify TSM userspace that PCI/TSM operations are now possible */
->>  	kobject_uevent(&tsm_dev->dev.kobj, KOBJ_CHANGE);
->> -	return tsm_dev;
->> +	return 0;
->>  }
->>  
->>  struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
->> @@ -96,14 +95,21 @@ struct tsm_dev *tsm_register(struct device *parent, struct pci_tsm_ops *pci_ops)
->>  	if (rc)
->>  		return ERR_PTR(rc);
->>  
->> -	return tsm_register_pci_or_reset(no_free_ptr(tsm_dev), pci_ops);
->> +	rc = tsm_register_pci_or_reset(tsm_dev, pci_ops);
->> +	if (rc) {
->> +		device_del(dev);
->> +		return ERR_PTR(rc);
->> +	}
->> +	return no_free_ptr(tsm_dev);
->
-> These changes don't make functional difference, it is just trying to
-> use the same function calls as the tsm_unregister(). I still don't
-> think they are needed:
->
+In dma_fence_unwrap_next() function it is not a must have, but it is to get the dma_fence_unwrap_first() function right. So I changed all uses for consistency.
 
-OK, I will move the tsm_register() changes to the next patch.
+>> diff --git a/drivers/gpu/drm/tegra/submit.c b/drivers/gpu/drm/tegra/submit.c
+>> index 5db37856db123..3d4db12a8c13f 100644
+>> --- a/drivers/gpu/drm/tegra/submit.c
+>> +++ b/drivers/gpu/drm/tegra/submit.c
+>> @@ -353,14 +353,13 @@ static int submit_get_syncpt(struct tegra_drm_context *context, struct host1x_jo
+>>   static int submit_handle_in_fence(struct tegra_drm_context *context, struct host1x *host1x,
+>>                     struct dma_fence *fence, u32 *num_waits)
+>>   {
+>> -    struct dma_fence_unwrap iter;
+>>       struct host1x *fence_host1x;
+>>       struct dma_fence *f;
+>>       int err = 0;
+>>         *num_waits = 0;
+>>   -    dma_fence_unwrap_for_each(f, &iter, fence) {
+>> +    dma_fence_unwrap_for_each(f, fence) {
+>>           long wait_err;
+>>             if (err)
+> 
+> This one is if (err) continue which could be the same "keep iterating to avoid reference leaks" workaround as in pvr_sync_add_dep_to_job.
 
--aneesh
+Good point, that can trivially be cleaned up as well.
+
+>> diff --git a/include/linux/dma-fence-unwrap.h b/include/linux/dma-fence-unwrap.h
+>> index 7bfacdf79de21..1829e2a655b95 100644
+>> --- a/include/linux/dma-fence-unwrap.h
+>> +++ b/include/linux/dma-fence-unwrap.h
+>> @@ -32,27 +32,33 @@ struct dma_fence_unwrap {
+>>       unsigned int index;
+>>   };
+>>   -struct dma_fence *dma_fence_unwrap_first(struct dma_fence *head,
+>> -                     struct dma_fence_unwrap *cursor);
+>> -struct dma_fence *dma_fence_unwrap_next(struct dma_fence_unwrap *cursor);
+>> +struct dma_fence_unwrap dma_fence_unwrap_first(struct dma_fence *head,
+>> +                           struct dma_fence **fence);
+>> +void dma_fence_unwrap_next(struct dma_fence_unwrap *cursor,
+>> +               struct dma_fence **fence);
+>> +void dma_fence_unwrap_cleanup(struct dma_fence_unwrap *cursor);
+>> +
+>> +/* Helper for dma_fence_unwrap_for_each(). Internal use only. */
+>> +#define __dma_fence_unwrap_for_each(fence, cursor, head)    \
+>> +    for (struct dma_fence_unwrap cursor            \
+>> +         __cleanup(dma_fence_unwrap_cleanup)        \
+>> +         = dma_fence_unwrap_first(head, &(fence)); fence;    \
+>> +         dma_fence_unwrap_next(&cursor, &(fence)))
+>>     /**
+>>    * dma_fence_unwrap_for_each - iterate over all fences in containers
+>>    * @fence: current fence
+>> - * @cursor: current position inside the containers
+>>    * @head: starting point for the iterator
+>>    *
+>>    * Unwrap dma_fence_chain and dma_fence_array containers and deep dive into all
+>>    * potential fences in them. If @head is just a normal fence only that one is
+>>    * returned.
+>>    */
+> 
+> So far kerneldoc had no mention of the problem with the reference. Assuming some people have learnt about it by now, and may skip that the problem is now gone, it should be worth documenting that the cleanup is automatic.
+
+I will add a sentence about holding a reference which is cleaned up automatically.
+
+>> -#define dma_fence_unwrap_for_each(fence, cursor, head)            \
+>> -    for (fence = dma_fence_unwrap_first(head, cursor); fence;    \
+>> -         fence = dma_fence_unwrap_next(cursor))
+>> +#define dma_fence_unwrap_for_each(fence, head) \
+>> +    __dma_fence_unwrap_for_each(fence, __UNIQUE_ID(cursor), head)
+>>     struct dma_fence *__dma_fence_unwrap_merge(size_t num_fences,
+>> -                       struct dma_fence **fences,
+>> -                       struct dma_fence_unwrap *cursors);
+>> +                       struct dma_fence **fences);
+>>     size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>>   @@ -68,12 +74,11 @@ size_t dma_fence_dedup_array(struct dma_fence **array, size_t num_fences);
+>>    * Returns NULL on memory allocation failure, a dma_fence object representing
+>>    * all the given fences otherwise.
+>>    */
+>> -#define dma_fence_unwrap_merge(...)                    \
+>> -    ({                                \
+>> -        struct dma_fence *__f[] = { __VA_ARGS__ };        \
+>> -        struct dma_fence_unwrap __c[ARRAY_SIZE(__f)];        \
+>> -                                    \
+>> -        __dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f, __c);    \
+>> +#define dma_fence_unwrap_merge(...)                \
+>> +    ({                            \
+>> +        struct dma_fence *__f[] = { __VA_ARGS__ };    \
+>> +                                \
+>> +        __dma_fence_unwrap_merge(ARRAY_SIZE(__f), __f);    \
+>>       })
+>>     #endif
+> 
+> Looks mostly okay to me. Just those few small questions to address.
+
+Thanks, going to fix those up.
+
+Regards,
+Christian.
+
+> 
+> Regards,
+> 
+> Tvrtko
+> 
+
