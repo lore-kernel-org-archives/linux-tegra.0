@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268793;
-	b=qHXR97IItkiqAopIodHUJzR+5LnDbinvmfKKI/kGKkyHeBzB+4L9Az0Phyn6uSE9nuyY
-	 Tm4YDWn9ZJwyCb+NKk88C0SCf2DoTbFhYv/+WEm3xxKkGCMn0wI0Y1FJERlH+MH4SXyQI
-	 uObpmWIfVyXUhYTKgceC8OP3rkqw0tdqVzHRJeKXZ7aX5RMcGs6+ELeRBNFIyeqjsbjYT
-	 nZCgEws51Op+LmYrHVYmOILzM6CekN8RzE+2el1s/ofBER4EfsNLKFq9vdqmi/jQw+7Io
-	 h9fi0iGx4+CO25jukiO+W9EYHbVf+UQrIhyL4Lb9iTJbJCO/uOvFqpQnRhlNksdTfbw==
+	t=1796273114;
+	b=jFinkQORPgOdDiDkESFpu/lQ8AOHVK2EDeXaYq+eHJrx7QmJEzPsSv/EdmcV+rJFy1Wh
+	 LiZWCuRtmUp9qKnfCUS1Oe5IrRsD1l6GOdhwqTpjJBv3zcKQdHyCGBvCtzXkLPPSVn4fF
+	 tcYD3YchscyEq6ScqHZvuFstcuqZI7LiwO+ee3BzkK64jZhZsLaIFIriIJBKZ+keEnq/I
+	 MigTqEfc/atqlboFK9SIdHReXE970iKSn3tn2rtdCPajjSxpQ+ghhhCacbL6hxetAZ9no
+	 kvgABLE/fRZWLT8JutRvpBxlPuIAK+vwrVAM0DwxikT6uoLuc+OaXNpXZwNvJM/VPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268793;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
-	b=30v40NI+v7KBQ6Ph4P6dIBslnAbIdn4r0rZYcDQoVrL2XpOZGz+LXPgEtBV3WVRyCTbh
-	 RI0x8Ah/fIy9SkCJDKj3D/szpQ+X/7Xz4Nivj2IDEs4Rj5Gm00q7Wtk9oLQ0Ui9axO78N
-	 J2mEHqzXo6REUMY6mnpGkYCs5kCF6OjTQJE56bLsDr909q199GFjK8k9udYw2DPfR96Qf
-	 u0AsOaaGG0tucWZG8LhZtOtDwiKAfD5tymCPMHrM25agnJY9LOQo4bZFFVPFNu5m6lS15
-	 I1+V2Gg5Sm7Z3/Nni2aGTZv+hlpEQ7d0kF4HPwulEfAlLzjB9IuMbpY+/Q6NjYK6c0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796273114;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
+	b=hXOfzgEGaNA2ReX8RaA1+vSEuidWBv/T8GKXqlU3/BvEu7CYHQiwNAk9nQmzkHfU3AGi
+	 V8xp/xTZ18TyibwsayWbyloCBYSsY5UtzXf66NBHU9vMgjsRJp61eqBWGXRjoMg60s7QD
+	 bRmpPP6leLZ5+C1dTVVE8j/nivJSrdKEJ+Q17QLREVQco5h1NGrW/jUyPZGSeryTLYDOG
+	 ZEVJYHJSQSlSg1MCmI00outwLOVVt2v6ouc5EDDPjgj1cmrWWj6l8GvjC6quypXeA+t0R
+	 9Z2ZtPYKrqs9FCkTKyf1TJ9nAy4nQgR7hDW6QnkWDujjE/VxCx7SZwT1ti2D+C3IVeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E143606A32F;
-	Thu,  3 Dec 2026 03:33:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E143606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A98B606A330;
+	Thu,  3 Dec 2026 04:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A98B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
-	b=H2T4+UCoceMmipCRkagAzmbd1fRIdV/a7iQB6E0EaC6zj+Gv95LDFXx0HkYY6s
-	y8F8OoY4FSAmxGFXM0gONSAjdAsxAVfftclgOd50x8nBHh/A8Zq6zjzbyNTktGLz
-	jDe6Rr/1QjdphpLcMbbikviTdbcB7O8WxN68O/mLx6RVo=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgAH7o_a4hBrtIJ7Jg--.45069S2;
-	Thu, 03 Dec 2026 11:32:43 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Thierry Reding <thierry.reding@kernel.org>
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-pwm@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Subject: [PATCH v3] pwm: tegra: check reset deassertion status
-Date: Thu,  3 Dec 2026 11:32:40 +0800
-Message-ID: <20261203033240.57399-1-hppiscas@163.com>
-X-Mailer: git-send-email 2.50.1
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796273114; x=1827809114;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
+  b=KG+oiZwUQOgpipT7yvSfQBZcwIs4sHTMbXklmlnUohvPRWpkrGp7ksBx
+   zM1C/X5OvdUovei2VhE3U+hx8Am4R4Z+ag1JN3PJ0zXDkPvlt9r49TKmC
+   eUkEjRg5iJmbkasWOtYlAH4Y9HHB/BEJ70rZUVRNRLW5l9sPV12qLBDqL
+   Lo2r859vFQq6s1WM2Xw+R1KYzJ+/LI+YkQl1yhkZNZMRa9H8uP8EWVf40
+   gwQ5/pR05+Kal0CkciYsuRR1rWuQmG5iB3qWmNZ1bKAAqkTDyLb1QayTZ
+   EEBL5Azz3EMJ2oKYAfYnrjF2huvymN0rFV1pzth912Hugu6dIKqeRcud5
+   A==;
+X-CSE-ConnectionGUID: QctQgXLqQzmnepqZS8ALjA==
+X-CSE-MsgGUID: py7QFsZcSRizN/o8kfYFRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5156171"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5156171"
+Received: from orviesa007.jf.intel.com ([10.64.159.147])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:13 -0800
+X-CSE-ConnectionGUID: LztfK1CuQfm7o+iyQSMWZA==
+X-CSE-MsgGUID: p8NFyf6OQ2ejwAtJ7wcu9A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13745634"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:05 -0800
+Message-ID: <ee5a19b8-a8c6-496d-9bba-16978a7b28c4@linux.intel.com>
+Date: Thu, 3 Dec 2026 12:45:02 +0800
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -66,52 +72,124 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgAH7o_a4hBrtIJ7Jg--.45069S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7AF45uw1DXF1UKw1kKrW7Jwb_yoW8Xry8pF
-	Z8Cry3Ary8tr4rta17ZF1rZFyrCrnxXrW7W3yFyw18Za1Yq342qw4aqFWjqFs8CrWDKFW3
-	tr4Fyr1xuFWUZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR9jjfUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RvNlmsQ4tt49AAA3j
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
+ Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev
+Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
+ device's TSM
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-14-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-If reset_control_deassert() fails in tegra_pwm_probe(), the PWM chip is
-still registered. Report the reset error and take the existing runtime
-PM cleanup path before registration. Leave the reset assertion order on
-removal unchanged.
+On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
+> Add tsm_get_device() to find and reference the TSM attached to a device,
+> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
+> under pci_tsm_rwsem and acquire TSM device and backend module
+> references. Return NULL when no TSM is attached and an error if the
+> module cannot be pinned.
+> 
+> Add tsm_put_device() to release the device reference before the module
+> reference, since the final device put may call into the backend module.
+> 
+> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
+> module implementing its callbacks.
+> 
+> Following patch lets IOMMUFD use vIOMMU operations implemented by the
+> selected device's TSM. vIOMMU allocation must look up that TSM to find
+> its operations. The vIOMMU keeps the TSM device and module references
+> until it is destroyed, so the TSM allocation cannot be freed and its
+> callback code cannot be unloaded while the vIOMMU can still call it.
+> 
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
+>   drivers/pci/tsm.c                | 19 +++++++++++++++++++
+>   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
+>   include/linux/pci-tsm.h          | 10 ++++++++++
+>   include/linux/tsm.h              | 19 +++++++++++++++++++
+>   5 files changed, 81 insertions(+)
+> 
 
-The issue was found by our static-analysis tool and manually reviewed.
+[...]
 
-Acked-by: Thierry Reding <treding@nvidia.com>
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
----
-Changes since v2:
-Report the deassertion error with dev_err_probe() before unwinding PM.
-Previous version: https://lore.kernel.org/r/20261014032027.9508-1-hppiscas@163.com
+> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
+> index bf09bb4546de..4f735c628ec3 100644
+> --- a/drivers/virt/coco/tsm-core.c
+> +++ b/drivers/virt/coco/tsm-core.c
+> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
+>   };
+>   static DEFINE_IDA(tsm_ida);
+>   
+> +/**
+> + * tsm_get_device() - Pin the TSM attached to a device
+> + * @dev: device whose TSM is to be pinned
+> + *
+> + * A successful lookup takes a TSM device reference and pins the backend
+> + * module. Release both with tsm_put_device(). The TSM must remain registered
+> + * while the module is pinned.
 
-Codex assisted with patch preparation and the changelog.
-Current review: Codex (Assisted-by: gpt 5).
-Static review only; this revision was not built.
+How can a caller enforce "the TSM must remain registered while the
+module is pinned"? This should be guaranteed by the TSM core, not a
+requirement on the caller.
 
- drivers/pwm/pwm-tegra.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> + * Return: NULL if no TSM is attached, an error if the module
+> + * cannot be pinned, or the TSM device associated with the pinned backend.
 
-diff --git a/drivers/pwm/pwm-tegra.c b/drivers/pwm/pwm-tegra.c
-index 6d468a673ded2d9109c6f46a43ffbf3ba5df09f6..17014be2c68124592cc57b1f5405d62ee9300205 100644
---- a/drivers/pwm/pwm-tegra.c
-+++ b/drivers/pwm/pwm-tegra.c
-@@ -393,7 +393,11 @@ static int tegra_pwm_probe(struct platform_device *pdev)
- 		goto put_pm;
- 	}
- 
--	reset_control_deassert(pc->rst);
-+	ret = reset_control_deassert(pc->rst);
-+	if (ret) {
-+		dev_err_probe(&pdev->dev, ret, "Failed to deassert reset\n");
-+		goto put_pm;
-+	}
- 
- 	chip->ops = &tegra_pwm_ops;
- 
+Nit: a blank line before "Return:".
 
-base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
+> + */
+> +struct tsm_dev *tsm_get_device(struct device *dev)
+> +{
+> +	if (!dev_is_pci(dev))
+> +		return NULL;
+> +
+> +	return pci_tsm_get_device(to_pci_dev(dev));
+> +}
+> +EXPORT_SYMBOL_GPL(tsm_get_device);
+> +
+> +void tsm_put_device(struct tsm_dev *tsm_dev)
+> +{
+> +	struct module *owner;
+> +
+> +	if (!tsm_dev)
+> +		return;
+> +
+> +	owner = tsm_dev->pci_ops->owner;
+> +	put_device(&tsm_dev->dev);
+> +	module_put(owner);
+> +}
+> +EXPORT_SYMBOL_GPL(tsm_put_device);
+> +
+>   static int match_id(struct device *dev, const void *data)
+>   {
+>   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
+[...]
 
+Thanks,
+baolu
