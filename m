@@ -1,123 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294808;
-	b=huqoeSw4ohpfsitXZsEIMh+bnjupQoRTON0CrEaDiPl8S4Y+i/SLowiTD61Bloh+PgIA
-	 cyzysxvh9kbtz9YwA8cOz4pFbXNkSjTtnaVYs/fUaCR118GDC7Q5RVE5FKkuwQYeyaK04
-	 Pc7lD8yGKG3JRvFFc+ky2WyPr3Nf4x9Hpkfw+MF25irCxUnQnbUrMIn63EBLKeFwol7fr
-	 0izfY0wXAw37cNJ63mGQe9NOJA6eAOEQhdpMCB3AqKc6LRKrnZkiOhCbVekSMiyWI5kPb
-	 +XNQPH5vC02du66cPdQLCM/K4Cp4vrld9ybw23dnq14EDcp1hCSnauiNtKfDvfuolrw==
+	t=1796303706;
+	b=CBabl5DUdZnis+hGiNJSbympmezUEE/IB2ptPN3FU8g1LegVTAqdNCBJttZ6SQwCYXZH
+	 uxkKAW5+Sc4Tt5IB3Tiz9bi9SmNnhzC49iWe19Dz2CGpf+LQ5FMjnnN/sZx1hgD9Mzzkf
+	 bqjDy+3yD5A7T0DXz5FvT4T7AS8trN0fdY+hlroxywjoJ/WS10XqCRIGApWgJ6OpvrIyB
+	 mV1/UncZITb5pY3QgvipAF99Hxy2xbhyHTaje9s8OX6ccz0bit0pye3CJRfkokiyPa3hN
+	 LU9XypwFF/t4yAgHlU2sfoCAvR17tFkYFAAC8fncbsTUYCwKnz8/iX/c6e+LPjXTkoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294808;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=3L98AyKBeIqOXQemQwEsuxVtuKQgIIJvOJgZ4MMWR17vl5v7OmBmQY5BOMrLliwBSkUS
-	 UTrT/25BGmsb8C1G2ksobOcGCk0uJ3m2dKZOsZLUpvJNgLX3X2BXltKoL4FNOlNzaUM/j
-	 zWyJH0ww5ne7LcL4D3Yg8+VH4s/8WGeEFmYypT08t+e7QwfQ3RGyQ/NF4rSZXkOm1M6S5
-	 DkZtnSkze2iGZEC3k3VuzEEQJLoWje0Ng7iVyxJ084TgeF2lpxA/+7jsGO22qGwMexdiw
-	 F5F0n0mSvAD6Yj9I0AuzBULK+Dtz3rgRhabsyr8H5O0fgCS5JGuJGrO0KILdF51aRnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303706;
+	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
+	b=hc/US/+B3Jx9VDeWH9gpVnI2g5lJF0QwwEugzrBgwomSPQDSsY48dawffnCB17sf+lpO
+	 X+fyiZcHVOFjCq86X/v8hKyVjfZF5H7GcRFqGuJvV8wcTiXUDuxyX+rr7CmvblePK9C4F
+	 SFJOD6QGcVXL6Vk80GS8KLd1nrYyJJnLUdH0ZVy3S4J15bQclqmunzAgfCf8Kz2C13qQO
+	 e+wzkRn2G2ej2TuItFPUmRnOiAfPgGvrsOOcx+B6A0GgU1b7FWglZkJQC/5Cbhl2g1Q0n
+	 EFKWSy7doVTy1SEBb4023K+NSOLLuutzOgAj6fmHslFF+A3RUgpAwV4+Fu6qHUzpC2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9420606A32F
-	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 10:46:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9420606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3517C606A32C;
+	Thu,  3 Dec 2026 13:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id AE0AB4E4185D;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
-	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
-	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
-	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
-	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
-	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
-  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
- <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
-  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
- <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
- <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
- <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
- <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
-  linux-hardening@vger.kernel.org,  Arseniy Krasnov
- <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
-  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
-  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
-  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
-  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
- <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
-  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
- <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
- <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
-  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
- <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
- <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
- <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
- <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-  linux-mediatek@lists.infradead.org,  Matthias Brugger
- <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
-  linux-rockchip@lists.infradead.org,  Yifeng Zhao
- <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
-  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
-  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
-  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
-  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
- <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
-  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
- <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
- <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
- <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
- <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
-  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
- <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
-	<87v75tc7i5.fsf@bootlin.com>
-	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 11:46:07 +0100
-Message-ID: <878q26k5g0.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238FE1F0089F;
+	Thu,  3 Dec 2026 13:14:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796303705;
+	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=PAmLP8hWc9XYYwYxeYGh/duS1YX/TUn50BPk1R6f5Bj1VNb+gzSPedshoPkvplahF
+	 itxWOpazZfFBIqGY4LUxR+D8hOY26NS+j9n2ZB6itkHQ84Iq+uGB833Rmm1IOYoBHP
+	 +fYBXqyrPzcVU9IkNylIei8TGp4GinXb3K1qP+LMc/1Y252FgomflGojqLDQxumF6n
+	 R++LC7BGSAlmv3lyAvLgvTaW7FumBwvmydKDBAQk9cHn2aTjALQOUe7QR61HrtMzq2
+	 mByGMnZbw9LuOJBTOa0kfJ1c1yuei0Qm9VZwHZtUz6N/5cUw8/8xH+ZVStqYxdDmz9
+	 5d2KK3bYB8EdQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
+Cc: Alex Williamson <alex@shazbot.org>,
+	Alexey Kardashevskiy <aik@amd.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Krishna Reddy <vdumpa@nvidia.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Nicolin Chen <nicolinc@nvidia.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Samuel Ortiz <sameo@rivosinc.com>,
+	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+	Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Vasant Hegde <vasant.hegde@amd.com>,
+	Will Deacon <will@kernel.org>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Ashish Kalra <ashish.kalra@amd.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	Jonathan Cameron <jonathan.cameron@huawei.com>,
+	Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
+	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
+ confidential guests
+In-Reply-To: <yq5a4icu4yyk.fsf@kernel.org>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <yq5a4icu4yyk.fsf@kernel.org>
+Date: Thu, 03 Dec 2026 18:44:51 +0530
+Message-ID: <yq5afqwe33qs.fsf@kernel.org>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -127,63 +92,79 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain
 
-Hi,
+Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
 
->> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
->> orderging? I don't know, I haven't looked in depth at all the
->> patches. But the current approach is clearly not acceptable.
+> "Tian, Kevin" <kevin.tian@intel.com> writes:
 >
-> The issue is what the MTD reference owns. The change in [1] defers MTD
-> core cleanup until the last reference is dropped. In raw NAND, though,
-> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> keep the driver's allocation containing that chip alive. Reordering
-> devres cleanup can't protect a close that happens after detach.
+>>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+>>> Sent: Wednesday, November 25, 2026 4:11 PM
+>>> 
+>>> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
+>>> devices to confidential guests. A TEE Security Manager (TSM) can provide a
+>>> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
+>>> physical
+>>> device within that virtual IOMMU.
+>>> 
+>>> The series adds a common framework for operations on vDEVICE objects and
+>>> updates lifetime management to keep the VM and device-security resources
+>>> available while those objects are in use.
+>>> 
+>>> The Arm CCA backend is provided in a separate series, together with
+>>> operations for TEE Device Interface Security Protocol (TDISP) state changes
+>>> and access to cached device-attestation objects.
+>>> 
+>>> The full series, including the Arm CCA backend, is available at:
+>>> 
+>>>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
+>>>   branch: cca/topics/7.4/cca-da-integration-v2
+>>> 
+>>> Notes:
+>>> * Codex was used to assist with commit message formatting and code
+>>>   rearrangement.
+>>> 
+>>> Changes from v9:
+>>> https://lore.kernel.org/all/20261116081935.85372-1-
+>>> aneesh.kumar@kernel.org
+>>> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
+>>>   interface.
+>>> * Split the TSM lookup/reference helpers from their IOMMUFD
+>>>   callers
+>>> * Replace allocated PCI/TSM contexts with get/put helpers that update the
+>>>   DSM user count on PF0. Remove unused context accessors and
+>>>   pci_tsm_is_configured().
+>>> * Add a tagged union for the physical IOMMU and TSM pointers in a
+>>> vIOMMU.
+>>> 
+>>
+>> I think this is respun too quickly. As Jason pointed out there are many dependencies
+>> here, so it's still far from landing. It would be better to allow more time between
+>> versions to ensure receiving as much feedback as possible from key stakeholders
+>>  (Jason, Alexey, etc.)
+>>
 >
-> One way to keep the fix in the core would be to give consumers an MTD
-> object whose storage is separate from the chip. At unregister, the core
-> could disconnect that object from the driver and drain operations that
-> already have access to it, much like NVMEM does for provider operations
-> [2]. The driver could then free its private state. Reads and writes on
-> the old file would return -ENODEV, and close would drop the reference
-> without calling the driver. The main change for raw NAND is that it
-> could no longer recover the chip from the consumer's mtd_info by
-> assuming one is embedded in the other.
-
-We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-transition could be rather smooth. But storing the framework device in
-the driver data is very common practice, so there must be another way to
-handle the problem.
-
-> The other way to free the chip at removal is to keep the current layout
-> and have every consumer drop its MTD pointer at unregister.
-
-There is already an mtd_unregister* call, so that would be pretty self
-contained.
-
-> That could
-> work for mtdchar, but it would also have to cover in-kernel consumers
-> such as UBI. Fixing the close path alone wouldn't be enough.
+> One reason for the quick respin was to accommodate feedback from related
+> discussions in other threads. The last two patches and their locking
+> will be simplified further based on:
 >
-> A shared allocation helper or a per-provider reference, as proposed for
-> SPI NOR [3], would keep the allocation until the last put. That's not a
-> permanent leak, but an idle file could still pin driver-private memory
-> indefinitely.
-
-What's the problem? Isn't that normal behavior? If there is an user,
-there is an user. I don't get why that's a problem.
-
-> Waiting for the last put during removal would instead let
-> the same file block removal indefinitely.
+> https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
 >
-> Would it make sense to pursue the core-owned MTD object, so an open
-> file can survive removal without keeping any driver-private memory
-> alive?
+> So you can skip reviewing those patches for now.
+>
 
-You can try, but I will definitely discard v1's idea.
+To elaborate, with the changes I have ready, PF0 removal retries the
+disconnect until dsm_context_users reaches zero. While waiting, it drops
+pci_tsm_rwsem and waits on the tsm_dev::disconnect_wait wait queue. This
+allows pci_dsm_context_put() to release assignment references and wake
+the waiter. PF0 removal therefore waits for the disconnect to complete.
 
-Thanks,
-Miqu=C3=A8l
+TSM unregistration disconnects all DSMs using the same checks and
+wait/retry mechanism. Once they are disconnected, it drops the initial
+user reference taken during tsm_register() and waits for a completion
+while the remaining users, such as vIOMMUs, release their references.
+
+This considerably simplifies the last two patches. Based on your earlier
+feedback, I will wait another week before sending these changes?
+
+-aneesh
