@@ -1,98 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796291559;
-	b=bAQWv2eDX0maQdeIJ8jYV/+CDQ8z6Y21co0IkY8t7PaX3hEWvlQ8SR7nK41FbIdM7sFM
-	 yBP/QgLRFR1PwsMGwgsYOkmZTKb68R4Kn8jizyuByZRp87jO+Xd9XI0SGaExSaow1sB7u
-	 XsTp7a0f5e0rGsWNoem9iDlgi/4YFQUXdKX4utnwXpEKpgO6zJjpVcbhs7kGQlAy0FSia
-	 fPfOi+BC8qKLFU3UFGkBF7rYUyc8GBUzOtUGkIdiBzHa36nVCbCCXCvX21YgQrrVpQMq0
-	 C2maJLDqT82Ejfg46oAxawtHX0HsBt7k5rjh03/QKTFPvKVkDGGK+vkbfsl4jmC6QfQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291559;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
-	b=YM53US3GarrWW4SMQSAzLo4LOZ89DfHZLICeE9Vp6DlcLPwBtvAIQo52BTTdfNlfhESB
-	 dSt/IqtAxjI+M80ggV809vvTbG7zKFH5MVzHgdG/xyVK5a16R4hhiMs8p4+CtEJ7/eVS/
-	 6cpBnczycXUC9roZsGhWdkBDo5VtyCzjFw3nh8paatyoLMDqwvGSSN8PSW7oWbI/cPfRg
-	 0+9eQl+hduG/SbHYYl/ptn3zEhdVvApAF1zUajfowLoSWRMlUprV3kWotRaU+wNZSkeP1
-	 0eov/MDgIJ895ZhY2OV1/sc3gdp6x+gxHh26TQBI7ZbhijQgVjuUyZcxJkWouPoHqOQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.53
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010053.outbound.protection.outlook.com [52.101.46.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796293531;
+	b=knRJEnUoG62F4JooHHoMcRwRaEzF2rz/f2rHqhbnqkIGJ7adX40OHVy9cdpkVD1MTr8P
+	 6jKJvh9SqFKZNzJfAKe3KoH22fcU4hCMBXID9OujCTR1JVuu4rhBBSo2Tu2zhpgWq5qQ6
+	 DdHiCKC4PL1coF3ryqRWabwWMzQ4a+f/DsS1ltFghzdH8Wybb9A64Qo4waVfvZ8mnD20h
+	 h+M5PenbOnIxzfG9rSmfJWaEKGeBS6zutE+25UPHLoZL0SMlmumZC1oKj1wk5/yepXd6u
+	 KAo32a8Fw3GafgzsE3DBL2kCg0LOcxpYWFS1Rc9jJewc5pN30sdGZnBk498rYGREoxA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293531;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
+	b=mPIl9ZXkn0CjXnAVG1wvDPxxVGBqB55/Cbxob4O9gwc8vDKXBh+2iZDyVnoxqVeCRndh
+	 rXj/9jU8Z5qfMFgQrPQmNFNiwOPql7ZkUvFYASCxEY82LUpkSWXSsdTix5uZ1Y1odGMI1
+	 cdPM03styvWelkk5W5PC5E9w42oGMiKQ3v7t6lViD3ql4/ubelSNvRMGC/AEAm9dsok6r
+	 rsLr8XNs0fM7vpnoWU2KqWCMaBPGFxFmJ4TLWiCBfppoiu0128hRC+eAUmthUlufuDqFA
+	 5VWnBfxIC9nupWebhG+XQEoHKU1qRRTH9VM5CWni3tjtXZwYS+62hyjSqLKzQ1+tmcg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZmJT16d;
+	arc=none smtp.remote-ip=209.85.221.46
+Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDE2606A32C;
-	Thu,  3 Dec 2026 09:52:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFDE2606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7083E606A322
+	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 10:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7083E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PkXavs0U
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vShez8OJo7jE4+78WL/WLBhSGNnBthgFpAei+USxzzA6clzMUDaoamzynIvGQ6QmsDmJVXsL8TNV7uCrZX4OpxzUbsA/1eZ5mQUG42B5pUGauyQfpEiROTWhbfYb9rG4sIIxlLRebDFDCeVQBEFAWSmHD8mtdHUw7zzI5AywFPlcSDGtf1YbsmNJDfkOgXypORDxe69AG+fwuYNqxOCvT8EQ1iH7llqbdYhMy1A3TLYoJl5bspWQm90tR7YgHvrEDV/xoBrW/qGzh0NerMYFsOFG3n8bLgZFxwvpOX5EiSO1sRvHQdQ/XFhBedTKaTws723+dX0sihFw6OdHDlWHUA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
- b=Vhu/pP92nAosUoxJofpSA5reM8dmFiBxEUhZ0qrTf89sPRUVW0/MLG3ft5/sgxJPQeQHOvCr6cL7xWR8VVVx6gFwuFTP+KXCeVtaoqYYbbILz575uX71Jjk+Zua0OgOb3MtotLvvBWs+TQyfZzY6g0o2Nwt5SoipxAo8O132en5HeZHOvoAmm/uIP/Iv0ar/2IUOJwPSub1BDn1Btb6vDu1zAXiLg7pzsodB2BDnkuhAjAzkAvj2MzNnP8sAnAInp2ti/2KVAexEmCNkVeabwXwtO/Z+u2qkqAYYCo09f9/B3yiU+za08qjRKFR2agKtflQXNpZ+LSWCRPFVzYp4xQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kZT9RBUtgNcw5MbBACnD2Cl4lr8tfh6GYgkMcsC7DmI=;
- b=PkXavs0Uqfydtgp51yqbVHCRzerB2McSg4YWZSDS4qW8aoP+pn78OTqwz/EZ8lo19oAtP303myuVohopxyokS1p4dEQyQESZiv71s57C/M6LpNL/QUqIOXwE59WQexevE7pA+vFExPyKE/J8gLGxdZTLphPQ1w1ueL3W8KtsuesGq+LXd2nI0k+QbvvRpfTWsPZwkVWpYSqkDbzaKsrwZ+TJqsh6Xvf6vcMTDR4XI1f8LB9ONf/788ClbUrnpNS4U0jy9iY5LlkXtCP8fQfE7ALFKfH4filzy6zfw/kpM6nEn4JYERQ//afVYFUNWnIE9YtXSMtib22GSqhjTcZAmA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
- by LV8PR12MB9406.namprd12.prod.outlook.com (2603:10b6:408:20b::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 09:52:33 +0000
-Received: from PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
- ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0662.004; Thu, 3 Dec 2026
- 09:52:33 +0000
-Message-ID: <303587c6-f2c1-4e38-882a-1299de64f92c@nvidia.com>
-Date: Thu, 3 Dec 2026 09:52:27 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
-To: Prateek Agarwal <praagarwal@nvidia.com>, Linus Walleij
- <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>
-Cc: Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
-From: Jon Hunter <jonathanh@nvidia.com>
-Content-Language: en-US
-In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0406.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:d0::11) To PH8PR12MB7110.namprd12.prod.outlook.com
- (2603:10b6:510:22e::11)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AZmJT16d
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-491971ac844so12288498f8f.2
+        for <linux-tegra@vger.kernel.org>; Thu, 03 Dec 2026 02:25:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796293530; x=1796898330; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
+        b=AZmJT16d6rZ9dmR/vMvQUusqouxRnkfJOjcGQOADNMe6g0i8Ysgu6pbRtVp0rWJvwC
+         un4W0M3l4GyqaciJnmAdNE86lTK10KsfN23qQHrvpeVDvC/3DBhFibhvuLH7fLdixXXc
+         hYQJNMsldF+KPaaduBqEv/wK/vJm+++px3OLksHp4ugrFo9+MtEMHb0IWtwt+xX6ueWf
+         Rm1WapWlzXcrFkRxYEspdjmmyWBGzO5ldy/7T+P7pU8+UiRVoQMAN1m+ndzpOsRrFEI6
+         anVN/0atKb2S433plaqcmFHPy487u36TXv4L1MjqnWztoo79Yjg6jCw8X0EXO5aH+o9Q
+         M61g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796293530; x=1796898330;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Jxnu/0JQQ5KFVNEga1f8CmP/78itcNvO1Ps/MzeJ8FY=;
+        b=DGD+zGxQLCt8juojKgHdTUD9sh2vfxtitCSgj4oYnu/3RuQU+XhlO9oOIXV/i2sKG1
+         TT3RizCzlWr4NwhA7+XJNsTEKxvazTTh0ob3TMiwcWn+HGjXY+5nBn61eSsuXo5q5sAv
+         TG8wdXmJkKKXLVN5ZEIrOdImnEjJgxnu7Ct6armsBL1qdUPMqtHsoTtkXufg5MSA3uZR
+         +fwZYMrh3Mp4Iw2YtclOMGVdLHs3D/A8IxvmbwoqB6rsMK6VMwUEPcTYv15+o5FGPXXI
+         8AVu5cBSG/Y831YpF6EDrDgVo42dqaed+UTnZu+jdkB5xqINRCnwL4uMlLcpAGPI7s2U
+         CTQw==
+X-Forwarded-Encrypted: i=1; AL+hErH7dmJBgWMN1LvtYtbgd48smCNnV9w6MTX71XCBw81xdOl4h388GfY2G1wS+TpliczKtLAs1mzqpGGJdA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+tqP4hzRzJg0+Rt7AfbH++Z2yHK8mgS9M1AhDvSpb89P0k+YGZ
+	SfaMcHvsIZD0Ri+/2eUfHYzt6Z2Zqrj64JLxLbhGBWdkM8ITQbEXmRUA9uVguTA/wwA=
+X-Gm-Gg: AZFdTZfSqtvV4Cn353kgQtp4Yo794vNFhepYE89BYwO6ZQ+qiodM9Z0TwSiadfgcWo1
+	n++jNQqaqFI9FxxT51hcGUxSSIKn+BQhrwHPvfMusrd0cZjn4igOSK9DQoj+2/83gXeFe0QsSR7
+	y7V3VIERvltQkviF8NpU4LJZpaTwFqrNitVjuHdD3zXm5ye5PHcEZMB6s5QgBU3O76SYmyYWLdV
+	Ca87m2PAD6P1KAJwtej5Ds7JflKvxpZ0pHg2dT+gyEbuNsiQ134RsroyDKsWtQq5+LintZ0wOrp
+	MmEhWxO3EfkX/xGuWz+aFoj5x09+SAO648uxVbxjntD5fw4+Rarf0RZVmn14IbMnG0O6pd+Oovo
+	4Ki/kBT5NNmo7nHNWV5Qx4zftYAFkjbh54lfcv7anVS88IsVQHut+TGYiVJpb9/fPqSNOGzPqox
+	BvwUqvqIZS0yiy0YUKaLJS4I3kLySxJnodpwOa/lEcIeiQo/UrTkVwEI4MdoAxAwCkrVqb6MG4X
+	Jpv+tDNCedOTi24tOzNPz9Ue3dyfSEoUksp7ibLSAlCVC9eVPofj7dnl5Vjw1TiCMeiN60vnwK6
+	s4qMppQGhIalByYn6IWZNw2cjyu/nhQJdXBRueR+gnw4NJYry4DOwclMBllihamw6LdpwlQT8Bz
+	gzk/0ClxC
+X-Received: by 2002:a5d:64c8:0:b0:4a6:c5f4:cdf7 with SMTP id ffacd0b85a97d-4abaa976b7fmr77658734f8f.5.1796293529739;
+        Thu, 03 Dec 2026 02:25:29 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab658e2d60sm83812432f8f.3.2026.12.03.02.25.28
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 02:25:29 -0800 (PST)
+Message-ID: <530c271c-1854-42b2-8149-751a885a73b9@linaro.org>
+Date: Thu, 3 Dec 2026 11:25:27 +0100
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -102,114 +93,189 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|LV8PR12MB9406:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5928f151-bd99-42b2-e7d3-08df51232725
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|366016|376014|1800799024|11063799006|6133799003|22082099003|18002099003|261022105027099003|10067099003|56012099006|261026121527099003|261102123227099003|261021121427099003|261026140227099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info:
-	h1ZnFl57wCpk3GyU/PHSwQknd8gucWgMwecr13agGcrdadWP+RrY7/7zujANXsmtTPaOlo9SVsiUVwrccGXoqLfbkA4qGvQG3wAcRHKRo23LcbvN6eQbq/smkC+EJlGqcUFK1HsDR8sQSEj3QjorZK5dSC97tE8DxZgKtiI2Ywe9rPbN5XkMIiFSXu5CO5KD7ItBDmgji6T0UvyiLATsGhOamChhsnxa4iEL/QbZvhk22a/AXoMwZlE4Zv3b6k7ATKbaudYZU8P2MjZjItqFkRqXdByvQxr1blrTYP4pA3MoKexIf5SKJsYBTLy/IkUCexYSkNK22/J/TyUnGoQoUE4vBg4gWChkbUYBUmc6OBABFg6KVwXK7otuY2oqM8jfxquaKqZqlOChO8M3FvelQG4EogonPHkWjs0F2PZAEJ0HEUAbfoPZyIquDmRkhmjz0WvKTM3OZ1buOAB0ID1eSL36npC0GL+2A0cQP9D5nxSIkxSQaUhGQ7nkan4OsQQBxRULN21JQI8hspXtl41aVOtfHEwjGRHV73KQ2a/aggdKRe4VqZMubCSn6jscRg4MOZ3lKdx1JObW/i3t/Vb0UMOCK30njWzHqAucMxkzzA05h/Vsz+aWdowq4OExuIFazoLQ6b71Kf9el1fbsvSIA1Au7HMu/zw5mO2NsUXhEXM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(11063799006)(6133799003)(22082099003)(18002099003)(261022105027099003)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261021121427099003)(261026140227099003)(261028144727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZFR2ZHRjY1FoenFEaEJyeERMaTROMnVCK2ZiV05hOE5POFFjVm1MZjJxWXpy?=
- =?utf-8?B?cTFXTWtYOGFMZVBtYzR0eCtGdnlCbTJIRmlOaWUxN0FJcllBWDZHeG1rZFBm?=
- =?utf-8?B?dGFxZ1N3L2Mvd1lRWHhYcVJEVDk3V2lpT2s3MjNwRmpPMHdHcmtlKzNMZnRv?=
- =?utf-8?B?SkJaaTJIREtaTU00NW9DWkpqRU9FV0sxZkdwRmdyeHo3S3l5RWl2Y0tUajhR?=
- =?utf-8?B?ZlI2Z3dtZXJYNjNLbUVWb1hWVGdaZWNSVTRyWWw4c204bEJWSytuN2FYOU1q?=
- =?utf-8?B?ZnZxZTk1LzdMZDkwVEM5YVBDZFBDVi9LVTFpMHJWKzQyWVVUUllOSzNZbXor?=
- =?utf-8?B?d2V2QStsOE1NV1oyS2Z1K2RCMU42eXNIMkJZanRta290Z3hiN0k1b08vTis2?=
- =?utf-8?B?NUU1U1FrZE1CbVFnNG9JMDZDakRRRGF0M1I0bXNYTEhuV3ZYd0xZS2J4R1dT?=
- =?utf-8?B?cHVoT0hHbWhGUm5QdUR3M2FHZm13SmMvWEhEdmdyQ01hamRxNnVmR1NnN2U0?=
- =?utf-8?B?QjV4NDZsU1pvUWFQczl0em9pVkZpTS9QMTdzQkdKb2pXRWVoOE1kdTRIcWQz?=
- =?utf-8?B?emZmMm5peDhKYnBZbzdSVk80K3JGdWhTSnVxL3Z2WDE5bkZEQWdMWGhST0U4?=
- =?utf-8?B?UkhPSlI4VkxzcGR5cGxCdFJmUW5UYnlLSW1YdXk3bnNZcFp0SnB6SDNRYTFO?=
- =?utf-8?B?blo3cU5JRHRrRzg4bDViblMrUHJuQy9MdFYyb1lZRnhZeW1jWVp5NnQzTEVS?=
- =?utf-8?B?UXlHY2d4OEg5cFdHNVZ3blhNYi9rZ0FkV0V2K2pKZmZaRlNoYnhYVEVVVlVF?=
- =?utf-8?B?V1JEMGZlRGVzU3RPVHEwM0VxZ1ZRSlZuRm1WMTllb0I5a0lKOW9uMVVPRUJY?=
- =?utf-8?B?TWFzdytMTWV0WThZN0ZoL3MyOThSQkFDV2U1eVNKKzY0clhhem5vcW1zSVJ2?=
- =?utf-8?B?YzkzWHIxTldvYWVpOUJHZjdnbXN2VmF4ZFJtazNYd1J5dEFmZjhSVWNwZGVK?=
- =?utf-8?B?clNJejNsem1TaVY0NHNIVGRVeU9acWFpRjVuSVNxSTBBaWgxWWE3M095eHda?=
- =?utf-8?B?ZFA2QUdBcEJhdG5mdnprSDBjK0tZM2pScFluMHc4b0FNVFczcHdXaG12UkNO?=
- =?utf-8?B?NjB0UitaUWZBQjhDN2o0dlZtbVNIZjgxaGpHZGxOUm9rVzVlQndTNS9KeHFi?=
- =?utf-8?B?NDluYVgrbzA4SzdNeFdBdDExTWRQRzZ2WUNJWmdsU0h5WUhQNUpwbUJZRFly?=
- =?utf-8?B?UVdKcU5SSDNtcG9DVnpMOU9kTEhRbEZjL2hERlVhYW5NWWp6ZVFvdkJCb05a?=
- =?utf-8?B?bFUwR2JoQjBhNnlwaHg4VGVNVWs0cTZtUTFGNUNzUkVKOXBTTlBJY2FaME9i?=
- =?utf-8?B?U1lCQlo4M1M3M2ZBTCs2Z0hDN1lVcXBpRExSdzUrZ01JTklSZXI1dERRNUE3?=
- =?utf-8?B?Z2JtM1F6c1lKUWZveE9rZG5aOTNXSGdyTGhLbE9nbzFTazRUVEE3Wm9zcmRF?=
- =?utf-8?B?RngxVzh2aW5rWjgyZ0hOVU91NHBESStMY1RVcUUvbWYvbExVUmRlcTJpUm9Z?=
- =?utf-8?B?U1grRXJHdG9Ncmw1WmdwTi9scGpFTEhFbGlvWXd0QnYvYjUvK2UyWFRwY1N1?=
- =?utf-8?B?NmdhMnZkeGpRZnBTK2dDdmhTeDdPYU56Z3hBN3dWdWFuOVFrbXZYalVSQ3B3?=
- =?utf-8?B?UzlnOW1WTG5XRDQzem15M09Fb3VVbFkvazZtOSs4L1k3czlONDZWbldlTlhD?=
- =?utf-8?B?V3lXTGxwTGEyMFdqcjNPU3B1V3Nhc2VzakQ1VDU0SGZUSUJ4SHZNVE9MTVpQ?=
- =?utf-8?B?WUp0dUMxSWl0YW95UDJ3TjBibXlPdEtyWXloUjZoQTdBTkZtUGJ3eVdCR1lS?=
- =?utf-8?B?emtwMk1GSU4xeGphT294OHFSbEZudGx0MmxtYnc5cm5SbmdXaEJYUmk4MXp1?=
- =?utf-8?B?Y1pQVWQ5cGp4QjE3M0dmbDJ1b1dIakJnNERheGlMWWZmNmdrU2NZbFRVbzEr?=
- =?utf-8?B?NFpWUyt0QmNTZ1pKZllKbjcwSS93OElWOXZTNFRpbnNCVExMK05yZVZHMlQ3?=
- =?utf-8?B?SG80ekgxQnpuamJDZGR4eHdGNjVqcURtbklRMmlVVUQ4SFVOZGd1N3oxU2J1?=
- =?utf-8?B?dHFCOC90ZEdPbkhFZ1RBSkNuWVNXTk5nQ0JVYUZXNnJBcjFvK0lFQ2gwbCsr?=
- =?utf-8?B?bWVpRTQ4d2NlNWtHQWtMYmR2Rko0UXlpS1llUE5CZ0FGUmtndkZncUgySFF5?=
- =?utf-8?B?OHFXaHRjN0xPWlBVSkxhOVVyL2xrR3hjblFqMFQ3UXpPZTJLWHJGSCtGeDdj?=
- =?utf-8?B?KzNLZWR3eWVKQ2U5TDNPcXRuaC9qOE9lcnN0a2VUZTNtWGgwWW5ramZVc1NJ?=
- =?utf-8?Q?BjSAmgNL5KIu7hzzA+ydEaTrnUri3O/SSKPkIX6UCRsoW?=
-X-MS-Exchange-AntiSpam-MessageData-1: P7DgnpEqsPSugA==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5928f151-bd99-42b2-e7d3-08df51232725
-X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 09:52:33.3551
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: GA9Fo+SR+Nw8vHqkQJOE1advWynrJ+xkBMO7ygqBjtQaki9gWsmpM5zb8oR3TlPR7ZhkraY0wV+5kZgSfxsc+Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR12MB9406
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v9 04/13] drm/panel: panel-lg-lh400wv3: Convert to use
+ MIPI DBI bus
+To: Svyatoslav Ryhel <clamor95@gmail.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>,
+ Jessica Zhang <jesszhan0024@gmail.com>,
+ Mikko Perttunen <mperttunen@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-5-clamor95@gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261130114155.72920-5-clamor95@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-
-On 19/11/2026 06:52, Prateek Agarwal wrote:
-> This series adds pinctrl support for the three pin controllers (MAIN, UPHY
-> and AON) found on Tegra268. The pin, function and pin group data is
-> self-contained in the new driver.
+On 11/30/26 12:41, Svyatoslav Ryhel wrote:
+> Switch from a generic platform driver to a dedicated MIPI DBI Type B
+> driver.
 > 
-> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
-> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it as
-> its default. It is kept as a separate patch because drivers/soc/tegra is
-> merged through the Tegra tree rather than the pinctrl tree.
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>   drivers/gpu/drm/panel/panel-lg-lh400wv3.c | 34 ++++++++++-------------
+>   1 file changed, 15 insertions(+), 19 deletions(-)
 > 
-> Patch 2 documents the three compatible strings and describes the pins and
-> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
-> Kconfig symbol.
-> 
-> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
-> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
-> unknown symbol in that position as false, so the driver simply defaults to
-> off if patch 1 is not present. Patches 2 and 3 can therefore be applied to
-> the pinctrl tree independently of patch 1, and no temporary build break
-> occurs if the trees are merged in either order.
-> 
-> There is no Tegra268 device tree in the tree yet. The device tree nodes for
-> these controllers will be posted together with the Tegra268 device tree
-> once that work is ready. If it is preferred that the bindings land
-> alongside their first consumer instead, patch 2 can be held back and
-> reposted with the device tree.
+> diff --git a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+> index 557bcb6f2ca70..6fe9654a7c3e8 100644
+> --- a/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+> +++ b/drivers/gpu/drm/panel/panel-lg-lh400wv3.c
+> @@ -6,16 +6,14 @@
+>   #include <linux/gpio/consumer.h>
+>   #include <linux/media-bus-format.h>
+>   #include <linux/module.h>
+> -#include <linux/of_platform.h>
+> -#include <linux/platform_device.h>
+> -#include <linux/property.h>
+> +#include <linux/of.h>
+>   #include <linux/regulator/consumer.h>
+>   
+>   #include <video/mipi_display.h>
+>   
+>   #include <drm/drm_mipi_dbi.h>
+> +#include <drm/drm_mipi_dbi_bus.h>
+>   #include <drm/drm_modes.h>
+> -#include <drm/drm_of.h>
+>   #include <drm/drm_panel.h>
+>   #include <drm/drm_probe_helper.h>
+>   
+> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data lg_lh400wv3_supplies[] = {
+>   
+>   struct lg_lh400wv3 {
+>   	struct drm_panel panel;
+> -	struct mipi_dbi *dbi;
+> +	struct mipi_dbi_device *dbidev;
+>   
+>   	struct regulator_bulk_data *supplies;
+>   	struct gpio_desc *reset_gpio;
+> @@ -40,9 +38,10 @@ static inline struct lg_lh400wv3 *to_lg_lh400wv3(struct drm_panel *panel)
+>   ({ \
+>   	const u8 d[] = { seq }; \
+>   	struct drm_panel *panel = &(priv)->panel; \
+> +	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
+>   	struct device *dev = panel->dev; \
+>   	int ret; \
+> -	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
+> +	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
+>   	if (ret) \
+>   		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
+>   	ret; \
+> @@ -54,10 +53,6 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+>   	struct device *dev = panel->dev;
+>   	int ret;
+>   
+> -	priv->dbi = dev_get_drvdata(dev->parent);
+> -	if (!priv->dbi)
+> -		return -ENODEV;
+> -
+>   	gpiod_set_value_cansleep(priv->reset_gpio, 1);
+>   
+>   	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh400wv3_supplies), priv->supplies);
+> @@ -73,7 +68,7 @@ static int lg_lh400wv3_prepare(struct drm_panel *panel)
+>   	usleep_range(10000, 11000);
+>   
+>   	return 0;
+> -};
+> +}
+>   
+>   static int lg_lh400wv3_enable(struct drm_panel *panel)
+>   {
+> @@ -129,7 +124,7 @@ static int lg_lh400wv3_disable(struct drm_panel *panel)
+>   	usleep_range(10000, 11000);
+>   
+>   	return 0;
+> -};
+> +}
+>   
+>   static int lg_lh400wv3_unprepare(struct drm_panel *panel)
+>   {
+> @@ -182,9 +177,9 @@ static const struct drm_panel_funcs lg_lh400wv3_panel_funcs = {
+>   	.get_modes = lg_lh400wv3_get_modes,
+>   };
+>   
+> -static int lg_lh400wv3_probe(struct platform_device *pdev)
+> +static int lg_lh400wv3_probe(struct mipi_dbi_device *dbidev)
+>   {
+> -	struct device *dev = &pdev->dev;
+> +	struct device *dev = &dbidev->dev;
+>   	struct lg_lh400wv3 *priv;
+>   	int ret;
+>   
+> @@ -203,6 +198,9 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
+>   		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
+>   				     "Failed to get reset gpio\n");
+>   
+> +	priv->dbidev = dbidev;
+> +	mipi_dbi_set_drvdata(dbidev, priv);
+> +
+>   	ret = drm_panel_of_backlight(&priv->panel);
+>   	if (ret)
+>   		return dev_err_probe(dev, ret, "Failed to get backlight\n");
+> @@ -211,9 +209,7 @@ static int lg_lh400wv3_probe(struct platform_device *pdev)
+>   	if (ret)
+>   		return dev_err_probe(dev, ret, "Failed to add panel\n");
+>   
+> -	platform_set_drvdata(pdev, priv);
+> -
+> -	return 0;
+> +	return devm_mipi_dbi_attach(dev, dbidev);
+>   }
+>   
+>   static const struct of_device_id lg_lh400wv3_of_match[] = {
+> @@ -222,14 +218,14 @@ static const struct of_device_id lg_lh400wv3_of_match[] = {
+>   };
+>   MODULE_DEVICE_TABLE(of, lg_lh400wv3_of_match);
+>   
+> -static struct platform_driver lg_lh400wv3_driver = {
+> +static struct mipi_dbi_driver lg_lh400wv3_driver = {
+>   	.driver = {
+>   		.name = "panel-lg-lh400wv3",
+>   		.of_match_table = lg_lh400wv3_of_match,
+>   	},
+>   	.probe = lg_lh400wv3_probe,
+>   };
+> -module_platform_driver(lg_lh400wv3_driver);
+> +module_mipi_dbi_driver(lg_lh400wv3_driver);
+>   
+>   MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
+>   MODULE_DESCRIPTION("LG LH400WV3-SD04 MIPI DBI Type B panel driver");
 
-...
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
-> Prathamesh Shete (3):
->   soc/tegra: Add Tegra268 Kconfig symbol
->   dt-bindings: pinctrl: Document Tegra268 pin controllers
->   pinctrl: tegra: Add support for Tegra268
-
-For the series ...
-
-Reviewed-by: Jon Hunter <jonathanh@nvidia.com>
-
-Thanks!
-Jon
-
--- 
-nvpublic
-
+Thanks,
+Neil
