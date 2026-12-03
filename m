@@ -1,68 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266654;
-	b=qRFDble6lwHfhLp4pLVIZ4wp+7hEYrMcQKaui8StXCO2281hOJ6wY9LjlKpOtQoxk0le
-	 K8T2hohCzLXy5+ucYN6uksn+kM5wHivWRNuj8VkVLn0M+DkkWkhtl46uCx7EKzbAbJP+V
-	 iZax+6UjJwxMtVxgZ5QMWYF+8Zj0ru0dGjsLdobsAMbHbqU2B/5pt5Q2O2C3+SlCMW0CK
-	 1oV+zoikS+tW1zcmtFnNR8UEsKh4FuUIWMteA2NMx7Y4yb7j1KuXLlPSwtzOEdJMk6nHT
-	 6KXuUuhWdJRNsNUKfXfhE1pjl+VHHz15+AHnpGMq5WBn1a9OA78YXgh7Qq686Bj/OzQ==
+	t=1796268793;
+	b=qHXR97IItkiqAopIodHUJzR+5LnDbinvmfKKI/kGKkyHeBzB+4L9Az0Phyn6uSE9nuyY
+	 Tm4YDWn9ZJwyCb+NKk88C0SCf2DoTbFhYv/+WEm3xxKkGCMn0wI0Y1FJERlH+MH4SXyQI
+	 uObpmWIfVyXUhYTKgceC8OP3rkqw0tdqVzHRJeKXZ7aX5RMcGs6+ELeRBNFIyeqjsbjYT
+	 nZCgEws51Op+LmYrHVYmOILzM6CekN8RzE+2el1s/ofBER4EfsNLKFq9vdqmi/jQw+7Io
+	 h9fi0iGx4+CO25jukiO+W9EYHbVf+UQrIhyL4Lb9iTJbJCO/uOvFqpQnRhlNksdTfbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266654;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=EWGb/8efUNMN1xcj1wPKrJj6e4WHXpWyfP+rqLyHfyE=;
-	b=4qNJ58M39pG16mxKyvbUQInfEk/cn3TAL+j53VQP4uxEbxoCU2Ox66eAU42z8pzU0AdK
-	 P6ivnrocdSpJpYbA9OAdYYRXp3lee+P7eMp14fcvwwAkV1vNeXRTv/co8HeHxt2zAanwQ
-	 L1Otjf7Y4zkCmKEuLeQDGn+53TQwSz3zfCxSxEtWm0qG+7K0ECOyunP3BBt0Ie5+wfhF+
-	 Nas8L1v+p2GoGn0462YTkgXRlXGG62gzn1qAwRq3r/kL7r0LWRMOy2fnPzPQ0u/iKzCko
-	 LaxIISRJDxG1ckgUSunAbL2kaZTdkiKY7BDhcDd3VzKi7sTR+BTYy3Se59zh1Czylog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268793;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
+	b=30v40NI+v7KBQ6Ph4P6dIBslnAbIdn4r0rZYcDQoVrL2XpOZGz+LXPgEtBV3WVRyCTbh
+	 RI0x8Ah/fIy9SkCJDKj3D/szpQ+X/7Xz4Nivj2IDEs4Rj5Gm00q7Wtk9oLQ0Ui9axO78N
+	 J2mEHqzXo6REUMY6mnpGkYCs5kCF6OjTQJE56bLsDr909q199GFjK8k9udYw2DPfR96Qf
+	 u0AsOaaGG0tucWZG8LhZtOtDwiKAfD5tymCPMHrM25agnJY9LOQo4bZFFVPFNu5m6lS15
+	 I1+V2Gg5Sm7Z3/Nni2aGTZv+hlpEQ7d0kF4HPwulEfAlLzjB9IuMbpY+/Q6NjYK6c0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpfuR2um;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo;
+	arc=none smtp.remote-ip=117.135.210.4
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C97D6606A322;
-	Thu,  3 Dec 2026 02:57:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C97D6606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E143606A32F;
+	Thu,  3 Dec 2026 03:33:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E143606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cpfuR2um
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796266654; x=1827802654;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=EWGb/8efUNMN1xcj1wPKrJj6e4WHXpWyfP+rqLyHfyE=;
-  b=cpfuR2umxIuPCrg2HiotoxK8Xq36HP7b9Y9dTIG/bCFwXPEhqSX0sW8C
-   DRjgIopM8EUiQgwcwiM+7nnSU/7lC6GleHA6oLZPL8EJ250QPRJQSlpoB
-   sPf4Iqr+pNwWDJycQxNMiaOsouKCtlwhs4acVvZzGcs7ILTe6y4FNCo7q
-   Oqe3Mg+SbSidEobYZMFlMcrlgfOX+7WabbHsmsFSuFJ31UHam9V86QZUs
-   7yfsrCpGf+GyrYEJk5KxpO50yIGtlcEBrvzZW7+X9FbWWWqpPOg3Iiv5X
-   8F+hIh1RSJBZSutIc3L7TbQl5zNrAJBgZd0BCsfN6IfNWN9FGIRtsyVl+
-   Q==;
-X-CSE-ConnectionGUID: ZdjX+oLxT+efHeXEQa5sMQ==
-X-CSE-MsgGUID: bwt1LzLpS1e+U/JtFKDhCA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5214904"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5214904"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:57:33 -0800
-X-CSE-ConnectionGUID: Dii6s5EMSV6uKGCaFmJCoA==
-X-CSE-MsgGUID: CukwQSrQQGmDakeWyuslQQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13628549"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:57:25 -0800
-Message-ID: <602f368d-6b4f-4502-bd17-124e1cb2ff7a@linux.intel.com>
-Date: Thu, 3 Dec 2026 10:57:22 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=H2T4+UCo
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=cdvZ6DBoppJ7gLiKgM6j36Kb7JRuou8yB6izHQGHZkA=;
+	b=H2T4+UCoceMmipCRkagAzmbd1fRIdV/a7iQB6E0EaC6zj+Gv95LDFXx0HkYY6s
+	y8F8OoY4FSAmxGFXM0gONSAjdAsxAVfftclgOd50x8nBHh/A8Zq6zjzbyNTktGLz
+	jDe6Rr/1QjdphpLcMbbikviTdbcB7O8WxN68O/mLx6RVo=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgAH7o_a4hBrtIJ7Jg--.45069S2;
+	Thu, 03 Dec 2026 11:32:43 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Thierry Reding <thierry.reding@kernel.org>
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	linux-pwm@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+Subject: [PATCH v3] pwm: tegra: check reset deassertion status
+Date: Thu,  3 Dec 2026 11:32:40 +0800
+Message-ID: <20261203033240.57399-1-hppiscas@163.com>
+X-Mailer: git-send-email 2.50.1
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -72,54 +66,52 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
- Alexey Kardashevskiy <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-Subject: Re: [PATCH v10 11/18] PCI/TSM: Remove the legacy bind and unbind
- interface
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-12-aneesh.kumar@kernel.org>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-12-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgAH7o_a4hBrtIJ7Jg--.45069S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7AF45uw1DXF1UKw1kKrW7Jwb_yoW8Xry8pF
+	Z8Cry3Ary8tr4rta17ZF1rZFyrCrnxXrW7W3yFyw18Za1Yq342qw4aqFWjqFs8CrWDKFW3
+	tr4Fyr1xuFWUZrUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pR9jjfUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7RvNlmsQ4tt49AAA3j
 
-On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> Remove pci_tsm_bind(), pci_tsm_unbind(), their callbacks and the pci_tdi
-> structure. Device security state will be managed through vIOMMU
-> operations.
-> 
-> Remove the bound sysfs attribute and its ABI documentation, since they
-> report state maintained by the removed interface.
-> 
-> Signed-off-by: Aneesh Kumar K.V (Arm)<aneesh.kumar@kernel.org>
-> ---
->   Documentation/ABI/testing/sysfs-bus-pci |  14 ---
->   drivers/pci/tsm.c                       | 150 +-----------------------
->   include/linux/pci-tsm.h                 |  34 +-----
->   3 files changed, 2 insertions(+), 196 deletions(-)
+If reset_control_deassert() fails in tegra_pwm_probe(), the PWM chip is
+still registered. Report the reset error and take the existing runtime
+PM cleanup path before registration. Leave the reset assertion order on
+removal unchanged.
 
-Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+The issue was found by our static-analysis tool and manually reviewed.
+
+Acked-by: Thierry Reding <treding@nvidia.com>
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+Changes since v2:
+Report the deassertion error with dev_err_probe() before unwinding PM.
+Previous version: https://lore.kernel.org/r/20261014032027.9508-1-hppiscas@163.com
+
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
+
+ drivers/pwm/pwm-tegra.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/pwm/pwm-tegra.c b/drivers/pwm/pwm-tegra.c
+index 6d468a673ded2d9109c6f46a43ffbf3ba5df09f6..17014be2c68124592cc57b1f5405d62ee9300205 100644
+--- a/drivers/pwm/pwm-tegra.c
++++ b/drivers/pwm/pwm-tegra.c
+@@ -393,7 +393,11 @@ static int tegra_pwm_probe(struct platform_device *pdev)
+ 		goto put_pm;
+ 	}
+ 
+-	reset_control_deassert(pc->rst);
++	ret = reset_control_deassert(pc->rst);
++	if (ret) {
++		dev_err_probe(&pdev->dev, ret, "Failed to deassert reset\n");
++		goto put_pm;
++	}
+ 
+ 	chip->ops = &tegra_pwm_ops;
+ 
+
+base-commit: d323c02b23e6fb5fa793da658ca11a50d9dfbee5
+
