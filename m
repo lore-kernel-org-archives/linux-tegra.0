@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796273114;
-	b=jFinkQORPgOdDiDkESFpu/lQ8AOHVK2EDeXaYq+eHJrx7QmJEzPsSv/EdmcV+rJFy1Wh
-	 LiZWCuRtmUp9qKnfCUS1Oe5IrRsD1l6GOdhwqTpjJBv3zcKQdHyCGBvCtzXkLPPSVn4fF
-	 tcYD3YchscyEq6ScqHZvuFstcuqZI7LiwO+ee3BzkK64jZhZsLaIFIriIJBKZ+keEnq/I
-	 MigTqEfc/atqlboFK9SIdHReXE970iKSn3tn2rtdCPajjSxpQ+ghhhCacbL6hxetAZ9no
-	 kvgABLE/fRZWLT8JutRvpBxlPuIAK+vwrVAM0DwxikT6uoLuc+OaXNpXZwNvJM/VPzw==
+	t=1796275477;
+	b=42WDR4Y2fGfBAqW4dfiPHyRlD1tfsshQpaE5IGmSfp2c5lSMu3hQTel1vUntzBELNv+9
+	 fs0yU6dvv3m7RIcpXjRVl9G6zidlE+Pk8nTddQTNqHNeCx+fG/k7D8DQhXgVhj0BDM1aP
+	 FvWrBn4JfEToGrkdfsCCwDVuRYvnuwbsD1IU0I7j7EXsI6mUy4/tXBOn4iKq/CsGuSU4a
+	 muxal+vBJkADteweF8t8VOQ5Xc5O3gvP7CT9Q19VGakjh/ikCZWowjzxdeqFsLpu5wzbG
+	 G8PY12Yx+6fEPxklYR3BxHpfk5pAUK1Lx+ZwVry+ypTO0ePOHysDrWL/Oy3xqqzTUEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796273114;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796275477;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
-	b=hXOfzgEGaNA2ReX8RaA1+vSEuidWBv/T8GKXqlU3/BvEu7CYHQiwNAk9nQmzkHfU3AGi
-	 V8xp/xTZ18TyibwsayWbyloCBYSsY5UtzXf66NBHU9vMgjsRJp61eqBWGXRjoMg60s7QD
-	 bRmpPP6leLZ5+C1dTVVE8j/nivJSrdKEJ+Q17QLREVQco5h1NGrW/jUyPZGSeryTLYDOG
-	 ZEVJYHJSQSlSg1MCmI00outwLOVVt2v6ouc5EDDPjgj1cmrWWj6l8GvjC6quypXeA+t0R
-	 9Z2ZtPYKrqs9FCkTKyf1TJ9nAy4nQgR7hDW6QnkWDujjE/VxCx7SZwT1ti2D+C3IVeg==
+	bh=M9tZ8dOhUNfiDyAVyYgRRXbsvjWiRg8FdGgfUpuLKnE=;
+	b=PPsXA01ueqkWtC7BhB25JxfpVdAxLgYSs0bWXgmyMbvGftxyisQ0XP9wVgVhMr/hd8is
+	 6LB4CfK/GL8RE9uHsvT0IgN//kdCSuIQF1NR3k306ztfk4EYf8IHvyyqUZMXCg9maWeZA
+	 31twqugzjiqcM6Pj9L2GwM+8egx0BAPtSDQnnrMbhup1jDwB9cS53hX2ktacCH81laidB
+	 9Pfs54Z8xOX8JEv3FTmrYo59BmnyJdvOBDKfNTOZGt3wf66sunlX2vFTXbxwZuAPX062S
+	 UsDfH+1lhuJ0v2WJo7OxC2VwCDDVyt2GJudzwUcrU9YyaFpeJXuYplTTlM0bX0XXzWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ERU4n1ce;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A98B606A330;
-	Thu,  3 Dec 2026 04:45:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A98B606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05FF9606A32C;
+	Thu,  3 Dec 2026 05:24:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05FF9606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KG+oiZwU
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ERU4n1ce
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796273114; x=1827809114;
+  t=1796275476; x=1827811476;
   h=message-id:date:mime-version:cc:subject:to:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=9mGbNjxWjcLOgHk41zyVH7DEi6IxmqQ5Q6yQzWU1CCw=;
-  b=KG+oiZwUQOgpipT7yvSfQBZcwIs4sHTMbXklmlnUohvPRWpkrGp7ksBx
-   zM1C/X5OvdUovei2VhE3U+hx8Am4R4Z+ag1JN3PJ0zXDkPvlt9r49TKmC
-   eUkEjRg5iJmbkasWOtYlAH4Y9HHB/BEJ70rZUVRNRLW5l9sPV12qLBDqL
-   Lo2r859vFQq6s1WM2Xw+R1KYzJ+/LI+YkQl1yhkZNZMRa9H8uP8EWVf40
-   gwQ5/pR05+Kal0CkciYsuRR1rWuQmG5iB3qWmNZ1bKAAqkTDyLb1QayTZ
-   EEBL5Azz3EMJ2oKYAfYnrjF2huvymN0rFV1pzth912Hugu6dIKqeRcud5
-   A==;
-X-CSE-ConnectionGUID: QctQgXLqQzmnepqZS8ALjA==
-X-CSE-MsgGUID: py7QFsZcSRizN/o8kfYFRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5156171"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5156171"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:13 -0800
-X-CSE-ConnectionGUID: LztfK1CuQfm7o+iyQSMWZA==
-X-CSE-MsgGUID: p8NFyf6OQ2ejwAtJ7wcu9A==
+  bh=M9tZ8dOhUNfiDyAVyYgRRXbsvjWiRg8FdGgfUpuLKnE=;
+  b=ERU4n1celciWEG0XS4BqH4cyDaIwCfgziArwWrXKI+zyrsfuDWt5LuF3
+   Tk6Pwmj+6thOLgoZHcWdQvIBbOR24VzegmWiCoZmCOGnjGAIjSkacxF1C
+   kO7cjjyGb8He6AXyPBMF9oGOg3/BXstWaysiLN1RyrJwz426chhthwpoA
+   It4cfrKjsKQZe3w6KaCYvXnk/3ixpL+BuScNEbCYyqP01gTZtqqV4EjI+
+   4npgkAigutBM9KiCSgFAUNNIKjN4p5EYEqmjMwkbVYHOjyzDlOOU+Sv4s
+   snaseBbVaNuklDd1iuS8UGwVkuPoRYs96+zKMz6wszWnhDbb61/7enokZ
+   w==;
+X-CSE-ConnectionGUID: Ja1gJ9fPTwmTsUfP5quMRg==
+X-CSE-MsgGUID: gmq0S/K/SaaQREn5OGIbYg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5189569"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5189569"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:24:34 -0800
+X-CSE-ConnectionGUID: hbAvrFZMSJmkPXVIcYPAFQ==
+X-CSE-MsgGUID: aN9m0FGQQs+vaAEVHyNX8w==
 X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13745634"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="14036346"
 Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 20:45:05 -0800
-Message-ID: <ee5a19b8-a8c6-496d-9bba-16978a7b28c4@linux.intel.com>
-Date: Thu, 3 Dec 2026 12:45:02 +0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:24:27 -0800
+Message-ID: <9517555a-ca6f-4a6e-afcb-4414729ade5a@linux.intel.com>
+Date: Thu, 3 Dec 2026 13:24:25 +0800
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -95,101 +95,130 @@ Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
  iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
  patches@lists.linux.dev
-Subject: Re: [PATCH v10 13/18] PCI/TSM: Add helpers to look up and reference a
- device's TSM
+Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
+ with a tag
 To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linux-coco@lists.linux.dev
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-14-aneesh.kumar@kernel.org>
+ <20261125081121.379481-15-aneesh.kumar@kernel.org>
 Content-Language: en-US
 From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261125081121.379481-14-aneesh.kumar@kernel.org>
+In-Reply-To: <20261125081121.379481-15-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
-> Add tsm_get_device() to find and reference the TSM attached to a device,
-> using pci_tsm_get_device() for PCI devices. Resolve the PCI association
-> under pci_tsm_rwsem and acquire TSM device and backend module
-> references. Return NULL when no TSM is attached and an error if the
-> module cannot be pinned.
+> When allocating a vDEVICE or nested HWPT, IOMMUFD checks that the device
+> and its vIOMMU use the same physical IOMMU.
 > 
-> Add tsm_put_device() to release the device reference before the module
-> reference, since the final device put may call into the backend module.
+> The next patch adds vIOMMUs implemented by a TSM. These store a TSM
+> pointer instead of a physical IOMMU pointer, so the same comparison
+> cannot be used.
 > 
-> Set the AMD SEV TSM operations owner to THIS_MODULE so lookup pins the
-> module implementing its callbacks.
-> 
-> Following patch lets IOMMUFD use vIOMMU operations implemented by the
-> selected device's TSM. vIOMMU allocation must look up that TSM to find
-> its operations. The vIOMMU keeps the TSM device and module references
-> until it is destroyed, so the TSM allocation cannot be freed and its
-> callback code cannot be unloaded while the vIOMMU can still call it.
+> Add a backing field to identify vIOMMUs that use a physical IOMMU, and
+> perform the comparison only for those vIOMMUs. All existing vIOMMUs
+> select that value, so their behavior is unchanged.
 > 
 > Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
 > ---
->   drivers/crypto/ccp/sev-dev-tsm.c |  1 +
->   drivers/pci/tsm.c                | 19 +++++++++++++++++++
->   drivers/virt/coco/tsm-core.c     | 32 ++++++++++++++++++++++++++++++++
->   include/linux/pci-tsm.h          | 10 ++++++++++
->   include/linux/tsm.h              | 19 +++++++++++++++++++
->   5 files changed, 81 insertions(+)
+>   drivers/iommu/iommufd/hw_pagetable.c | 10 ++++++----
+>   drivers/iommu/iommufd/viommu.c       | 11 +++++++----
+>   include/linux/iommufd.h              |  5 +++++
+>   3 files changed, 18 insertions(+), 8 deletions(-)
 > 
-
-[...]
-
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index bf09bb4546de..4f735c628ec3 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -16,6 +16,38 @@ static const struct class tsm_class = {
->   };
->   static DEFINE_IDA(tsm_ida);
+> diff --git a/drivers/iommu/iommufd/hw_pagetable.c b/drivers/iommu/iommufd/hw_pagetable.c
+> index ae62db50885c..859eadf05f1d 100644
+> --- a/drivers/iommu/iommufd/hw_pagetable.c
+> +++ b/drivers/iommu/iommufd/hw_pagetable.c
+> @@ -404,10 +404,12 @@ int iommufd_hwpt_alloc(struct iommufd_ucmd *ucmd)
+>   		struct iommufd_viommu *viommu;
 >   
-> +/**
-> + * tsm_get_device() - Pin the TSM attached to a device
-> + * @dev: device whose TSM is to be pinned
-> + *
-> + * A successful lookup takes a TSM device reference and pins the backend
-> + * module. Release both with tsm_put_device(). The TSM must remain registered
-> + * while the module is pinned.
+>   		viommu = container_of(pt_obj, struct iommufd_viommu, obj);
+> -		iommu_dev = iommufd_device_get_iommu_dev(idev);
+> -		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+> -			rc = -EINVAL;
+> -			goto out_unlock;
+> +		if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+> +			iommu_dev = iommufd_device_get_iommu_dev(idev);
+> +			if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+> +				rc = -EINVAL;
+> +				goto out_unlock;
+> +			}
 
-How can a caller enforce "the TSM must remain registered while the
-module is pinned"? This should be guaranteed by the TSM core, not a
-requirement on the caller.
+What happens when viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU? A
+nested hwpt is not valid for such a viommu, but this code skips the
+check and still calls iommufd_viommu_alloc_hwpt_nested(). That function
+dereferences viommu->iommu_dev->ops, which after the next patch aliases
+tsm_dev. How about rejecting it explicitly:
 
-> + * Return: NULL if no TSM is attached, an error if the module
-> + * cannot be pinned, or the TSM device associated with the pinned backend.
+         if (viommu->backing != IOMMUFD_VIOMMU_BACKING_IOMMU) {
+                 rc = -EOPNOTSUPP;
+                 goto out_unlock;
+         }
 
-Nit: a blank line before "Return:".
+         iommu_dev = iommufd_device_get_iommu_dev(idev);
+         if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+                 rc = -EINVAL;
+                 goto out_unlock;
+         }
 
-> + */
-> +struct tsm_dev *tsm_get_device(struct device *dev)
-> +{
-> +	if (!dev_is_pci(dev))
-> +		return NULL;
+>   		}
+>   		hwpt_nested = iommufd_viommu_alloc_hwpt_nested(
+>   			viommu, cmd->flags, &user_data);
+> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+> index 472381b96a8e..dab499d24c45 100644
+> --- a/drivers/iommu/iommufd/viommu.c
+> +++ b/drivers/iommu/iommufd/viommu.c
+> @@ -105,6 +105,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	 * pluggable IOMMU instance (if exists) is responsible for refcounting
+>   	 * on its own.
+>   	 */
+> +	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
+>   	viommu->iommu_dev = iommu_dev;
+>   
+>   	rc = ops->viommu_init(viommu, idev->dev,
+> @@ -218,10 +219,12 @@ int iommufd_vdevice_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   		goto out_put_idev;
+>   	}
+>   
+> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
+> -	if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+> -		rc = -EINVAL;
+> -		goto out_put_idev;
+> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_IOMMU) {
+> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
+> +		if (!iommu_dev || viommu->iommu_dev != iommu_dev) {
+> +			rc = -EINVAL;
+> +			goto out_put_idev;
+> +		}
+
+Similar concern here, although a tsm-backed viommu does need vdevices,
+so this path can't simply be rejected. Skipping the check means the core
+accepts any idev for a tsm viommu, without verifying that the device is
+managed by viommu->tsm_dev.
+
+>   	}
+>   
+>   	mutex_lock(&idev->igroup->lock);
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 5f5c67b24134..192d46b8ccfd 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -98,9 +98,14 @@ void iommufd_access_detach(struct iommufd_access *access);
+>   
+>   void iommufd_ctx_get(struct iommufd_ctx *ictx);
+>   
+> +enum iommufd_viommu_backing {
+> +	IOMMUFD_VIOMMU_BACKING_IOMMU,
+> +};
 > +
-> +	return pci_tsm_get_device(to_pci_dev(dev));
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_get_device);
-> +
-> +void tsm_put_device(struct tsm_dev *tsm_dev)
-> +{
-> +	struct module *owner;
-> +
-> +	if (!tsm_dev)
-> +		return;
-> +
-> +	owner = tsm_dev->pci_ops->owner;
-> +	put_device(&tsm_dev->dev);
-> +	module_put(owner);
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_put_device);
-> +
->   static int match_id(struct device *dev, const void *data)
->   {
->   	struct tsm_dev *tsm_dev = container_of(dev, struct tsm_dev, dev);
-[...]
+>   struct iommufd_viommu {
+>   	struct iommufd_object obj;
+>   	struct iommufd_ctx *ictx;
+> +	enum iommufd_viommu_backing backing;
+>   	struct iommu_device *iommu_dev;
+>   	struct iommufd_hwpt_paging *hwpt;
+>   	struct file *kvm_file;
 
 Thanks,
 baolu
