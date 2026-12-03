@@ -1,102 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.6
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796328594;
-	b=b++QTjLpd5Nv5J/i052uXeYC7geyQZC5+cCz3NlRjwvOLDSYCuK2juaVOilUUTMgg/TD
-	 EI9rQaceoIaVypv8CRhcZVWHEwyT8JMaQmWy04RHLxU54Op6UdcVtwA+fVIz6RepY+8Tz
-	 12VDlRkwztCmGmUQKo80/HiVOoGqUVR1f+9wOvbk1IVjnVYNIkaD+qsUfTjbWDrsQZkDt
-	 lw4fio7csW/ZHAUecYTQ3qpeUrch9/00hUpoxI4go4JJ9WJ7K8KvNjbsQ3oriZ6c5VU1T
-	 VCBHx1DsmaFNHCyAtE4wTf0DgcEgtiiFp4ZPoOfb35hT6kDHV4RZseWxyBxgRwLUsFQ==
+	t=1796333683;
+	b=nq71cSJCaaVS4vbVoriCsC3wkkPzOKvCF/jA3SV1mM4o7w4FkkCkCliCC0dbN/uvcVl+
+	 Yn65/PRipy0UuuPyhG9kNNHGYVoKt0c1eTF9hWOFZx1fLxu5GGQRokoAB0jxBCMg438Ps
+	 8ldMivpmKHO/xxphn8+CBw8DwdYEQUf19cW9At/Y3woKCEhLUeF03i/CAVM1K7EDJjh0N
+	 WnP1CIv6x+ThYXgKFbvmwDg8XbAfAMmXwxndNzZzNM7zNMaUbAC17GxTMEIZP90ZmbPjc
+	 CEpz7kOP8JJYDDN2fDJDYTkQC8RFjeZFeZO6+/bisUdEuZbCiEvxVtMPctNPJifK4Jw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796328594;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-	b=hhIFPAXXGuEMlW6mA0QMOEqHC4kD4VwpPP7sXYRzYJtjkzIIiheJniEuRTDwbHr1zJFo
-	 W9eJoDoAsYw4S2L20XgUkDrVoNiOr9+sIjLLPlmzlaf6qtLfZD9ZkXs2tMVQwahU8cbKK
-	 JJqhS71VuBOGQuNJAL8uWjdq6CK9rM/6fouZdUNWgJhvEstv2HYoXqwKXrsKK680UO+Oo
-	 i9rtYKJixklwBltgGbqJoBW4qxIlAOFFREy9JNEzcqYViFBa25z5trUQMRTAHiczs1eru
-	 M8ryYGTMSL0pVt8o2eWH76Wubp3ayspVwFRlqJqfJh9hBxeyULHPbNhw+Ydo24fyceA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333683;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SLBlob-MailProps:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=joeeKqeEq7EdgsEDk89ERJz/4fQUSTIKUA5ro46ykfs=;
+	b=OHESAShKIzftekbVxakfVfdPkG5uh7F3KwGz9E9LZVs4j1BFgTxzey4/vn0uQ+lJA9JD
+	 mVhsZp9bH38UEnmoECbjc9T3xclER8x3iurpRvOp7RNIU5QI6IEUwXrbSP7d6hvGVrG8m
+	 MGWxwKZIiMb19QhegvLLkcp/lGiGzvYSejo1qkLuUmABh6ZKKsOPGEPUpLYLj/wD+KzOy
+	 hwVl/5Yhy0bAgygVzPzdy92C9tEvlHPiG8sB/VrYwje+sgimyJHSqG2CQSSmibp3EXoHI
+	 Bm6GsUS6VQlIbQhl5+LffIrpo2Hacn0w7Cpk9NiFNRVAasJdf1kKTrx0Bjf7R4K336w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MZP0+t8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.48
-Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com [209.85.222.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=HQSgp28n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.2.6
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazolkn19010006.outbound.protection.outlook.com [52.103.2.6])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C3CF606A332
-	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 20:09:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C3CF606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4F90606A322;
+	Thu,  3 Dec 2026 21:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4F90606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0MZP0+t8
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-98fea7e52b7so54542241.0
-        for <linux-tegra@vger.kernel.org>; Thu, 03 Dec 2026 12:09:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796328593; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AdHm1/UgKKz3nOnhXTgpZOjjzqRLC/7rpaWnqlsCG/VWzX6uxOsl0RgOmg1bYmfR43
-         Bw8DodzlfapPDL5cHrJZHzQU29REkWMtZE155rOB436TwzDeElmCL351fiBG7lttnOl+
-         HX2FUiEDSGwyBuq0fteNQB8bXh9kw2ZQql32YSFcR/gfeNDzT57QEQZIcpRMTiYnJdTc
-         FA9Mpxj2Kcvk85ObhcE15mqleNFLVffjJUc4jYRB0lTruynNFpLMG838ax4IQL9LXZ0a
-         HnIaDmsNV1f3Lqn2gvRAwHq95ItjPqzJL95MF2r4xMIhh5ELBYwtOSYx5792i3W0uF1c
-         cH/Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        fh=zOqSGnSz5DhqQmsREXZcGW4bwTMTKDHey3aFfCPnE2k=;
-        b=YDHOVtQKQrfjLJwJwq872VDMhLJMDfG7oLIko2PEEcn9tPeDuzHhF6mDAPollh51LD
-         rMGDkqEInABj2Ux0xVoGtH5qrA4bqq6udx15Kp/cSDLplyIjoulDI5lYoBC4muF+yPvT
-         pIBGRmbisuUxrtXNvncrpPKpnEx4IjclPR3kftjlzZzFYqeCr+NKbsIGi0Ur/1d+4v7f
-         KGFdVyG3SBQrlLIXLYfOV+GFBnvQSvHq9J6gY5Sw5wbSrneIzHx98HaNXD9Rs1DiJ0eV
-         a0dRYAYGuFs9jjSy6ZxjGjGatNr2gRnfAXLzTBJUg9oASmooWJkv6MYACxMjWDC6AvEU
-         WALQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796328593; x=1796933393; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=0MZP0+t8vakuvslv6jW3BgNfW85fFDKX4ZNkW+IDiUdO3c5A0zTc9a1I3PbcAa0a/V
-         ljvX/SyRcQohqo5p43+NLK2SfkcYhrLScD+oi2z3Tr7EKEgmHxRQqeP5EesWmpKxZVkn
-         ecRusWcvj8hzpn0/Dtw7u5UgD1u4ztzSsdXjH6PTP3uRd5pyFi+DCEIeadEkH83FwNNH
-         69IGD8UilIGQxlEfZwpGIc39MYqQnHruo56QCQmh7DK8TSpdmU+/5fLyR48IfWV+yGDF
-         rHJ/JDXHyIFjOmjrX+JCX7BA+suNt4dp2KDx+PUavZhA8QAuIRpjzWWjuvFN6sOXfVx5
-         JPyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796328593; x=1796933393;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eMDKQqFW0bXdwpM28sYfX9nSPbbNGY21X3O4G+kqcm0=;
-        b=1DR+t+zhRBlU6+0PVhuLRALyunFr9DPQpKybPT4lQQca5/7hkH2gGGOlECDaDRMJIb
-         55vOLtAeKriKZU1he1MNLtS8FrVIvuS+/OVqGJS45FWVFtvWsZIjng37awUBpVJRRk87
-         lBal+SEaJy+Gx8hiMxU48k7FM8TPRVPjFQo8dAsOEjEs6xSqp1JUH1U/sAQN0Kyyrgl9
-         lwcEEYwcdUJBQFI8kIIUorhaff38GOSGDzXhCZfPB1zV4AXqH5LZbD6VlpWde5DbCZdK
-         34TiA3NPv7FLsWGnzSObp6Pw0m1D8MRlCF7IJv6NHiXRR3oZTowtL4yb0kDFpnuu69al
-         TmmA==
-X-Forwarded-Encrypted: i=1; AL+hErEyBinvijBwXBD5+DqkSU44BBoJa7/84JQku8Hap1iiZZQpqopfxO1KntIoF+6MYXhfRAQG+i7o7tr8/g==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+AVbRmDxe4WeUUAmeeob6mRhJdQuSjsvmXN3zJvEm8loycorW5
-	KywBJNiHi7yqFLb+lzEZRYr47490OFKG4a/7FkCG7ycf04U2I77x+bKeJZezJx8JfeJ3nEY9yx1
-	/PeV66zQ13JCVfPJNHDuTRWd7ECaylVc=
-X-Gm-Gg: AZFdTZcN2IyXXf6VMJKJkBXlH5V7+M2OXh0s+bRvqISVN7+2tovBMoLXHlZG27KRFEx
-	Y7+YM6vnPgEczXtrboDFu8CzS/8f85xHqa8Bcbosk4b0KdE/N3PaDz+o0kUUTKTFTVyzXPOQJFr
-	C9WM7Lh4KVWnFm3q31tlsEIVsuQyBShjeAmdNcWol9cEeJSibEwqbsMnERqpPMG9xBycQ9/jcfw
-	k5gUHr+vetcvpDJwxhEokw7QkGgiH8Xx0Jy3F1gblmXwn4l2RKrkd0fn2e+v5zRuR0AVgGa8Zd2
-	zKQTd0bykmTzjV15uiQ4Zq2QMdS0do96VF/XZkY7s3ZErcs6hNpYCOCFH3IZmchniSI58eyLZXf
-	m+NKEW3TS5KDwFMzk4ih0lU2h0zfmdhtBSr1iVUv5/Z3Wvs2QGTv+47eNsXi3/4rR2+tUOLRb5a
-	mIWqCjfLuqbJHld/Y0fjtgKZqc8Me06Gz28kmxKkI7gjZOyRc8nkuRZuFESTCnh9aWgr7nGDlDM
-	qHTBwgus5wgQP4lF5SjcA3RxM9RmJ68YKRUuhhW59zW4VFlylyr
-X-Received: by 2002:a05:6102:688c:b0:7cc:2086:34c9 with SMTP id
- ada2fe7eead31-7d72b362702mr33150218137.2.1796328592908; Thu, 03 Dec 2026
- 12:09:52 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=HQSgp28n
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=iJYICBaRtAttzS8Ge9G9l5G/tvvhdrOXIVWpixQ9tbXxIDnCgOuGkus7oGPlSf0G8ipg//BdMT1TOQFwRjI0978z92u7oLMi0Rzk5Kc3UoN1IXg5ceRHeEqfuL46pbOb6VMN8iEM268q5I35jyF4ivpjFyEYOMTJTJl9VIMXBfCFAO0WoSdiDTd5h1aiwQmEoxQpt7qUjACThyuHRcmx/va/RvgqeyBfDEnGLwHllq0IhyVIl+jKY5OqvR2fQD9uJK87SzoXfUQIU77n/LNknJ14k6aLZQY5OL1aJMnUAP+aQ7dqSlTLDB/4r6d1sumqid/EI1Sqw5SZVzpZ5grq0A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=joeeKqeEq7EdgsEDk89ERJz/4fQUSTIKUA5ro46ykfs=;
+ b=ZyXrWEM95qg2BFSvcptN1Zbyz9mKamJAMV1AWHOG3ma114ydzH+FVPMgfjtQLb0tbcf+x72xV+oYP+hTgZWsR1eQ1pD1gMqlHMHXyVXDgIX35Ejr7NFkS/hUSVxvOxNwyIStIvCQZaU6lbFbYwsIeC3f5dF87rkdQwGqvPsQQla4Gdb2yHA1BMOSSWyaVhAfrQ3tCxk9aKd/9NkZI42JL3h5gJ93xn0bTlQSZC/D9Q7qPJu9/iJYYQXIQOkbbQ8AI1asDlEgyvB0IjBSbGmE4N5N3kws34fLL2L5fBURcaKyDqMHZHUdCoqdKeVY1+FqR4wqVpHSS9CRObpyB0irYA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=joeeKqeEq7EdgsEDk89ERJz/4fQUSTIKUA5ro46ykfs=;
+ b=HQSgp28n74PlRlUqXh09vRpdbU9mlb4E8lBU9D8+QgvREpd2T7rVRa8T5dFKRgc/Pzp3XIx9qUHl4ATnuYXw+xoVWeuF+UHuYVrmR1D2sgWwuSz+TTMu2y4irZ1G4WfbUQqtVJPryJ7YQO73/Ta6Lg7cJVK15/dnyiHQZGjDVCW491QuQQ8Iq3HYeUlzFUvJGrGQoOraZm8OJiBn/hLoRqeFs3fxTqxX2jxp4G21Pa5PSZpBhtVrg7M5I6a8f0uRAVeoKSXNu4lyNmQlyG70CI1k5O26EF7kHQ2bmkUU2lhOnveE5htmYBjYD+jJ+U9RMviD4h+EEv2kiA6Ac3mV8g==
+Received: from SA1PR20MB994539.namprd20.prod.outlook.com
+ (2603:10b6:806:4b8::20) by LV2PR20MB994586.namprd20.prod.outlook.com
+ (2603:10b6:408:354::24) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 21:34:39 +0000
+Received: from SA1PR20MB994539.namprd20.prod.outlook.com
+ ([fe80::3a8e:481:2eb8:8d70]) by SA1PR20MB994539.namprd20.prod.outlook.com
+ ([fe80::3a8e:481:2eb8:8d70%6]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 21:34:39 +0000
+From: Austin Schlegel <schlegelas@outlook.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Laxman Dewangan <ldewangan@nvidia.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	linux-serial@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] serial: tegra: fix DMA descriptor use-after-free and stale completions
+Date: Thu,  3 Dec 2026 16:33:50 -0500
+Message-ID:
+ <SA1PR20MB994539C2F59F5AA2DD008F3F89D14B2@SA1PR20MB994539.namprd20.prod.outlook.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261022-serial-tegra-dma-uaf-v3-0-129f6d67f673@outlook.com>
+References: <20261022-serial-tegra-dma-uaf-v3-0-129f6d67f673@outlook.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0PR03CA0380.namprd03.prod.outlook.com
+ (2603:10b6:610:119::8) To SA1PR20MB994539.namprd20.prod.outlook.com
+ (2603:10b6:806:4b8::20)
+X-Microsoft-Original-Message-ID:
+ <20261203213350.25455-1-schlegelas@outlook.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -106,142 +103,80 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
- <87v75tc7i5.fsf@bootlin.com> <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
- <878q26k5g0.fsf@bootlin.com>
-In-Reply-To: <878q26k5g0.fsf@bootlin.com>
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 3 Dec 2026 13:09:40 -0700
-X-Gm-Features: Aa3M54qHvYpFHYQIjNc5ceWZrbPYnHT48Se0p15z3IHlqBKj54D8I5FNO--Xvro
-Message-ID: <CADvTj4pTU2MKhv5Wzg98hQ73ksnXDTa7gOs+moOqdL-pfPci4Q@mail.gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, linux-mtd@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Srinivas Kandagatla <srini@kernel.org>, Tze Yee Ng <tze.yee.ng@altera.com>, 
-	Richard Cochran <richardcochran@gmail.com>, Jonathan Lemon <jonathan.lemon@gmail.com>, 
-	Vadim Fedorenko <vadim.fedorenko@linux.dev>, Yuqiang Sun <izaiahsun@gmail.com>, 
-	Amit Kumar Mahapatra <amit.kumar-mahapatra@amd.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
-	Bernhard Frauendienst <kernel@nospam.obeliks.de>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	Arseniy Krasnov <AVKrasnov@sberdevices.ru>, Boris Brezillon <bbrezillon@kernel.org>, 
-	Brian Norris <computersforpeace@gmail.com>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
-	Samuel Holland <samuel@sholland.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	David Woodhouse <dwmw2@infradead.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vitaly Wool <vitalywool@gmail.com>, David Woodhouse <David.Woodhouse@intel.com>, 
-	Russell King <rmk+kernel@arm.linux.org.uk>, Mike Rapoport <rppt@kernel.org>, 
-	Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Christophe Kerello <christophe.kerello@st.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
-	Jason Roberts <jason.e.roberts@intel.com>, Boris Brezillon <boris.brezillon@collabora.com>, 
-	Michal Simek <michal.simek@amd.com>, Mason Yang <masonccyang@mxic.com.tw>, 
-	Ramuthevar Vadivel Murugan <vadivel.muruganx.ramuthevar@linux.intel.com>, Lucas Stach <dev@lynxeye.de>, 
-	Dmitry Osipenko <digetx@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org, 
-	Stefan Agner <stefan@agner.ch>, Thierry Reding <thierry.reding@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, linux-mediatek@lists.infradead.org, 
-	Matthias Brugger <matthias.bgg@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
-	linux-rockchip@lists.infradead.org, Yifeng Zhao <yifeng.zhao@rock-chips.com>, 
-	Alexandre Belloni <alexandre.belloni@bootlin.com>, Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
-	Nicolas Ferre <nicolas.ferre@microchip.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	linux-mips@vger.kernel.org, Shan-Chun Hung <schung@nuvoton.com>, 
-	Jacky Huang <ychuang3@nuvoton.com>, Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
-	imx@lists.linux.dev, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Han Xu <han.xu@nxp.com>, 
-	linux-renesas-soc@vger.kernel.org, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Kevin Hilman <khilman@baylibre.com>, Liang Yang <liang.yang@amlogic.com>, 
-	linux-amlogic@lists.infradead.org, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-msm@vger.kernel.org, 
-	Manivannan Sadhasivam <mani@kernel.org>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Kamal Dasu <kamal.dasu@broadcom.com>, Piotr Wojtaszczyk <piotr.wojtaszczyk@timesys.com>, 
-	Vladimir Zapolskiy <vz@mleia.com>, Harvey Hunt <harveyhuntnexus@gmail.com>, 
-	Paul Cercueil <paul@crapouillou.net>, Maxim Levitsky <maximlevitsky@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR20MB994539:EE_|LV2PR20MB994586:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2fef2b7e-7d5f-4781-4494-08df51853bfb
+X-MS-Exchange-SLBlob-MailProps:
+	9qw5+ftluCBM04rZffbgGeDNXPMguI7eSq75CJ+hA7MUxetlGa5kxoV9D/DDhXp7ADtbK9r/PcW+81cQG7KEyk24B/65CNIjylru2qnPwdQHlZldCHagwkkxJeSxmxE2e7XgX+M7c2VZMkUseeIZcpW+zyRbQbEoATSt2vSWdQhYcSeS0zqRvYYJ/MItkBpg7yjFUeuqDyYIKqmI5LLa/jYaRA/FRisoDjz3SgpstXptVCPlRck94gINPcU2SzaHYKID+2n38qxIwvCRCXcigADz4g9hQlbOmZm0/pZWd5E1Ehzcs0ghz5V1ANawVvtkLqjR0bQtWi4Hhs7GGGwRbm9QU97eJNoqVKfFx8PXDxp4UwPsrIMS4ISHNwpdYX9QwYDm1/FUb6TofVp/hbcKZY0ulL/zYb3WdNv4gwyAsG8QvvaY88jgJ01AvRrS4w1j8GqTgx5cSpjNoJxF32em81WjwRzcwfuhQ4czZhbierxYtKqA/SNtXiLQCqp0WWgW5+sphcfG9tFQRZw8OAs+cCrLLWXCEwycgoWHUlboh92HLmtzsIJxmQsDZAkcMdoklZWrCLDfGhtWpciv+hCMVtKkjD3ze8QZb9vDzuVUxdVkPcq9m8lKpSfXvPeqKG+LZ/odxNbvaxMF4zrZ2AihsbieVEKFj7YOG+wzZjs4WZvrmRl8/s3f0OMkdhzZGkG6Cwc70LthEeU=
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|25031999004|4140399003|5072599009|23021999003|15080799012|260925184616899003|24021099003|25010399006|39105399006|22141099003|8060799015|19110799012|3412199025|440099028|11031999003|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?fKHXShwc5UqNOHHHPCGiKPhrYfowwE/LQwG3Cf68PzEdu4UD/J6FL/vFl45a?=
+ =?us-ascii?Q?VGgXIQzxnrU+UdHjIyJhsArsgAJu4OamW3rKO3ay7nFr9qn5xiMI0oYTYj+V?=
+ =?us-ascii?Q?bab1/cL7Z6Wh7BeJict9Kdze6WvbgRB9guCcnJmZS6p61cue3yAqIvrTqyTs?=
+ =?us-ascii?Q?cRICysKUBy/chQvd1B1IPn7nPh7o9jbYggFazezfI1TrXMPjkz0K0XQWIGO8?=
+ =?us-ascii?Q?lINywlfNYBRaRfJ6SFoCVCBBVJ5ILwydfD3yEmfmsFW70gEKuhaZesjoVM2a?=
+ =?us-ascii?Q?B16LEte/WmEI6Os5/qCISCFeO/KfyMxoGTcE4fmuzdf90ZKLH5JYyXb+g3HN?=
+ =?us-ascii?Q?2JqeLznWduuO399uvoy3Z4F4r5GFjkqyPl08oV3odO2yA2bjG8GWuqGOkWnp?=
+ =?us-ascii?Q?PeJUkZkIZpAK598F/RwjoHi1+xrZTXwLMHUBuncXWRWL+9nWGbHAfC5wPIrc?=
+ =?us-ascii?Q?CHhm9yBNlpDwmTmKNwNmVWwlgEOMvf2Pgb41fmWlKwKpXVsgGXj7KsMoIO9q?=
+ =?us-ascii?Q?CO5FGBwgfMsdFu6IGZB9xUjzfhMwJCab74c4iy15fQqGv2uzjX9ccEIxeRL/?=
+ =?us-ascii?Q?zr0kgt5/a7QZknBd9s2XmbnHCfGLdEeu/isKQlMYuV/0BEecfxgPAsnhzCsa?=
+ =?us-ascii?Q?bWi8xUaF0POBZNzGWt16WEhTGCBoWq4VNOnU4MNy50rAuh06QUkHKyxgtB9J?=
+ =?us-ascii?Q?hst6QIxt4r8yMhOuy/buO0WXzK38CJQ1dTZkPypMuk5+MAcrfC12BXkdRPuF?=
+ =?us-ascii?Q?/S6+Ktq55qe+VAtvqqJPlvUhpq9q5vAxCeI4ydK+eHW9IvQx54WFZj8RHb8q?=
+ =?us-ascii?Q?vQW84gW7iKe/pQ3MyTbZRbJsPAQlHTgbVMmXeiK8cmDyloGiQMFmugN/uJC5?=
+ =?us-ascii?Q?o2fM0GoRzEFrPFdwKTjkkGCtJ7YsG2cn+pj1rRuJhBLnHirCC0D0FS4I+6As?=
+ =?us-ascii?Q?qcuv2zRfG2qnKDmRSZP18bqKFhhG7r4zTsnqaxXq2eP5WJsFTpQJAxXE1UTY?=
+ =?us-ascii?Q?kIAqZ2oQ7RKJJEyMQyzAcZdRpCJw9Px1fBQd9BvQJ6X5zB4=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?iX3ARaa1vhHZOYGQdPYDXIhxaGAFUv51Ep94sjUSzfM8gflQhhR98e8hMsfn?=
+ =?us-ascii?Q?K526M6Ng7oYv0qoUtciMd2vtx2WocXmpjtrdPNLLJ4HrGtgEkTzS2Bk1Yaiu?=
+ =?us-ascii?Q?taFyTA0/IVuzGM7jly3Evnqjpmlja+n9hcHXHO71udV1bkuiDtZDzzc3ldHb?=
+ =?us-ascii?Q?5xFcOXB8yCpYuaSrg4oFjhB3cK9osH26r6mO1jZufIf3dM0JifhDGurN59XN?=
+ =?us-ascii?Q?MsWVAxVazOn4mOvPLYpYypb/n42pKG1aSOVXbUNeePVyqPSJ96ZIHFsfbKAS?=
+ =?us-ascii?Q?NpReFQOQuvkWP1jiQBtHjAFiwzxlxDI0H6A9Qgs+J8mvjeiDrkb/0Bz7DjDe?=
+ =?us-ascii?Q?Z1DyZTipg0wwrCIoHicdxEMeUA+fvP3uhoZ9dRlW5HYBL6yBKVIb46eR2JZN?=
+ =?us-ascii?Q?mnmckDAri/8rCJg0jPfkN4mIqL+pnzlyBkgn+VL5cSwk+HEYcecS/2dymLo4?=
+ =?us-ascii?Q?c9tgC02hQsj7myU9ETz1mp1IdKLanVfm2BNbuBoXtXRoHA642bDPpdL9CMUL?=
+ =?us-ascii?Q?1W64qr0v8creO8ghWr9YWGOtqI1kewEYQXgdrNrpbybonU9kQp7uvg2NpcjK?=
+ =?us-ascii?Q?S87bwD1HnPGuwSaIBTNiSEWKmKxTFyrZwcn0TChjMXD0Oz9X8sdCiCMCssQl?=
+ =?us-ascii?Q?DLKjGdcDB6vybPBWo3AUXfZuBU1sdUaVrl5Zl8e0JyeHHb8U5zatTEL6nytg?=
+ =?us-ascii?Q?p8ffuIb0Gi0WWQPxCiTrxpd47uyBKsOvtQDMPRc09qWszZxhJNKI3zcFRIk4?=
+ =?us-ascii?Q?6Wsoexc+oRSH/AeHCS0vMt3eSlKJ8Dhu/3IQX59ARR2AmixTDcsiWXDtjXNO?=
+ =?us-ascii?Q?/VvXXQAEk9cjGDKLqj6rNM56ivOd2lWYWi4O2cqf25HkQkzx3LYu8zMR0FaO?=
+ =?us-ascii?Q?qvLrvjD8IDC4Sb7q6TvV+0Ztxxtni09OElvRG2IXai5mAZW1B6V3lHq3jAPj?=
+ =?us-ascii?Q?YmmMM0ewqbFn4aRehEj5p9k2xypBiGiPS9wZS6UPA7des3i8iQ/jnUQrERBu?=
+ =?us-ascii?Q?PgJCKqP4kTcSjqvRM7Oek8jO2h3ssLR1AKDjJJkcebzo92Q/65UnLcECGt1X?=
+ =?us-ascii?Q?7OfEaewCpdMgw77KFzDSu3l4c26mPwB1IWIKgkBFb1p5RfQe0XB18Afn+yLI?=
+ =?us-ascii?Q?mSphgbv7orH8W69w6zTS727VF/qIS68xuM51d+wzX3UIrY7FSV2hI9Bw7UWz?=
+ =?us-ascii?Q?GwQUBpabRrNbautThxf72XFcF6IL86sKdgPOTbzOy+YRv4lsMLq1QdRamsaq?=
+ =?us-ascii?Q?A2BswlKTUJ8hkw3+OatU2XkhkeaiOvsRDVyOOtNw5M7Wqmwx1xda7KaSpA85?=
+ =?us-ascii?Q?OwoSWk0splfOyc8LzTSISA8oEFdhoPOKcOC/dM4Z2tn87bhBY/3N67j93706?=
+ =?us-ascii?Q?+9DzLyaupPB5HdzBycppuavWOiasL5t1mn1gXk9UkAln4uF76vcDE+L46fTe?=
+ =?us-ascii?Q?37JHI3oxrqQUR6mWHJD7jg3QviVoyaZz?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2fef2b7e-7d5f-4781-4494-08df51853bfb
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR20MB994539.namprd20.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 21:34:39.6258
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR20MB994586
 
-On Thu, Dec 3, 2026 at 3:46=E2=80=AFAM Miquel Raynal <miquel.raynal@bootlin=
-.com> wrote:
->
-> Hi,
->
-> >> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
-> >> orderging? I don't know, I haven't looked in depth at all the
-> >> patches. But the current approach is clearly not acceptable.
-> >
-> > The issue is what the MTD reference owns. The change in [1] defers MTD
-> > core cleanup until the last reference is dropped. In raw NAND, though,
-> > the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> > keep the driver's allocation containing that chip alive. Reordering
-> > devres cleanup can't protect a close that happens after detach.
-> >
-> > One way to keep the fix in the core would be to give consumers an MTD
-> > object whose storage is separate from the chip. At unregister, the core
-> > could disconnect that object from the driver and drain operations that
-> > already have access to it, much like NVMEM does for provider operations
-> > [2]. The driver could then free its private state. Reads and writes on
-> > the old file would return -ENODEV, and close would drop the reference
-> > without calling the driver. The main change for raw NAND is that it
-> > could no longer recover the chip from the consumer's mtd_info by
-> > assuming one is embedded in the other.
->
-> We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-> transition could be rather smooth. But storing the framework device in
-> the driver data is very common practice, so there must be another way to
-> handle the problem.
+Gentle ping on this series.
 
-Those helpers give us a place to change the layout if needed. Embedding
-mtd_info is fine as long as an MTD reference keeps the enclosing
-allocation alive. With a devm-allocated nand_chip, unbind can free the
-chip while an open file still holds a reference to its mtd_info.
+Since posting, Karl Mehltretter tested it on Tegra210 with APB DMA
+(Tested-by above), which covers the DMA driver I couldn't test and
+reproduces the TX flush bug fixed by patch 2 on hardware. Sashiko
+found no issues with v3.
 
-> > The other way to free the chip at removal is to keep the current layout
-> > and have every consumer drop its MTD pointer at unregister.
->
-> There is already an mtd_unregister* call, so that would be pretty self
-> contained.
+Happy to rebase or rework anything if needed.
 
-Unregister already notifies MTD users, but it doesn't disconnect the
-pointer saved by mtdchar_open(). Even a writable fd that never issued a
-write calls mtd_sync() on close. On raw NAND that takes the chip and
-controller locks. Skipping the sync alone wouldn't fix it either:
-put_mtd_device() still needs a valid MTD object.
-
-> > That could
-> > work for mtdchar, but it would also have to cover in-kernel consumers
-> > such as UBI. Fixing the close path alone wouldn't be enough.
-> >
-> > A shared allocation helper or a per-provider reference, as proposed for
-> > SPI NOR [3], would keep the allocation until the last put. That's not a
-> > permanent leak, but an idle file could still pin driver-private memory
-> > indefinitely.
->
-> What's the problem? Isn't that normal behavior? If there is an user,
-> there is an user. I don't get why that's a problem.
-
-It is normal. By "indefinitely" I meant that userspace decides when to
-close the fd, not that retaining the memory is a leak. For r852, it's
-fine for an fd to keep some memory for an ejected card. What matters is
-that it can be closed safely and can't read or write a replacement card.
-
-> > Waiting for the last put during removal would instead let
-> > the same file block removal indefinitely.
-> >
-> > Would it make sense to pursue the core-owned MTD object, so an open
-> > file can survive removal without keeping any driver-private memory
-> > alive?
->
-> You can try, but I will definitely discard v1's idea.
-
-The reason to try a core-owned MTD object is to keep the controller
-drivers' existing devm_ cleanup. Unregister could stop new operations
-from reaching the driver and drain those already in progress. The old
-fd could then keep the disconnected object until close, without making
-removal wait for that close.
-
->
-> Thanks,
-> Miqu=C3=A8l
+Thanks,
+Austin
