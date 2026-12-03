@@ -1,88 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303706;
-	b=CBabl5DUdZnis+hGiNJSbympmezUEE/IB2ptPN3FU8g1LegVTAqdNCBJttZ6SQwCYXZH
-	 uxkKAW5+Sc4Tt5IB3Tiz9bi9SmNnhzC49iWe19Dz2CGpf+LQ5FMjnnN/sZx1hgD9Mzzkf
-	 bqjDy+3yD5A7T0DXz5FvT4T7AS8trN0fdY+hlroxywjoJ/WS10XqCRIGApWgJ6OpvrIyB
-	 mV1/UncZITb5pY3QgvipAF99Hxy2xbhyHTaje9s8OX6ccz0bit0pye3CJRfkokiyPa3hN
-	 LU9XypwFF/t4yAgHlU2sfoCAvR17tFkYFAAC8fncbsTUYCwKnz8/iX/c6e+LPjXTkoA==
+	t=1796305263;
+	b=OFNnhqXVjHz6fBtpDyfdz6dH7NbRjQnhpDzOg4gY5yZf3VwJFF2gCJmGRsFd/FvVsPt4
+	 ts2KRjZPq+wyhXBEiOGhe9+tu4/BwibX8obrthnDeLEoIlE8iSOYwWdRr7ip3/3b6Mxh0
+	 PLmCDD/Sz8KUbaKfsyPuszR0Q0qhm0zX15jxM/Ij0vpkik5LhuWQValFupOCHLbC3S5t/
+	 THUVXh+HtNqlDBKcpX9l3OVp90iRUweh+KOc/snhkMy1UNgaUuMqHh1IYSCoIFJBkgXou
+	 Eklrf7WWA7oUhNwVYWUytUtCqJn+Iim0dqC+/w1NmhFXMie5oNLR3NBV7Y9lIf4ov/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303706;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
-	b=hc/US/+B3Jx9VDeWH9gpVnI2g5lJF0QwwEugzrBgwomSPQDSsY48dawffnCB17sf+lpO
-	 X+fyiZcHVOFjCq86X/v8hKyVjfZF5H7GcRFqGuJvV8wcTiXUDuxyX+rr7CmvblePK9C4F
-	 SFJOD6QGcVXL6Vk80GS8KLd1nrYyJJnLUdH0ZVy3S4J15bQclqmunzAgfCf8Kz2C13qQO
-	 e+wzkRn2G2ej2TuItFPUmRnOiAfPgGvrsOOcx+B6A0GgU1b7FWglZkJQC/5Cbhl2g1Q0n
-	 EFKWSy7doVTy1SEBb4023K+NSOLLuutzOgAj6fmHslFF+A3RUgpAwV4+Fu6qHUzpC2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796305263;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Xdzh+SEy4tAMedhWn+EMphrSRxXjUUrrEFnHJMVezJ8=;
+	b=fabxW6ruivurIkEXBX39t/VqFZI3hfyib+ZWhnl508eGNIr5w4xJ0cWlsu9JXKvwsJBT
+	 U9xlsB1aNrUt6LYLEbc87VZ1NGtoAp8MalsN4vDKmiVmWf71O4eE+sZbBFfYwNohXsmqn
+	 tN0jLiXv8G+HeZjzgp6nj6dt3AftkFFCKoy9NQK8fZPGs9sv9rqAjDXszmj6nHG06WopO
+	 3yK3Ku+Bh8Mk8rSj3mPGug9dVh66Lq3ayTS89u4VxX3w2OrFEVZ3qp1GoABmVP8vZHCff
+	 3g67gsmJdEKmZ6wrBlN53xugkxev0HUwfgHhAxjfrnEmt8RtioPBQqE1GLdRZ1vtXOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGgNZfFf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3517C606A32C;
-	Thu,  3 Dec 2026 13:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD9F0606A33D;
+	Thu,  3 Dec 2026 13:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PAmLP8hW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 238FE1F0089F;
-	Thu,  3 Dec 2026 13:14:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGgNZfFf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1D11F000C1;
+	Thu,  3 Dec 2026 13:41:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796303705;
-	bh=5iYwn9r5ItKcN+qaZcNU19to3FSlMpBZ1Ft/EHNJN4Y=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PAmLP8hWc9XYYwYxeYGh/duS1YX/TUn50BPk1R6f5Bj1VNb+gzSPedshoPkvplahF
-	 itxWOpazZfFBIqGY4LUxR+D8hOY26NS+j9n2ZB6itkHQ84Iq+uGB833Rmm1IOYoBHP
-	 +fYBXqyrPzcVU9IkNylIei8TGp4GinXb3K1qP+LMc/1Y252FgomflGojqLDQxumF6n
-	 R++LC7BGSAlmv3lyAvLgvTaW7FumBwvmydKDBAQk9cHn2aTjALQOUe7QR61HrtMzq2
-	 mByGMnZbw9LuOJBTOa0kfJ1c1yuei0Qm9VZwHZtUz6N/5cUw8/8xH+ZVStqYxdDmz9
-	 5d2KK3bYB8EdQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: "Tian, Kevin" <kevin.tian@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>
-Cc: Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	s=k20260515; t=1796305263;
+	bh=Xdzh+SEy4tAMedhWn+EMphrSRxXjUUrrEFnHJMVezJ8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fGgNZfFfna+ALO8oxITWWjcUFLsiLFRjg8JMPNHjDwSQU1qTe8cKq9Xyt+p6S/ZRr
+	 13LXM3OFBcFCGLUePPmWPZNmPzF2NwzmNaJy83clOGYe/nOyBVFrkKEtoihbc0ZSY6
+	 R1l1yrLDFjb+n+cEQUPouaq7JS5kusaxfRGdFVO9cqIktyVf8To+jGpLlgrv5T4HYC
+	 V5hWt5QC04/qD9wmxOi/zu8b8D5noICHpBYWhIL8pthWtrV0POkxgi61sVCybDCFqf
+	 /uE3yDOxHAwH3rybnjJqfNDsHdKacoD4FhH4SS+NPpUu9Sdu2j4N5h7SKuPmnD4v6O
+	 X+HrSTD6ZCMpQ==
+Date: Thu, 3 Dec 2026 07:41:00 -0600
+From: Rob Herring <robh@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: RE: [PATCH v10 00/18] iommufd: TSM-backed virtual IOMMUs for
- confidential guests
-In-Reply-To: <yq5a4icu4yyk.fsf@kernel.org>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <CO1PR11MB48358B0901B2AC99625A48038C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <yq5a4icu4yyk.fsf@kernel.org>
-Date: Thu, 03 Dec 2026 18:44:51 +0530
-Message-ID: <yq5afqwe33qs.fsf@kernel.org>
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Jessica Zhang <jesszhan0024@gmail.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v9 10/13] dt-bindings: display: tegra: Document
+ nvidia,contiguous-rgb-pins property
+Message-ID: <20261203134100.GA2375065-robh@kernel.org>
+References: <20261130114155.72920-1-clamor95@gmail.com>
+ <20261130114155.72920-11-clamor95@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -92,79 +69,45 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130114155.72920-11-clamor95@gmail.com>
 
-Aneesh Kumar K.V <aneesh.kumar@kernel.org> writes:
+On Mon, Nov 30, 2026 at 01:41:51PM +0200, Svyatoslav Ryhel wrote:
+> Document nvidia,contiguous-rgb-pins, which describes the type of panel
+> wiring used for RGB.
+> 
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+> index 69be95afd5627..4d14fae3d606a 100644
+> --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+> +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+> @@ -127,6 +127,18 @@ allOf:
+>                $ref: /schemas/types.yaml#/definitions/phandle
+>                description: phandle of a display panel
+>  
+> +            nvidia,contiguous-rgb-pins:
+> +              type: boolean
+> +              description: |
+> +                Type of panel wiring used on the board.
+> +
+> +                Default is MSB, which corresponds to:
+> +                LD[23:0] = {R[1:0], G[1:0], B[1:0],
+> +                            R[7:2], G[7:2], B[7:2]}
+> +
+> +                If the property is set, corresponds to LSB:
+> +                LD[23:0] = {R[7:0], G[7:0], B[7:0]}
 
-> "Tian, Kevin" <kevin.tian@intel.com> writes:
->
->>> From: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
->>> Sent: Wednesday, November 25, 2026 4:11 PM
->>> 
->>> This series adds IOMMUFD and PCI/TSM infrastructure for assigning PCI
->>> devices to confidential guests. A TEE Security Manager (TSM) can provide a
->>> virtual IOMMU (vIOMMU), and an IOMMUFD vDEVICE object represents a
->>> physical
->>> device within that virtual IOMMU.
->>> 
->>> The series adds a common framework for operations on vDEVICE objects and
->>> updates lifetime management to keep the VM and device-security resources
->>> available while those objects are in use.
->>> 
->>> The Arm CCA backend is provided in a separate series, together with
->>> operations for TEE Device Interface Security Protocol (TDISP) state changes
->>> and access to cached device-attestation objects.
->>> 
->>> The full series, including the Arm CCA backend, is available at:
->>> 
->>>   https://git.gitlab.arm.com/linux-arm/linux-cca.git
->>>   branch: cca/topics/7.4/cca-da-integration-v2
->>> 
->>> Notes:
->>> * Codex was used to assist with commit message formatting and code
->>>   rearrangement.
->>> 
->>> Changes from v9:
->>> https://lore.kernel.org/all/20261116081935.85372-1-
->>> aneesh.kumar@kernel.org
->>> * Split the PCI/TSM get/put helpers from removal of the legacy bind/unbind
->>>   interface.
->>> * Split the TSM lookup/reference helpers from their IOMMUFD
->>>   callers
->>> * Replace allocated PCI/TSM contexts with get/put helpers that update the
->>>   DSM user count on PF0. Remove unused context accessors and
->>>   pci_tsm_is_configured().
->>> * Add a tagged union for the physical IOMMU and TSM pointers in a
->>> vIOMMU.
->>> 
->>
->> I think this is respun too quickly. As Jason pointed out there are many dependencies
->> here, so it's still far from landing. It would be better to allow more time between
->> versions to ensure receiving as much feedback as possible from key stakeholders
->>  (Jason, Alexey, etc.)
->>
->
-> One reason for the quick respin was to accommodate feedback from related
-> discussions in other threads. The last two patches and their locking
-> will be simplified further based on:
->
-> https://patch.msgid.link/20261123083337.2731019-9-aneesh.kumar@kernel.org
->
-> So you can skip reviewing those patches for now.
->
+My default position on this kind of property is every display controller 
+needs to describe the format of the pins, so we don't need any more 
+vendor specific properties and need a common set of properties to 
+describe it. Maybe this one is unique enough. Maybe not. We probably 
+need either a mapping that could define any component bit on any pin or 
+a property with values that encode specific formats (much like pixel 
+formats). 
 
-To elaborate, with the changes I have ready, PF0 removal retries the
-disconnect until dsm_context_users reaches zero. While waiting, it drops
-pci_tsm_rwsem and waits on the tsm_dev::disconnect_wait wait queue. This
-allows pci_dsm_context_put() to release assignment references and wake
-the waiter. PF0 removal therefore waits for the disconnect to complete.
-
-TSM unregistration disconnects all DSMs using the same checks and
-wait/retry mechanism. Once they are disconnected, it drops the initial
-user reference taken during tsm_register() and waits for a completion
-while the remaining users, such as vIOMMUs, release their references.
-
-This considerably simplifies the last two patches. Based on your earlier
-feedback, I will wait another week before sending these changes?
-
--aneesh
+Rob
