@@ -1,89 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293562;
-	b=NnRbF5Unfc37onD1lvMWQW06hZySaf2buylBeN4T2S3dvk84CMtUBFxT71sKz6rVquh2
-	 MdvFdpYU/fVyE6Kp9rHpWE992n9fkqhwv4G9bAs84HPBwszV+mkvq8h7xYhoffNRvSocG
-	 91VZ6gVJwpQcFMyvNoaaVKyaekizhcbxZx/w5IuFeFI1UrwYl6v8Q93q9yPxJA8lR4Kvr
-	 DPZDz5Pe4xPapsg9CJ8CFUAFNQdcDQhtm4rHhR4f/Bhe0A5OLtNFGm+eUq6loiLO7ifJB
-	 EmuP1FellruEKy/nKENuIXkNrGfLxjk2P6A+sZ77EEpF0aapoJmIP/bv7m2EalbDIFA==
+	t=1796294808;
+	b=huqoeSw4ohpfsitXZsEIMh+bnjupQoRTON0CrEaDiPl8S4Y+i/SLowiTD61Bloh+PgIA
+	 cyzysxvh9kbtz9YwA8cOz4pFbXNkSjTtnaVYs/fUaCR118GDC7Q5RVE5FKkuwQYeyaK04
+	 Pc7lD8yGKG3JRvFFc+ky2WyPr3Nf4x9Hpkfw+MF25irCxUnQnbUrMIn63EBLKeFwol7fr
+	 0izfY0wXAw37cNJ63mGQe9NOJA6eAOEQhdpMCB3AqKc6LRKrnZkiOhCbVekSMiyWI5kPb
+	 +XNQPH5vC02du66cPdQLCM/K4Cp4vrld9ybw23dnq14EDcp1hCSnauiNtKfDvfuolrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
-	b=2piYLXkeD8qJH5tZeqYu+/XBKXTuLOyrSwCbupEAqWGCxrfhINO9urz0otBrcDICmCW/
-	 OcepomQCZk2m82TxeBSH26fEBLPZG4/Gott0ZGxjJK/gocksLAHAfdPAOxUxeSAiEVhZ4
-	 L5TjUrOyEb0FaNYdhkLKh5i2q3UZ+mfxTihvC26nvDibk4Xz0VB9Xi8OOqyCyDYP87asf
-	 6+2HPlvkuh0FexY5GVeOGEMnrsamNKz3BDxx9WS9ELA7wKwKc6+ht58TAfpLnfflVbtBq
-	 t+VT0G7p0+ZvGNMXyAEMBb+qlPWJlZuP66Y6SLb+Srt+xiTCpQ1G9UA/NUItrDx2B/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796294808;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=3L98AyKBeIqOXQemQwEsuxVtuKQgIIJvOJgZ4MMWR17vl5v7OmBmQY5BOMrLliwBSkUS
+	 UTrT/25BGmsb8C1G2ksobOcGCk0uJ3m2dKZOsZLUpvJNgLX3X2BXltKoL4FNOlNzaUM/j
+	 zWyJH0ww5ne7LcL4D3Yg8+VH4s/8WGeEFmYypT08t+e7QwfQ3RGyQ/NF4rSZXkOm1M6S5
+	 DkZtnSkze2iGZEC3k3VuzEEQJLoWje0Ng7iVyxJ084TgeF2lpxA/+7jsGO22qGwMexdiw
+	 F5F0n0mSvAD6Yj9I0AuzBULK+Dtz3rgRhabsyr8H5O0fgCS5JGuJGrO0KILdF51aRnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZ0qJPAH;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0F09606A32D
-	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 10:26:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0F09606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9420606A32F
+	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 10:46:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9420606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=vZ0qJPAH
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so128000015e9.1
-        for <linux-tegra@vger.kernel.org>; Thu, 03 Dec 2026 02:26:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293560; x=1796898360; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
-        b=vZ0qJPAHFPu4FNPUBpPQ3rhT1bKRjrbpyJQL7zv6bcNYdDEX4h5QZanl6dpG2kKNs8
-         62SHe+5NyKnQJ0ui3cMqC/AMqJP3hu4KcAGiw2TsbwPSmgqyXhdofs8LduP/MBqK1xUX
-         BdOPGvfM/vRBEpRDLDzCa8wjr0CNfhVfslJDedBDI6Rar1DiHJcU8LFGysKy7IkICqL0
-         r394+rMSEbJ9Mi331dY2aaqSR6WUcupnFmG4wyWKjwKT8f6PbsC73wpjG72pVLdjA2Zz
-         IR1FfU8PXRz8pBcVD3q6pUnVoSRVhpJ9jF1yIKOEXfUa+4zc4yxOpoLEVDLqLTDGZeqt
-         BSSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293560; x=1796898360;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6J0SjAErLNlpqc35ipC9n6hhYVBpuygEHSX7KVdn0bc=;
-        b=jaqrBgnpZ7NHHRv8aIOZWjvWDlEPB9URhIjeC8PUoHt+ywYFGbnKJOgv+i8PLtbgEf
-         9B9CRTGdwuGIMXjQo7JcXgqGjSYirSbTN+JAgb4/KoGvAeks4Ll4rTrgoWvr4rvdXaaQ
-         dI7Kw8tLxXtzxvGzTzcnCRo4vQO6LFP/R01MyLIb5puByPBbAF8zWdoAgSfGdnbz+6sp
-         zDv7Uso7r6chDrYRtJ91cABQu7O1/JAu65NKEL5BWiIXuZ+IdV2HOoFwWfU8hLzM61Ci
-         0Gn3GXVYz2PHiXyxLNNE+LLzlUAEQTDJyuAk7ZuMJBGjZ1ldV86xo8sSbNFr6XvQJ49B
-         II1A==
-X-Forwarded-Encrypted: i=1; AL+hErHrQShNEHIWAtCWgy5rUs9P8a5s5UuYb2/w55HOf0pY0hYfU5WGWxqfpn066a1EkB7Dz8bYNA9RkOx/AA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+REyPOE4Y1GuWayo+lpl+5VpLZS93UI5ADU5hOSMHF5pHZwhsK
-	Di9gCGc2rgesEZ6R1J+l9JTSzUMXQblFj5Oy4vj8tv7zuOQABdzNGaB0IRR3mP9k0zI=
-X-Gm-Gg: AZFdTZeIUCmeaor68lI+b6OaTQHY6s+EjJMtPs/h4iB/IlJsyiAlHnMPZamRENuswxw
-	mHquxqxEiHP13IS1s9HugCsPpslPCdBHVWhU9FjbZ3vcOo0hxp14MFE+7wa7eEA8BWhWI5kvCxa
-	/gFDxEFQJAE1p4Nad1hv8jegKagiLGwblY/6Gi0xfYBKLX6nP5mqlfLxCs5Y3n0LXZuM8CRqr6C
-	FgcOj9aYnJ7qydDn8+xpTIpfGw2l79uDFZne3vl9tVfQtOORHH3hdRx5p8S2RZiCK9NvKpsa4gp
-	iCDCtv5c5otBNK0Ry0J6l028u1dRKInGFBCrIa4HmE5LCrWhYvYz9yBMUj9X3A1Q+qoqSh8S7X/
-	19FWbJ7nGZdGrY2DM7CICiedrTK5eJ4X+NG3UiOtU54y9TdBSrI+GkAJoaHYU3XrosUip2TixV9
-	bBasfCjSwy6qcAFzFc9oSG9uL9GO2tCeovu7PcvMqqQVqdJhAXErLwTUPOaDBpP3PruQ2TKLKrQ
-	6KEqCJ/X8B/znOVI1qfn5T3F+uRZe+Xu2V2NB32gRap/4BzI1pyovdtLK/85iL7Q+C3J6aRgqDC
-	SuIXDjRJeEh7PUPwF2daOg4UzddYU6aO8MlaYx5olm7vZxuzeZT2MwM826By1BeGr8UHzW/tZIq
-	XRcqmsvw=
-X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr790935275e9.27.1796293560089;
-        Thu, 03 Dec 2026 02:26:00 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm641111735e9.4.2026.12.03.02.25.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:25:59 -0800 (PST)
-Message-ID: <326ae872-ca1f-4f81-82a9-2a6a8e09b282@linaro.org>
-Date: Thu, 3 Dec 2026 11:25:56 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id AE0AB4E4185D;
+	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
+	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
+	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
+	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
+	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
+	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
+	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
+	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
+  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
+ <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
+  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
+ <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
+ <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
+ <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
+ <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
+  linux-hardening@vger.kernel.org,  Arseniy Krasnov
+ <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
+  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
+ <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
+  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
+  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
+  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
+  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
+ <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
+  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
+ <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
+ <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
+  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
+ <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
+ <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
+ <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
+ <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+  linux-mediatek@lists.infradead.org,  Matthias Brugger
+ <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
+  linux-rockchip@lists.infradead.org,  Yifeng Zhao
+ <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
+  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
+  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
+  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
+  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
+  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
+  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
+ <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
+  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
+ <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
+ <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
+ Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
+ <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
+ <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
+  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
+ <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
+Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
+ across removal
+In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
+References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
+	<87v75tc7i5.fsf@bootlin.com>
+	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Thu, 03 Dec 2026 11:46:07 +0100
+Message-ID: <878q26k5g0.fsf@bootlin.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -93,180 +127,63 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v9 02/13] drm/panel: panel-hitachi-tx10d07vm0baa: Convert
- to use MIPI DBI bus
-To: Svyatoslav Ryhel <clamor95@gmail.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Mikko Perttunen <mperttunen@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261130114155.72920-1-clamor95@gmail.com>
- <20261130114155.72920-3-clamor95@gmail.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261130114155.72920-3-clamor95@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 11/30/26 12:41, Svyatoslav Ryhel wrote:
-> Switch from a generic platform driver to a dedicated MIPI DBI Type B
-> driver.
-> 
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> ---
->   .../drm/panel/panel-hitachi-tx10d07vm0baa.c   | 32 ++++++++-----------
->   1 file changed, 14 insertions(+), 18 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> index 83c2af1be9755..8c17132728807 100644
-> --- a/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> +++ b/drivers/gpu/drm/panel/panel-hitachi-tx10d07vm0baa.c
-> @@ -6,16 +6,14 @@
->   #include <linux/gpio/consumer.h>
->   #include <linux/media-bus-format.h>
->   #include <linux/module.h>
-> -#include <linux/of_platform.h>
-> -#include <linux/platform_device.h>
-> -#include <linux/property.h>
-> +#include <linux/of.h>
->   #include <linux/regulator/consumer.h>
->   
->   #include <video/mipi_display.h>
->   
->   #include <drm/drm_mipi_dbi.h>
-> +#include <drm/drm_mipi_dbi_bus.h>
->   #include <drm/drm_modes.h>
-> -#include <drm/drm_of.h>
->   #include <drm/drm_panel.h>
->   #include <drm/drm_probe_helper.h>
->   
-> @@ -25,7 +23,7 @@ static const struct regulator_bulk_data hitachi_tx10d07vm0baa_supplies[] = {
->   
->   struct hitachi_tx10d07vm0baa {
->   	struct drm_panel panel;
-> -	struct mipi_dbi *dbi;
-> +	struct mipi_dbi_device *dbidev;
->   
->   	struct regulator_bulk_data *supplies;
->   	struct gpio_desc *reset_gpio;
-> @@ -40,9 +38,10 @@ static inline struct hitachi_tx10d07vm0baa *to_hitachi_tx10d07vm0baa(struct drm_
->   ({ \
->   	const u8 d[] = { seq }; \
->   	struct drm_panel *panel = &(priv)->panel; \
-> +	struct mipi_dbi_device *dbidev = (priv)->dbidev; \
->   	struct device *dev = panel->dev; \
->   	int ret; \
-> -	ret = mipi_dbi_command_stackbuf((priv)->dbi, cmd, d, ARRAY_SIZE(d)); \
-> +	ret = mipi_dbi_command_stackbuf((dbidev)->dbi, cmd, d, ARRAY_SIZE(d)); \
->   	if (ret) \
->   		dev_err_ratelimited(dev, "error %d when sending command %#02x\n", ret, cmd); \
->   	ret; \
-> @@ -54,10 +53,6 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
->   	struct device *dev = panel->dev;
->   	int ret;
->   
-> -	priv->dbi = dev_get_drvdata(dev->parent);
-> -	if (!priv->dbi)
-> -		return -ENODEV;
-> -
->   	gpiod_set_value_cansleep(priv->reset_gpio, 1);
->   
->   	ret = regulator_bulk_enable(ARRAY_SIZE(hitachi_tx10d07vm0baa_supplies), priv->supplies);
-> @@ -73,7 +68,7 @@ static int hitachi_tx10d07vm0baa_prepare(struct drm_panel *panel)
->   	usleep_range(10000, 11000);
->   
->   	return 0;
-> -};
-> +}
->   
->   static int hitachi_tx10d07vm0baa_enable(struct drm_panel *panel)
->   {
-> @@ -243,9 +238,9 @@ static const struct drm_panel_funcs hitachi_tx10d07vm0baa_panel_funcs = {
->   	.get_modes = hitachi_tx10d07vm0baa_get_modes,
->   };
->   
-> -static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
-> +static int hitachi_tx10d07vm0baa_probe(struct mipi_dbi_device *dbidev)
->   {
-> -	struct device *dev = &pdev->dev;
-> +	struct device *dev = &dbidev->dev;
->   	struct hitachi_tx10d07vm0baa *priv;
->   	int ret;
->   
-> @@ -264,6 +259,9 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
->   		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
->   				     "Failed to get reset gpio\n");
->   
-> +	priv->dbidev = dbidev;
-> +	mipi_dbi_set_drvdata(dbidev, priv);
-> +
->   	ret = drm_panel_of_backlight(&priv->panel);
->   	if (ret)
->   		return dev_err_probe(dev, ret, "Failed to get backlight\n");
-> @@ -272,9 +270,7 @@ static int hitachi_tx10d07vm0baa_probe(struct platform_device *pdev)
->   	if (ret)
->   		return dev_err_probe(dev, ret, "Failed to add panel\n");
->   
-> -	platform_set_drvdata(pdev, priv);
-> -
-> -	return 0;
-> +	return devm_mipi_dbi_attach(dev, dbidev);
->   }
->   
->   static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
-> @@ -283,14 +279,14 @@ static const struct of_device_id hitachi_tx10d07vm0baa_of_match[] = {
->   };
->   MODULE_DEVICE_TABLE(of, hitachi_tx10d07vm0baa_of_match);
->   
-> -static struct platform_driver hitachi_tx10d07vm0baa_driver = {
-> +static struct mipi_dbi_driver hitachi_tx10d07vm0baa_driver = {
->   	.driver = {
->   		.name = "panel-hitachi-tx10d07vm0baa",
->   		.of_match_table = hitachi_tx10d07vm0baa_of_match,
->   	},
->   	.probe = hitachi_tx10d07vm0baa_probe,
->   };
-> -module_platform_driver(hitachi_tx10d07vm0baa_driver);
-> +module_mipi_dbi_driver(hitachi_tx10d07vm0baa_driver);
->   
->   MODULE_AUTHOR("Svyatoslav Ryhel <clamor95@gmail.com>");
->   MODULE_DESCRIPTION("HITACHI TX10D07VM0BAA MIPI DBI Type B panel driver");
+Hi,
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+>> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
+>> orderging? I don't know, I haven't looked in depth at all the
+>> patches. But the current approach is clearly not acceptable.
+>
+> The issue is what the MTD reference owns. The change in [1] defers MTD
+> core cleanup until the last reference is dropped. In raw NAND, though,
+> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
+> keep the driver's allocation containing that chip alive. Reordering
+> devres cleanup can't protect a close that happens after detach.
+>
+> One way to keep the fix in the core would be to give consumers an MTD
+> object whose storage is separate from the chip. At unregister, the core
+> could disconnect that object from the driver and drain operations that
+> already have access to it, much like NVMEM does for provider operations
+> [2]. The driver could then free its private state. Reads and writes on
+> the old file would return -ENODEV, and close would drop the reference
+> without calling the driver. The main change for raw NAND is that it
+> could no longer recover the chip from the consumer's mtd_info by
+> assuming one is embedded in the other.
+
+We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
+transition could be rather smooth. But storing the framework device in
+the driver data is very common practice, so there must be another way to
+handle the problem.
+
+> The other way to free the chip at removal is to keep the current layout
+> and have every consumer drop its MTD pointer at unregister.
+
+There is already an mtd_unregister* call, so that would be pretty self
+contained.
+
+> That could
+> work for mtdchar, but it would also have to cover in-kernel consumers
+> such as UBI. Fixing the close path alone wouldn't be enough.
+>
+> A shared allocation helper or a per-provider reference, as proposed for
+> SPI NOR [3], would keep the allocation until the last put. That's not a
+> permanent leak, but an idle file could still pin driver-private memory
+> indefinitely.
+
+What's the problem? Isn't that normal behavior? If there is an user,
+there is an user. I don't get why that's a problem.
+
+> Waiting for the last put during removal would instead let
+> the same file block removal indefinitely.
+>
+> Would it make sense to pursue the core-owned MTD object, so an open
+> file can survive removal without keeping any driver-private memory
+> alive?
+
+You can try, but I will definitely discard v1's idea.
 
 Thanks,
-Neil
+Miqu=C3=A8l
