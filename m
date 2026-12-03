@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307066;
-	b=ymdGqD9CHZDIgujdtyqGazE4F1ylBGfbifq9hu5BPLNG1BYmTOj3CqffWqFW+fvnfW5v
-	 r1BQl3UPTarV2kzvIq0eMcmhfTARiBYT6GeZNCn0QTumvbY5ZfJ7ASzxvcdSkaLdGiZUs
-	 Eg6duJH8nkR0ia/mBEdcxGiaW/a8Vi2MxlgArR0T5BuHlk40x3dbbZVtb8zs2yeTRhJwT
-	 tWOh70X9qHPCLmBsv0/EQsWQH4NYf79u5BfT8/1c8s8Q60v2HWV9ZAFDDTi+NCnDhXu3b
-	 8nzJBuY/39afFwz0rn7R36S0KIZSgdpvzRC7L0oZ26I3ESdSysKiWkvx3dUF4O5/iBQ==
+	t=1796308681;
+	b=lnpFPdaINz266u1feTCOdpoNpVRlUGoYb39fuiMvaUL+HPegwmbtbOTMrYG3CvcX8nk/
+	 GoIcOCpxOUuPoca3BeGZJXTWqcPGx7wGoR4+5JZ+RhUBzueosRrDDJUV1fUx82/3NsbY/
+	 g0iyyYx2Y0DiVmnr2Qj+m/5Aix7zU1fda7460rm3x4JrAidBOt/QY+zbbdtnBjyo/rh9w
+	 wOLasI9ndg5MIANf3k7fxdhLcESw5ueGXbOCJOrHwnEXh56MCGZtcnKIN7oZEIkRkJSeo
+	 Hq4GFG8HgD/z77/1VAN2ze9oLcMDY7pBQ1RazEN9fBdw6wdJ4AxPZag99m1tzTS5Hew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307066;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=JCPvKvfFS5yiRE9H03v8K3zI4lQm3t1hXTLAeRlIgUs=;
-	b=PIH8k+AM/Stbm9t5XxI+4MLDUS9GpHvcVls4WbQupVgVAHd/b+EudlrcNDDylieli7ty
-	 L3D7RHub9mLxI8sGXvd4vEG5jjxN6BbUoILN/E4RtKvSfRrax5+aaA2MuJRtbBL8iYK/g
-	 kt7cY1NhGi2CPHsQryZ50K+RI1fzNsiff7NvOMjtb77ouolgk4VwSekXD5DO1wT+n3s9s
-	 oPLEHq7KUryHU7L3uQbBycaz1KdtMm7pikFyvGpje2TKk4XV1iKm1P6Su+YvRVQ3VENJP
-	 oDpyph4/EadPqNvqmQWWkSfhDDtQBVPHTv30pHtjChWc0p1gUjmsTbt0YVq88poGRXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308681;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0vcWC6PyZzAfbObZ3zgcH9N0ytJ/PaNmJIaUNsP716o=;
+	b=ReNwFeQugzM1vAgbSZdM58Ji0HypKmRfm8Y9z9H/BqptMGaQk7hXQ/oSy85bSZ9zFv1g
+	 ecBofwV31PlnXQvTPBc1IXyo1XySmgqz8ZdOksaljYbsAV1q7kgmnCTMqDSacJd4KCGSa
+	 kxYqOtPLQcHY2o+mYo4F/ZNWYLWV9MreXQ6kBeTLq8WTg3UUbtWX+vPPJ2deLh7wSuM0w
+	 lVcIFTBPE2+sYniQz1CpPGs4WMA55cjq4uBL4JhobHcVOg+lpTxkNvJWNpPHys0o1SWCr
+	 5Jr3AhGCkrUfJD5iXsi0KH8Puaz5xT81wStmPGz1krpl1KF7IlP0wIu/U8KUwdf3UQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYRCbsAV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Icp+tqC9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63F9D606A333
-	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 14:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBD7D606A322
+	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 14:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MYRCbsAV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F291F00919
-	for <linux-tegra@vger.kernel.org>; Thu,  3 Dec 2026 14:11:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Icp+tqC9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1B201F0089A;
+	Thu,  3 Dec 2026 14:38:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307066;
-	bh=JCPvKvfFS5yiRE9H03v8K3zI4lQm3t1hXTLAeRlIgUs=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=MYRCbsAVZlzwrqqjv072WzzVNjVRCAWoLoyWV7lXSawkhvoVvqAL912xDDVKGZFoL
-	 OZhc8oqmmw+A9zCczHP0rmHQtNcncZS7bWKMz+MQ5Y4D+dbPqBxpLDZB3l7emclaGq
-	 pErBaqHf02p0C6tfSx74YKIrrKZC6n9w1XEcab43HvzKjV7+NoSzbEyqlJ99IN3yVi
-	 EpTx0xUT9Q6XhznM4a20b+iF46GDsbhI6ErulhLugF0fnbhYS+6orLaEbRVBm+NfMO
-	 VLZ15pEiaB5z9GlQorV8g6yQyPmHTsu/pnjpTwpj8z5TpVfAQfSl6lybaM/IjMuKQs
-	 m55q8ombV2Jog==
-Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3ada7d53082so11332421fa.0
-        for <linux-tegra@vger.kernel.org>; Thu, 03 Dec 2026 06:11:05 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHxnlhwarTkycMjzbEAcH3Yq4Q2LGcnYnzvoxQ2fInhBs9pmMyeIgdAtSHCTY5BqlngTnRbPHMi9HlfYA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8NkX6mv+AE983m2Kl1iGvoH/f/wgi7vI4vXHpdmkK5XK18MBcx
-	KcTDyoKyYHsRu+9CeuuUqDaMONstEgz/EgsZuHFfsB4uwWCr7jc8GHcFXQD1aPxwFLy/3eRKFg1
-	6nLEmmcIb14Iv0DkTK+B0pdgfj836/vo=
-X-Received: by 2002:a05:651c:1552:b0:3ae:25c8:dce3 with SMTP id
- 38308e7fff4ca-3aff0838b69mr6801931fa.0.1796307064794; Thu, 03 Dec 2026
- 06:11:04 -0800 (PST)
+	s=k20260515; t=1796308681;
+	bh=0vcWC6PyZzAfbObZ3zgcH9N0ytJ/PaNmJIaUNsP716o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Icp+tqC9LsYalP/cGttV4b54mKq372UIClUFGAXfBLDlDgsPaSt2t1AHe+HvEclRi
+	 br/G6wQTuiFsQqNK5lzQoZyFGV7ZoiJox1BJJdZPYjexq9GbD3ZAqe5mbaxTCbnzys
+	 8qH+JC8pLnwsdpqrFH9bHF4OZnrvj6JctgKh7cckvnrOe/UZlUJMOww5FDLdc9loH5
+	 JoxaIEWalJVUNvN10Hdqr+cI1BE4ItoblE5KC/TyYfPWgX/PemSQtia1+F+HDAuf0Q
+	 5l9fr03q1/u69UybFo1nub4gTM1E1ikVI2YdCzmPWOdkpNM4/gsb6xuH4t06gMfB4i
+	 4htg4+JLPJn3A==
+Date: Thu, 3 Dec 2026 15:37:58 +0100
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Jon Hunter <jonathanh@nvidia.com>
+Cc: JC Kuo <jckuo@nvidia.com>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	linux-tegra@vger.kernel.org, linux-phy@lists.infradead.org, Wayne Chang <waynec@nvidia.com>
+Subject: Re: [PATCH v2 1/2] soc/tegra: fuse: Add USB fuse calibration
+ registers for Tegra264
+Message-ID: <axF-u2Y5NAO5G8Ou@orome>
+References: <20261202-tegra-phy-tegra264-v2-0-2ef15ed73f2c@nvidia.com>
+ <20261202-tegra-phy-tegra264-v2-1-2ef15ed73f2c@nvidia.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -59,25 +59,52 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125222549.1447825-1-elkin@google.com>
-In-Reply-To: <20261125222549.1447825-1-elkin@google.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 3 Dec 2026 15:10:53 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnFx-_zyp+GbsaLVcbyR_4CzthEbsWvYwFoExrhRo7b6w@mail.gmail.com>
-X-Gm-Features: Aa3M54p9dCik1nisF84IXkUdDYe8veIxSimk2G4MavkTrU0Ss95damHiBAqqPvE
-Message-ID: <CAD++jLnFx-_zyp+GbsaLVcbyR_4CzthEbsWvYwFoExrhRo7b6w@mail.gmail.com>
-Subject: Re: [PATCH 0/2] pinctrl: tegra: fix Tegra186 AON bank index and add
- bank bounds checks
-To: Elkin Cruz <elkin@google.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	Aaron Kling <webgeek1234@gmail.com>, linux-kernel@vger.kernel.org, llvm@lists.linux.dev, 
-	irogers@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="edo5f7hkmly57hqi"
+Content-Disposition: inline
+In-Reply-To: <20261202-tegra-phy-tegra264-v2-1-2ef15ed73f2c@nvidia.com>
 
-Hi Elkin,
 
-patch 1 applied for fixes, patch 2 as nonurgent.
+--edo5f7hkmly57hqi
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v2 1/2] soc/tegra: fuse: Add USB fuse calibration
+ registers for Tegra264
+MIME-Version: 1.0
 
-Thanks!
-Linus Walleij
+On Wed, Dec 02, 2026 at 02:52:17PM +0000, Jon Hunter wrote:
+> From: Wayne Chang <waynec@nvidia.com>
+>=20
+> Add definitions for the FUSE_USB_CALIB_EXT2 and FUSE_USB_CALIB_EXT3
+> registers which are used for USB calibration on the Tegra264 device.
+>=20
+> Signed-off-by: Wayne Chang <waynec@nvidia.com>
+> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+> ---
+>  include/soc/tegra/fuse.h | 2 ++
+>  1 file changed, 2 insertions(+)
+
+Acked-by: Thierry Reding <treding@nvidia.com>
+
+--edo5f7hkmly57hqi
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsRfsMACgkQ3SOs138+
+s6Fk2g//WmwrMU7Fqh3uodQ5/VrDbWy4K5x54RWAFsogH6Nr18GatEEuJ3xLpcNw
+kO+xQwXgManhURN9hIelvJUnQwVvaTlGxrCHk2eAQp8NO3wzvZpliFKHBNUMlVTx
+lANogV1OyQeqdZpnBG7DICDffoBglLDL39xkvYho8gxreQT7Qy2xGRsAJwYXD97I
+J07K8vAOdcv4ZwVAJszhWnLMFzweh3Mu4KNSVF2yEwreO3R/jOGaSvdyGyVY1Tqc
+cyPTSsCK7pu7YIQDwJd7mATihOFtPYRe5yBxUPVn8kMqUfgIqP+jFYrzlk1HbEbR
+fX2OKKnZeVrrlZSAi9NuFTcaKJCKuUy6M4iXzxLl0tXJjUwjCRJ6qeeP/trqwy/4
+XwrdO5WYXe21hGSRm9Ge7v5QpsFdgoi2PQ7i3uP+lgJWBUnub1SZpfIxwbfOAuor
+/oiusw5+G9Lju40OXOGSZV8/HzE7WrbOJO4aCbdipKfAat57H6rAl0hAOgpJObXn
+1NPBZkIbQj2bGgSWFtIeIXo62PmsKCppPeBGp4ctpDWMJTdnKYwRvHrgvyto4rjR
+hbnyt709LpLErBKvSHDNArdIDcRlEIBWfThh9dANr60csQMz0QP7cGnoEYo9DXcI
+kpABDI9SCgG8gadne7lrkwrwSzijQ1Tj+SG0HzlQT6D4EXKFnnk=
+=EgP9
+-----END PGP SIGNATURE-----
+
+--edo5f7hkmly57hqi--
