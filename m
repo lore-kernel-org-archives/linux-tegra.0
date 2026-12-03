@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286933;
-	b=aDpN7HaRQ9REpyJgCIEbv/IlSvBxFlcuYR5EJu+WT74PQ+UJy3G80rx5gqW1idyDK0q3
-	 y/9COZf4ltsSuZbzNWddywer+zcCT8ZHWGEGXT04wEkX5OrLpKcz1CDiNFgqL2KAwhUKo
-	 fVD0Z11QXIbPdSyxuiCV9WN8SZFiRyFFzOOOHocTV23fzPN1O1dDbQNFdpR0Mr2PapoPw
-	 0K4ryLYEa3U7Rkn5+fY0CFR8mlkAPyoMk9vz6kI5kmQh6YFNvuv3EBSaltpfkoa8xn9Ly
-	 HLniUc61tDYDACbxQ89KzQ4hb6Ir4fkwpupCjnM3nC7UbttOhGqqRqWsPbMDbpiHgTw==
+	t=1796290196;
+	b=2mexFAVzG2OhxV308cjT2tl1K4O+1ZhP5I1qFlHEazSbzWI2JCPhUZktY0nl/tlvz4Rb
+	 bWijkz+6MarUMJxYi12Paqbio7LQ/TpNeyInTRFU5A5JGHMSLayvzOSllRpGDNeCdGJTe
+	 4ARrlDvx0zcSt2q8lwi6EST7/5KMI9rJyWSnijTmtYNwj547TL7QHwynKqmW4a/vhl7Z1
+	 BjE66/PsuQ9g5gh8SbfAWMQ9aau8N3+GFzztmZHEsL9uedTrVTgM7h13Sggxd1Nss7jT4
+	 Fl6izREvayTtUK0s1ZmpaS9a4EWk5e2Rpm2rKuyfFY7veIyu5rpXZpftFFLmgDtR8aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286933;
-	h=Received:DKIM-Signature:X-Mailer:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=CYrU5pb9wrUnI4Zlc9WXiiPrmH+d8ekRS5qOCpF70cI=;
-	b=AUKZlgtBPP5GO2qN67FqY4fzHX9bfZt67W7Ayxd8euIs1846JxBVi6Rj/GOS2rzR3tkF
-	 rIOmYUyv9C/tJ6wSff3ZosUDNg9qtThAklRPqR2nqtP7tT9JQOjzbK+CvJ1BtD7PpHlUP
-	 eqxnvlA811Iq602HF1FP6g1znA4tsxITQmmpnTmC0p/yEEa22NMrkxLZn4KdYn3EgSZLi
-	 +/c3GvodWeYOfjVGs7wJjfsWJ/D+VFcLLf7IjfUuMM5oRKwgTjx2l/MMkkvua2eLmAM6G
-	 Hbqh5z/MoxvL42GQCo5ZiKks2ffOutJRrWRq2rwSx+8v56HE+vFvnwXptypWnlogxLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290196;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qBWT99gqXk+f05Wrm7TLThHI1vBXy7WT6+5JZ9dRzRY=;
+	b=RdDHBCcIsBX0WoOVT+DC9BZ0rdcrGV2DdVtqog5WRGdZrS51FiAYy9JvyBpX61anP1sE
+	 c20xaa/zYNVC0CVhMWygsyCnDrAzt87ZrrxQOtSE+LwdRo9VAMNGhNkMx4Ci2r5Iq3Hy4
+	 IRdohA2zZQCt1EywI3X8UDYViJcyXJioFhZ9gI4V9iaRrDPTQ6qZ1Ee8jkcNI180+W47Y
+	 rsKaRo6Sqkzc12aHcvD+RV0fIN8PbFgMdKsBiNiIKxGX2nErZmJoLRGxqBYRedmYHNFry
+	 ZY+7aSV08YX/P24YQf7HVvqi68ADaRwMhUgqlP4SymFdu7wJsuVbz1ZCKBzeOyHtqlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mLa/TqUD";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a3ZfGMlN;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B56D606A322;
-	Thu,  3 Dec 2026 08:35:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DA42606A33A;
+	Thu,  3 Dec 2026 09:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DA42606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mLa/TqUD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A59A1F00899;
-	Thu,  3 Dec 2026 08:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286933;
-	bh=CYrU5pb9wrUnI4Zlc9WXiiPrmH+d8ekRS5qOCpF70cI=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=mLa/TqUDrikC/TvOx7hV4fFp2Bgi+dGuOVaP+twLbBEspnAAIDk45TcdNYnurfyya
-	 TqhsTMa6SqZK3onbPz2hlz0bpwzFVx32qDJBToMQPSTH9qAUPsdaoSkj9KIn/pKbrR
-	 4dWd9Iu+og0fw7X8nACpsblNTImbJ8yBT/xq3xl1Xef8YnUbnny6aamydl5oCs6iAz
-	 JSyzojdjf2ADN1/QFi2xXLpVbDMDY0AVfwWR/Pwp8LgzFdkWAl1wICLdf2q/If4+EQ
-	 VWTZCd/aswIY96D09vPQKiTfBAqqRoiv9G7Dtsv1bhYQLTAd9X9yiGGEAh+gHAA/Oh
-	 uX3h2X0+QiKyw==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Baolu Lu <baolu.lu@linux.intel.com>, linux-coco@lists.linux.dev
-Cc: baolu.lu@linux.intel.com, Alex Williamson <alex@shazbot.org>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jacob Pan <jacob.pan@linux.microsoft.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Krishna Reddy <vdumpa@nvidia.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Nicolin Chen <nicolinc@nvidia.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Samuel Ortiz <sameo@rivosinc.com>,
-	Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
-	Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Vasant Hegde <vasant.hegde@amd.com>,
-	Will Deacon <will@kernel.org>,
-	Xu Yilun <yilun.xu@linux.intel.com>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Jonathan Cameron <jonathan.cameron@huawei.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
-	patches@lists.linux.dev
-Subject: Re: [PATCH v10 15/18] iommufd/viommu: Allow PCI TSM backends to
- provide vIOMMU operations
-In-Reply-To: <35260315-ca61-43be-b092-b5f3cef78f5f@linux.intel.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-16-aneesh.kumar@kernel.org>
- <35260315-ca61-43be-b092-b5f3cef78f5f@linux.intel.com>
-Date: Thu, 03 Dec 2026 14:05:20 +0530
-Message-ID: <yq5amrqm3gon.fsf@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=a3ZfGMlN
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796290189; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=qBWT99gqXk+f05Wrm7TLThHI1vBXy7WT6+5JZ9dRzRY=;
+	b=a3ZfGMlNjt47KMZR3v6d+CiwUYqB6YT469tFbh44AG09WLk1Fa936eXVeVfqUJiJ9Vqx4gbS21XfMXD3gbK03mqhHFFxc1fAJz2p++OvDyF5GxuKsP1oPtbeFUDGIVxkXED+Hdjt73D+317QYNzqxvRHZwIA30ChHkrk8dyqRDc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGDtz99_1796290179;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGDtz99_1796290179 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 17:29:49 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: jassisinghbrar@gmail.com
+Cc: thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] mailbox: tegra-hsp: Reuse doorbell slots after failed startup
+Date: Thu,  3 Dec 2026 17:29:37 +0800
+Message-ID: <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
+References: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -89,118 +64,72 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Transfer-Encoding: 8bit
 
-Baolu Lu <baolu.lu@linux.intel.com> writes:
+A failed startup leaves the HSP channel and con_priv bound after
+mailbox core clears the client. The next xlate skips that stale slot
+and allocates a new one, so repeated failures can eventually exhaust
+all 32 doorbell channels.
 
-> On 11/25/2026 4:11 PM, Aneesh Kumar K.V (Arm) wrote:
->> Allow VIOMMU_ALLOC to use the TSM lookup helpers and query its vIOMMU
->> operations before falling back to the physical IOMMU driver.
->> 
->> Add the PCI TSM viommu_get_ops callback and tsm_viommu_get_ops() helper
->> to query operations for a requested vIOMMU type.
->> 
->> Add a TSM backing tag and store iommu_dev and tsm_dev in a union.
->
-> [...]
->
->> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
->> index dab499d24c45..909ef86f39a9 100644
->> --- a/drivers/iommu/iommufd/viommu.c
->> +++ b/drivers/iommu/iommufd/viommu.c
->> @@ -15,6 +15,10 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
->>   
->>   	if (viommu->ops && viommu->ops->destroy)
->>   		viommu->ops->destroy(viommu);
->> +
->> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_TSM)
->> +		tsm_put_device(viommu->tsm_dev);
->> +
->>   	refcount_dec(&viommu->hwpt->common.obj.users);
->>   	if (viommu->kvm_file)
->>   		fput(viommu->kvm_file);
->> @@ -32,7 +36,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	struct iommufd_hwpt_paging *hwpt_paging;
->>   	struct iommufd_viommu *viommu;
->>   	struct iommufd_device *idev;
->> -	struct iommu_device *iommu_dev;
->> +	struct iommu_device *iommu_dev = NULL;
->>   	const struct iommufd_viommu_ops *ops;
->>   	size_t viommu_size;
->>   	int rc;
->> @@ -44,20 +48,38 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->>   	if (IS_ERR(idev))
->>   		return PTR_ERR(idev);
->>   
->> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
->> -	if (!iommu_dev) {
->> -		rc = -EOPNOTSUPP;
->> +	struct tsm_dev *tsm_dev __free(tsm_put_device) = tsm_get_device(idev->dev);
->
-> cleanup.h asks that goto-based unwinding and __free() not be mixed in
-> the same function.
->
+Reuse the existing slot when it has no live client instead of scanning
+for another one. Active clients are still rejected with -EBUSY, and a
+slot released by a failed startup or normal free remains available for
+the next request.
 
-As I mentioned in my reply to sashiko email, a patch was not folded in.
-I will fix this in the next revision.
+Also restore MBOX_TXDONE_BY_ACK during startup. Generic channel cleanup
+changes ACK to POLL, but doorbell clients expect their original ACK mode
+and do not initialize polling. Reusing a slot without this restoration
+would break subsequent message submission and TX-done handling.
 
->
->> +	if (IS_ERR(tsm_dev)) {
->> +		rc = PTR_ERR(tsm_dev);
->>   		goto out_put_idev;
->>   	}
->> -	if (!iommu_dev->ops->get_viommu_ops) {
->> -		rc = -EOPNOTSUPP;
->> +
->> +	if (tsm_dev)
->> +		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
->> +	else
->> +		ops = NULL;
->> +
->> +	if (IS_ERR(ops)) {
->> +		rc = PTR_ERR(ops);
->>   		goto out_put_idev;
->>   	}
->
-> tsm_viommu_get_ops() returns ops or NULL, and it never returns an error
-> pointer itself, but above caller only checks IS_ERR(ops).
->
+Qoder, an AI coding assistant, helped analyze the failed-startup slot
+lifetime and draft this change and description. The submitter reviewed
+the change and is responsible for final validation.
 
-But that is expected. The intended flow is:
+Fixes: 0fe88461a0ec ("mailbox: Add Tegra HSP driver")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/mailbox/tegra-hsp.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
-                if (IS_ERR(ops))
-                        return error;
-                if (!ops)
-               		ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
+diff --git a/drivers/mailbox/tegra-hsp.c b/drivers/mailbox/tegra-hsp.c
+index 7902af16433c..30688761eff5 100644
+--- a/drivers/mailbox/tegra-hsp.c
++++ b/drivers/mailbox/tegra-hsp.c
+@@ -337,6 +337,8 @@ static int tegra_hsp_doorbell_startup(struct mbox_chan *chan)
+ 	if (tegra_is_silicon() && !tegra_hsp_doorbell_can_ring(db))
+ 		return -ENODEV;
+ 
++	chan->txdone_method = MBOX_TXDONE_BY_ACK;
++
+ 	spin_lock_irqsave(&hsp->lock, flags);
+ 
+ 	value = tegra_hsp_channel_readl(&ccplex->channel, HSP_DB_ENABLE);
+@@ -609,9 +611,14 @@ static struct mbox_chan *tegra_hsp_db_xlate(struct mbox_controller *mbox,
+ 	spin_lock_irqsave(&hsp->lock, flags);
+ 
+ 	/* A failed startup has no live client and may be retried. */
+-	if (channel->chan && channel->chan->cl) {
+-		spin_unlock_irqrestore(&hsp->lock, flags);
+-		return ERR_PTR(-EBUSY);
++	if (channel->chan) {
++		if (channel->chan->cl) {
++			spin_unlock_irqrestore(&hsp->lock, flags);
++			return ERR_PTR(-EBUSY);
++		}
++
++		chan = channel->chan;
++		goto out;
+ 	}
+ 
+ 	for (i = 0; i < mbox->num_chans; i++) {
+@@ -625,6 +632,7 @@ static struct mbox_chan *tegra_hsp_db_xlate(struct mbox_controller *mbox,
+ 		chan = NULL;
+ 	}
+ 
++out:
+ 	spin_unlock_irqrestore(&hsp->lock, flags);
+ 
+ 	return chan ?: ERR_PTR(-EBUSY);
+-- 
+2.47.3
 
-
->
->> -	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
->> +
->>   	if (!ops) {
->> -		rc = -EOPNOTSUPP;
->> -		goto out_put_idev;
->> +		tsm_put_device(no_free_ptr(tsm_dev));
->> +
-
- [ ... 77 lines skipped ... ] 
-
->> + *
->>    * This operations are mutually exclusive either a tsm_dev instance
->>    * manages physical link properties or it manages function security
->>    * states like TDISP lock/unlock.
->>    */
->>   struct pci_tsm_ops {
->>   	struct module *owner;
->> +	const struct iommufd_viommu_ops *(*viommu_get_ops)(
->> +		struct device *dev, enum iommu_viommu_type type);
->
-> This is a host operation, so it would better sit inside link_ops than at
-> the top level?
->
-
-Will move it to link_ops in the next revision.
-
-
--aneesh
