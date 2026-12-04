@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796383417;
-	b=nFtm1t+c0+BgWgboA6UmQtJHcEhaITCuraHO+AMn/eZxQJa971K9vVnkZ3z8cIjUp2Tw
-	 F+wRLgfG6RL49LTBTPAJBg31+lS6MSt5wHS/30rQzQkSVfXtg/wxr8mckLH/IebbwEg3m
-	 jlzjHu2+PczPxaL8MtM+QKwCh8EAhxGom3lVlVo1YHo27aVm78PQmABl55RkinOd2WExq
-	 m5k2pMCMyaOGR7/AOYI5HMreJF/ebxaC7Lmb5CQADW6Gtgij3BQM2mmzzKcfJGnDr8rb5
-	 WApDcPKSPMAI4wCU0jbdMaBl8RW1bLCq25INTWIEFqpWoeDaF9xXpxaMhgnUMJikuqQ==
+	t=1796383423;
+	b=250DxbcIzt11RZjPgf1iAiRMtoWgjONIfoWIBFn9Nald8IEkDVNtQYYOEl5qPVoVA8PD
+	 dsm1xMimK9p3nV1yPvH0+SEzZU6k8SwXYs7j+DAFMTmktwaiw1SUEp4MQJEclU5DN5oHQ
+	 WiZlVbwIYQTCZj2Wa6vJ5eQZ0AuElpx7cZIxqKjgcA6bTR/tfGK6rANwfLph6VPcfvybs
+	 ZLWMLQkwRs6RKD3c1Q4MBPid+A7VXa/LezE6HzJfrO44oLVAoRK5lEr38tWUYiGBlLjIZ
+	 6ASjqjknxPT+Jgk6J/+UC2Iq7j1XV12W7Ar2DS3eMsE4d2TsROhbSrV8IvrRElV/fJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796383417;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383423;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LSDh7CLcPN52GKCuSe8EllEJjC4/EOV3gYK988vQj5A=;
-	b=mXRPWVT3B+9siuanh70WXVdjMb6mKtKLyWIwX8j61EKK5HfexU6pM8PmO1Nbo15vig/L
-	 TxJv9+93zj/8RdC0Sk+sEEtNuuzc9r1S6Vt7Q7yCDVIBFzdLxILWwZRVDMXkdxh/GisWt
-	 niQkXhW3mp7j8Z4p/uiVz8S6JLE58ulmTGjIDcBjgtxT4s0Y/m6H3xFnLX4hI23vXH01s
-	 qemPtNGBM5IsKDTiQ4Fi0XSWYjWF7x8LPwKsamlx+ZrWgCv+6soPojIMxEdhPWSmoP/zo
-	 hCyKgodqqCnvchF3TRy0+psY5AFHtJyezhxn0lEvWolyPXvxsqupzcrT8IYhbxV1DWQ==
+	bh=btma0jrgGsMLItWcZo+1uhu5X87BQy1vd6UkxWy7OfY=;
+	b=MpIT1C24Y5qetAkiiNs6RHT4wZC49YIxtgJVAdEX1zjYD8WcfMcpaJakrRMrlqvK3yyt
+	 dNwy7BbF2PSLg2qBSHm7yJBp/gzqRq/LVgUJ+bRm70cKQE7WhmtK1DHqRLwjc3ak0wId9
+	 7U/aESVUId8PGTPJoi3EC/8p6u7nUCzlSPAUM07PQZ08TNjd7cyIcK46YGixjOVRqGeEg
+	 nBpiWH00cw34Hd3/Hu2qqQx9i7klV8hi64WXgSmzjhC2O3GPP3VZFeFBc5iWfCsQ9Wffx
+	 OYGX9rDbeaBhsjqw5QvwU5ZM4pVxQjs/ylaOApqBlwCnr7BipGeRjaXxe3QEwKDlXSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlEp78AR;
-	arc=none smtp.remote-ip=209.85.216.42
-Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jX6Qi55d;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF2BA606A32C
-	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 11:23:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF2BA606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0907C606A680
+	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 11:23:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0907C606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FlEp78AR
-Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b49a6e8212so550137a91.2
-        for <linux-tegra@vger.kernel.org>; Fri, 04 Dec 2026 03:23:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jX6Qi55d
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b487f44ee0so576320a91.0
+        for <linux-tegra@vger.kernel.org>; Fri, 04 Dec 2026 03:23:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796383416; x=1796988216; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796383422; x=1796988222; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LSDh7CLcPN52GKCuSe8EllEJjC4/EOV3gYK988vQj5A=;
-        b=FlEp78AR7boeRHpnQko2ZxGsCWdGke8FoyUYkDQTa1bA3sAlK+1/fmwCdOoJl8+dfE
-         4mgerFJsll85QFU9yzdhTti2QIOn5qIkuPdEviVBxMzTSBnlwH8fNZ9PtEARU4qwkzeU
-         F8CyfwmjLaYIkD0r/Qz6SEGICjkRXZEf3WQH6ihuV/y9w4bA1IInVTPo7j6aMxj0LU2R
-         oGJVtJzjy/R/paWAlSkO6hK8wpQSM9jn7m0lwtSflC8OMCf66kMJbTVJ/M2eCnrdbt4d
-         JZCpGhhj7sSMj/hI1xhWSsgwPxcLqtI1EtLb+dYh9FYaEuV0zQiLYIbqPXcZ1ux0RJSC
-         9vbA==
+        bh=btma0jrgGsMLItWcZo+1uhu5X87BQy1vd6UkxWy7OfY=;
+        b=jX6Qi55dJCLWVi4C+53c50JzAgi9aGB3vCYQlMiuVfqqS1rw0cXzZECGiz20+W8PjD
+         0x69wQ33oLBYbG1RpB3LQLagHaq9lSa4+SnlsxIxi7Lplnwuj59CO0fbhyohFX5FZ2JU
+         5ASqq+mG1vtxOXvZ5A2Eov0gcG2KGDhi5s4dEs18b6mgZptAOOQgSa3MZKzcomJYqUmD
+         gCHe6JYnoIq6Ce7oHIbVX6XFRwjpGc9TjMiVTjqwh/cHjAq4tQRhpbSn8Ll/EIsSGxNT
+         J8URWnOKb1LPVJDxyGCPUxVllA+tAdeHPtDOj35BTvjuR2b7zs4axPxlt9AijALwho7Y
+         HZrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796383416; x=1796988216;
+        d=1e100.net; s=20260707; t=1796383422; x=1796988222;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LSDh7CLcPN52GKCuSe8EllEJjC4/EOV3gYK988vQj5A=;
-        b=gTpLO34fCs/YcCfEatcMz4nR5lowmX0nnKthQYKdMiuaqzglSFwewS+75caXxHIprO
-         srK9/eZ/T+3pVQB3MB9ot34+p24zT9JaPS4dg5BtkAuo0Vov17VBrS1/5K61vO2Sx4+4
-         4C16YY/E3gt3fvuMnYS42OglgQhF6fEY2/1w/He+/ovFfArYH6thISJ3zdg+Stx+CSRL
-         jOCnlhIPpyN7U6UNPwnX8JQIoh+Uod0qDZ9VRss4DSw5oQSzDHVpIxhVOQcEAl7IcEb0
-         Hs5EMTVphLoa5K92KgLXzwqSkCRPuYJsPC5ZxZ7gqtjMTTF7qJtZjJd6vyMKPmtfeY/P
-         U1oQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQr1uelmU3I529rMJ/AAnaDCr0pwuDFyVChaKOAyeIvWbyE0pSXvEHVGS+RjVAnjPe+rSHbc/JWHhCNg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjscVdl0mCjU17+c0eXOJDA4NfHddvZG1Vo1iM1/G0yWKG4ofe
-	XJryAQeqVsLuyC+BwOnSfKeB80JYPemklf1twf43AfUvIe9ebkMIhyt7
-X-Gm-Gg: AZFdTZcMfivWK4LMQ6Ry3zhsTuiPkUNTYA36U3rhlJqwBtnSCPxW0XsTBhSCTwBFmzq
-	QdjRMGXOfH3m5CuIGDYYoWafOyFXrwnsmKQMGYEPJ5UNu+QQqpxGGZQrmClv4tvnkjt/XKyXyM/
-	WB7iljeQOxJBNs6y/W/Ay77UAttgT+LYb/JDs7A01FDMbkqcDBvAWBFnWUkrn1SRIsP59NTQBZq
-	ag6IwktYvWALVLl0xWpK2Cwdy4PJIZ5Cl2LlkmF6XOGrwXQRXmeALX7HvZF3DJiHcavIwJnmg9k
-	l8tC+TSul39gtcjOtTpjJ4CL3F9KJZ9E3jrn2Kor/7bQqWI+NtXqOJGP7RlDTEnlteg5yJEyn0M
-	hH0GfMQCbQjAHyoWOX2s2JcvjqCOS2cWNNmqSD/gAwX8pUW3gQ+4yfdW3gotCU4c3VRUWgiuox6
-	imD9GdvhvbXS+WkJ3j5a6t5zCKBf15fuR8N88r14++RWpM9gOuHDJBAknBXJQeetG9BjXiYbHVr
-	zwLlbCsOOio0Nrf3GdyTZsNeXoS3raHN6xhV2QPtj+Jy7UVK4Nc5nuUIiaGRnVEnP3MA5GLk8kF
-	02WJydScWJEnH/HyGNxc7F4soYOIhYbgiS5nLG6WvMWDfyV225222dj6RoOvtxCH3yavth3z/Ir
-	zObZNwptkmI9IzDdkVFNY0SOfpSVSgO5mkpHL1DKSGQro
-X-Received: by 2002:a17:90b:4a46:b0:3ac:e6a:1b2b with SMTP id 98e67ed59e1d1-3b5e04855aamr1669963a91.0.1796383415932;
-        Fri, 04 Dec 2026 03:23:35 -0800 (PST)
+        bh=btma0jrgGsMLItWcZo+1uhu5X87BQy1vd6UkxWy7OfY=;
+        b=1K2/1woGR1LQTV3Op6UNanv8PUSUSckEU6JCexdw4f/FtKutvOl2MOGAKkblmwUROP
+         PYx239s35TuYB44RM7DhOVvV1xJPj7GVbmYsVlOs2xt9pZNNVBdMhIMxTBbTr/Bf+cHR
+         EQs2kDmw7NHPGuJUYBx7JdGPTJxJw7ZK7k8FJm96CcZgwkPH7DepvS2Reso79kVGtf6v
+         UCEQ4tRWVR2ofHwI4fS4z9WB1k4C+5i36U0supdfZx187A28INEv4fF7/USDvqFhZUuO
+         PXjcLvNQmnIDeyigc1ji3o+m12uvZ/nv5tAHlmiVbbziIaEuUddDApcfEwStLNSSUFkk
+         eNzg==
+X-Forwarded-Encrypted: i=1; AL+hErET2OCRJHNemMrnmc/noJ89SgQAB6tFXWBlPlFDOg1b3JXFKMCfNePsNjCfu2FtjLS5rFoZaI4zZGLnng==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEt3F1HDWDk7NzxEzq9j7VWU3iuveafFBogDsjlf4K/g8ATySXJ
+	Dm62EfqinEAuRbggaITqajibPsPtRUI/vo+Od3Nds3Is21IlQEXqkp8o
+X-Gm-Gg: AZFdTZeO0YNFyY0cxo/Apy7MFjB/wqMQsjbCm2peVj0u8YlqR+BqXlZm5PLCmQntt/B
+	WUbqJaQa5IZ2Vr1WGMfxvEtZaHy+tWijsjLZFX4daC2AXd6qthjPO4p/MKbh19YmTrnziOpTOa0
+	aDOgGu7tqytFFyT5+8pZXnyEmNSCYupZFC80MHdpPZd1p+IIwRSboU4QfXHwVMUf7Mniu4bpRFQ
+	dAiYPbeo2FucuAU1ewFYwxlGGOuPplOrYNFVcCfu2zgm6LPYsMDVE/fWkow5o77GPPfkT/u9i2Y
+	q6wikJrdps+PPyPCQJlwTHR4BIQZTUE6EVAautbMV1ek8TnK1AjCnay/07qO15AUjFnm7mkQ+hL
+	/6rd7uarkSOpDYBZZEgiE7n/2qSleMDPOSMlxRkt/ba/qS7Slk8gXUsc60i90pLURHvgcb12inb
+	WqCH2sjVuvNd63ysl8PHreYMBN437EPJQlgs4b4fkadahOO4juToD+zdeFQEQrUl7uEC05JODjD
+	vMH4j3f6ZDZPWN4YkovMBlwngmNKPLqRsuRQDW3T6tRyV2BW9wKVp6RwhI1u87/AdC+fLP0VZSN
+	h/Riy2zaQ7I7sBwW9ARWMQSgfTt5mH3sIo1g0UEy3Rn4lKahDTTXVo/jquascPhpCq3uUSb0/3v
+	Oepov9d3Wif2Leh6U511pokWJeSUS6Q==
+X-Received: by 2002:a17:90b:4d8c:b0:3b4:9a2:9a2f with SMTP id 98e67ed59e1d1-3b5e0653970mr1614072a91.14.1796383422031;
+        Fri, 04 Dec 2026 03:23:42 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.23.30
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.23.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 03:23:35 -0800 (PST)
+        Fri, 04 Dec 2026 03:23:41 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Thierry Reding <thierry.reding@kernel.org>,
@@ -103,9 +103,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-sound@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 05/11] ASoC: tegra: tegra210_amx: Use devm_pm_runtime_enable()
-Date: Fri,  4 Dec 2026 18:22:14 +0700
-Message-ID: <20261204112220.63695-6-phucduc.bui@gmail.com>
+Subject: [PATCH 06/11] ASoC: tegra: tegra210_dmic: Use devm_pm_runtime_enable()
+Date: Fri,  4 Dec 2026 18:22:15 +0700
+Message-ID: <20261204112220.63695-7-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
 References: <20261204112220.63695-1-phucduc.bui@gmail.com>
@@ -127,48 +127,48 @@ and remove the redundant remove callback.
 
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- sound/soc/tegra/tegra210_amx.c | 12 ++++--------
+ sound/soc/tegra/tegra210_dmic.c | 12 ++++--------
  1 file changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/sound/soc/tegra/tegra210_amx.c b/sound/soc/tegra/tegra210_amx.c
-index 2288656a3278..a549995896ff 100644
---- a/sound/soc/tegra/tegra210_amx.c
-+++ b/sound/soc/tegra/tegra210_amx.c
-@@ -763,6 +763,10 @@ static int tegra210_amx_platform_probe(struct platform_device *pdev)
- 	tegra210_amx_dais[TEGRA_AMX_OUT_DAI_ID].capture.channels_max =
- 			amx->soc_data->max_ch;
+diff --git a/sound/soc/tegra/tegra210_dmic.c b/sound/soc/tegra/tegra210_dmic.c
+index 3123057abfe8..4a9e7d0f1c57 100644
+--- a/sound/soc/tegra/tegra210_dmic.c
++++ b/sound/soc/tegra/tegra210_dmic.c
+@@ -522,6 +522,10 @@ static int tegra210_dmic_probe(struct platform_device *pdev)
+ 
+ 	regcache_cache_only(dmic->regmap, true);
  
 +	err = devm_pm_runtime_enable(dev);
 +	if (err)
 +		return err;
 +
- 	err = devm_snd_soc_register_component(dev, &tegra210_amx_cmpnt,
- 					      tegra210_amx_dais,
- 					      ARRAY_SIZE(tegra210_amx_dais));
-@@ -770,16 +774,9 @@ static int tegra210_amx_platform_probe(struct platform_device *pdev)
+ 	err = devm_snd_soc_register_component(dev, &tegra210_dmic_compnt,
+ 					      tegra210_dmic_dais,
+ 					      ARRAY_SIZE(tegra210_dmic_dais));
+@@ -529,16 +533,9 @@ static int tegra210_dmic_probe(struct platform_device *pdev)
  		return dev_err_probe(dev, err,
- 				     "can't register AMX component\n");
+ 				     "can't register DMIC component\n");
  
 -	pm_runtime_enable(dev);
 -
  	return 0;
  }
  
--static void tegra210_amx_platform_remove(struct platform_device *pdev)
+-static void tegra210_dmic_remove(struct platform_device *pdev)
 -{
 -	pm_runtime_disable(&pdev->dev);
 -}
 -
- static const struct dev_pm_ops tegra210_amx_pm_ops = {
- 	RUNTIME_PM_OPS(tegra210_amx_runtime_suspend,
- 		       tegra210_amx_runtime_resume, NULL)
-@@ -793,7 +790,6 @@ static struct platform_driver tegra210_amx_driver = {
- 		.pm = pm_ptr(&tegra210_amx_pm_ops),
+ static const struct dev_pm_ops tegra210_dmic_pm_ops = {
+ 	RUNTIME_PM_OPS(tegra210_dmic_runtime_suspend,
+ 		       tegra210_dmic_runtime_resume, NULL)
+@@ -558,7 +555,6 @@ static struct platform_driver tegra210_dmic_driver = {
+ 		.pm = pm_ptr(&tegra210_dmic_pm_ops),
  	},
- 	.probe = tegra210_amx_platform_probe,
--	.remove = tegra210_amx_platform_remove,
+ 	.probe = tegra210_dmic_probe,
+-	.remove = tegra210_dmic_remove,
  };
- module_platform_driver(tegra210_amx_driver);
+ module_platform_driver(tegra210_dmic_driver)
  
 -- 
 2.43.0
