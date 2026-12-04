@@ -1,100 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.33
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796632288;
-	b=0l2/ZrNO51vSDTsyYCU6FNXcUa+XM202jo/hn7rBVFzsME6bQ27qYZmF0IpfkF6bRTuY
-	 VMdSayYH1s0KoojDB2C12wkX56ZeXKJJdhUNB6kpfNfDbOo6thLNbFKOUHELYEYdm1QRA
-	 HkV3EXoPlVUlTzOkqS7+H5EupSUvw57dkmB9nawwsL72Z6Kt+Yk43QFrMxKjFVlub15F7
-	 IGpnN82UVz74ULBZpw4nTM1Vw2qDx7UxwSY/JyY3zIggxZeVquFBU7B84RK0xQ/lhe8RP
-	 hneKFclGZ9sJzqN/IHZiREv6jCXcsK5EJS122kd0BtOukiX9vYXXldl1C5Auukm77zQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796632288;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=RXSQaSzW6+SAkW6epLoK8JOJq0sHjyYYDsiXk47dvCE=;
-	b=GBQtE/1Unbf7owxYAa5msWYQ7e/4KXv5JHxapBfLr9P/FlQkVzqoi7WMEnCGUIrpKM8i
-	 LU/dxPmQ5AjAGpu7SA4k9zcy5E1NVvmyfVxVchWCNOG79GqMrDSYMYViiFkCG8s7LvpM0
-	 eaFWvNC1G7i1Ag6njlEdi8cCeM7mQrM795a94FY1qBzmwuhVosC12QOtZo4HeVP94tBmP
-	 oxnr6w6kQW3FEu0mFiq3sXi7bwUtClioSpym6DPdPG+n4iRe4ih4vs/+mHdT4mH+8rpWF
-	 TkzNQgrsyFpmGG1erbwpB/bYC7kruQNWlNbDuTQY5hN4jhdbHOegF5cJ5vS/JxQD0cA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Qdeut2KY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.33
-Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010033.outbound.protection.outlook.com [52.101.61.33])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796641866;
+	b=ZpVQKkUtjXavgU+5ZHpHWD9YnyUOc3CVcsBMXDbOpgUdsBva/c0QPHYojFHVNoVXQ43S
+	 xOBy6i5zxBEsLcTSPlHXsZ3ZqHK9OKi5ZPfcz2BAOJYYY3WUyw+rqA1qV5HVBuYDCFlyB
+	 l9IKd9UGV64Rt0DMltSd9vmPTTVig7GSj32MV7d8vM6c46nqJYCpG/BXolLq6Ual48Iv4
+	 2K/+0ZhYKVwod6xEjuOpk8Gs6UnV6b/72EFkXTi5klyFs4UXDpJqyzr9LzFsS5rbEVJVN
+	 cVt3/4+N0ZNM0KLphJHE1u+FUQf5rx8tJLimS/b/CnX+gcrhVtVbw5Yq1HvVFA/9/VQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796641866;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=7u6CfG81SvUYfUbfKGNCSMBlQEFAW9VLz+7t1b6Ie24=;
+	b=qam9bFfqjZmeyaVK+CuAC1TsCid96b6pX6nA9V8fYapGm4SAkIlyyAq3szsdoAGHeD/t
+	 4BdrqBnk5r050L5HKQ7f5i0T837OgxMAB9yi5LbjD1Bba5Ng3vSPFGJYDZJd0+Zc6YJEG
+	 eE3vdSq5+42YHxF2OfXQRBD13OTAEKT7pe7PjBKx4vuDq7lyU6RTOigC+cWu+zzlsUs3t
+	 uQYAQzKVj2k4BgLWxtf5u4EkYbctE7RjfQ90ASBl+ThkKAc8PhTIhDoFaQtJoxklzCESv
+	 6M2EhV63ervlK+utnSzv3gcn73IDwHCgZ5TEyz0K5S0+S2XzP8N+CpkQ1qqkIrRb+1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHZIooL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CADEE606A31F
-	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 08:31:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CADEE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF55606A322;
+	Mon,  7 Dec 2026 11:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Qdeut2KY
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=he4KoKcESVO+tbGoWis7WjfG0j6zQk9H1a7ipGL+n8Gx16a+fRog45R4EbfemtVD6tFJx3h2TvOK23nt6ZH9WHCTVFa715IlzWnBkv9Hf6VkVP2WrA5nGZcjVzxGMvVYg6uvlBQIaus5VrQDytkKSFfnxODo1xGyAf9htjDbUhvJcCZQPZ61MtOr/ClWqnlB/457I9V56WHOZsFPaL5flRHu6Oxy97g3X+7fAdRB8/2LIqWFg7zHaDSPySvW6K7QalbJKl9WtM9UjbtFtz5W7xYGZy8yLdxAjeIhEkX6lUddYKTrBag77104V3RRRVhefl9MG6+9/wv6ECw7kqey2A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RXSQaSzW6+SAkW6epLoK8JOJq0sHjyYYDsiXk47dvCE=;
- b=uiGTIvYPpSytUOeA2HHiK4+92XI+NUdfa6PEFHDAu4Hryby6bBSAqhDgkxyPEMUCyjBDQa7guozQBhvSlYwBwSNAhX7C/7GejSpN++eeYUgPWtnIpod4mWIdbclprU1axcAfbLdyMHl16nWfL66UntDBRZS6WhKGI5uc6Leiy2WaqX/87H900jed7mC9VD/nNJy9YcX/r0HRBvtFWo3mfFmoqRglr4JkmIDlGF3Um2RwJEM2gM68K39HQfngxOU9GTagrlyudLPGiXSEY3IlYuy+aNXF+TYxcjD6e7JHKiy8t331XFGtmS9eX8gra3bmNUxd5BTUtsjEtydgeSQVLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RXSQaSzW6+SAkW6epLoK8JOJq0sHjyYYDsiXk47dvCE=;
- b=Qdeut2KYkDT+YyaWZ2BHeLOlgC9JXSKwUSLQBzIyeMsdcNs7pkV4KBSETm2imApLTW2FVBoLGX63mIgxCDICiWhUKq5zUvKqgPlCskKg46uUJxgnQiL341pYreF76MKcrlVr6HJ3Opmu0Cncl3Z4rKnw0DjHFFBcOvS1jCe9uAWHDLPdCIWRAmzvIr9xHlI94kxnbu+FsfpTGbi/s10aqLAfMVCteNLWC0os/7cuxewVRW7UTmRKu+nD6jmn27m8SOjsCI0ng6y/3ToeGFHGXCmJChQl1jDEN0WkpdH7/VQz9Q6pcpKyRVpJ6lEKmjyar+Wd5JdrhmL8Kbhl5gp6yw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by MN2PR12MB4374.namprd12.prod.outlook.com (2603:10b6:208:266::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 08:31:24 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
- 08:31:24 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: linux-tegra@vger.kernel.org
-Cc: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Simona Vetter <simona@ffwll.ch>, Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, dri-devel@lists.freedesktop.org,
- nouveau@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- Thierry Reding <treding@nvidia.com>, Dave Airlie <airlied@gmail.com>
-Subject: Re: [PATCH 00/19] drm/nouveau: Enable the GV11B GPU on Tegra194
-Date: Mon, 07 Dec 2026 17:31:20 +0900
-Message-ID: <pId5Ep6SRVyZFHputFkh0g@nvidia.com>
-In-Reply-To:
- <CAPM=9tyN6OmP5j=bG+Jev=0oBMxzWv3TV0cRK8KozdPvKcxeYw@mail.gmail.com>
-References:
- <20261202-nouveau-gv11b-v1-0-758af3553ef6@nvidia.com>
- <CAPM=9tyN6OmP5j=bG+Jev=0oBMxzWv3TV0cRK8KozdPvKcxeYw@mail.gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TYCP286CA0172.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:400:3c6::10) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftHZIooL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E88E1F00A10;
+	Mon,  7 Dec 2026 11:11:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796641866;
+	bh=7u6CfG81SvUYfUbfKGNCSMBlQEFAW9VLz+7t1b6Ie24=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ftHZIooLG47//RYrUoIMkMJGhNLp7yH/CkG63Y7UIqtJjvtZW8Ziuo7tOX9NtbaR1
+	 ebCH+pufefBRNmBmRUJY53tGj0OCavGSc3gMbX8EUVQ4nRNR99QQEiabPgWXVqUwwo
+	 na9NKE15+Y6MixriLJigPDnLtpgr8UNmq+O1w5j48mkJHbnPtftiimUT0dJQZcCiKl
+	 j1LkmtepZg2COzgf/LMbJGoo/QYRcarEuJAC5qx46DEtkf+mqJRN5GxkTjvR36CdTc
+	 R0aQSxzYfGtZvsafpHNQQi4VJp7nCyv5gFCVb4H3XCNkbev2YV7ojTe/prLD8mhMza
+	 RVHTY/pw8BOzg==
+From: Mark Brown <broonie@kernel.org>
+To: Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, phucduc.bui@gmail.com
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Sheetal <sheetal@nvidia.com>, 
+ Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
+ Takashi Sakamoto <o-takashi@sakamocchi.jp>, 
+ Kees Cook <kees+treewide@kernel.org>, u.kleine-koenig@baylibre.com, 
+ Danilo Krummrich <dakr@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
+ Piyush Patle <piyushpatle228@gmail.com>, Chen Ni <nichen@iscas.ac.cn>, 
+ HyeongJun An <sammiee5311@gmail.com>, 
+ Anupama Kunkulagunta <akunkulagunt@nvidia.com>, 
+ Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
+ Bjorn Helgaas <bhelgaas@google.com>, linux-tegra@vger.kernel.org, 
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
+References: <20261204112220.63695-1-phucduc.bui@gmail.com>
+Subject: Re: [PATCH 00/11] ASoC: tegra: Use devm_pm_runtime_enable()
+Message-Id: <179639734969.164407.3380878027266705516.b4-ty@b4>
+Date: Fri, 04 Dec 2026 15:15:49 +0000
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -104,115 +69,75 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|MN2PR12MB4374:EE_
-X-MS-Office365-Filtering-Correlation-Id: 50d0aceb-9097-41de-ecb8-08df543c7a2b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|23010399003|376014|1800799024|10070799003|11063799006|4143699003|6133799003|261021121427099003|22082099003|18002099003|261102123227099003|56012099006|261022075727099003|261022105027099003|261026140227099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	bgSsM4tP2A7e/Ks4WAjxT4A4qjqLK0++s51OAoW9XUTrtjO3SX6jzi8/AkEwfKUAjK0HD/q65z6X/Pnv2tagCTJ+P87NeJf5VYUggjlLbmMiJjqF9X3dlLZII6Ln75WTbl7gsU7dlNV5ddBoBjxhiN2eLKvPSJU2jMNFyK67sprM8NJHAwtbVIU/R8jhcqvfmD5rH1FCmjJCUEbyVnXsS/HjaLBl1iHtqlZaSfqS/fClaGtM2xoQZi3fMi2T8kmhhQRj+Fs0RHcDH02ZXZzxXp85tgcH8UkWigaGqNR9tPuuM9qYXk4Cm6fBBLPIIiX7L6FvAD9jbplQxZoY8zurXUd2wIbTMub1RL8tq1tqwMg3kqt7RJooOGv7fgwlx72PZdt+p2hvTuI2Jd7yfazj1SQOhSmw5Uuz+8DWTfedjuD4HzHFS8ruiibJRTjm+4Bfc54B3j4Psvty0+MB3KMJ2NdKvTPsO2F7xIYZXSpwv9UWqjlpDFPYc93bY5AfrSNDtrXS177etTojjwc7npRkMyViTV25J7E3BUxK6dYaUkaCJaEizJ8gV878WPRyVY7kOvUDCitrwdmwu7JW1F3XyBvP62aXx3E2kvobCMZWc/K9CR1kll6gBVq7HqquFf48uVr+aW0ObJCz9/MlXRktgJUmR8wCLh8dF8RFlVFdKQg=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(23010399003)(376014)(1800799024)(10070799003)(11063799006)(4143699003)(6133799003)(261021121427099003)(22082099003)(18002099003)(261102123227099003)(56012099006)(261022075727099003)(261022105027099003)(261026140227099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aXdtd2RvTmhtZko4Y01vaVNDK1FNRVYraVV0VVR1SUs0UVpvaEZ2U1hseVM4?=
- =?utf-8?B?RmY3bHAwbXUvbGs0dHordUowTmZ6UjJicDlVR0YvVUVZUVhHMjlETlZBcjZQ?=
- =?utf-8?B?Lzd3OWoraVZFZ0NjbXR0d25iOWxON2NmZVdVMTR6SWJNeUxhOXNEdFE5OG1a?=
- =?utf-8?B?aE41UFBVN0NDVkdvcitYNzYrbmUyYzBWejN2eDM4R2J2di91QkpoWHRZTDU0?=
- =?utf-8?B?bDlyRnNlU3IvM0p5Uy85bmtOaWZKYjZvenhhSFJzQzB2ZEtUUDUxdHltclZU?=
- =?utf-8?B?dExvWFpER2dNWXVDanpkamtUZ1Z4UmV2cmZJU0RqSFJSSlB0QnI2UjNhMFNl?=
- =?utf-8?B?aWhIK3lyelpGS0NzbUVoZHJCL1duVGJrNUZ2WkF2akFRbnVZVGoveWVvazlj?=
- =?utf-8?B?YTdMTWsxbUxLU2pDeXhLamVvZWt1bnRBY2hQU0tFejdHKzQyQ3BJY0JmWXhY?=
- =?utf-8?B?MVN6ZkptYlVtWmVzaUZnSzU4S0JmaW5xZGxjUGFGK3Q1eTY4VnhaTHFFQWkr?=
- =?utf-8?B?bUQ2NWN2QXBBZEN4S0w0c3dTbUZMblZJSENkRWdBQlNhRTRtTXVKYy9OdS9S?=
- =?utf-8?B?VXMrSUIvbnJBU1dES3dEUnBFVGlqUW9XckdGZ3BXU2xqdUs3dG8wWmU0ZkpZ?=
- =?utf-8?B?UEF4UFJIQzZtRHM2WGRHd2xvY054YlNSNGRDT0hLN0wwK3lad0hoOC82Q1ha?=
- =?utf-8?B?OVB1QnVERHNOUHBBVmVBcFpRbDBaRExjRlE2TDlKL0gxYVpKV2NETzlPTU14?=
- =?utf-8?B?b25mTVhHK3FQeVo3WFNxMXpKc05wYnUzbm1mMHR6T0VseTNGRmtRWUJvMEVm?=
- =?utf-8?B?b25hSk1XSHZZdXlObjA2RjJLNGc4ZVdmdWdhRHV5YU44S2QzaHhRek5tOXYy?=
- =?utf-8?B?dWNiNXlpZzFHNDVIeVdVNVU1WWVTR2gwYUtMdkJrRERvN2ozejhyM1pYcm9r?=
- =?utf-8?B?bUNtOEdLNi9sY0t5aTFac0tuSFpQUjcxSmJmUmVBMnlybmhsSzZDcVdUU2p6?=
- =?utf-8?B?YkF5TjVWM3dZMS9uZGpkRllSZFpPRTFHeUZTYTdwRFZhZ1JKQ3VqUkdZQlYr?=
- =?utf-8?B?cXZNbDdITi9QckZLOEFrdVNnWHpVZzZxbjBOalJ6UjRDTUpoajJud0daVUQx?=
- =?utf-8?B?a1laUEZKQi9acmtxNGpEVEJZNWRJYnZSVFlKQUZycGFSQWlEa1YxeERpcS8y?=
- =?utf-8?B?ZGRGK3dWV24yQURUNm42dlprMEdxQ2xLRHI0ZUVtRTU5M3RscEd4eVZoajVi?=
- =?utf-8?B?Z0R5NnIwZkJFRm1oYkhkU0RJNGJkcHF3bVE0bExoLyt2S2lnS0VtS2QrbjR3?=
- =?utf-8?B?UzRLTzRHekthY1pXZkF5S1I3UFdoODkyMFZoS3l1TWcyWVlEbTBLbWpZK1hy?=
- =?utf-8?B?cjdmVTRFVkRkckx4VTN6a3hVWFBET1d2cy9xYTlCaFdDeVR1aHNpMWdRbTF0?=
- =?utf-8?B?OFQvTkpNRXhaempSNWJmUTkxb1RQdW5SUFN5TnhaZmgwbVBtNWR2dGNMWmsz?=
- =?utf-8?B?eUsvZHNUZ0Z4QW1MREdkSnZTanNHL1BXUk5ZZTVHc2p5UjdRVDFIK2R4Z09G?=
- =?utf-8?B?YVg1cC8xMmIzc2Y2R2lFc2dqNFBxWDEzR1JMbG1aN3VUMU11ME1UV3oxRlZV?=
- =?utf-8?B?R1BCNkgvdVdhQ0FoZXRzWThWKzZvTEV6UXlFSEhtRnI4aHlFeEJPQnl4VkFi?=
- =?utf-8?B?ZE5nL2JvOEdXYW1IUHRIbGxwS3duTzR0UHdhalZEenNySXd4eUFWbW1oazd4?=
- =?utf-8?B?dHdkbjBMdHJmNHhndTBXb0haeXltQUJQb0dFek9WWnVOUjFPRWtmbzFsWmJY?=
- =?utf-8?B?RFl5aEJNZ3JCSVlFOUVlcWpiS0hIK2w3YXZhZVZBSnRrZzFrYW1HWFNmcmxS?=
- =?utf-8?B?aC9ySmlTUGFFcjJCWGtmaWIvbHpXMTlFc0J3d3grdnhXakxRdmMrS3ZUck1W?=
- =?utf-8?B?cEdxajBSQ2t0VG9MSDdiWUk2b1hnVUdPK2RKM290R2gwNkhFUFVodHF2Ylpm?=
- =?utf-8?B?VXh4MlhvYTlubmtteHZ3UGRHWWx6Tm9LUGt2WTFqWDRWWTlnYWFDamliaVkz?=
- =?utf-8?B?WmUrVmhwejJ1d3N5L1VNSkQvWFFleFJGQ3lsRXVtTEd1RHV1TEtUcStUeFhp?=
- =?utf-8?B?YitUZ0dSem1ORlRBL3JXS3JWd1piT1JtUDRreGEwUGt1aWI2ZzZPT1FQZ0Ur?=
- =?utf-8?B?ejFQTlBlYTA4cktXdTNVRjlRTWFDZ2hpd3dhN3RRalJNUk9CK0RESjlVelBQ?=
- =?utf-8?B?UkxWWHA3cWFMYjBEQ0dvby9QN084d25tN0E5RE5GaDdsWktjRE4yUUVIYTV0?=
- =?utf-8?B?Z1BXd2lqUnJlZXpJOFhQbERweWpYQjhOa2VTNENMNXd6L1Q1dDRKUWJZcElv?=
- =?utf-8?Q?hkuodKGV9ycTn0aRX07K5tsg15Xjskvbw6m7y6CN5+Q8C?=
-X-MS-Exchange-AntiSpam-MessageData-1: Jul/4Ehb72Snmg==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 50d0aceb-9097-41de-ecb8-08df543c7a2b
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 08:31:24.0056
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: K7J+8TCbyutxe1IaGFUNzuaR+dT1IxHB3nO4Iec7k4gCIFZfwSGaU0oB+qRiTmEpgHSxE/jm71yGmKAaruICzQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4374
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2567; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=JEYaI+/EVVuNhAfVkh1PjsToNmtMlCQ+f+JSdAYt8wE=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLFprgkCYam3dj5li1B4m6snY3puvDwCCOLI7Mj3/xpV
+ TKZLvq3o5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABO5vp6R4eyE20E8s9I+OJz/
+ eMzCfcG/6lc7a1/u7OAy5fzmKOd0T5KRYdntXn7+bbkS4nO//r+bIHtv3tQTed+8P976efzDEb5
+ 4DyYA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Monday, December 7, 2026 2:25=E2=80=AFPM Dave Airlie wrote:
-> On Wed, 2 Dec 2026 at 15:26, Mikko Perttunen <mperttunen@nvidia.com> wrot=
-e:
-> > This series adds support for the GV11B GPU on the Tegra194 SoC.
-> >
-> > - Patches 1-2 fix GV100 fault decoding.
-> > - Patches 3-5 address programming of non-VRAM aperture IDs.
-> > - Patches 6-10 update CPU coherency setup and allow use of coherent
-> >   memory for USERD.
-> > - Patches 11-13 are related to GV11B having no CPU-visible BAR2.
-> > - Patch 14 adds the GV11B chipset and MMU configuration and lets the
-> >   Tegra suspend and resume callbacks skip devfreq on GV11B.
-> > - Patches 15-17 boot the ACR loader and PMU firmware, and have the
-> >   FECS/GPCCS/GR setup.
-> > - Patches 18-19 complete the Tegra platform configuration for GV11B.
->=20
-> I started reviewing this, I've pushed 2, 3,4,5 and 9 to drm-misc-next.
-> I already had 9 in a local tree for spark,
->=20
-> I think 1 just needs some fixes from Sashiko for turing if needed?
+On Fri, 04 Dec 2026 18:22:09 +0700, phucduc.bui@gmail.com wrote:
+> ASoC: tegra: Use devm_pm_runtime_enable()
+> 
+> From: bui duc phuc <phucduc.bui@gmail.com>
+> 
+> Hi all,
+> 
+> Use devm_pm_runtime_enable() in the Tegra drivers and drop
+> the corresponding remove callbacks.
+> 
+> [...]
 
-I don't expect it to break anything for Turing -- looking at official=20
-headers the engine IDs don't have the high bit set unlike what Sashiko=20
-suggests.
+Applied to
 
-OTOH, it's also not really for this series. I'm planning to send other=20
-fixes later so I can add the missing Turing path changes to the patch=20
-and respin later.
-
-The same applies to the other Sashiko findings; they shouldn't break any=20
-existing platform and I think they are better addressed with separate=20
-fix patches rather than changing the patches in this series.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
 Thanks!
-Mikko
 
->=20
-> I'll try and get to the rest tomorrow, I've done some of this stuff=20
-> for Spark as well, so I'm trying to see where it overlaps.
->=20
-> Dave.
->=20
+[01/11] ASoC: tegra: asrc: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/b2335b2fee09
+[02/11] ASoC: tegra: tegra186_dspk: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/26d2e9268125
+[03/11] ASoC: tegra: tegra210_adx: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/b968f6aba653
+[04/11] ASoC: tegra: tegra210_ahub: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/b7316080f4e4
+[05/11] ASoC: tegra: tegra210_amx: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/014bf30f429f
+[06/11] ASoC: tegra: tegra210_dmic: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/8a70b8f27ce5
+[07/11] ASoC: tegra: tegra210_i2s: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/b4bf2744349f
+[08/11] ASoC: tegra: tegra210_mixer: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/f40692727df9
+[09/11] ASoC: tegra: tegra210_mvc: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/597b996b5625
+[10/11] ASoC: tegra: tegra210_ope: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/a250628d1f3e
+[11/11] ASoC: tegra: tegra210_sfc: Use devm_pm_runtime_enable()
+        https://git.kernel.org/broonie/sound/c/2136007e394f
 
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
