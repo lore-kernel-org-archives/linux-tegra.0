@@ -1,118 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796376251;
-	b=4t6YFp2WpqGsD5n+U8Xw88NpfrBekEdaIIZPjdrR5CdEmr7Q9Bz1bO6DV9v28QZFO5af
-	 tgiY9VWncmzTfxoVdw/K+yibB+tN1Zrfx9yVgiCr4eo3aoAd/PSowK8X3o3DsFrcXsrcD
-	 lbfqTuDPSJ5RipF5btEOp5rPzv+Fps50PKfE/YGQUha2ecu5kT5QhQL4yTlMkPD6ZrRTV
-	 JZjkANQFn4lKefUdfv8Q/DEdfpLqHSS6lpf3RIBBI3u+EjZL03mpkypUMO/3U7c0dqgw1
-	 NDn0VlT2w9jHVA9D1kLTw/BMNduiPIt6epvZp4lm1YCL5QHcz8hkWf7dDxeMLs8MV3w==
+	t=1796383385;
+	b=nl5OgcfP+oPauAe1HTQdZi8jhvUgCsHf6cnE+NJxYCnMiLUNtEvObeKcJMsGKBabpsmS
+	 yR8EsjJrW+LKB/B+wppLohPF4w8l0EJ6wJDBiffg+aJlEGUKWAUrqnfnQz3YL9izijRAA
+	 PYTGrJ6agnjwjANL1p0Tt2wS5y71owzzCssEdyujBhnrdo21n3Gy+Z+He8j1N9bt3c2kV
+	 xh6uL1YIpiWeluK5gAu3Y9HWVxKNLyskXQTSKAWwc5Pc4vGiyuPJfpmKdJACsVgNxgd2h
+	 WUSUbnvERbS7/osEli1Fngbtr8APNsTnZ/NKRVgLwC9LUvuZ2FBsP5DMo8ZUPmGE+rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796376251;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383385;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
-	b=mPM9vIIoZfFC6BiiTuDcZxAp+M3iB8A7YIC6UQe1j36FRIc0T9yD8xgqtuA+7iehIiu8
-	 JYMG8Xv+Dc3bU4AVtf1r0Gs4rC3u2pvRgFMKe2/19N4svKD4ZJsFjKeF5t7ax9aIeD3fp
-	 VBCEnI0HveCuT+VMKUJZWbCeHHfvUoDwgpdKrhQqjCayq+C8DeshLNERtd22v9p6yhUpY
-	 DQGVE7/5B++8Scpvazd5dh+FiFr5ly9U+QNNl+3aA+/AH3pcXap1zHuu+SWHtyiuVtiGQ
-	 9+Z89iVtJaqU1JCTAle8hDCfHieEZnPOxjEiVMnWTQB6u9XrG48q2stW4m9DG8peZ2A==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=LlD630t3se3ZtNIBjTqYbEDpI1U6+ngFlfg6M+AyUpY=;
+	b=ysF1k0u4P7TpYsOyAjrLkpx9QGleRZqACLt7Fp51f6bcpOID/5zbXS+rNUNES1yhxQhU
+	 PSSHQcg4Mugy3ocMRv7wUBKeEVFMveduMnzYPDjli/WfoIlG8HKzegwCqJkOyvr12B1A3
+	 goEMPPe9glPux6JfmX4bK1Hw2nC/ACFgoR7ehlAL3xndPsOZ0PCO7B/Wz5OaSCA8q2ZuE
+	 gGxMsaZ6LNtJ9+qQdp1cP+fggWuvErg59vMmC5rho08IZNMIns8XsRNyqTLxXLUcTbBAa
+	 KGBqrVCkJgR5lDIkFphOqgtaU/BO6FN2tqNjfZzz5/xSQZ34g59v0m2bOXjMUm4PprA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ae7qvcDN;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eqvbKycH;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF04606A339
-	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 09:24:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF04606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918C7606A32D
+	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 11:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 918C7606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ae7qvcDN
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so4447295e9.2
-        for <linux-tegra@vger.kernel.org>; Fri, 04 Dec 2026 01:24:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eqvbKycH
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b40f4d4b5dso459147a91.1
+        for <linux-tegra@vger.kernel.org>; Fri, 04 Dec 2026 03:23:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796376248; x=1796981048; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
-        b=ae7qvcDN0rpH/o/jm4AnEoHfr0e0laa5PuF8pS/fORCACHuf4mKTvREhFPhAcTw+qe
-         n8HTfQUDk3fn7T3vFfwjX/i9zEwm3zkpDY7LZvU2lWDqfj0ZIyi2FQIp8exn+W6DII5K
-         hMOjM/hVI8DsImuTKFSKUS2sHJoA1mzBLlgbx5waDm0eNSPBj9GLQAMdhss619XUz267
-         VFZoNZriP5xjdxrxq9+nTqgS23lPkVY3q908WUA4HZezoMfqEwpEd49HWNXSwhoMAJV5
-         OEy04nocD3fAQk/IbgVTsR2v1CW5RxI0uoAUv+vYIoonZaay4LWmOmJnTytmkmGY61g1
-         T4nQ==
+        d=gmail.com; s=20260707; t=1796383385; x=1796988185; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LlD630t3se3ZtNIBjTqYbEDpI1U6+ngFlfg6M+AyUpY=;
+        b=eqvbKycHQbzlxUU5YcI/febuxNNV44AsPbkKBmK5EVJBHte13PESjsEQmxW31Sba6I
+         Ios8m4ReeflnHqaCkQZD1B9Xce+EMAxYIJbxmWQWF3N3A6xgA5JqnT7e6l7gmwnTawPD
+         ZGyCgF7e+I+8ko+zYOjBLIcMxAY4LcKCtHZjXRvoC0Vg6svJYLkh7nBIVqlUJ2VJDV/D
+         wsMQvLHlebVhiFarYXXMsT2OiohgIQh76NAUPeUG9frki99pjOgyTXqmwooHNvmNk0xn
+         6D7lGzBz0DcXANNV08wsTbtN0YfVijG8xg+gNw22Sl/8kKYaK/XDazXakdKfNv2XdsE8
+         UGTw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796376248; x=1796981048;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8Upp+o52B0gjbtFDH7XsuA7JuvOVMPJZo8tmL7c+cmY=;
-        b=hmWLVIxrnpJdC2oODZVCrqfA1l1+7qHmjNFi0a1ByQpytv/XaEg7rq1xn3lCd6u5cV
-         55kceWjBkkAesRRfg5iE6k+SJlHbcVrxchriSDGIGvqhxMdNMLub3ExOv6VbWcf3Y+vS
-         6jBgAmuWXmVEjR2laXDcIlhKdAcWt/M6Lb30q16UTn73FYX+323ItGWH7MoWD8VtxkSz
-         eew4dY40VSKGoMquMyvRICPOKraAjBQ8wJPW/jeRZC57TtHr7VREB2tA69bQwU/VFYpy
-         YxbfQckanyOpso8P6zVO3qKu/NUYatXtEMO1D+fuheXAUdJtf7YaeWN1t/sb0ME0lto5
-         9z5g==
-X-Forwarded-Encrypted: i=1; AL+hErHVKfprgI97uh/wwt06TECnIqqyNOD0Y3wDc2mNZBar6ui8vpFc575Rz/cX1LX5CXanUHckpKuXrwaiYg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/z+SJzwPEva5qwiyPk4SlNK5pEN4MMZ9iVbLmrcFrPRW1tuIma
-	pcYFYG76u0EvYwLeRVcHUw8VIj4bazrXWUDWaEWM77WzTn/0bdUHBfkQFWcXxupLj9M=
-X-Gm-Gg: AZFdTZcOOBre4gluMXKyfhqSSthXHSDBr/fhwKIXEmWjnJsVkOfgGCJX4OrTDzxv36d
-	YR0WXC+6H6y3cbfo78EvMpKO43fBbdOzCQRskAIrLbbJR4D4SrF8RSMoABYZ6Dg5d415yQZKkKh
-	gpc/WD0oW8UTYRe9bt03qGtn+mSpINlNWgGvxkA52S1psya3h8xfSc8uzp9Uil2aEL5G9vTHDNC
-	axilQ/HDnDHHv5l1hCpJMcnq3djqCBqciLAQu1/rZBcxG9gh8RgyNy5ZnkjPURNCgqbtHu/c3SN
-	xK2EtqPDtkvIcaL59qmQD69XJjEDYFb9gw+4lHOujIHMVZerAFag3uqqu1fOCssuJhFacOuemLv
-	n0mfzWqqZxhujtAT1HhH4m6mChTPxQ1Edhwt0HruqWngOQzmSpjz5LKjprW8nRyPfD2PkvdZqF2
-	nrNOTl4HpsPirwIUdZJA5pGOeFOAW+wzoPboOMdwdkJRshT/+hOeIemm5i2mDRARMylpZiWTRjS
-	ZtXm2T2iqdx4U2gwUwI6mX8pGosdTiQH3TtUCHfDoLK5iDYANW0fel6v86K8WUaRXmrevgsJ9ZW
-	kJyhS+mkMcC5ndXSPSh1sodrU3+eKrNwzY1Wz4mEwyiv8Ary
-X-Received: by 2002:a05:600c:3114:b0:4bb:665f:7e52 with SMTP id 5b1f17b1804b1-4bbeb8bc05dmr27776635e9.10.1796376248680;
-        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea25cd84sm39809655e9.3.2026.12.04.01.24.08
+        d=1e100.net; s=20260707; t=1796383385; x=1796988185;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LlD630t3se3ZtNIBjTqYbEDpI1U6+ngFlfg6M+AyUpY=;
+        b=mSZomS5cQSOd+m6bZ9BNoX9PI4IdFhLrTDmtVl1Yqn72t3mJ3XpYatXLMO9VgzOFCK
+         whHOfiDwjjnh/7iQ346df+N2mGjTP5uCOl8t0DuwO8sux5blIkPI41V59YNVcL6tP7cA
+         oee2iyLIr13oDtfcN52vWp1SkT6XmLDZvGGzcq6eGWPLxWTde1r1pN8Ep5LyCghaubpD
+         p6eigtuWyRDMqmt4oaPBA0wgnW7CDDGpmXMHONTbQnc7+z6Vi9ILBQ7kD5X2nAA4hEMs
+         A//PnmvOKI4MZZeKzaAlrkGG6shDG4OS18TFrNW4iK8dXD3C3fh+2k07RxJFl9KNPXqe
+         6omw==
+X-Forwarded-Encrypted: i=1; AL+hErHmlbZY0jwY/YhX8pZpzZ8j5S1srA2I4c7HCZk2C56JniR1F5AdaJnl74qY2UIP22aV4wocq5BULnLaHA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHjKAccZhsfS6Xi1Bk7tCGRp+J/B1bSiaGDPypsZPzEmpSlOZQX
+	R0cTGXXmqW4hAPx9lemw4fjkVWc5jPCqDW5ahYNpaqFWfCuWZ+nJAH99
+X-Gm-Gg: AZFdTZdnR0cmVqpQv//fMEYq0Fye04Hz4cZyErIs+hlokJyiIdarnWb9yfgW+YgzNJ+
+	M5VlGpOD+h9ybLPZalmMwsMmIX81hE2Q8zUK/gRSryscMbkBODstp95BDlGvO6TbrIZ07jF6sq5
+	8RYAfFPuZG0rexlKXGU7HqgKUaLyUcBl+6hi/SrcrzfftzvGK3LEqJYn3Pz9hF/tBq9A4v1L6NM
+	Ihx+uV1QtiQWuWq3oDKclJ5NTpE6AFFGhz3lUqgCdn8MHyHOAXPTGv6fdYBIlGH0MVw5xZZely7
+	6tRs0bV2ildhZ4vcH0AnnrW8S3lacxaz7LCttd17h7ztrOFBYGmJMlI3YN55QinE0KCwvhXahGA
+	el8k7RRyvHqxp+S5IY5sbN2ZiymsDxAVISoFT/K113azlF3eajsBCZ2dbMDv/tQ2V2lSDo8DqqV
+	5f51OJdD2Db6mmjaPxPe37IQCEvkzjKpH0MXiyWheJRjtEv5vyrlq+IONlnM0ar71deM4bEpTxV
+	VR0Vy7+p0Fxhuwoz8gw7EpxZL6tm/sKwLVYhQZ+QmKuJaWxGaEeW7EnAnyr7AzHlaRe5lv3Vo7x
+	uYD06Hu3x2CaOSOGhew7ahv3if/htRnQWCxCncLQs1owFJIlULx1gbjQI+uMtKOt0A4ObvttgXo
+	nphVibzNvM0CSs0OCqOegAITMyJA22LEpTAF4LvssGBqbLV5t5RPBiJucqyAit7stNg==
+X-Received: by 2002:a17:90b:5346:b0:3ac:9c37:942e with SMTP id 98e67ed59e1d1-3b5e065799dmr1611726a91.49.1796383384731;
+        Fri, 04 Dec 2026 03:23:04 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d911casm9273523a91.15.2026.12.04.03.22.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 01:24:08 -0800 (PST)
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Heiko Stuebner <heiko@sntech.de>, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- "Thomas Richard (TI)" <thomas.richard@bootlin.com>, 
- Andrea della Porta <andrea.porta@suse.com>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Conor Dooley <conor.dooley@microchip.com>, 
- Dominique Belhachemi <db@domibel.de>, Doug Anderson <dianders@chromium.org>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Hal Feng <hal.feng@starfivetech.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Joshua Peisach <jpeisach@ubuntu.com>, Linus Walleij <linusw@kernel.org>, 
- linux-clk@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-tegra@vger.kernel.org, Michael Turquette <mturquette@linaro.org>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, 
- Naushir Patuck <naush@raspberrypi.com>, Nishanth Menon <nm@ti.com>, 
- Palmer Dabbelt <palmer@rivosinc.com>, 
- Prashant Gaikwad <pgaikwad@nvidia.com>, Rob Herring <robh@kernel.org>, 
- Rosen Penev <rosenp@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
- Stephen Boyd <sboyd@kernel.org>, Tero Kristo <kristo@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Thomas Abraham <thomas.ab@samsung.com>, Timo Alho <talho@nvidia.com>, 
- Tony Lindgren <tony@atomide.com>, Wentao Liang <vulab@iscas.ac.cn>, 
- Xingyu Wu <xingyu.wu@starfivetech.com>
-In-Reply-To: <20261127192620.3443537-1-lee@kernel.org>
-References: <20261127192620.3443537-1-lee@kernel.org>
-Subject: Re: (subset) [PATCH 00/10] clk: Fix OOB writes, UAFs, ERR_PTR
- dereferences, and rate-calc bugs (batch 2)
-Message-Id: <179637624321.3916230.417624864974852305.b4-ty@b4>
-Date: Fri, 04 Dec 2026 10:24:03 +0100
+        Fri, 04 Dec 2026 03:23:04 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Sheetal <sheetal@nvidia.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>,
+	Kees Cook <kees+treewide@kernel.org>,
+	u.kleine-koenig@baylibre.com,
+	Danilo Krummrich <dakr@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Piyush Patle <piyushpatle228@gmail.com>,
+	Chen Ni <nichen@iscas.ac.cn>,
+	HyeongJun An <sammiee5311@gmail.com>,
+	Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
+	Peter Ujfalusi <peter.ujfalusi@linux.intel.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	linux-tegra@vger.kernel.org,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH 00/11] ASoC: tegra: Use devm_pm_runtime_enable()
+Date: Fri,  4 Dec 2026 18:22:09 +0700
+Message-ID: <20261204112220.63695-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -122,40 +115,46 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1275; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=A+cJcaUZmXadE8evZl3wI7siVobWxxlb0DHUApQgbA0=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNlCbduzL+9gffrJ07ZC6dXFwEnXTN4uvXzdNNMpKsCz6
- Luz1K9zHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhI0QaG/4kf1vnP3CnspRK7
- jeunllVsXsg0y7PMlnu3CbaW625lmczIsDl725RjdVt8Pc7fbX4VdNGjw2Xm0fdbTe+ckWr6Ipi
- dxwIA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Transfer-Encoding: 8bit
 
-Applied to clk/linux.git (clk-pile), thanks!
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[01/10] clk: ti: fapll: Fix output clock array allocation and bounds check
-        https://git.kernel.org/clk/linux/c/2a866acf9b7f
-[02/10] clk: tegra: bpmp: Drop manual clock unregister on provider failure
-        https://git.kernel.org/clk/linux/c/b473edca8fe5
-[03/10] clk: starfive: jh7110-sys: Use devres for PLL0 clock and notifier
-        https://git.kernel.org/clk/linux/c/e625469a8c8a
-[04/10] clk: starfive: jh7110: Duplicate top clock bulk arrays per device
-        https://git.kernel.org/clk/linux/c/cd2dd80440c1
-[05/10] clk: rockchip: cpu: Allocate rate_table before registering notifier
-        https://git.kernel.org/clk/linux/c/039aa70776a7
-[06/10] clk: tegra: bpmp: Skip ERR_PTR entries in tegra_bpmp_clk_of_xlate()
-        https://git.kernel.org/clk/linux/c/f7f4c102cfda
-[07/10] clk: rp1: Propagate determine_rate() return value for PLL dividers
-        https://git.kernel.org/clk/linux/c/9d15232e8d44
-[08/10] clk: rp1: Reference secondary PLL divider clk_hw in parent tables
-        https://git.kernel.org/clk/linux/c/f94ba5db0590
-[10/10] clk: versatile: icst: Check kasprintf() and put parent node on error
-        https://git.kernel.org/clk/linux/c/443452dcbcc9
+Hi all,
+
+Use devm_pm_runtime_enable() in the Tegra drivers and drop
+the corresponding remove callbacks.
+
+Compile-tested only.
 
 Best regards,
---
-Jerome
+Phuc
+
+bui duc phuc (11):
+  ASoC: tegra: asrc: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra186_dspk: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_adx: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_ahub: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_amx: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_dmic: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_i2s: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_mixer: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_mvc: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_ope: Use devm_pm_runtime_enable()
+  ASoC: tegra: tegra210_sfc: Use devm_pm_runtime_enable()
+
+ sound/soc/tegra/tegra186_asrc.c  | 12 ++++--------
+ sound/soc/tegra/tegra186_dspk.c  | 12 ++++--------
+ sound/soc/tegra/tegra210_adx.c   | 12 ++++--------
+ sound/soc/tegra/tegra210_ahub.c  | 16 +++++-----------
+ sound/soc/tegra/tegra210_amx.c   | 12 ++++--------
+ sound/soc/tegra/tegra210_dmic.c  | 12 ++++--------
+ sound/soc/tegra/tegra210_i2s.c   | 12 ++++--------
+ sound/soc/tegra/tegra210_mixer.c | 12 ++++--------
+ sound/soc/tegra/tegra210_mvc.c   | 12 ++++--------
+ sound/soc/tegra/tegra210_ope.c   | 12 ++++--------
+ sound/soc/tegra/tegra210_sfc.c   | 12 ++++--------
+ 11 files changed, 45 insertions(+), 91 deletions(-)
+
+-- 
+2.43.0
 
