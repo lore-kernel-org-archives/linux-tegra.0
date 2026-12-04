@@ -1,100 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796350252;
-	b=Cdbu8dfFWwbJfOkoaidy95+cjEaCeaN89MhEIF4uo1smoovEhsdZIatDBa4ljThM+7q1
-	 Wz0DtRMXSFPRqOFgOD/OkBErHZKHn9umGNgQi0/5r4FObnXJGlw51B1qQzGePDj08s4dH
-	 pJYDkuOFvGqBoOUYU9sAzOfKXjuvqdlnl6QeZ63xqFvVcjg7gd4LMoG/bK2fvp9OFGkys
-	 Vj9b7mqsri0T2NOPWS8azsslBh67Uhl6hoaIgyTvrn9Zon4E6soU7I6UdfTOyozUGBbBk
-	 4xFnbuuApRQHiZfGNfxNyWfAYCBCSJ8tOF7BI1dgZCi0xMrpx+edDqfkK+3uSm51Etg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796350252;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DCmWmWK38Dxek6Qm5UhUgLWfOk/8dbusoLicCHK7fBs=;
-	b=pmxlq5j8GYzUtQW/e4dxbCbE34KoOG0I1g2qRlRbEPHO15E1dvBr6hECE8ITv9RRDkg1
-	 XRomqiBgS/3QTMQ1ONHngj+Ye7XRZq8IQNrcFggghWy6LHCP6P6aXtJLm0qiqbQCY1LB+
-	 kHxnLquyR1Zy1px+2LZooRrxPLm/XwYNwPavP8AZq4DbfkExvlEcf6LzysmfvcLC0QaP6
-	 K7TCTPwQDolo2kL6eO2F9QutEZSQIVLC9/ySHa8qBjTB4OTt6Z8D7UkyighkqV0uFloKl
-	 eMlXfqoH++JT6K7D4KUOOuxBB3br6QzfhbiCL2/JFlv9WoC22TkpuDYYxH0PkHsegoA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GABiQTpG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.133
-Received: from mail-oo2-f5.google.com (mail-oo2-f5.google.com [74.125.231.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796351203;
+	b=maAtWt3HNy6hd4PsaiBF/CyqokDwSIs2mcgC0PrTr4c6Mc08o96p1l3nHztKn+OmxQfh
+	 ORVOJcMz8OCRl3oPlqTygJ/yoL01iC7u+aaByEBq78Wx2fwlV9ME3c8WdMBluB+ncSZyh
+	 NIk4QMhOLLqQqjhVDiM78VAEGElw8P7P/X5axvqe/74Mi97NVT2Ued7D/3FaMu7C5VLSd
+	 PLM5twdw+5B+fvp0hopawAIJBQyObXOvSabDlGrYeN+9kF6KXkxhGqbSOHnDNkXOmfMfO
+	 r9ccPuqtWra/0lTtNLjcrlP/LTi3yA8qUUbHziIB66oTVIN0+IBvH+ACtW6yx0X0J1A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351203;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=usQmghfapZ2Y4CsgQXrYU4Wv9Vyo/+I4MJrAPYZqo90yglkAwFTuQL1/8np57KkBjeCG
+	 XshwXExnrMWqQS/zhAvMpbka3Z39QnnV9LTegu8ohZhfVMlxMxnqkzQLbTk+j4Ja2WD62
+	 uPzEGVEij8q/WvtfD5B6jWV2KjH97176Ph55UkI98XNlTuYEezJnwDgL/p1pbjNYy261/
+	 e8hX0O5gHNwWRQFYaQSchjN5uws545y89NQ+cQ1DwaSUTUqaetUfM5/iovFDffyx+NuVd
+	 TgAXEskn/dtXwEDRdQ8O51UcElxGEs17obHM7PZpKPZUT1XgdAbteUdTsp75gX4nZMw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBE0F606A32C
-	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 02:10:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBE0F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C19E7606A69E
+	for <linux-tegra@vger.kernel.org>; Fri,  4 Dec 2026 02:26:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C19E7606A69E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GABiQTpG
-Received: by mail-oo2-f5.google.com with SMTP id 006d021491bc7-7033e26cb19so123668eaf.0
-        for <linux-tegra@vger.kernel.org>; Thu, 03 Dec 2026 18:10:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796350250; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ts0IexC/6yfOjVyHuXdmPEwDfpcWehXVD7uMMDq1rUibCPUOj2J9iSKJMW6H4Fxxy0
-         J1lYQGSOeHfAjokwKG+CoBh9ge6vZgcYCq89tP2frXH2KxOPLC7cUJ/HEiqPoteE4q7K
-         /70Vqk2tJB49Dz+B7g18IKadgRsrkyDa5x8X1GaQbHbR8HOnaL9Ffyd49aR7WAft+ceV
-         S1D5ZZc4UKFbel0Tj+2zcGgl2HZ4w+mFsAyAsWn91Wzuxg3sY3LKberBeqL+F1gdGiN/
-         Fpix65VwTgFkauc55RUimggopBVXFKUQVg+e64nUxw5FCJYCyYwK2Tms7YuUuIjO3jTZ
-         1woQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DCmWmWK38Dxek6Qm5UhUgLWfOk/8dbusoLicCHK7fBs=;
-        fh=fauXjkY6aIa+CWiul1/5JU7XVy0VGyaQW41sogNnQhI=;
-        b=fcpMT1ViQZcW3ihZXq6HYTxiU9m2xklo3yPRUc2fjix6U4LiHUA2A2XJKnke47K++i
-         a977CMGNclZGh6fOgdKtoO+XthhuTYtWI/eow7HSpyhW18jF2XH0OE5koZxpz0PwbNhT
-         PnSrBViQVsmqMGI3xyb+BgphiIw0jq4QSKU3fn+icZgj197sEVMltrxHhgRWsAyph+lv
-         qq4kU35Kuv5fQ1npozeVriPILE3pFM/P6Mzn5tw4RaqCJwQHeTntxtgkG6d22b4KcrjD
-         IbTyg/+M++SEIXJ15MBtBi5wE7N2+hSPVQq/H8/LGem8V3JTFwzmzxXybiO+LWu707RZ
-         Rzag==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796350250; x=1796955050; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DCmWmWK38Dxek6Qm5UhUgLWfOk/8dbusoLicCHK7fBs=;
-        b=GABiQTpGlxbZBwlr6wrUTnX566UHrlyzAr5HR58/Q0ivIpDofp6pk0Aoi+DrVqgHSZ
-         APZNcQ+G7vhcpM/+Af0FjD/NbEmJcmWaSFMdxg1bcmLrMjSmIz76hDHk4M7CEVH+Y1If
-         vows/0mdPZgKoJO90bcBlHJ77pxIT7cS6Jkxq3qfWdcOcT0UjMX5JDO12u7hgrzKEece
-         r7e4stSixq3BfAqKL8OMAkVNslPsufEgDXaznXPQ0s7zv8kubBCiJOodgcwQVrL+G57R
-         wKNAPbyA5ZqVJyBdpAGOqbGdURj5Nps/yWsi4eQKwMPl1SmIwnWg66WBs+8dzvYrJoNa
-         6OIQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796350250; x=1796955050;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DCmWmWK38Dxek6Qm5UhUgLWfOk/8dbusoLicCHK7fBs=;
-        b=G9HAGhNv25R2hevwzwPD77V3Z71emJLaRc0I5RGBcgCj5+1oSvBxK0NBuRA7YOVygH
-         nJ5tHsYoheY7WBtqGQzZD7SNrvmz8+6ni3fGV/K8o5gLmPLXQmdIlJkqbp1fzIXV+Toz
-         Bzn4WywsXcyAFYu3X3UVmt2mh6zaKV23qccS5VcyV3sHFEiRJj4pF4daxxRmstu7VZ6o
-         Eskd041gq8tUbGK9whwLZ2GDBHA40skcUcBje48kTRzOWTWL65dz2/DC6gO/u3Wdlh8P
-         Wsg/E2sKo7epf/EUjfoD/HDNjtSRYYL/KvOjHnpdEbsWtVfEmfUrauhrwtGngtcTi6Y1
-         Enyw==
-X-Forwarded-Encrypted: i=1; AL+hErEYjj86pKubCTx158ADRHSJLhxowvNdYJCsC88N0IQXXANahUg2gs3ldkAbOcqrpm4fKZQAn91VwoHnUg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Itc78uFi2UUYr+eHfEr4wFwVFEWkPfZZotXTHn06D1K0URoaa
-	8QuLOT0J/HuqCA/S4g6s98FO2vCJOYPqMZSA5DGgLeIWKRLz9rT1t/+eXKQkL7TCzDvWK7S/ZGi
-	V1hmF3dIf8O2I67CzP/ya4MketaGww4U2EpXOwPc=
-X-Gm-Gg: AZFdTZf5zhkYfLtlanL4FGDsmqhiEMPu5udpcEe0a5BslwYCi+UOhX07fpUCHyNQn+x
-	GAm/U5Wa6oRZU7arL4+zBxu+92pkVdZafl8pjUrat49zg0p/LAEBrgi8AEyLRrqTrXN4x13dloS
-	STHH1os0VzvkZCfrzK8/ATlKewwAbvBwIUh56iYpz2xuFW2UNJJQuJb/4mUu55ndy5ty7tt65ip
-	stEn0jbIjtbcIP0UzdPbqbhtKKxpxSVV9qRUmiLg/LWvwkZBEm67aUyVe5W9XX7ADhKX3cfHXvt
-	eodmh11JfvmOpCBip5yK7Hegs4IgT0At9LVVva+QFrM92VXX+/Ia4nFzoOtKSs90cGc6Hm5mLdZ
-	n1bR2FBXYsJqkG+seNasqhNQ9KoZehXIV5erW7qFWl9KSZpRpseu4y49EuR4AcgeFoUaxZyvIkG
-	km8f6tQQHTknu3emp+7XsFuYfznBz1lTmgrNGtlz5YQ+LevTiLTwwC
-X-Received: by 2002:a05:6820:616:b0:71a:f498:3054 with SMTP id
- 006d021491bc7-71bf206fabfmr510440eaf.21.1796350250756; Thu, 03 Dec 2026
- 18:10:50 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IO3dgMar
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796351202;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=bA0Zl0KBaOZ1zXAjMbIMjecrVW4JAwqbgiCF+5XIGeA=;
+	b=IO3dgMarg20unhGS8IIkX6vhaDyyYlGX+nsh2eyWviv0qS3GXBvQFD+jgqGDbFHSSwy3uD
+	WK6bLkPJJ1sr2+eX87TdhWQyEzEY5SMzVbjHtr71WEqrqQo90FbJ8jqb9l9XBxtvlkwwZX
+	AvXo7QmfisyumiYvUDd517Yw7/wHgRg=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-604-UlZvSKHqNEK2tLCccL_Dqg-1; Fri,
+ 4 Dec 2026 02:26:38 +0000
+X-MC-Unique: UlZvSKHqNEK2tLCccL_Dqg-1
+X-Mimecast-MFC-AGG-ID: UlZvSKHqNEK2tLCccL_Dqg_1796351196
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2D1A5191BF1B;
+	Fri,  4 Dec 2026 02:26:36 +0000 (UTC)
+Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 319D1180A1D9;
+	Fri,  4 Dec 2026 02:26:34 +0000 (UTC)
+From: Bruno Meneguele <bmeneg@redhat.com>
+To: linux-crypto@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	herbert@gondor.apana.org.au,
+	akhilrajeev@nvidia.com,
+	thierry.reding@kernel.org,
+	jonathanh@nvidia.com,
+	thuth@redhat.com,
+	Bruno Meneguele <bmeneg@redhat.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] crypto: tegra - Fix empty message check on cmac final()
+Date: Thu,  3 Dec 2026 23:26:32 -0300
+Message-ID: <20261204022632.462133-1-bmeneg@redhat.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -104,21 +81,60 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261113231327.22109-1-dennylin0707@gmail.com>
-In-Reply-To: <20261113231327.22109-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Thu, 3 Dec 2026 18:10:39 -0800
-X-Gm-Features: Aa3M54rsv6T4_KVek_Yev5yp9L51pqZ_WiVGUridpc5wdm5AZRnIBFmqF8ELJNM
-Message-ID: <CAGEkeHdX81tsXEa3_N3Sy3A9tn2Xz4KzFBQy3az-1WpLcVgoTg@mail.gmail.com>
-Subject: Re: [PATCH] rtc: nvidia-vrs10: Disable IRQ wake when resume fails
-To: Shubhi Garg <shgarg@nvidia.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: linux-rtc@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Hi,
+The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+always keeps the last block of the message, full or partial, in the residue
+buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+residue.size > 0.
 
-Gentle ping on this patch. Please let me know if anything needs to change.
+Checked on a NVIDIA Orin IGX system during its self-test:
 
-Thanks,
-Hungyu
+  alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+       cfg="init+update+final aligned buffer"
+  alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+
+And no self-tests failures after the patch applied. From /proc/crypto:
+
+  driver       : tegra-se-cmac
+  module       : tegra_se
+  ...
+  selftest     : passed
+
+This commit changes the check to use the residue size instead of req->nbytes and
+also free the residue buffer on the fallback path, which was being skipped,
+leaking it on every CMAC of an empty message.
+
+Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+Cc: stable@vger.kernel.org
+Suggested-by: Thomas Huth <thuth@redhat.com>
+Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
+---
+ drivers/crypto/tegra/tegra-se-aes.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/crypto/tegra/tegra-se-aes.c b/drivers/crypto/tegra/tegra-se-aes.c
+index 0fd1d7035899..122c3345b7e7 100644
+--- a/drivers/crypto/tegra/tegra-se-aes.c
++++ b/drivers/crypto/tegra/tegra-se-aes.c
+@@ -1647,9 +1647,11 @@ static int tegra_cmac_do_final(struct ahash_request *req)
+ 	u32 *result = (u32 *)req->result;
+ 	int ret = 0, i, cmdlen;
+
+-	if (!req->nbytes && !rctx->total_len && ctx->fallback_tfm) {
+-		return crypto_shash_tfm_digest(ctx->fallback_tfm,
+-					NULL, 0, req->result);
++	/* After update, leftover data is kept in the residue buffer. */
++	if (!rctx->residue.size && !rctx->total_len && ctx->fallback_tfm) {
++		ret = crypto_shash_tfm_digest(ctx->fallback_tfm, NULL, 0,
++					      req->result);
++		goto out_free;
+ 	}
+
+ 	if (rctx->residue.size) {
+--
+2.52.0
+
