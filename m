@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387304;
-	b=FlvJyNfy1weSi9MZ3EIlxuXGc7YX1/X11QPv6QGkqtshuJNHW+Boif4bSVqFHIqqCmf+
-	 H4hIy70zKn+YnFo6HX3JCZSL4dVuktb/cCXGp15zfQWd66a7mvfm+bzQDRnehXlVk95z6
-	 /7D5Fc6VfG/1qslewtJgUa0ZSGggfgmWZFwgGdUBVwSh/Qo9eCpBL0u+7kMPm1CG1namr
-	 Y8j+HZ1AcAdoOsCpKahVZPa8fxe7kwHVxVCJswqMmgsLRfPQUnVBdso4WYTuRaDrMEgXI
-	 T6F2ugo6hEuJOS0S5kRAjzOy8XRou8bbjazBg8DONRe/Mr9V7kyzD1uSP6g9zp9/W/A==
+	t=1796387360;
+	b=ZZ957QQGz4SQuEmmAeK7qdNIvJ5pMywwDymP3MYxjdlQGyO42vhWwSNwrqUXPb8lFk7u
+	 wlMWDq4cvhxt/UGeqfK7ZMC35/uKNTARSN3jb39eZov8cE2VIQggPFg0r7UWnSptVK9Qg
+	 wf/ZGOrI3ZILTItYO8l4I/ti7QZqVfG0ewoYKJmDx1z5+P5Lxe8xgjFBF6RScquUfwpC0
+	 +STS3uZSQjh2Q7lhxgKt91Ym3oAvUDcOL0oXqEKJdpqKKq58eogwZUBBmWfXWXi2gyd91
+	 2EWsSqXRL4BT/PNFT0vtqBjmmEg4jq38a0miegey2gNSmOtVbk2QSkheIbvaClTVD7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387304;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387360;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=6bmtgQ60pDIzu2Hoc0BoXgsDl1hCWvRj6lTDKwczl8s=;
-	b=CD7yTmnGaLcdlmbNdTULtCPe59tW1RZq5klbhPqHMrWf2GB3PMka9j1EKgMRsDPqEv0l
-	 5l9GSE7W7Ez/piEOy7gLO/eMrQ+8lt/exL91IpcP6ZndahUZmNdctLGgSS8ugAYlArT61
-	 ThU5/ncuBqVSptmUK5eeaZWWUvCdjURGpeyxMeEKj+O7qnnLTMA5HeQ1KqytQvbBqoWz3
-	 zsnwPGP2cmUEkFY7sbKl42qUQBBjD4RHOAoLHRxo4MP0H2xZxjQX0TIBZX6toWI3ZpOb7
-	 4hJJHVkTr8ZgOCDjjF3PizywssY65DHbVltGYgUQWcqYaiol+DzZojRsDmLC7K7QRKQ==
+	bh=gecEkEYd/c9fLzub6Ub7ydO7gRhwEk9SHB5EEfARQ7s=;
+	b=Z4KM1ToAcAjxZhTg4IQLsIAIJa+YBEykUagJ8RdysdXJHvXn6z54Z9sQmLUhORbH602c
+	 FMIlwxvEKccZLevVd3Xcx+WatSb8diHFRbVijmui4KF/o6hAe1vAOZk/vrFm1cSQVoraV
+	 vCiWfEMf1wFoSii4kvSwD9B0Y4Iu/EUOh0PnaN/Fxe9XhzcODLAR10RmFPvhzRiFhrclT
+	 pJz4BCSBAggWkL2bSkbpTJ8aWmLlTyzWNPQeRf/Vh8ecsOGm3ZF4L4QheayIS5ZNt4TW4
+	 GVIGlr3pT2IyDL9eBcRQUdcit+DS1QFGCFMDLTo0jF7SzZcQ97/AZKVuNUcY45Zw/8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg9t6tLU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="a9bFb/HC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5815606A32C;
-	Fri,  4 Dec 2026 12:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA2C606A337;
+	Fri,  4 Dec 2026 12:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tg9t6tLU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 037C01F000CE;
-	Fri,  4 Dec 2026 12:28:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a9bFb/HC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C603E1F00933;
+	Fri,  4 Dec 2026 12:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387304;
-	bh=6bmtgQ60pDIzu2Hoc0BoXgsDl1hCWvRj6lTDKwczl8s=;
+	s=k20260515; t=1796387360;
+	bh=gecEkEYd/c9fLzub6Ub7ydO7gRhwEk9SHB5EEfARQ7s=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Tg9t6tLU5kgpaC9e5xgIatKpQl0RHlToTR/4jtufDxwyEgbWbaOHM3BnZJX6kanKa
-	 W9vHq94GeQS7jdazPv3ldEdCYzuGBiPPngJCdtcMzjBF2E88mlBmlE4pWIgfKRGwJL
-	 Mp4wfLS1Kk9KFOYx7SZA1cmKb+0viTrlcDKBa938iMdg3lyOWedNVMVzXZRC079DxM
-	 yiv4QxpBrZeUmLm08MD9KlSf0d0mQe4sutjPbxfUIk9wdq1hDfiBLF/Wzb1wteZD44
-	 DemBiQXPA6bCKCFN+zYKV9S9j2H267vJQXLjKTDy/O6uvzaDsCNErqv37hjndBjmow
-	 jKuylLm7MgzXA==
-Date: Fri, 4 Dec 2026 13:28:22 +0100
+	b=a9bFb/HCOdHuBjDJdkdLTmJqpx583Th/NDVQurtBlgiUuhw8VlxDpVlDoZsWSy5hz
+	 cv5psuEO/u8KI6aRBdYFU559QuLZ55Y8vYs6u9oJH//HHbVYOvgbJ8v3AShyWirz5g
+	 MhlnB4HYxot5joTo/kmFWnf79/aYRelaUwgITlysXLdedheEuMECebRzJOjVAvtD/e
+	 RiiuPlf5s7PlFZr2sWWoB1QAn9XjWJRcoTjbdlWc7ghCqmD95N2sCCdTV7oUIlZJ3C
+	 44v0ybiVrgkKWobqJdzTTYmvPISAzugG411LhQxv8h+axYI+xH0PbpvPulKjgWDtRC
+	 V1gQNUZWU+5RQ==
+Date: Fri, 4 Dec 2026 13:29:17 +0100
 From: Thierry Reding <thierry.reding@kernel.org>
 To: phucduc.bui@gmail.com
 Cc: Mark Brown <broonie@kernel.org>, 
@@ -52,10 +52,9 @@ Cc: Mark Brown <broonie@kernel.org>,
 	Anupama Kunkulagunta <akunkulagunt@nvidia.com>, Peter Ujfalusi <peter.ujfalusi@linux.intel.com>, 
 	Bjorn Helgaas <bhelgaas@google.com>, linux-tegra@vger.kernel.org, linux-sound@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 01/11] ASoC: tegra: asrc: Use devm_pm_runtime_enable()
-Message-ID: <axKwzFUq_OFmx7L8@orome>
+Subject: Re: [PATCH 00/11] ASoC: tegra: Use devm_pm_runtime_enable()
+Message-ID: <axKyFuX6XbvMc7m1@orome>
 References: <20261204112220.63695-1-phucduc.bui@gmail.com>
- <20261204112220.63695-2-phucduc.bui@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -66,86 +65,77 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="az2hyme6ebpewbpx"
+	protocol="application/pgp-signature"; boundary="7arsxgg3gh546iuv"
 Content-Disposition: inline
-In-Reply-To: <20261204112220.63695-2-phucduc.bui@gmail.com>
+In-Reply-To: <20261204112220.63695-1-phucduc.bui@gmail.com>
 
 
---az2hyme6ebpewbpx
+--7arsxgg3gh546iuv
 Content-Type: text/plain; protected-headers=v1; charset=us-ascii
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH 01/11] ASoC: tegra: asrc: Use devm_pm_runtime_enable()
+Subject: Re: [PATCH 00/11] ASoC: tegra: Use devm_pm_runtime_enable()
 MIME-Version: 1.0
 
-On Fri, Dec 04, 2026 at 06:22:10PM +0700, phucduc.bui@gmail.com wrote:
+On Fri, Dec 04, 2026 at 06:22:09PM +0700, phucduc.bui@gmail.com wrote:
 > From: bui duc phuc <phucduc.bui@gmail.com>
 >=20
-> Replace pm_runtime_enable() with devm_pm_runtime_enable()
-> and remove the redundant remove callback.
+> Hi all,
 >=20
-> Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-> ---
->  sound/soc/tegra/tegra186_asrc.c | 12 ++++--------
->  1 file changed, 4 insertions(+), 8 deletions(-)
+> Use devm_pm_runtime_enable() in the Tegra drivers and drop
+> the corresponding remove callbacks.
 >=20
-> diff --git a/sound/soc/tegra/tegra186_asrc.c b/sound/soc/tegra/tegra186_a=
-src.c
-> index 07ad7b3b8604..a86db35cf920 100644
-> --- a/sound/soc/tegra/tegra186_asrc.c
-> +++ b/sound/soc/tegra/tegra186_asrc.c
-> @@ -1182,6 +1182,10 @@ static int tegra186_asrc_platform_probe(struct pla=
-tform_device *pdev)
-> =20
->  	mutex_init(&asrc->ratio_lock);
-> =20
-> +	err =3D devm_pm_runtime_enable(dev);
-> +	if (err)
-> +		return err;
-> +
->  	err =3D devm_snd_soc_register_component(dev, &tegra186_asrc_cmpnt,
->  					      tegra186_asrc_dais,
->  					      ARRAY_SIZE(tegra186_asrc_dais));
-> @@ -1189,16 +1193,9 @@ static int tegra186_asrc_platform_probe(struct pla=
-tform_device *pdev)
->  		return dev_err_probe(dev, err,
->  				     "can't register ASRC component\n");
-> =20
-> -	pm_runtime_enable(dev);
-> -
->  	return 0;
->  }
+> Compile-tested only.
+>=20
+> Best regards,
+> Phuc
+>=20
+> bui duc phuc (11):
+>   ASoC: tegra: asrc: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra186_dspk: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_adx: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_ahub: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_amx: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_dmic: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_i2s: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_mixer: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_mvc: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_ope: Use devm_pm_runtime_enable()
+>   ASoC: tegra: tegra210_sfc: Use devm_pm_runtime_enable()
+>=20
+>  sound/soc/tegra/tegra186_asrc.c  | 12 ++++--------
+>  sound/soc/tegra/tegra186_dspk.c  | 12 ++++--------
+>  sound/soc/tegra/tegra210_adx.c   | 12 ++++--------
+>  sound/soc/tegra/tegra210_ahub.c  | 16 +++++-----------
+>  sound/soc/tegra/tegra210_amx.c   | 12 ++++--------
+>  sound/soc/tegra/tegra210_dmic.c  | 12 ++++--------
+>  sound/soc/tegra/tegra210_i2s.c   | 12 ++++--------
+>  sound/soc/tegra/tegra210_mixer.c | 12 ++++--------
+>  sound/soc/tegra/tegra210_mvc.c   | 12 ++++--------
+>  sound/soc/tegra/tegra210_ope.c   | 12 ++++--------
+>  sound/soc/tegra/tegra210_sfc.c   | 12 ++++--------
+>  11 files changed, 45 insertions(+), 91 deletions(-)
 
-Is there a specific reason why devm_pm_runtime_enable() was moved before
-the devm_snd_soc_register_component(). It doesn't sound like it makes
-much of a difference, and it may actually be better this way because it
-avoids registering the component and having to unregister it if
-devm_pm_runtime_enable() failed, but it'd be better to document that
-change.
+Reviewed-by: Thierry Reding <treding@nvidia.com>
 
-Other than that, this series honestly could've been a single patch. None
-of the above are really worth a new revision, though.
-
-Thierry
-
---az2hyme6ebpewbpx
+--7arsxgg3gh546iuv
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsSseMACgkQ3SOs138+
-s6FXcA//bA6RT3Ci+1FVZ1bdgQpITZ5EInJIoOyl4Fv7s4NEBKzvC1FjCGA7Ky3o
-Dp+KFqcOQu6C0ddQrRv78S5vOXrc3vBL29JsSpLPIqrzrTNbNq6jnr+NNP8oj+zw
-UIdOh2E1jTBMCOl5Vjaq9tD6kDu2iwbUlFd6+KSdMV9nWBmTUu5pr9uuNivjIdVR
-V4S4tCK2Sa6O+HPxjJ+c/4dX6KPizNp1KTiKVTDC/i1FqNuJvd/9LdEopq2kSCse
-34Xh38Zby6UbfncGAQdolYXryC+zfFiC88t17ux20p/+y0S2AG463MTrOl3NmUi+
-MseF7Tn39QWEh+du8J1SIIf7hHYP9aphAxmgnWQxcvB9OihMqPlWs3gDRtENelFH
-4YQ9T2B9n392cWo+wFpm37RoQvORj3tibdwy2y9BQDxRl6hl2EiFYAk8aOOgz2Fi
-S5gDB38TXGVQ7jgYoh6vprOEiQ2czBDrSH/4O90zQ8lgHnmwmy3DYyhYu+XXkSVF
-Ie51ThrqBJ5hCpN9I59iUeY99s1NanmZKVNvfOkDRvKIKQ141x8RZpYc6yWQOt8T
-FZMtIQ3+EJZoo96GHXvgkTqXUTdbq0iRB2EgYTOBb1TjkNP4SAByaGPw5KOMiqPi
-KA+ystcOG5EndTNogir8ZprKZybhNoTWnTnbjmFUbyxkCz3ughc=
-=dAUT
+iQIzBAABCgAdFiEEiOrDCAFJzPfAjcif3SOs138+s6EFAmsSsh0ACgkQ3SOs138+
+s6FjyA/8CdPdRnXlccF4cNxx14kEG6iPih3yMAwhARBj0ipGoGZFKot5SbVvwj9g
+qJmYhgciU+jj88MgtldThAlFoGPZtKUOfoSBkqAzgZL2kbkXBMVUyTLGGuFmfJU9
+ZcQ68JB+YDwL9I8lSyEqmUvTvtYJ5kVYaUoUnzN2iDNGyNx8BJkTE8SM10vERRSS
+1DfgBYE54AEGLWW2Z+HAo0Ci9DnnmgLfELHezU0ce7m8gZDc3RtzQFskjQKfCUIj
+DI+vlkQg9J+6r7pJ2upXM/CM/2gtOzweiqth7A6oQZHKtfyka/7KzwfWSsTHe9jp
+7K84TvcJi58N2aVFQcF0If7xqWj/TVV93117n2XhOVglFkZzsVwh+Y4m1MUeyQmu
+UFBcA0KBtqELkh+HpgvgydMGKThN0ywEUXOZJDKSSGNAMusSGlVNPgRoxvIrlqLZ
+KaUdV6dqtusYIaCMaPHkbfwJU7RkN+ioK77dGMkh1Ee+EDHpp3Nihkl9U22W/JEO
+2ItP0oB0HE/rh3QOZFdQGVsY5wx4QAny9JVOHbOttPDdIItmF3Ix9wtk1+z1fHsF
+Y0Rz/lUKF1uN5ofWPn91F8BKUmTs8w6qQpXP38sw+joIO9wCGqHjWMjbo3TDidpB
+Fkm2v2zWBfZcyCy3jA/cg3Iyf05NI+pR/Y7sZz+JsEEh7dBa/w0=
+=KLDy
 -----END PGP SIGNATURE-----
 
---az2hyme6ebpewbpx--
+--7arsxgg3gh546iuv--
