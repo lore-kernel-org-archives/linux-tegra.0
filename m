@@ -1,99 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796452854;
-	b=zaiGqRMSQG3iWnZZkefJbIfdKkQk9Kzw/LMnnXillc/uD/hivpjfSiCRpEsGH+nieT8U
-	 ccaNmPoAKjYvIYfNhsQrF/f2NzMyVZo75WsAN1EcWnTEMH5ig4q8cr+45HijQ5uG2/9dh
-	 PH8KUXK2R1SBY4NHgjjpeTs0ZjSXc1L7AxCEAqFUg589ALH79lDOxtFDyEXw+QtOIdkld
-	 4WbAsjBzZhpHOK4JXj57HPXsXJrWyw8kRIOev/Yo3Bp7JFURCD7131J+Kx3iH5Phjd0L7
-	 vUluMotDXAb5DjXBzmFicut+1XPVWvUymEyTDL9OrwqJ87OmssuKb57qMzvMNxdE3BQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796452854;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=j5eV0Pn4JHYG9qVjJVNa1OoGLsZ6swBf72OV8rl2CWk=;
-	b=PPn/D9zmJZwCI9R0JvpZC6hYKT1KvQBj+PZOk9SEbQEMn8PBfiQk4+eQ4QAkTKDqlQQr
-	 uyOHaLQbnxGCpP/Qy1wE/1so2cn5arLbt/vXDSMx12n5EpQGaaLeMYUGnDWRA1Wxx8MGs
-	 3g3VpziGSvQLSDCCXIT8cPuJoY6ij/4GRvZaDyLKH3xYmcptDE0HqFbvuZ2NYInEc5AOF
-	 Sl+ClVCQ3quVZ1EoMx1OYsyvZwHB/g5gr0IYuvRc4kk73wSlFykuGocpla9F/MxWXMPKb
-	 x7YUpZBmjLDXl4pniYyJwkJ325/j5frIm1IGVHzM+VC3ex8ZvPnKvoGaxX/v8Mw5Y6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3h3Sojv;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796457607;
+	b=ABUUHbEo+md2V41lMT0aI9id3fdsnNunhWbZbdqyzih9IIQA9ulKkwqzv20rn4DCIuP6
+	 c1aQo1bgGtBLNjW0QcA+ubrmkzU3EgS+D2NvQKVqSksQGh+orIWPJkEJ9sY1lEAIo5cBI
+	 6tEWyoVFIJnmqSrEvcWuh24ZL05HESzYnC6IrPolQ4MBkKMthapHndjCP1tEfSxaaBSqK
+	 wV51csRWdgV9iIjJE5I5n+WX7+nbVsX62t2te+fNzCur0VEAwSYhPCGgaRds+EOj6k93b
+	 ZXOe2nQM55w9ClvtorxbFjgsNsf0SphdqEjcb3uD9n4rsM5QoNZZYEk/uwQKtiRWrrQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796457607;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+	b=VkvQ8P4k23FOz5xnuJlw9zWPt00bVHcDMCp/qf8IV+eFRjoxOpvzKvFG7H13HkfhPWTp
+	 cclTT4K9zVr2wJE5QAqxDvs/P/0oTBnaVg5hqcb7NqmlEcHHlndbyMgdYZMnWEWmtPG5v
+	 WVItmAeT9cmCdng/btlAjUa2X42tUh6nJbp0z/GG0rCZizVDcp/fFcWzPCSsi8d4PV9zT
+	 EY9fj10FiqUuVeieiu/yeF4aDUeNuRJviFGEwwIrwaFAWa/+5qRLaA1HpSO5k9vinUh8H
+	 Dy7yafhxAZxt+nM/FcW2XnfNw1hDglWorTGm0gbjQrtC3dZ5cAT6K+I3lF46NtZEzlQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="CrH/GNZ6";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.63
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013063.outbound.protection.outlook.com [40.107.201.63])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0FF606A322
-	for <linux-tegra@vger.kernel.org>; Sat,  5 Dec 2026 06:40:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0FF606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AEFC606A330;
+	Sat,  5 Dec 2026 08:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AEFC606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L3h3Sojv
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3869f03af6aso2092100eec.1
-        for <linux-tegra@vger.kernel.org>; Fri, 04 Dec 2026 22:40:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796452853; x=1797057653; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j5eV0Pn4JHYG9qVjJVNa1OoGLsZ6swBf72OV8rl2CWk=;
-        b=L3h3SojvKzroJudmrSixi4r4PzOhtUPKpfD85fZupo1C4kFLz7UOo1Wh9Wi/lfd50j
-         cy5B2tIIta7l01YDMi4cH1lPDpX9pHZ2fA9Hnt77l95GAcfTyz9XRgQ8hsy1JdfMQtmg
-         dxj2goIdqhBy+G0FKxdyaT0AdHbO2s7dE/C795wc/oqhXw4SpqIq19xcBWLsDM1a/Tew
-         2emghOGQZ7R9XX9swtx0TM+b45HyME5EhdlDJKOQOme/IC5+I06NDgH46e1UjJuj8WFH
-         EyyWy4XsAQMUi+gpRuD3QDxHKiMsCdnz72LFzaeBW5j8L2GZsQLtPWdx8FswfRsPbY8b
-         nCSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796452853; x=1797057653;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=j5eV0Pn4JHYG9qVjJVNa1OoGLsZ6swBf72OV8rl2CWk=;
-        b=vZeLBpY3pCfUF5H07ejReVAwOzQDW2K3fvFhsdQqwpFPlldS0VjCI1JWeRB1JdU7LB
-         O0UhbBJRUDz+xSQ22NKglPANMPN/ZAGMQrxVsbr/WyGrhd4M6TGOLDf4K7TilwzlUsCK
-         f5cNZWJJl6s7zsrK0XII5vNBRQ8qydTsNPGbEgUmDmnK1iBqoBDUj8v1fC4k4sWeSJly
-         Mi6/EZf1RNIFjojFB0Z+bJ4LG10T1CHRUrH4Dfryyo/IZtMM+azsP18/4ydVtSXNTCMM
-         9BCJqeQ689WuSBJ3HOfGmSecsV5aEROaSYdHlaYRmUuj5ivIrBZf5ATfmONBmJG19unK
-         JzcQ==
-X-Forwarded-Encrypted: i=1; AL+hErFPzD6wzsYkNkGyxDwZ1tOtYuinidGO2enCXHtDEIztX9F/sXne4Zvg+ITeqi7xRX25qokow3WUJHa9eA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2+Xttwnnfsq2YzvGovuqS/xaRN173nIo9bd8yRcvWPXFVBENj
-	D+LiHwgIRsXw4gtCjH0WUstxAlb3C6f6Adb8t3aewooe5yN5liQ/if1Z
-X-Gm-Gg: AZFdTZe4pUDHQVwK8sobdTYQLpNxwXr/GSqHU5HW8y4im61QgIXXTTuOGJ6oC30DgWi
-	DOq2iddODcet2IrTTiwrAmSWbwFMq0+jMNOyR4VkNHkEa3cisFZDL3lAbTUb0jxSOJfU6ZK14X9
-	g3M/Dl/neeynxyH/RO/5R4rGT5vJA3dftZyHS1O3DnnhNLgAOtVhjuu/zr1XCKabo+2h/rrDmlZ
-	V9p6cUypnAimRqcaN5qxOohgR6E/hhr1aq2/swtOfAdbwVuOtcY7sAx4YPL3cjH/mE53zyzmI+I
-	RnKvMkJ+Zah0PQzWCAIFkYhc4pKtufvjilfXUFH2EtdQDQOpPUZXZ1WE4TJf4Cyf1g/8aeqhUuX
-	l3mCPKDM5vKbeAZuseiYEDvE4PEXCvf2PM/MpCTPQIwIROueFBuWQCrv6ZQEzbjveW6JdHimMBf
-	38FvVWDcuYlm9iU2MlKksaKVjENFW9eMa/NkwZq0+JTRhiCSpT5HbgDfSgq3Nn3flfjV6KDdWYY
-	X6cMWd5gjWjCQcERV/4a8DQyLlphf4PGOybb+JrxvUah5C/y7sivhSg848bnjZeLIENV2EZOfL7
-	srS61YZejOrdOsJPYoaI9vPsYf9eN+GEJ785iiANvxGKHySrf2NE9KPQzXM97Cci2k/HYPkLxo/
-	SRcG7wPTYEUozgw==
-X-Received: by 2002:a05:7300:e5c4:b0:381:761b:f335 with SMTP id 5a478bee46e88-387520b79afmr4377499eec.6.1796452852762;
-        Fri, 04 Dec 2026 22:40:52 -0800 (PST)
-Received: from localhost.localdomain (wood.seclab.cs.ucsb.edu. [128.111.49.37])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-3875222ff7fsm15931649eec.25.2026.12.04.22.40.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 22:40:52 -0800 (PST)
-From: Praneeth Balasubramanian <praneethb2002@gmail.com>
-To: Prashant Gaikwad <pgaikwad@nvidia.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Praneeth Balasubramanian <praneethb2002@gmail.com>,
-	stable@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] clk: tegra: tegra124: Stop clock init when the preamble fails
-Date: Fri,  4 Dec 2026 22:40:43 -0800
-Message-Id: <20261205064043.2526214-1-praneethb2002@gmail.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=CrH/GNZ6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=GDy8Ye8YS2crpXW8navFCgKy4CErD+ZQZ0IHss6QlaxGN7qgd/RUej8+az6INBgus4CGbvPLqkyEOA3jFkO/m8aaBoZM3HuM9LFrNmdmuKEqglVyso41p3S4J2mNezYib3xPqFTn2ArC3beownnvLf3EH3QoBFTLKcA5TZmxZjCZL/xxlTXECEcRgAvHcMalUipxXQjUYPXHcbMJghvFoAZh0a0rGDX2dwgsoIfw0ybb8Nxur8t65PWycQraJj7J3H771P1FMKtE6WpNc96dy6E2cBBwbbT5c2fu/F6TWrdESgZXR2UrE7pOvsKSLzmRzCbmNv3Hlz1a4yjPcaLuJg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+ b=biiYLOeJdkISHZlGi2Lv7Xayrjzf+KQpwuBszikQo+lAs4rJkCPqDXU+swXKEOE7gSA6/fv6hX4zoe7KXNRHEZvVG3NVS9Pn/sm10jrwbGGICY4Xzr6orepQDUe+MEPhaRVjdpHgiLfjPnuxyVorLDfFPMy1UjGFqtACw8iVmgRpiQEhMpg8x7hqdblrsuTmV2riI/LatnvBBlMmnlbBsoQMuYVJ84RzyVv4rjj8V788eVyTrchHeIu3brbyOP+Ia79C/OrL7rr2t4lP5wSFJr+wI9xdWJLRC7pWb2SnNgD4l699gDKTGZB0rF3Nu+fLweby1UyieGN81T2zGyqjPA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=e/dRJdLWkk+3k5SChp3bPxIU0hbfTZ9M15pKHq+B+Jk=;
+ b=CrH/GNZ65l5K0YuuZ5/Q5VXEh665xPDx64J5AgxfJYRegrSAzjwITA+5cAgfPFVDydyKU/3JiOsXXr0IbHrQR8avgJ1z2MMHVA1Y+rLYWOQM1o4QfeEgDZlnee0LWnOKcQSLp0lkLL5+KRpV+IhMSE/6flqpu9uNPxPE3EBhqSwkEXpHiiJ1uVcdyyKGbemKSy/gt2GVTSOOITO1xdSR/ZLUWXKWvQxkts3iad07RA3a8s71Ja+BWLCuQq2uqxdjHm9dn1M88w1OZkozJvcjHRgsaG87Ah1U+k44CJTFlsqf3+8uodfBEyN1sXS7qd04CwVRAgqgkjHfj00HbiaJ+Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5) by BL3PR12MB6523.namprd12.prod.outlook.com
+ (2603:10b6:208:3bf::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Sat, 5 Dec
+ 2026 08:00:01 +0000
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522]) by LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522%5]) with mapi id 15.21.0688.011; Sat, 5 Dec 2026
+ 08:00:01 +0000
+Message-ID: <6ae892b8-75e8-4deb-bd92-881abaae52f9@nvidia.com>
+Date: Fri, 4 Dec 2026 23:59:57 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v17 09/19] cxl: Refresh cached PCI HDM decoder settings
+To: Dave Jiang <dave.jiang@intel.com>,
+ Alison Schofield <alison.schofield@intel.com>,
+ Bjorn Helgaas <bhelgaas@google.com>, Davidlohr Bueso <dave@stgolabs.net>,
+ Ira Weiny <iweiny@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+ Vishal Verma <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Cc: Li Ming <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>,
+ Alex Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com,
+ Sai Yashwanth Reddy Kancherla <skancherla@nvidia.com>,
+ Vishal Aslot <vaslot@nvidia.com>, Manish Honap <mhonap@nvidia.com>,
+ Jiandi An <jan@nvidia.com>, Richard Cheng <icheng@nvidia.com>,
+ linux-tegra@vger.kernel.org
+References: <20261105185917.2667656-1-smadhavan@nvidia.com>
+ <20261105185917.2667656-10-smadhavan@nvidia.com>
+ <6e795d77-081e-4c32-87ab-931d031a419c@intel.com>
+Content-Language: en-US
+From: Srirangan Madhavan <smadhavan@nvidia.com>
+In-Reply-To: <6e795d77-081e-4c32-87ab-931d031a419c@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY1P220CA0034.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:4ba::15) To LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -103,130 +109,84 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR12MB727857:EE_|BL3PR12MB6523:EE_
+X-MS-Office365-Filtering-Correlation-Id: b21f1184-bbd8-40cf-c0fa-08df52a5c352
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|22082099003|18002099003|921020|10067099003|56012099006|261102130727099003|261026121527099003|261022075727099003|261009223027099003|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	bjU5PXd1dlqKB15RrgTY6zvm9uHwZTgTdJXeB7FbeyA+K9P4+ry/MwJEcTSzQIAqfxeCa8MofwziIVvbTUZdNCNDScvw+0LzrQCp6d/5OoYOMDBR47M/KmNMF0bYIl1rN2g8hL6d2YSgIRzDAjl7HFCh/E/wU+Tg3sa84x08ENOslkcX7X8W15uxSGzHKiDi5SsBQXtfioQg3E+UK1PJCCKmmDCV+xzy+BXTeQDzWmKav4lFin7e8Sa5EEKSFTr+tkazFco1fESw+Ib8VDISLuh+nzcFV8ZjwAAfnHFpgP0TpL7fRrcPVDHqyuVP4/et+bz26OwiyfkCmIOziriRbVUOkI1F7WZDuUvnLTm54sA1vGsl4KxporduzLz1Xrk9qm1hIQS+8b66jfAQjDfc3aA1uwCAHy5DniKgKcCr+Yly5VBtvgl/H1n6hCtv+xR1lh+t2zdcaXDZEBs4incxiag305ZHxfWmojGUIBnjedW4cLOnpqypR0PJ3nX3LUuf41dZmKN0pnhQxWbFKi5K7/cqKWw8kF8Kuul6BqzqGI4oPxxUwanoZqbz3eaz7+IQ+vfWLdNiz0vPBpDQuiwvhkfFo8ryhhGPnaSK/ODEuhcYoPefLrzlmt0AJX8OiEphX/cHTQHg9p5mchZXnLow4T9ytlzjTYi3eDUDSg9iaJ+19gLGoifC3n0tqeFruTBH+JQ5iaYHzB0En6GfnN+k7A==
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR12MB727857.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(22082099003)(18002099003)(921020)(10067099003)(56012099006)(261102130727099003)(261026121527099003)(261022075727099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZGpNY3NFR1UzVm9LRVoxV2I2bkErTVBURDBuUXRCOHQwRTlEVWVkM1p1NHM4?=
+ =?utf-8?B?ZVZzczZxRkxKWnhOV2VUbEVSM0NKZUhSMmsvaFhxRk05M0YvMm54a1JkcWRE?=
+ =?utf-8?B?RDRkRVpyK2ZNUk1yWllGLzhqZnFPV0NBeE9pb3JsQTNjbGwvMXI5RktoYks4?=
+ =?utf-8?B?REk1TjRTa2NycEVIOVRrc0U3a2VUWnNDQUpmMlU4UlJ3MXhwcEtXTEs3WXU4?=
+ =?utf-8?B?UUtCWEllKzVSZlJsMXdRWlFwNHhGdGtzSmZqN3ZpK0lNUzRuNEg5dkt3cVA0?=
+ =?utf-8?B?U0VkeFpnNzhEZHJWMEIybVNzckdWQjFDVEp0RFZlTXg4T3NMdmRXeDExZGJR?=
+ =?utf-8?B?elN2NXg5R2h2MVI3VldBdGd3MlN2b0JRc2Q1cGtaTmY0QjAwUWN2M0k0ZytI?=
+ =?utf-8?B?L1dQUVdFRFZ5WEwrTSt3YkJJbEV1V0lEZjlxZ3UrUEdpa3Vsa0I3U2R2ZlVD?=
+ =?utf-8?B?SW5DVWFVTHBBelJkTWExUm5KOGRqcEJmaWlvSERRZmhHSFRaclJPUEtBUGkv?=
+ =?utf-8?B?Nzh4dXQxMnFnK3Eza2kyWnhVTlR0QWE5T1Q2K3NCS053ZzRnNVdTMVNvS2F1?=
+ =?utf-8?B?WVBXTjlmRUVqcmYrVER3a1UrZ1Qzd09pdm9CbnE2NlBxTHdZR043b2w3Q1NE?=
+ =?utf-8?B?cDZ3Qm80RHB6aGZTeXJIVFRqaFZvZVRUZ2J0c0ZjNWpwMWg1UTFlelFHaXBy?=
+ =?utf-8?B?ekNEcWozSmJCY2x4R2dqTHpWcGk0VDNhVDUvNjVWcmJYSS80ZEMwM2RoQ1lL?=
+ =?utf-8?B?VmZHMFAvbVVhcDN1aUd3NUkwVCtiMkR5UytJWmFlQkduYkdrUFJtVzE1RjJV?=
+ =?utf-8?B?eHB3UktQQ2pGY1haa09Cekg0cHI0OC9oWnhsV0oxNmdEK3NsejNSMnBPWnFy?=
+ =?utf-8?B?OXdiVy9YUURsa1RKSCtwYlRtTkhlWjRlK2dvVzBtMUsrQU8rUHBJaW0vQkVj?=
+ =?utf-8?B?UXZhclAwYnhFbVMrelk4SnQzNDN6cWNScCtpTEVDSE85VTh6WU02OFoySXZZ?=
+ =?utf-8?B?a2pCRkl5Ujk5NkRXa2wwUENHeFZveHJxNkhCcy9GUHg5UWlPZEoyNkw0Q1Zz?=
+ =?utf-8?B?em5jNVRsblk3LzVHQVYzYlp0SDljMFZ2RXJseEtwbDZTc2lLMWMyYTNHTm00?=
+ =?utf-8?B?dzRkNlNNQzRTczRiaEhXZHQ5L1B5QUZEa0lGN00zMDg0VGlldVlpczV3bzRi?=
+ =?utf-8?B?bk9CZnhxWm9MT21EeHZhTWdBZGpTT0NTK3lRbG1jdCtub3Ntd0RINjNQNys5?=
+ =?utf-8?B?aFRyUEswaWRBRUZ4bk1KOWJTWExhQ0FOU3RSdkhFUzRsbENrV1ZxdlZha0Vu?=
+ =?utf-8?B?WGlsL3c4TTRZQUlPZ3VRRm85WkVqWTdLVEd6MTdPWlBUS085NVJPOVNMN3Ur?=
+ =?utf-8?B?K3cyWlRkVUtwektxckRVYi9URlV6OXJ4TG1mc1VENVhTS05pVnhaa3p2SVdO?=
+ =?utf-8?B?bkRhMUJ1ZTBxSnd2dzBjTjlWR3lIRENoY2VWTklnR2IwRVdXWjNLeTdOb01O?=
+ =?utf-8?B?cDBxYUE2dTRhNVZoRStJVXEyNWt2WERXdkNCQ0hrTzNQeWRMSEI3S08vc0s3?=
+ =?utf-8?B?N1diVXFuNkc4ZVlRKzBNN25wREhWdVU1Q3M2UkpXVnAwVXdIV3hkbUgrM2FW?=
+ =?utf-8?B?d29zL0cvUFlwSE5sdmJtcmVHY1pxbXk2bldyUFZqOElJUW9tNlVtRWRxdnI1?=
+ =?utf-8?B?MitJZlBDZzRjUmV6ak0zZGcrUjYwVkJDaXNxdDBhZFVHdFEzRnU1Ymp5cFN2?=
+ =?utf-8?B?OUtORW5ZcmdzS0pvL3RiUnlOY3Q2OUtLSm1ObW5vR0syaTNDdHAwT1p0eisy?=
+ =?utf-8?B?c0ZrKzFqSzRjaHpaVmtpcGpxN0ljeDgwdHJodWQ4WWI1dTZIc0tjaDBkYnZr?=
+ =?utf-8?B?M3o3RzFLeWd4TGNpemExY1FpdnAwNW11Z1Bmek1zSXJUL2ZoUnZic1MvSGc4?=
+ =?utf-8?B?NFVySjRxR1JQaG44WXJrUXJ4a3JsSGQ2QmJadmNud1lXZHo1cUhWSmFYVzZw?=
+ =?utf-8?B?Rytsam9HaHM4YTVGMWk3Nm1rTUpteUdOamY5a3V0Y0NZV3pScG1qZ1BFb2JO?=
+ =?utf-8?B?dGs0bkpBcS9IWGJWZnJsRlc0MXNsVjlub3NDcW00SDJLNUp1UVJhdnl6eXND?=
+ =?utf-8?B?NlJ6bWtuV2NpZkY1dnNTOGhMdmZrZ2ZwdTBjdk51dDNGV3F5Ny9Jb080OUwz?=
+ =?utf-8?B?ZEZxMm1nOHVUT3hGTnl0SXZkQXVkNDFNdHYzTitaTkhJYUliUXdKNGhCSlVB?=
+ =?utf-8?B?OHU3VWIyUEZ5bG5ORW5vV05CZndEeHlzRDlRZ2VlQ1dNeVhaQ2VGVHlVd2pz?=
+ =?utf-8?B?MmQ3OXFkTzJvUDh3TVR6cEVlM0hYaFdvV2k3dHlTS0wvdVM3MVZLQT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b21f1184-bbd8-40cf-c0fa-08df52a5c352
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 05 Dec 2026 08:00:01.1775
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: lBYwsfr2BhRrH60gLTyKnubD2EStTaHlCerdnLISvGD+WWRqVEXN06/ADSzla/9zADaQbScXX1U7ErGphE2auQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB6523
 
-tegra124_132_clock_init_pre() returns early when it cannot map the CAR or
-PMC registers, cannot allocate the clock table, or cannot set up the
-oscillator. It returns void, so tegra124_clock_init() and
-tegra132_clock_init() run tegra124_132_clock_init_post() anyway. The
-postamble then uses a NULL clks table or a NULL clk_base. An early init
-failure turns into a NULL pointer dereference instead of a boot error.
+On 11/12/26 4:38 PM, Dave Jiang wrote:
+>> +}
+>> +EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_cache_check_decoder_count, "cxl_core");
+> kdoc header for exported symbol. Also are you sure this symbol needs to be exported?
+> 
+> DJ
+Hi Dave,
 
-Return an error code from the preamble and skip the rest of the init when
-it fails. The Tegra20, Tegra30, Tegra114 and Tegra210 init functions
-already stop at the same points.
+Yes, it needs the export. hdm_state.o is built in, and the only caller,
+in drivers/cxl/core/pci.c, is in cxl_core, which can be a module. v18
+limits the export to cxl_core with EXPORT_SYMBOL_FOR_MODULES() and adds
+the kernel-doc you asked for.
+https://lore.kernel.org/linux-cxl/20261205041453.3946529-1-smadhavan@nvidia.com/
 
-This was found by an LLM-based audit that checks code against the rules
-stated in kernel comments.
-
-Fixes: 08acae34e8da ("clk: tegra: Add support for the Tegra132 CAR IP block")
-Cc: stable@vger.kernel.org
-Signed-off-by: Praneeth Balasubramanian <praneethb2002@gmail.com>
----
-
-Notes:
-    This was found by an LLM-based audit, part of research at UCSB SecLab.
-    An LLM turned a kernel comment into a rule, and three LLM votes checked
-    the code against it. The fix and changelog were drafted with GLM-5.3,
-    then checked against the source and partly rewritten with Claude Opus
-    5.5. I reviewed the patch and take responsibility for it.
-    
-    Testing: builds without new warnings with W=1 (x86_64 allmodconfig;
-    arm64 defconfig; arm multi_v7_defconfig), clang 23. checkpatch.pl is
-    clean. Not runtime-tested, and there is no reproducer. I do not have
-    this hardware.
-
- drivers/clk/tegra/clk-tegra124.c | 24 +++++++++++++++---------
- 1 file changed, 15 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/clk/tegra/clk-tegra124.c b/drivers/clk/tegra/clk-tegra124.c
-index 6c46592d794e..5dc1d9ae9f14 100644
---- a/drivers/clk/tegra/clk-tegra124.c
-+++ b/drivers/clk/tegra/clk-tegra124.c
-@@ -1451,9 +1451,10 @@ static void __init tegra132_clock_apply_init_table(void)
-  *
-  * Register most of the clocks controlled by the CAR IP block.
-  * Everything in this function should be common to Tegra124 and Tegra132.
-- * No return value.
-+ *
-+ * Return: 0 on success or a negative error code.
-  */
--static void __init tegra124_132_clock_init_pre(struct device_node *np)
-+static int __init tegra124_132_clock_init_pre(struct device_node *np)
- {
- 	struct device_node *node;
- 	u32 plld_base;
-@@ -1461,14 +1462,14 @@ static void __init tegra124_132_clock_init_pre(struct device_node *np)
- 	clk_base = of_iomap(np, 0);
- 	if (!clk_base) {
- 		pr_err("ioremap tegra124/tegra132 CAR failed\n");
--		return;
-+		return -ENOMEM;
- 	}
- 
- 	node = of_find_matching_node(NULL, pmc_match);
- 	if (!node) {
- 		pr_err("Failed to find pmc node\n");
- 		WARN_ON(1);
--		return;
-+		return -ENODEV;
- 	}
- 
- 	pmc_base = of_iomap(node, 0);
-@@ -1476,18 +1477,18 @@ static void __init tegra124_132_clock_init_pre(struct device_node *np)
- 	if (!pmc_base) {
- 		pr_err("Can't map pmc registers\n");
- 		WARN_ON(1);
--		return;
-+		return -ENOMEM;
- 	}
- 
- 	clks = tegra_clk_init(clk_base, TEGRA124_CLK_CLK_MAX,
- 			      TEGRA124_CAR_BANK_COUNT);
- 	if (!clks)
--		return;
-+		return -ENOMEM;
- 
- 	if (tegra_osc_clk_init(clk_base, tegra124_clks, tegra124_input_freq,
- 			       ARRAY_SIZE(tegra124_input_freq), 1, &osc_freq,
- 			       &pll_ref_freq) < 0)
--		return;
-+		return -EINVAL;
- 
- 	tegra_fixed_clk_init(tegra124_clks);
- 	tegra124_pll_init(clk_base, pmc_base);
-@@ -1500,6 +1501,8 @@ static void __init tegra124_132_clock_init_pre(struct device_node *np)
- 	plld_base = readl(clk_base + PLLD_BASE);
- 	plld_base &= ~BIT(25);
- 	writel(plld_base, clk_base + PLLD_BASE);
-+
-+	return 0;
- }
- 
- static struct clk *tegra124_clk_src_onecell_get(struct of_phandle_args *clkspec,
-@@ -1561,7 +1564,9 @@ static void __init tegra124_132_clock_init_post(struct device_node *np)
-  */
- static void __init tegra124_clock_init(struct device_node *np)
- {
--	tegra124_132_clock_init_pre(np);
-+	if (tegra124_132_clock_init_pre(np))
-+		return;
-+
- 	tegra_clk_apply_init_table = tegra124_clock_apply_init_table;
- 	tegra124_132_clock_init_post(np);
- }
-@@ -1579,7 +1584,8 @@ static void __init tegra124_clock_init(struct device_node *np)
-  */
- static void __init tegra132_clock_init(struct device_node *np)
- {
--	tegra124_132_clock_init_pre(np);
-+	if (tegra124_132_clock_init_pre(np))
-+		return;
- 
- 	/*
- 	 * On Tegra132, these clocks are controlled by the
-
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
 -- 
-2.25.1
-
+Regards,
+Srirangan
