@@ -1,59 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796531304;
-	b=xRB9lpO7/0ABRMI+lgFbUphnuknFLF/p1t9zvlyEnwedUHK5UW8EwJ5FyuR3aWgAA1fy
-	 OeFw+Y/U4nidizLdtNM11dolr/RRUrJ9pQ/aWuEMM/4G7m9Va2bTdRQyK3JPhY4wr2L6F
-	 Db9U7a+tx2c6+l9yoionjHWTfbMEhRhK9TbZ+9vuDiNjAHJO/cgHmJ+J26OuCa94Zy9e9
-	 Nfb4Nt4ayYGDVMG2V05jpThb/jTicp3eN3T4YuGUSzjNyqHtr/YwJmy3ZOjEKPf++mqEl
-	 WSp3am4iATogoLWb5Xnh+UkZ0s0ZeF6gTANezxPDtpDfbQX/EQLKe90E5GWE8y86cAg==
+	t=1796555927;
+	b=16N04LZCO4IV3vbzkuGBtt8I5YObvnUni9MG/BiNYzX6ycINDSdetTGoPpLS9ZQjdtjq
+	 0dOegxsTzVQPnLNSxy1u7uZOl7rjUD3vuADn/5lMN2GoPv6N/svkapAvyyeJIgqo4ZVul
+	 51Cmx3dBhJ6BhvWVIYqaOQ51qOyMb92/bxytFxxU7XqxbIbV5nNToKjEsIGGeQa/zfKg/
+	 rC0mUWZK6myRTII8Od8j4ecG2wLFjgulvztcRXun/0a9nyhacUMglEXah/3JZR8u/dx9L
+	 sx4O2hPUcf/t0RA8UN2cqTLEDcGvaeoWXyB8EQ8EJSofr5/F5f9qT8iRwhudsyUOByg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796531304;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=GanxM+fvCOnw727NhFr41MxRTV+TghMMjd15D0+bQOw=;
-	b=sD2CumTYaVYXLtXEmGgzsG/SS4yOtvrRbun4X4T3IIZNMvYxRXN56lwIL6Iqm4LqQmlt
-	 ca+wOwDe9tP89Z6q2HEKYZmco5sHX7DEchChCg6+iLUBnJYN4Su7pP2LBwKofO5s2SLJk
-	 TdDWhzN+UbrLY0BkOhV6dk7jOKyo1QACrYzhwvbyZXMFkRnpGExpuBlI5OeVQ3Hf5lVzu
-	 WuJ0IoRh6J36UYFlIRmFuXXsHbhyvTYII6Wvwqc3/HemhGzj7QqIG+RzI0dlxG04oKHNH
-	 ogQ7swLdNpKJl/Nzk53/CLidRXSwyBSAW3LwJoO5zIBzPOop9qBYtxnnySNlwAjlFCQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796555927;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	b=N8AEzhW+LDfe4pWubIrL8lQaordRXnLI9+bLx/LjHlqLC23sQ/dxVsml19tnVMd3oeoS
+	 P9Lf4+8xGEud4F+/FxiwzbRc4NwuzXS3OkQcdWu8D+A1d5L1omi+ALX9Gljw/PlNFrYNJ
+	 CNbLqcoTKbJGwyaMQiwIE7VikLYVeSbILIsVzXJyvznS4VgipUzb55OcA2Zp3UgHvH1Nr
+	 T864k5PWhm8GyM/tse0KG07DR05VVQTEQVin+gzJopXPooEKzhCzT9d/HbkQ5/N9yD4FF
+	 3HcovLZsdnF6rKQMoviA52Lo8ebk5yXejcYIDr/PD6jEtxjLV3NSjzp/96W5f0VGAxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TAuCEyOx;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F3D606A31F;
-	Sun,  6 Dec 2026 04:28:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80F3D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C41606A31F;
+	Sun,  6 Dec 2026 11:18:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=TAuCEyOx
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Ga
-	nxM+fvCOnw727NhFr41MxRTV+TghMMjd15D0+bQOw=; b=TAuCEyOx4AEppNDvjn
-	k/C1CjISQh7CdeaU1oNED34aUHrcG2/dZYBTtIJ6SN2YikGcbhg7FZxzrYs2pwzG
-	btrIxSNZlWBd9SVvZ3zV8O1WN8HU4RjVgbUZDg7Ca890St5k4Ok8Eu3OK0Gxf+7x
-	b54yMbW25MNIIALuePkk4XxDM=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3X+w_5BRrXY66Ng--.31974S2;
-	Sun, 06 Dec 2026 12:27:44 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] drm/tegra: reject modes with zero vertical refresh rate
-Date: Sun,  6 Dec 2026 12:27:42 +0800
-Message-ID: <20261206042742.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mawJgStN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD221F0092B;
+	Sun,  6 Dec 2026 11:18:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796555926;
+	bh=yV5H1GGC/nu1kX2NWd9S27kh6u7i4N4QXS7zGb2Jvhw=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=mawJgStNdkPbLGzbI+1m/fMAx1GTMD6M/BxWk/55WNEZYVHbHgnfM4iqwFXyPBnaJ
+	 wG10eUlQhQ3Z6WRRmqv14vxTIvKT9ZDiT0oKwjhlYI8kbieM+wLweUMrReRZuaRhq1
+	 J98COJggdAhGI67KRdoaJ0c6CxoGZpCyDdwN9emAZQgSHWOzJYiTwpryI5GCS2zLHV
+	 cRGmcaf1jughYpeX/9u0dxy+ewkq0Wt3Lno+rJCFHmfzdtKoFnXxlPX1NBzxbAjIos
+	 pAF1aLYvB8M0ZBxbooXRQE8exn+qk4HPfuG7JcJ2VLnMxmuq6HjdFdJbCrzznJQe1G
+	 5NyVNna4xM1/w==
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -63,50 +49,70 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3X+w_5BRrXY66Ng--.31974S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFyktr47tFWkuryfGFWrGrg_yoW8GF1fpr
-	47GFyfCrs5JrySva1vyFyrur95C3W3tayxKa4qya13u3Z8JrW7J343JrZ8WFWUJrWDKw12
-	qFn3uryavry0kaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zixsqtUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7gApZ2sU5EB68wAA3y
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] crypto: tegra - Fix empty message check on cmac
+ final()
+From: Thierry Reding <thierry.reding@kernel.org>
+To: Bruno Meneguele <bmeneg@redhat.com>
+Cc: linux-crypto@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, herbert@gondor.apana.org.au, 
+ akhilrajeev@nvidia.com, thierry.reding@kernel.org, jonathanh@nvidia.com, 
+ thuth@redhat.com, stable@vger.kernel.org
+In-Reply-To: <20261204022632.462133-1-bmeneg@redhat.com>
+References: <20261204022632.462133-1-bmeneg@redhat.com>
+Date: Sun, 06 Dec 2026 12:18:35 +0100
+Message-Id: <179655591562.255673.13069165356010184266.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1390; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xxbaFiLKshT0O68S5CRHkRwIbRBTfEkBd0dpsfTOM1o=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFUSQFSNRnPbgvaP4Q+W8FP5wGhG1wvNqQTn5g
+ LopbbHe9EOJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxVEkAAKCRDdI6zXfz6z
+ odWyEAC3uGHK7jywpw44JB5tyYv5Q6/va4B/14Rer5hKhGF4HmU5QebiWYosvA8TNcx/jrOOS4D
+ JmpnHtWPE1eyBcufoW8LU4VgNEeEO+xQjkBPXkpnTkQ9r8jHE1gzr0fPPs5/xmX4gStRH0mlxWc
+ eh36u2FD4zDQaN8yWMBRNyXGZ7p6W/lvFMoXvh5aocuM8PexWmMc2AQX6qXYpzlYZzpmAZ7CEid
+ BSGPZCpXxVfHHsBxzPMSGPIcOMscBnnrP+hfww1V/e7TM0Fk2WzbEF/naLxGGJXJeyd9rEm+na/
+ g1h3Nk0K2z2AgZUCTVrfVywAT2/d3GD3K2DG/GCCSC9OPfoLCvS65Ko3ccLA34+PxQmeEsNXuLK
+ J6xtNJUW4VgocBu7ed9wsyG5ww4aU2toMKCHkG1+IG2YK74jQxk/VUOcUf+KXvkySdsBfIRcdmd
+ fCGskCMyabSwEaoFt77BK6xaS7uTBtpByHmB8fySZP6dLBYb+7iDcYIMbeZ5clR9ODTWcqjnQ5f
+ onesUtHlzr9r4IfiOeqxpws2TtIz8Xjm7wvnBjuA/zpc/bP1kcGRGGy1CK6HvlnFqbSc8+tCP3q
+ ZVWXdtckewe/rXuxr0qBNTnscz5hBFgxI4WukHPRZIt0pgEGLo0aQkaTw3Me1XavgG4hEUzki0W
+ AOS8QavzSVZW+oA==
+X-Developer-Key: i=treding@nvidia.com; a=openpgp;
+ fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-tegra_dsi_encoder_atomic_check() stores
-state->vrefresh = drm_mode_vrefresh(&crtc_state->mode) and
-tegra_dsi_set_timeout() later computes
+> The fallback tfm is being called on tegra_cmac_do_final() with the assumption
+> that the message with nbytes == 0 is empty, however tegra_cmac_do_update()
+> always keeps the last block of the message, full or partial, in the residue
+> buffer for tegra_cmac_do_final(), while req->nbytes is always set to 0 by
+> crypto_ahash_final(), meaning we have a request with nbytes == 0 but
+> residue.size > 0.
+> 
+> Checked on a NVIDIA Orin IGX system during its self-test:
+> 
+>   alg: ahash: tegra-se-cmac test failed (wrong result) on test vector 1,
+>        cfg="init+update+final aligned buffer"
+>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=-22)
+> 
+> And no self-tests failures after the patch applied. From /proc/crypto:
+> 
+>   driver       : tegra-se-cmac
+>   module       : tegra_se
+>   ...
+>   selftest     : passed
+> 
+> This commit changes the check to use the residue size instead of req->nbytes and
+> also free the residue buffer on the fallback path, which was being skipped,
+> leaking it on every CMAC of an empty message.
+> 
+> Fixes: 0880bb3b00c8 ("crypto: tegra - Add Tegra Security Engine driver")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Thomas Huth <thuth@redhat.com>
+> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
 
-	timeout = (bclk / vrefresh) / 512;
+Seems fine:
 
-drm_mode_vrefresh() returns 0 when htotal or vtotal is 0 or when the
-clock*num or htotal*vtotal*den product overflows, and
-tegra_dsi_connector_mode_valid() returns MODE_OK unconditionally, so a
-crafted mode supplied through DRM_IOCTL_MODE_ATOMIC/SETCRTC reaches the
-division with vrefresh == 0 and raises a divide error.
+Acked-by: Thierry Reding <treding@nvidia.com>
 
-Reject such modes in tegra_dsi_encoder_atomic_check().
-
-Fixes: dec727399a4b ("drm/tegra: Add DSI support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/gpu/drm/tegra/dsi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index b694c4a..4de0451 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -1000,6 +1000,10 @@ tegra_dsi_encoder_atomic_check(struct drm_encoder *encoder,
- 		return err;
- 
- 	state->vrefresh = drm_mode_vrefresh(&crtc_state->mode);
-+	if (!state->vrefresh) {
-+		/* drm_mode_vrefresh() returns 0 on overflow or zero h/vtotal */
-+		return -EINVAL;
-+	}
- 
- 	/* compute byte clock */
- 	state->bclk = (state->pclk * state->mul) / (state->div * state->lanes);
 -- 
-2.53.0
-
+Thierry Reding <treding@nvidia.com>
