@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603842;
-	b=rMatp2kFULFrhg25BccfzeoVZhfPYA4NFqK7vgQ7kwRqUvM1FUSG1zcUa128euN2b75+
-	 rub8nsQ/CwwKdiucZZS1KxuCHfFbyB3LT5VigZ4qxuvJAt79tuBkNy0XMvbAVz57YmmkL
-	 5xIKjHIG88C2MBTzOfUo3AmXBD3UqcdlSQywVoTxVIoYBwdM8FbeJAA7t2rOfPQVlQl/4
-	 BecWiCASFm0Rsz5O6KJBHefjmE9mpGxC8aGnzCmsXSe6/2LbDYcYulPDMOIrhC9zvanWa
-	 /zFtOyGaaTRnQqzPC+KmcW7b9DQj+qjkBWWbs1qKrigqmDJkFziZCbNCT14sp0MCTeA==
+	t=1796604042;
+	b=A37uOy9jG1an1Kkv6JKQtCYhS31FclS24NxsO0we/60Aq7wBvucjemtsisvRgsSKb9Ee
+	 0ZHUMn9XRke5hdLmDOW/FyE8RKNXQSlzvX6FLGMMIQ+WoICQVmfGcKkyRc0h5tvkgDJRV
+	 GdhG1LcoEHX31L7nNQVsZuqcbmIChtgAbd7YXAAWhs2PEpmCcjX8nhguCQ2L/7HE2GXhn
+	 Rh1R5c1wlc6xthpSBDJsX8aN1Tb7FYjIO//gaP1giHi0COKOeHYLEPUXDJDh50v+F5WWw
+	 ZZ9aXWdbTHg/5+EpSzivOllYOcsFVLxGrxxK6myWzZUPgIndPfjcQ+1qbxo4AyA+LlQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603842;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604042;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=y/FnIK64LaLhqe67JJNgfYHVLW6Rx2LI1sFGlk4pnDs=;
-	b=iBgkBp2CoXk00g2a9LC27Wab0/Kt2fFiY6DIQPwSVGoWYe6e9SBeQciNezRtRw3MyrfS
-	 AJrJG8hnCSlcErjHkODNbypL/lg8FO5+ybJDV0pfhd6Rk1x7YoaabO1wPk3Y8hIByksjE
-	 G04Rl5BinG3AWaF7v3a6oonIeEDjkVTDetSiQTIMhHgKPnO7f7OpPrjrWqrChKp+vNfbv
-	 5z4rt4TS8oBXBtDRobeFZ5zcOQkV1SCrqTOJ2bjzTC9fIO8GWEGRXgIzN57fg7Gyjz3Xb
-	 HqCg7zEVnvEjeTTmr7LV8WM8kpZXs0WCaK8s3mxWwoo5lSJtacLQ7G3PGsURX1eWQiw==
+	bh=TsVjNVuDQY6vbdBfoIu+4lmUfNImWqs1Sju6Z6En/zY=;
+	b=hVH4Al+cizTeLpCQYi33hyDHWzS1Yp8n5Ra7chCyRYH0nSSlwHNrACpeFgqmFCsZnXty
+	 Ynjp6oT7KbmB9gt/Dkuw+vuHc8E5vDp1Bw7BC8PFl5QQIk/EHZLCJDltmcacv0PV6smTR
+	 VsODjzUWNO4QyuFbaXWcMWJ/CwgNJbLT3xJsKYEI/2uDZ4KbNexFDHO3InxcVMRVu4onS
+	 jvUSF8IanI32mbYhlQOrSAFIR/HlToDL3DlB5xCBizlFqFubHqlV96iZCrqZsKIc1pl48
+	 Pwig4/JfVVMDQ7KK3k9SWgAHWNB1THAvEUWzaq+gBPhNuBqMjH1C4YyjPKJS9P695cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2BMyQUK;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFF3JTOl;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7924B606A31F;
-	Mon,  7 Dec 2026 00:37:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B39606A31F;
+	Mon,  7 Dec 2026 00:40:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2BMyQUK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79E9A1F00936;
-	Mon,  7 Dec 2026 00:37:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFF3JTOl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60B241F00936;
+	Mon,  7 Dec 2026 00:40:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796603842;
-	bh=y/FnIK64LaLhqe67JJNgfYHVLW6Rx2LI1sFGlk4pnDs=;
+	s=k20260515; t=1796604041;
+	bh=TsVjNVuDQY6vbdBfoIu+4lmUfNImWqs1Sju6Z6En/zY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Q2BMyQUKxZrZsBVEnkH4B4OaqGlwUNQkRtiNWJosHOpbuW0p+3Y2ogB8q2YHLZds8
-	 /Mpmkke4rh/ZCO9UrKwMgPL7nz4hi10XUxbSrldbqNisiNAv9zoaQSQYE8U49HxLx9
-	 ilqSY3B7AT6zCP8HpPJGfifQvns2mhHXPAfuIbJ06HQqR7vguwgZV2nTbWNXZj/RXw
-	 w0QBET0jUqh8uHyts/NfKrA0oATclqvVaEv4EfsVQWk8RQxWAjk1KTO23RpmObRZwH
-	 MNuz9vGokXkcB9xJhM5KWw9dlx7k9JS2w5M6mQVetRMnWqAyyA8nvc5N8xh/Oox27e
-	 FbFsLbh/iWS2A==
+	b=IFF3JTOlcmMDYc+dk8T4prA8qSbly2TfGT8nGwlf8FwfYO7muqRRkn54x/XaYbuTh
+	 3TWHoH570bR5uIWNCzX1WkbPX8rzkY8qsdixBgjd6w6FPEqZ4bLJGl7SY7CWATbgUX
+	 UBzJ8DutmEzIgh0Cex23tEPYORm3xvqWdgTlS1t+YpvenEWMz6LXSH86kMN/s/CKwD
+	 K8GAJLZCnxdZtXjZMq4axWYlxjjoXGbYjXjbHh39hrQrs4QrNUfLwnFg87A7gQqI8d
+	 Ojl5YcklnBR39agVKaV0mqHASy3mx9TJQLk31URgkaq3TZKOgwjgaSWsi2LbRm8Cjn
+	 29dLh3r34dqtA==
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -51,59 +51,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH RFC] gpu: host1x: validate the firewall source mapping
+Subject: Re: [PATCH] gpu: host1x: skip trace payloads after mapping failure
 From: Thierry Reding <thierry.reding@kernel.org>
 To: Slavin Liu <bolin.liu@seu.edu.cn>
 Cc: thierry.reding@kernel.org, mperttunen@nvidia.com, airlied@gmail.com, 
  simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
  linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20260911060933.94619-1-bolin.liu@seu.edu.cn>
-References: <20260911060933.94619-1-bolin.liu@seu.edu.cn>
-Date: Mon, 07 Dec 2026 01:37:13 +0100
-Message-Id: <179660383363.311732.1675135110478937615.b4-review@b4>
+In-Reply-To: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
+References: <20260913125128.109827-1-bolin.liu@seu.edu.cn>
+Date: Mon, 07 Dec 2026 01:40:37 +0100
+Message-Id: <179660403798.311732.12403904361130460762.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=980; i=treding@nvidia.com;
- h=from:subject:message-id; bh=XcYagWgMuTXg7lB5092ed5AtEKZBpMrcNlNRdPqwIJ8=;
- b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFf+8tMA01sw0Vah5yD0GXkOow5AgoYs73Kq80
- ufmENjt4FCJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxX/vAAKCRDdI6zXfz6z
- oQnaEAC854jIImp0funA+vATaifWXDGg18eV3/CSnrM4NCs3qsottV+fdZqveBwWPEAikzbX/1U
- hXzhKdsuFgNecKt8dLoi99NB1V5HUvHPvDw7cQckmZXK/tE8+Ld/PlBrpbCTodiCybrqv767LL5
- KHxHRo7sj/JBcX5ot+r2c93u+Dsq9wMRWgK2DcQfnEd1rkIk1PzBNlc3JSbKlVc1nzYrRc+Snei
- QaDFA3691GnVHI9R+eqWLfPd3CbC/Taya1+7qOoTq4BIpdTfM+RQNbth66I+/MmPHPDavcbhYMj
- 1gjyzh9MCcfYPKD38QQABz9T721v3uKDWbKtO2MnACeZ0Q+sf8w3f7wk3Rz+IfU9yYhQbRpPUJO
- fDu4TAatxljW4l2m/BACw/oXYQsY49LX3GSAF2Z4f65IqIbNWXzSid7ssqWSU3ax3fRkEQ8W1Pf
- WixBZzyTB4Oeved/SDm3CUSgMqt6wX3k8zqrj3YGXl60JXYFQq0cCOVFVRyyJxpqtk3yEoIsgx+
- WhfVXyqL2JFGveh6Db7UeCoXWEXOdP0A3M+Qeb6N3kjZpMIMogGZ2EDqPz0lPQUU2XyBxp/KPbi
- bPBO1fPnzt2aIbyELItjmjLSQiP4OqTLTFqLsL1tb2Gf+hp05K/9/vijDBdxCbrDr8B3Oe78Jv1
- QdpXSbcfHFr++8g==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1111; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=xuMO+G3s6gdO8VAYTA4z0w2nTpklFYBdonX6+wOa99U=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFgCHHLsz6G2xdApgO8g/vbAjeVDRV2M6dEByf
+ 2t0Ib8N5PmJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxYAhwAKCRDdI6zXfz6z
+ oQPDD/sHfTiNolj4IWvvHuvIfG4cTCjXc1zI2uFzsDrIse1NbygCmtAQWX5x7TX4LG55DZcl4mj
+ wNkjY/nmGxetUyTkQ6xmXU4Z4d7wQ3+gw94j64qkulmzDNl/OZf5o7O5DmgxPQ8wjzIjM0lRQxn
+ s/RUvkDSxk0Zw886f73Ibz4LrRO4+VpxZyRi2+XulIpFXuo9kc7ZqOrfQ/2uzI9UHMamKeosr81
+ vkukHSuJIUp+ENw9FGx1nY3wAiXKEHDvmQFj9lcZwpk0jSpEth5scU8uOWMvxIQWYjQCcdvDXB0
+ sdiYHe2XnIQBD4CjFZY6fg/M8gnCvEPTyd7MsXTGLin6hmyX1hn/aoqfYjp8luC1ENBNBubLH8k
+ zpdKYEEP+xyrTbLxwGRfcWLaSk9YC0bucT21oZXVNlWMaRuOfS2UltUVh5s+wMHHcslVrK+yUqt
+ n2rEgJ3fQUcspzBAYPzvVP29zEGT2tvfC42+qvrepmfbd5RpC3vDi3+VvQKE8KpwLZByxKM2Dlx
+ AMjFgX+d5RrO/lcysdr/6W77orOxcnYIfS417Z+qvZkn5krve46pNFJnCsApEskb8+hMK0Rph9c
+ OQ5pdoYtXAIibnqz7/eFzWqKpHHWiFLlklwCQSpg271+SsRlLGiA+tdYbNbimnusU86bqJmTNm9
+ 4BHtaNIHhXuZEzw==
 X-Developer-Key: i=treding@nvidia.com; a=openpgp;
  fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-> DMA pinning and CPU mapping are independent operations. Reject an
-> ERR_PTR or NULL source mapping before copying gather commands. Return
-> the mapping error through the existing job-pin unwind path.
+> Command tracing maps the original buffer independently of job pinning.
+> An ERR_PTR mapping is non-NULL but is not readable. Skip payload capture
+> and unmapping when this diagnostic mapping fails.
 > 
 > Detected by static analysis and reviewed with AI-assisted source auditing.
 > 
-> Fixes: 3800391db1b2 ("drm/tegra: Add PRIME support")
+> Fixes: 3f257bc63c0d ("drm/tegra: gem: Do not return NULL in tegra_bo_mmap()")
 > Assisted-by: LLM
 > Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
 >
-> diff --git a/drivers/gpu/host1x/job.c b/drivers/gpu/host1x/job.c
-> index 71411bc344bb..b8e7a2752cd5 100644
-> --- a/drivers/gpu/host1x/job.c
-> +++ b/drivers/gpu/host1x/job.c
-> @@ -575,6 +575,10 @@ static inline int copy_gathers(struct device *host, struct host1x_job *job,
+> diff --git a/drivers/gpu/host1x/hw/channel_hw.c b/drivers/gpu/host1x/hw/channel_hw.c
+> index a8251ec0810c..19949c99c427 100644
+> --- a/drivers/gpu/host1x/hw/channel_hw.c
+> +++ b/drivers/gpu/host1x/hw/channel_hw.c
+> @@ -28,7 +28,7 @@ static void trace_write_gather(struct host1x_cdma *cdma, struct host1x_bo *bo,
+>  	if (host1x_debug_trace_cmdbuf)
+>  		mem = host1x_bo_mmap(bo);
 >  
->  		/* Copy the gather */
->  		gather = host1x_bo_mmap(g->bo);
-> +		if (IS_ERR(gather))
-> +			return PTR_ERR(gather);
-> +		if (!gather)
-> +			return -ENOMEM;
+> -	if (mem) {
+> +	if (!IS_ERR_OR_NULL(mem)) {
 
-All implementation of this return either a valid pointer or an
-error-code, never NULL.
+Like with your other patch, host1x_bo_mmap() never returns NULL as far
+as I can tell, and the commit in the Fixes: tag explicitly removed that
+possibility, so this should probably just be !IS_ERR(mem).
 
 Thierry
 
