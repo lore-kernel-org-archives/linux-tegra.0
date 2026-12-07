@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796653949;
-	b=biaSI7Slc0GyAY431i7lLBC7Q88lOuHe9r5t6TeC/cR9VoHhqVNAOVqqXcEMzHkE2Vja
-	 O8KsSXAqUb3KJxSDb4kxK2beyVv397XyKkCKvNWO2pO1IvIMW6krozjSTbbn9vTLhaYHA
-	 8Py6Lbj43FOjSEWl53nvSVFLurl2cUTazSyRYqQqMgqGPkhoHaYWSdRrVjZtKVfpRoNzt
-	 A8eQLEHzoCUsBNrbLm5rHWxEiP/lWw87Kmx3s6kGOigW69OEJ/Jdg59Y8klQ7d7eTVmuX
-	 YSN52YWgPDfJA2dxqHbeEfTzovMfnZ6LdEYfc3D5WOj/v8WpZCTIDtQPy1R9KH4y0IA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796653949;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=NouezZdCUWFW/b8GCNvbxi4+fyYwS24fnHW0PqGiH/Y=;
-	b=y5CB7+WsNLHSfz2GQv53oFmKqWXx9REHl/FmtWkaO/ab7O1Ke/9uMekF2BxOFo/eBBTh
-	 AAOAgcKe9jDI07M+9EnLamvNsnpOabLRLnEUnK2zzpjZJJXExh/RyTyR9l/ueIQjSeuZJ
-	 nx10RPc9+4rMyMcHVD3NJxtxtYNgfTsGCneXaViqR0z7/aLiwsllwrIjjH4KLrVNiPTEq
-	 +TXSXC6lkrCPTZaKxeGIEqump6WT5PawA9rC2KlfoE0jM8lHioVq1QxmfZce75YXeXzZo
-	 QTvoJDrGMPCQDrOutI0dbbeM7D4avRLBsG2ApXOF3NLB2MamNHD/bfRjiN5xw2LVnXg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GvnDX7Vo;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796657791;
+	b=ZBQ7MwLgARFeN9dwRINhaYzPKyVNcckteyOqic2ioLxolr8rmriSw9Gz0gco4KBWi5tn
+	 +WU9HTxjgD8t0fpHFg/pYcp/nguD6WvZfof12KQuDtBG9g+st2kmIgnIaEDI6DgPOUViY
+	 NyVnwHQfOdRW17K7loGTnqhYV1aOvznoljDe6PfX00YBmqOdnkeLcRcZp3MMQ/fZoYXiV
+	 2Ob+Sg+oyvz3Hgl8dKbkrMiq2gQ8R6oyea8WMF4zyWsiM5wizTvhjT+zQEbmZErz29Kjb
+	 bWJIZfJarNIGrEX51KruHx0YL+lEMQ/sWRi77sGzmUE0KTGxluL8NAl+asTTWEDd77A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796657791;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=kQiSZOp5v2EviKMuONX52ND+MDcmEplPqFdmbAjknPw=;
+	b=zMDbOZ+D4SX8vV7XikKbMjX4deKGLVGd2irbESmzAY2XmWO+IA+MDz3PL/ygaZLRjlLw
+	 AV9JFIMulok7X2sXVIRamlNSsmat0plf1yGuomr473gulY+10rP+ET9Jvrh46YUO4F1Y5
+	 BTeMuOry3h1WGjNwTN6y4/4ZD3Gi+Kuo9PKNg7KhkbiMpH6mwhywlJFANH6zoutO7XGcw
+	 odzdz534ISRQ085q2sf97xFHRKg6yJ/p2n8dVpydWxb6nJZJJh4QjpF4Ur/QfACR81POf
+	 DLlvs3if0A01sRPO0e9VKK+MVUG74GzjF6qkrn9ea6VEyTQonwvWpzQrGG6mTivgC4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPUkWaf7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53201606A321
-	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 14:32:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53201606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 929D1606A338;
+	Mon,  7 Dec 2026 15:36:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GvnDX7Vo
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-170135e43c7so7988650c88.0
-        for <linux-tegra@vger.kernel.org>; Mon, 07 Dec 2026 06:32:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796653948; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l/cpL2mEn9G8urOc/911USN8wO91l2CxR6MLEoBN+u18ejRg4SAy7bOwBSI7Nx6Rpu
-         qfWoC21Lv1njPNGi0I7iPDPNehVRuy+ovk4eT75teUmpk7juEh75SOLnZJaEEsWijVw2
-         GflCoAlZNUVHXCWZhsw6NsuT+39qnpaxWT49kV/tiWKr6slP6EpJdAsQjRl3yTZeXGx7
-         m+OPwL1P8VCDH99z2dVxPs42T9J7YvfhmYdWBsykTVqIYcGsrlky6fG0PxjpXqFmtBTn
-         xaqCZZJhq6gDeLgAhWZTM3F55wWz06qNmLqCinY4MwH3w1z43oGprRQjiZ9kzq8iJmhQ
-         PyTA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=NouezZdCUWFW/b8GCNvbxi4+fyYwS24fnHW0PqGiH/Y=;
-        fh=9Lgz6EPNDLI5ADdyr3NeihTr5xBBLxJ+jwwoETigMM0=;
-        b=kcEkI6p6SInN2KGdlb9DvkE8rA71aszBI5h9ijVygujSF0da/fE5dGqqTRePJb3MOC
-         Ap56X9sgKrX6AdiDjGQsJUjyvzOmpoUfzmcb4ySoVdwRwYPAOUaYxNbGYSz1qvb5qbzm
-         IA22WuY+GJr7IjnNjsvktsFZuBX52quxQsC/GUpxa0J2Mnn7lf+Etm6UtghUylghkKl1
-         iuMbA1Sd2DRSIEzmqyiGnvRohZV16cqZwHWH2MQmx/HZd+lUBobVWK6xqKD3+en0HbBy
-         ySvOKv8mcwJXQY/lJ126nyWIv/ZtHi+9E8ztMgYmAoddQ3qF8Ae0Jf1cqNLz5stQjagZ
-         fe/w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796653948; x=1797258748; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NouezZdCUWFW/b8GCNvbxi4+fyYwS24fnHW0PqGiH/Y=;
-        b=GvnDX7Vo2Ue7VuY7DI8URdYq+9YVgVZahInz/+cnXRnADWTPmWa4eCE5N8mAMZYl8+
-         P6OGvNH+2iRjBiqM5kHrzr+E2EE3EdrxcijXqJpMe1qMtEOFUwIZShBnSbXPvfnwVSLb
-         vPX3uigAOpTTRDnfeZJY0r20kmzqk4uY/rSVXWJTTsKmjisPk8ua4SVjMMWt36opUzsD
-         E1PnOjhWScJkY+XZUFCLGTTS5/AiHvSAa3RGW0Poi+b0pG0xMoC4EFhU8TNMx1n6qQe4
-         lfKNa3REB6n+IqvIfBo/Yu6vR4idbuwxEgJOi+FALWupOo4ooVZcKJSXSKTtxaADpHmn
-         Htxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796653948; x=1797258748;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NouezZdCUWFW/b8GCNvbxi4+fyYwS24fnHW0PqGiH/Y=;
-        b=S1rxDDP0jYgcv4hdeSrXp7gHrLjzIpunQIvB3tAm5Bk/ViKxfGbeFJ0SvIb9E+lbrz
-         Akku2duYi2YoN1F20T7cDTahBcpKylKR1nwgM+pdz41g1lN0a6l3u5K0k3nt7l2MEwYN
-         AXDhMgtnYPaI0TYGamImKHHhAFvCR4c1peiz1NGfcY3m05oH0sy5uRmwRs3EG9UU3UGy
-         qW7k1cL/CCYIXU+XJnlMft8HXpyxHGAYECOWbaWdYCP+8zIKStXrC0TWS9Jesx7hc5as
-         1CHSMUpsFAGACKyDmXFiZq6DOoveMOe3rzpbL5q63u1XpVtIeH1WoHWeLUgwIPVzI0pW
-         Sp4w==
-X-Forwarded-Encrypted: i=1; AL+hErHVqVR0EFktPVgGRHRqeLu5N/5B7riyGrDZgbsN8V/jy/pXq7EBAVguxlUZzYlGEm2MOnXYOQelLB98qQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z8onpZuIa40cXZfDuhT4zgibBrdBNFeup880SCWxyUr7SW+GHmn
-	GSs0tLT9gSDf/1o118cKCXZKiY2joaSEUcFuag0lenMNGxC1w3qepO0Ib50PViB6fxvJXOshJJY
-	xnL8ggFZSpzbsIC+ecr6PbTf1k7Vw2NqjWQ==
-X-Gm-Gg: AZFdTZdPvYnXRvpaYihQqOwieQrSmibLz06oZnGSrg3gSgqqVyATycl4OxbkGWOSvoJ
-	6B82qsTbx++GQMzSKVSUTgTR+vhflqIxLBuvs8pkoX8cLDWT2aYDQxfCiYnils5xEZFPM/xOya4
-	izkDK9bWwZi2oFDEgJjpBMAVVIJ5iyyPFr2LaGRkBW6EagiEnFUKLO94t9sQTRfw6BhvFKsLvm9
-	sgJ6J4XG+73nKHBs80XUVAYhT6/m20TaCEkwDY+dqVXFB1lvNO7GNk0tsoXj4iQqx+jIR+p2ozi
-	ER9qKjA0cpcS+hsNaeHoNBLWmYWGb3GlQmeJa0l5eId/lI0TaHyNSM84DP1q0P1l+lHlPFQ6qjA
-	/nAZ59Sd4fxJ5kZh+WZSFWKUPwEJ3TvzLtqBVunA8KeIULsP8NiAfiYL5F/0yU1mLDLnfD2MRQ/
-	Tr4a8PkVg+kgcL+pYdRjiDUF8eRlWBBrPPWAqSU4Oo++t0m1PDYYI=
-X-Received: by 2002:a05:701b:4518:10b0:1b5:a9e0:7f with SMTP id
- a92af1059eb24-1b5d70cc621mr9823549c88.6.1796653947901; Mon, 07 Dec 2026
- 06:32:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EPUkWaf7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1ED661F00936;
+	Mon,  7 Dec 2026 15:36:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796657791;
+	bh=kQiSZOp5v2EviKMuONX52ND+MDcmEplPqFdmbAjknPw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=EPUkWaf7zs1dK9Vss25zNTCJG4ews1/8Xp27++zpBCNPqwYqkfk6+MMKh5e+rrZyi
+	 GuI7XiXx0UrtYhrZXAg+9mlGxiiNJucYtSDDefEmZ8SDH7k1dOuzW/YU8jZRb68cFn
+	 TlsFjQ66vh4v9p3o1qlfvJrvEJ9izuJ/QAiuXMv+zjW6xMb414f3hrLpbMaZtD6mGF
+	 2UfbIEHNEY4smIxbwLLnLbeJzBOb2gt1p/hB4VUgIZQFu+3Flw45keHULSwIxBJLHz
+	 kMnlJ1r/3CsE6HHXANzkwY89tZ7FSGK/8XMSdT/9RzHVGDaRYRpAWqr5xqhB6UG3hI
+	 0q4PyB0rexLuA==
+Date: Mon, 7 Dec 2026 09:36:02 -0600
+From: "Rob Herring (Arm)" <robh@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Sowjanya Komatineni <skomatineni@nvidia.com>,
+	Mikko Perttunen <mperttunen@nvidia.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org, Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v2 1/7] dt-bindings: display: tegra: Remove Tegra30
+ fallback
+Message-ID: <179665776230.448199.7285469555425837401.robh@kernel.org>
+References: <20261125112613.237333-1-clamor95@gmail.com>
+ <20261125112613.237333-2-clamor95@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,41 +70,26 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261207-upstream-tegra-asoc-jack-v1-1-462865a0d2cb@tsv-stahl-riesa.de>
- <4fefe5a6-34b8-4842-b0a5-4c0bf081fd22@sirena.org.uk>
-In-Reply-To: <4fefe5a6-34b8-4842-b0a5-4c0bf081fd22@sirena.org.uk>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Mon, 7 Dec 2026 16:32:16 +0200
-X-Gm-Features: Aa3M54rNukAjTFlRKAcEeDcx_gO-m-RkVPsCwcXgtzpTocS9HE3620txrA3tn64
-Message-ID: <CAPVz0n1tEw7kvueeuQR8tjN2w33cxO8L9BHqjZ9LghHVBeDMRQ@mail.gmail.com>
-Subject: Re: [PATCH] ASoC: tegra: Don't report jack events to a freed jack
-To: Mark Brown <broonie@kernel.org>
-Cc: admin@tsv-stahl-riesa.de, Liam Girdwood <lgirdwood@gmail.com>, 
-	Ion Agorria <ion@agorria.com>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Dmitry Osipenko <digetx@gmail.com>, Sheetal <sheetal@nvidia.com>, linux-sound@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261125112613.237333-2-clamor95@gmail.com>
 
-=D0=BF=D0=BD, 7 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:07=
- Mark Brown <broonie@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> On Mon, Dec 07, 2026 at 12:17:18AM +0100, Patrick Fischer via B4 Relay wr=
-ote:
-> > From: Patrick Fischer <admin@tsv-stahl-riesa.de>
-> >
-> > Unbinding the codec driver while the Tegra sound card is registered
-> > frees the card and its struct snd_jack, but the jack detection GPIOs
-> > keep reporting to it: snd_soc_jack_add_gpios() ties the GPIO, its IRQ
-> > and its delayed work to the platform device of the machine driver,
-> > which stays bound. On a Tegra Note 7 (Tegra114, RT5639) with a v7.3
-> > based kernel and slub_debug=3DFZP, unbinding the codec and then togglin=
-g
-> > the detection GPIO gives
->
-> This doesn't apply against current code, please check and resend.
 
-It conflicts with my ASoC machine patches you have applied earlier. No
-worries, we will sync, adjust everything and send followup. Thank you,
-and sorry for inconvenience.
+On Wed, 25 Nov 2026 13:26:07 +0200, Svyatoslav Ryhel wrote:
+> After further investigation, I have found that Tegra30 requires a slightly
+> different programming model than Tegra20—principally, the maximum VI clock
+> differs by nearly a factor of two. Additionally, Tegra30 does not require
+> the APB_MISC workaround.
+> 
+> Therefore, remove the fallback compatible and add a dedicated compatible
+> for Tegra30 VI.
+> 
+> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> ---
+>  .../devicetree/bindings/display/tegra/nvidia,tegra20-vi.yaml | 5 +----
+>  1 file changed, 1 insertion(+), 4 deletions(-)
+> 
+
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+
