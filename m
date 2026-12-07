@@ -1,47 +1,200 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796625757;
-	b=Ij3o2wEy+pUos9Zvxmi/ilsbGLaUY7IYaSzu9mB/0TZqfiIKzoKNHX6u4z2wPYfPGr2i
-	 oApquQiv4iaH1G8/o3VxFxtIDXXcxfdBREDx7laIpNU/f8N5/x6K2lmrIMTpHL09wsicB
-	 pfMJl23rAliOxIlzhv+tp9d+y0r14BxZ2jQgQdalyz0T5sUhhVkGFhyBysqp3oHTba6B5
-	 oksZqkf7HCReXvYMSYFe9u1KidxIeu87BaUEpNWIbH+BGeFoJiAsQMBNlLWm2GBNSbF6e
-	 Bg92+PgNaDYWOC8caBjCymQDnWCY8goHh3KHLYkccPZVTJO7RhWd72X4IhanPesBLTQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796625757;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=fqlFaeaGOlZg0J2htee29t1trP2Zg9hrI4PDrKKX5tA=;
-	b=fxedZ4mkfNtoVQTMw/t1nYSUjHgsvYuthtQRPIZXXP+jJFkrc6EwTn+cH0h5/w8rK7z3
-	 k3c6SkxZ5jdtehEB1ItE7NUs0lJPhSU5Tev7wjh3+jBnRKrXG8+H9/o4YZrFxTisWJntt
-	 SI7bdz6AZetR/IlyQGeSUPmOsCwMuhSNxij+0h8JLl6ez0Z9kYzwpzEYR9TtsyKhea4To
-	 qCz2Voor2YdH7PJAraUSozc5RC7m17i/y9fnVqKQe61jBBCd2kg6x6Pa0mdfW8kmlIGp6
-	 nsW3+pMjjvoMYtkCqwgcZCXdg0AtNKvj7xQFyYkanS2zRxBXs1wLCBs3N242Wt/JtSg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796627027;
+	b=5hQZ95lqVjP/Fe3pRq5IcHxYUvKbQwdXgLfFXvTBUMIUNA/8T4RZl6ikcSUBvt9ggdNn
+	 DxzehzQlTtZzSRZbGzqb0WXDzHMyFbK+tXl5UHtnlOupP58dSgM8hokapbsz2n2ldWthr
+	 lAq/6FmrhG0Tv3F21gs0qf46qyJ715g6SGztnLh6jZjEcRujiaX0uAXN+01AuckvZhbs9
+	 ZR9YeHNw1hxV6ATIacD6klb6K6KlO6MZksxymn6XISrzUSFelFsgilk1kU3YhnuwmsiXD
+	 Gh5LataQ/ANKjUuzDJJv5F1XfqP+7KvdjvIKJQBxU9r7oPmy9YdCp6omEWO9mTQfmTA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796627027;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=inyOItrD7rH6AXIJaYxjo/MwNURfUJHTspSEX4U+WTA=;
+	b=RAM2BjtrGkaCLkHcURuqTueo0PIk2aAVDEjSRnr/egwvqEvfTdMfkWV+HxYiMYICDfUO
+	 0XJE+e/eUy9stDJPuDHI/dGHODpTRqWTSSV4sVoSig8ygTFDpEQ5KFPgzC1TXFDon2xoN
+	 P5uQou4G8C8DHgGdgi52cU2jGy6iCDy2m5eZtJZwngREP4gRy4nFHP05ft2ol1/gjc5pJ
+	 +ee1yinZyVWNxqeqQ2Mst0lcj9gj46zo75l/CSeOMDJRPwJH64CwTTJhk1ix6PiLdWSTU
+	 5k2K/jAlIUNEUZ3Bb43Q4u8/SJogrEQiXnMmpIDxPytqQRs1bBxxAZnnbDvqK0eB9AA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A5eQ+CFx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A4F606A31D;
-	Mon,  7 Dec 2026 06:42:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52948606A322;
+	Mon,  7 Dec 2026 07:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52948606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqJIO9zu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A195D1F0093B;
-	Mon,  7 Dec 2026 06:42:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796625756;
-	bh=fqlFaeaGOlZg0J2htee29t1trP2Zg9hrI4PDrKKX5tA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=DqJIO9zup+NPnTvtTTlRpVmMPZvJNGWZtgOU9DYJgDIpT/xv8kTKoITAF8ANV98Dc
-	 dZhVOyPCsUdQfarGkIR1KPhmEkH5stCSWJrVshskwq8WBAEHDCV5dz5roZ/J5F9LUm
-	 HFUNJfhtf4XY2kORIrWjs2d8WJvSb51r+5V1bPZvZS9gsl6DxrOA8pU3bb0/1rrt4+
-	 OW2hEDRgeyu9WzXEsn56l1A1r24eAYI2+ftDt4yHQEyqdOrAO5H6op9RB/w+ghPBje
-	 /Hiwsu5KPxWT1UVaD0DRGLNsXxJHIxwszCumxcWsj3IFKHlnLHldep4p2RCkkVqA9c
-	 VaoC1qhCwUXMg==
-Message-ID: <07f3aae8-bc8d-4ae2-896c-41570da14368@kernel.org>
-Date: Mon, 7 Dec 2026 07:42:20 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A5eQ+CFx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796627028; x=1828163028;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=inyOItrD7rH6AXIJaYxjo/MwNURfUJHTspSEX4U+WTA=;
+  b=A5eQ+CFxrRVLavM53u+lijfenZBorJ/WdUBGwER3qBmGrbd38dZ+b7+o
+   /PHD1ZFL72/3XJhQ+pjCDKhCjjHhyMORT2Z5QR2bqAEFc5a+JWH1a9tYe
+   FNnIqO7tZMc7Oir1UgJb7C/Dm4rc9wjaVkUAdLpScSpHQ79pXCQeEV0Uv
+   zLTY6sdpRPMRJc1Ff/E42eN1iwB4JDJjehZ1Z1qeKJNvQP6tqpuGOgtac
+   bi5GCuzpgnshvIKFKcrggT3s3iPtkFWE3tHbYYpHYnnhzbKp2sG7LdRII
+   GSlfwTvvTfZflD2cHzElIFfqUL4o+GdaytNCwI0/7pw9rNbAdkSOwaHLq
+   w==;
+X-CSE-ConnectionGUID: eHZZlG3zQhGamsoembKK9g==
+X-CSE-MsgGUID: MweT2pIHRry9Xl90b1rYrg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5428782"
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="5428782"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:03:46 -0800
+X-CSE-ConnectionGUID: GsC1vzKZSP+67OVFYu7H+g==
+X-CSE-MsgGUID: oEwiCUp2Sn6UGHrwDtiy8A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
+   d="scan'208";a="14434369"
+Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
+  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 23:03:45 -0800
+Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
+ fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 23:03:44 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 23:03:44 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.46) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Sun, 6 Dec 2026 23:03:44 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e29zt2T/rpZjNcSS9JcGAo1eJOp5Pn6ylDyAAAyb2EBt45XhB6/dq4pvoE4AVJ/xvnKI8jae/jA/WbvuHMrCnMbiisZw3+WdugFBKBMxXnXP28oCUtpQvljN0z2I/Cn1+XfPQf8mx/DnF8M/2p1BYPy/3MFr0r4OwAdXGC22/cGC0qUgzyDPt5Tdnzme3XN0Xt/VyzRUuMRPaPW9N32AOw44evCiqMCVGsVbJKNUU00+f2wXMCUeQfcbHYFTB489b1GhP/bCY7OZYLxlOwQBIh6nttCRHLDAgqThNbQpCk5kgpir1V1vv9cOLY3rNAgkbXCwQydp2xZSPmUVlyOKyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=inyOItrD7rH6AXIJaYxjo/MwNURfUJHTspSEX4U+WTA=;
+ b=JuROKe00MsPdy2kfcnh2ohDZRdutUn944xEpLzs0rLs1bRqqt2p7kEinRfk1k5K7ShYVE9KdiZj9AfBl+D1/5yRjMfCh6W3lBAElV8pfGPMZcu2ZiBhMTtVROcdiPp7dkDRMg9ZSnXjz2PrkZh3aDt50r8knrlVFDvEp7QvqFrCEf7+Ik2A37QKb5pO1nDDwByzXce9Dcat9qvn65g+Ml266PTRTdxlzqzdGJs2q0kiwGXQEhZaBKTEW5n73ASO++P3RcTHimmqOq1ENwZsQmdQQSaNbpm5WBpQlW1zedtR2O15bkKpfhxhJ6I6iLgrdiav435IV6L7xMCHhmWjrLQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
+ by DS0PR11MB7998.namprd11.prod.outlook.com (2603:10b6:8:126::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 07:03:41 +0000
+Received: from CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
+ ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
+ 07:03:41 +0000
+From: "Tian, Kevin" <kevin.tian@intel.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>
+CC: Aneesh Kumar K.V <aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
+	<linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, "Alexey
+ Kardashevskiy" <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Jacob Pan
+	<jacob.pan@linux.microsoft.com>, Joerg Roedel <joro@8bytes.org>, "Jonathan
+ Cameron" <jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "Krishna
+ Reddy" <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
+	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
+	<sameo@rivosinc.com>, Shameer Kolothum
+	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
+	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
+	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
+ Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
+	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
+	<herbert@gondor.apana.org.au>, Jonathan Cameron
+	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
+	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
+	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
+	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
+	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
+	<patches@lists.linux.dev>, Lu Baolu <baolu.lu@linux.intel.com>
+Subject: RE: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
+ framework
+Thread-Topic: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
+ framework
+Thread-Index: AQHdfLThHjZTsJyR4EO3e7zffgWnzrdK3QAQgAAm8ICAAAH2IIAAf7qAgAC1RDCAAP+TAIAD6vdQ
+Date: Mon, 7 Dec 2026 07:03:41 +0000
+Message-ID: <CO1PR11MB4835DF264E9146331CC14A738C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-9-aneesh.kumar@kernel.org>
+ <SA2PR11MB4844600B28BE9E496F1AE3038C4B2@SA2PR11MB4844.namprd11.prod.outlook.com>
+ <yq5a1p7y4w3k.fsf@kernel.org>
+ <CO1PR11MB48352BF9E5D80789C08B345F8C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261203160113.GF1074888@ziepe.ca>
+ <CO1PR11MB483538DA67A1F219CE2024508C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <20261204180444.GK1074888@ziepe.ca>
+In-Reply-To: <20261204180444.GK1074888@ziepe.ca>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|DS0PR11MB7998:EE_
+x-ms-office365-filtering-correlation-id: 774ac10f-4e1d-4af3-056e-08df543039f6
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|18002099003|22082099003|38070700021|10067099003|56012099006|261022105027099003|261022115727099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|4143699003|11063799006|5023799004|6133799003|3023799007;
+x-microsoft-antispam-message-info: 2kJ4YGPT8d3HTcpwrQtjwrC2dvnfmr41Mv+TkO/vQlFmWuCmZCf1O5Elp362u0iEBX00V+OC+bFHbE67UtvcclZ6JQg4Z1C+vu+CkBCPOoi0EaC0iv2Hy1gWO5bBCrtqezy3fSNtBN+k244m1J3b0JVaWLdCTfS51JgMhV+PHpXyUX3KNOpOoYuj+HmV9Afr3ZWe6x1PHzt1/E1/Vg+D8gPSS5KbbCBDcTuMAEWJoJGAzBq5caCPGTZ8a7kpKpliDdmBclsPTfGEoJtUVd4ppUvCYnPAr8lTXCHqE36zrpw8kKKQEBHUWBmPSW99Jd3KRrnkBOTB7WOvEPAOJ0iOnrGnUQVvMaI4iLnneWMTQaGzyAeyXt6nPihvkZEBOT+635ctoBioAoo1btt76d5gkPaEUF5RtSE/OiZ28whtbsfQnpu7j1pL8BYAOVajmodNp7umGyNX5PJqkLdyl/uOl5eggEi3hZ4A1pPN4YJL4CULkcDNnk/+yLk1nXmolra61jnRFPD4yZjwqJSAoXu4334NVRks5MTaXjdRkiGCn666M/M0gDfXY2rrNZcqrZ6f1k6Vdw+TiHzKnCxjEVRhuzfE8iuy8F9BVnkvIrBKwWgkB0mI9snLjASToUv24DMk7dXUwXKJbZZOuYds6qYZUXKxwy9skzJ5M9Ni+BmYQBSySVyhTdoWVG/Sxf0d5ckztMCZLFjVLJVzMCs+K+4sXNMvP3DPCMuuQvgbkFx13Nc=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(18002099003)(22082099003)(38070700021)(10067099003)(56012099006)(261022105027099003)(261022115727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(4143699003)(11063799006)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?N1p1BphuHuZ1Lvwi/3rPHYLwsEXxKypZdzMuRFOj1UlbpVE6OKoz2RIJKEOw?=
+ =?us-ascii?Q?0C5i1fp1+dCLIMplsSGjvjvYlNux6CI1Wi/aY75q56NKVUx3bJW7GoK3MNZ9?=
+ =?us-ascii?Q?h+AXzyiw24/Cpyf/jqcYx6XmBf+0p/JdFSIgu4mE+Lek0kcF2cSwMhjUf0+m?=
+ =?us-ascii?Q?CMvHeoJXWDDAhllscGWOd2tkPAfTRcZEoVTWCaaTihr5PjgO5MxqpQa5CLdy?=
+ =?us-ascii?Q?3zWIqTODJiAyR8dX/06UPuDjqIwoLtf3vZOULYOVrjwxbuQgQE1G15NiUWmh?=
+ =?us-ascii?Q?BzQ7Ph+hIlI+9xe2aeKyzHyVsKWgzPY5svd/PFzKiDKm+ZN29pA8mr4+Kf3p?=
+ =?us-ascii?Q?GWslRS8eF0smz9whwfDraZxtoIOoSu+YXIN3juNaQOdoa3D86KhMkQuOIAI4?=
+ =?us-ascii?Q?+4y8ukobxXhVZ2pkN+wdaCepERlL9l17pWGRuIupgUFWT9IE0Cas628b2iSc?=
+ =?us-ascii?Q?fdSM1nkZMx+87MczyE7Sv1QK+dMwHkNTCktM8V8d+8rqLmbfX9XLYa7klH2X?=
+ =?us-ascii?Q?c0OCV5/cdlYdiatPiH0J2oyWwZ/Rq/vgqyEUjEwUUHGlWWix9Bd/fD0J6leA?=
+ =?us-ascii?Q?RMJ0Ei9qipu+WygwGWE1pMuHRaW3XMPPomZ1GvB4qZORZW2k+59K875skH6c?=
+ =?us-ascii?Q?B3Oo/XeGKZnOqnBZxQeLxo5LSnCN0jrL2d+inl/zTO69eeF6NK5EO/q6ioMz?=
+ =?us-ascii?Q?F+IWyvNW56GJztLKG9kzesxwDIgPhmOwLVHNeTkKnruGLrlUzmZ+itWQOJH3?=
+ =?us-ascii?Q?QJIKylhfN6Tamwp5MpOm7NdQGTbKlKRiQn13EXrOoc+EjuwTqYmU3ZCXNE//?=
+ =?us-ascii?Q?iHVAufwkXMdw6z++Ybc3lDSpBkbF95I8QvOVgw0diFxe+kRnw8PDfZYv544B?=
+ =?us-ascii?Q?Tc7nJSiY7lXuswXcG/4JvU23sP1gBrBZN5WVWeSf43cocN46zeOIhU+9UWQI?=
+ =?us-ascii?Q?FmVjhnWSxouHDVQ/J6mYh/ACeYJJGXjelXAkcAuWQ+2xuL/liel9DPp1E+gO?=
+ =?us-ascii?Q?q5WvRGDixqOaeZ5jOhxBmnrl/DJAV3ZGqrvI4+90vdieKlAzn6p/FoZVQe7W?=
+ =?us-ascii?Q?TtbDOmuvZ1TEwlm9FzPqiHSprFHlRFDGvLCPY4rmIjZeKoTM827WqFtBY6Ff?=
+ =?us-ascii?Q?e12EEYAHLtdMTwID0sLDLNKazw3qT0PcRCQYxZxHLfR7CrH589Ml9mPD4pz9?=
+ =?us-ascii?Q?1oEQFEAqN2BiT2ujE0SmDxhRFxwi03GJOYjFGJuanU411dDCAKxma3WDjYtF?=
+ =?us-ascii?Q?D7DgoF5aoNxT/8kcmqQkoqH/n6PpJkyzzG+EmvqgdSkrEcT/rpWTUTgABpDM?=
+ =?us-ascii?Q?1+yq/p5WEr6q0UAoyOXS7tGh6QDt80R674dwGYr81DjtwukROjFhVDpt1Jie?=
+ =?us-ascii?Q?AxLrhXs93K7/NqN0n+3lALgIDYpFGitdngI9NQF1rgsdHUv6zRDEzyD2hvBN?=
+ =?us-ascii?Q?Mgd/SDQZ0SrvdQZutcrDt67nq7ZnF9m2XikKh7el4IPrGHMvoTYXlScKKv+A?=
+ =?us-ascii?Q?cEMoMV+LDojUCizB64ByHlsYhKQP34pqXyhkyMV1vVZmlStJal3gUlX5aw1F?=
+ =?us-ascii?Q?erCbDyW5F14jcBbohKTU2mE3mvYRZ9VbKUB/N2j83LRoB6a22vGkdYgJNhHt?=
+ =?us-ascii?Q?breR39HA8fj1RIplEXKo55g0GQL+0wwYFiXQpiZMudPLDiu6rcxxeYQbh9/S?=
+ =?us-ascii?Q?MqT3g3eeqyzNM1OR84UJKxBQco0JqHwJ59YDgS4Iszyf28LRojgk7VYw6rC3?=
+ =?us-ascii?Q?Os2jwjllfg=3D=3D?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -51,363 +204,122 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] treewide: fix typo "accomodate"
-To: Yiyu Zhou <yiyu@yiyuzhou.io>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alex Deucher <alexander.deucher@amd.com>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>,
- Rodrigo Siqueira <siqueira@igalia.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Mikko Perttunen <mperttunen@nvidia.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Jonathan Hunter <jonathanh@nvidia.com>, Sunil Goutham
- <sgoutham@marvell.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Ratheesh Kannoth <rkannoth@marvell.com>, Geetha sowjanya
- <gakula@marvell.com>, Subbaraya Sundeep <sbhatta@marvell.com>,
- Alex Austin <alex.austin@amd.com>, Andy Moreton <andy.moreton@amd.com>,
- Brian Norris <briannorris@chromium.org>,
- Francesco Dolcini <francesco@dolcini.it>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>, Nilesh Javali <njavali@marvell.com>,
- GR-QLogic-Storage-Upstream@marvell.com, Theodore Ts'o <tytso@mit.edu>,
- Jan Kara <jack@suse.cz>, Trond Myklebust <trondmy@kernel.org>,
- Anna Schumaker <anna@kernel.org>,
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Kees Cook <kees@kernel.org>,
- linuxppc-dev@lists.ozlabs.org, amd-gfx@lists.freedesktop.org,
- dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
- linux-net-drivers@amd.com, linux-wireless@vger.kernel.org,
- linux-scsi@vger.kernel.org, linux-ext4@vger.kernel.org,
- linux-nfs@vger.kernel.org, linux-i2c@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org
-References: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <20261207012226.3663099-1-yiyu@yiyuzhou.io>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+X-Exchange-RoutingPolicyChecked: eod3nJ5wA7MiTJG4p5b7MFOkSqkXsvKtKfdIqdq0HPArkQ1HyK5pHP9iKdW512fzINeS9Oz/djbgtC+sGbQnzQ92XstmrZ/OOzbKaaFoXOrI+AzXh4mJ1rrzo+ipKlBD1WV2jA0UDxV+hUCUlrE8Kgpgn3N8VN8gaJwBG0t4sZBRb0U9E6RhBRLg4dGAjoNLSNMPFIw8PVRNLk1n68VGgnnF2qW8CscHgQp7glphF9mjkxnkTyN0keSlPrBWMqo6/93tHZEiGEIr3uo2/4piftdFvf+J2BZWUolg36lknSl2vTfAX8BP1S0USCz6k2DRnJhKarhh52r1R1TUADXzPQ==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 774ac10f-4e1d-4af3-056e-08df543039f6
+X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 07:03:41.6915
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: Qz0yhOwqiKGT23O+ui+acBMgTe8TJnKpExUjHj79WlQSiQIkKMe262kKyd+c8pHjsjwpp2tbfzv51L5owooEDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR11MB7998
+X-OriginatorOrg: intel.com
 
+> From: Jason Gunthorpe <jgg@ziepe.ca>
+> Sent: Saturday, December 5, 2026 2:05 AM
+>=20
+> On Fri, Dec 04, 2026 at 03:24:55AM +0000, Tian, Kevin wrote:
+>=20
+> > I didn't follow the attestation part closely, so may need more backgrou=
+nd
+> > to better understand the open here. I vaguely remember you gave an idea
+> > about returning a ctlv fd in vdev creation, but not sure whether you al=
+ready
+> > covered all your thoughts there.
+>=20
+> Yeah, that's a bit separate
+>=20
+> But you can imagine the system as a tunnel,
+>  1) The host gets an attestation FD it reports SPDM information and
+>     the host accepts it
+>  2) The VMM gets an attestation FD and it gives the same SPDM
+>     information and maybe a bit more, scoped to the VDEVICE, not the
+>     physical device. So collection actions on this FD (only) cause
+>     guest visible changes.
 
+so this is expected to be collected only when the vdevice is unlocked?
 
-Le 07/12/2026 à 02:22, Yiyu Zhou a écrit :
-> [Vous ne recevez pas souvent de courriers de yiyu@yiyuzhou.io. Découvrez pourquoi ceci est important à https://aka.ms/LearnAboutSenderIdentification ]
-> 
-> Correct "accomodate", "accomodated" and "accomodation" to their proper
-> spellings. scripts/spelling.txt already lists this typo for checkpatch.
-> 
-> All changes are in comments. The copy of include/uapi/linux/elf.h under
-> tools/ is left alone, as tools/include/uapi/README asks; the perf tools
-> maintainers sync it separately.
-> Signed-off-by: Yiyu Zhou <yiyu@yiyuzhou.io>
+>  3) The guest guest an attestaion FD, and it shows the same
+>     information as #1, in the same way
 
-What is the real added value of such a splat ?
+I guess the info is closer to #2 instead of #1, as the guest must know
+vdevice-scoped info e.g. the tdi report while #1 is purely spdm...
 
-It will only introduce a churn and make use of 'git blame' more painful.
+>=20
+> The attestation FD is reflecting standards based stuff, so it turns
+> out all the vendors have or can align to it, in all three
+> presentations.
+>=20
+> Then there are four attestation ops:
+>               Physical                  Guest
+>  prepare      VERSION .. GET_DIGESTS    TDISP LOCKED
+>  start        KEY_EXCHANGE .. FINISH    no change
 
+'no change' implies  no-op?
 
-> ---
->   arch/powerpc/mm/book3s64/hash_native.c                | 2 +-
->   drivers/gpu/drm/amd/amdgpu/vce_v1_0.c                 | 2 +-
->   drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c       | 2 +-
->   drivers/gpu/drm/tegra/hdmi.c                          | 2 +-
->   drivers/net/ethernet/cavium/thunder/nicvf_queues.c    | 2 +-
->   drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c | 2 +-
->   drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c   | 4 ++--
->   drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c   | 6 +++---
->   drivers/net/ethernet/sfc/siena/mcdi_pcol.h            | 2 +-
->   drivers/net/wireless/marvell/mwifiex/pcie.c           | 2 +-
->   drivers/scsi/atp870u.c                                | 2 +-
->   drivers/scsi/qla2xxx/qla_iocb.c                       | 4 ++--
->   fs/jbd2/transaction.c                                 | 2 +-
->   fs/nfs/flexfilelayout/flexfilelayout.c                | 2 +-
->   include/linux/i2c-atr.h                               | 2 +-
->   include/linux/time64.h                                | 2 +-
->   include/uapi/linux/elf.h                              | 2 +-
->   lib/rcuref.c                                          | 2 +-
->   18 files changed, 22 insertions(+), 22 deletions(-)
-> 
-> diff --git a/arch/powerpc/mm/book3s64/hash_native.c b/arch/powerpc/mm/book3s64/hash_native.c
-> index ab2a80e59011..dac0ce89b4af 100644
-> --- a/arch/powerpc/mm/book3s64/hash_native.c
-> +++ b/arch/powerpc/mm/book3s64/hash_native.c
-> @@ -75,7 +75,7 @@ static inline unsigned long  ___tlbie(unsigned long vpn, int psize,
->           * We need 14 to 65 bits of va for a tlibe of 4K page
->           * With vpn we ignore the lower VPN_SHIFT bits already.
->           * And top two bits are already ignored because we can
-> -        * only accomodate 76 bits in a 64 bit vpn with a VPN_SHIFT
-> +        * only accommodate 76 bits in a 64 bit vpn with a VPN_SHIFT
->           * of 12.
->           */
->          va = vpn << VPN_SHIFT;
-> diff --git a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-> index f8ad4688c58f..a196f37b549a 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/vce_v1_0.c
-> @@ -550,7 +550,7 @@ static int vce_v1_0_early_init(struct amdgpu_ip_block *ip_block)
->    * Ensure that the VCPU BO has a 32-bit GPU address,
->    * or return an error code when that isn't possible.
->    *
-> - * To accomodate that, we put GART to the LOW address range
-> + * To accommodate that, we put GART to the LOW address range
->    * and reserve some GART pages where we map the VCPU BO,
->    * so that it gets a 32-bit address.
->    *
-> diff --git a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-> index 72fc28feefb2..ff2da754ff40 100644
-> --- a/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-> +++ b/drivers/gpu/drm/amd/display/dmub/src/dmub_srv.c
-> @@ -895,7 +895,7 @@ enum dmub_status dmub_srv_hw_init(struct dmub_srv *dmub,
->          cw4.region.top = cw4.region.base + mail_fb->size;
-> 
->          /**
-> -        * Doubled the mailbox region to accomodate inbox and outbox.
-> +        * Doubled the mailbox region to accommodate inbox and outbox.
->           * Note: Currently, currently total mailbox size is 16KB. It is split
->           * equally into 8KB between inbox and outbox. If this config is
->           * changed, then uncached base address configuration of outbox1
-> diff --git a/drivers/gpu/drm/tegra/hdmi.c b/drivers/gpu/drm/tegra/hdmi.c
-> index 54880e5d5256..6cd95f87ca3f 100644
-> --- a/drivers/gpu/drm/tegra/hdmi.c
-> +++ b/drivers/gpu/drm/tegra/hdmi.c
-> @@ -520,7 +520,7 @@ static int tegra_hdmi_setup_audio(struct tegra_hdmi *hdmi)
-> 
->          /*
->           * Tegra30 and later use a slightly modified version of the register
-> -        * layout to accomodate for changes related to supporting HDA as the
-> +        * layout to accommodate for changes related to supporting HDA as the
->           * audio input source for HDMI. The source select field has moved to
->           * the SOR_AUDIO_CNTRL0 register, but the error tolerance and frames
->           * per block fields remain in the AUDIO_CNTRL0 register.
-> diff --git a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-> index 3ffa672ca29f..8e5a7756f8ab 100644
-> --- a/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-> +++ b/drivers/net/ethernet/cavium/thunder/nicvf_queues.c
-> @@ -178,7 +178,7 @@ static inline int nicvf_alloc_rcv_buffer(struct nicvf *nic, struct rbdr *rbdr,
->   {
->          struct pgcache *pgcache = NULL;
-> 
-> -       /* Check if request can be accomodated in previous allocated page.
-> +       /* Check if request can be accommodated in previous allocated page.
->           * But in XDP mode only one buffer per page is permitted.
->           */
->          if (!rbdr->is_xdp && nic->rb_page &&
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-> index fa4ea1258d29..3ff613f6d3c9 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_cn10k.c
-> @@ -337,7 +337,7 @@ int rvu_set_channels_base(struct rvu *rvu)
->          /* If programmable channels are present then configure
->           * channels such that all channel numbers are contiguous
->           * leaving no holes. This way the new CPT channels can be
-> -        * accomodated. The order of channel numbers assigned is
-> +        * accommodated. The order of channel numbers assigned is
->           * LBK, SDP, CGX and CPT. Also the base channel number
->           * of a block must be multiple of number of channels
->           * of the block.
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> index 199723d5ec94..5505bb0a8c72 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_nix.c
-> @@ -2168,7 +2168,7 @@ static int nix_check_txschq_alloc_req(struct rvu *rvu, int lvl, u16 pcifunc,
->                  return 0;
->          }
-> 
-> -       /* Get free SCHQ count and check if request can be accomodated */
-> +       /* Get free SCHQ count and check if request can be accommodated */
->          if (hw->cap.nix_fixed_txschq_mapping) {
->                  nix_get_txschq_range(rvu, pcifunc, link, &start, &end);
->                  schq = start + (pcifunc & RVU_PFVF_FUNC_MASK);
-> @@ -2302,7 +2302,7 @@ int rvu_mbox_handler_nix_txsch_alloc(struct rvu *rvu,
->          mutex_lock(&rvu->rsrc_lock);
-> 
->          /* Check if request is valid as per HW capabilities
-> -        * and can be accomodated.
-> +        * and can be accommodated.
->           */
->          for (lvl = 0; lvl < NIX_TXSCH_LVL_CNT; lvl++) {
->                  rc = nix_check_txschq_alloc_req(rvu, lvl, pcifunc, nix_hw, req);
-> diff --git a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-> index 7fadd0e1329c..0124d1ea09f0 100644
-> --- a/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-> +++ b/drivers/net/ethernet/marvell/octeontx2/af/rvu_npc.c
-> @@ -3067,7 +3067,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
->           * - If reference entry is not in hprio zone then
->           *      search range: ref_entry to end.
->           * - If reference entry is in hprio zone and if
-> -        *   request can be accomodated in non-hprio zone then
-> +        *   request can be accommodated in non-hprio zone then
->           *      search range: 'start of middle zone' to 'end'
->           * - else search in reverse, so that less number of hprio
->           *   zone entries are allocated.
-> @@ -3094,7 +3094,7 @@ npc_get_mcam_search_range_priority(struct npc_mcam *mcam,
->           * - If reference entry is not in lprio zone then
->           *      search range: 0 to ref_entry.
->           * - If reference entry is in lprio zone and if
-> -        *   request can be accomodated in middle zone then
-> +        *   request can be accommodated in middle zone then
->           *      search range: 'hprio_end' to 'lprio_start'
->           */
-> 
-> @@ -3242,7 +3242,7 @@ static int npc_mcam_alloc_entries(struct npc_mcam *mcam, u16 pcifunc,
->          hp_fcnt = npc_mcam_get_free_count(mcam->bmap, 0, mcam->hprio_end);
->          fcnt = mcam->bmap_fcnt - lp_fcnt - hp_fcnt;
-> 
-> -       /* Check if request can be accomodated in the middle zone */
-> +       /* Check if request can be accommodated in the middle zone */
->          if (fcnt > req->count) {
->                  start = mcam->hprio_end;
->                  end = mcam->lprio_start;
-> diff --git a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-> index b81b0aa460d2..0d91f4f36298 100644
-> --- a/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-> +++ b/drivers/net/ethernet/sfc/siena/mcdi_pcol.h
-> @@ -6861,7 +6861,7 @@
->   /***********************************/
->   /* MC_CMD_CLP
->    * Perform a CLP related operation, see SF-110495-PS for details of CLP
-> - * processing. This command has been extended to accomodate the requirements of
-> + * processing. This command has been extended to accommodate the requirements of
->    * different manufacturers which are to be found in SF-119187-TC, SF-119186-TC,
->    * SF-120509-TC and SF-117282-PS.
->    */
-> diff --git a/drivers/net/wireless/marvell/mwifiex/pcie.c b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> index ecbe864b0797..061ee3e2a8ca 100644
-> --- a/drivers/net/wireless/marvell/mwifiex/pcie.c
-> +++ b/drivers/net/wireless/marvell/mwifiex/pcie.c
-> @@ -1403,7 +1403,7 @@ static int mwifiex_pcie_send_data_complete(struct mwifiex_adapter *adapter)
->    * are filled with payload length and payload type. Then this payload
->    * is mapped to PCI device memory. Tx ring pointers are advanced accordingly.
->    * Download ready interrupt to FW is deffered if Tx ring is not full and
-> - * additional payload can be accomodated.
-> + * additional payload can be accommodated.
->    * Caller must ensure tx_param parameter to this function is not NULL.
->    */
->   static int
-> diff --git a/drivers/scsi/atp870u.c b/drivers/scsi/atp870u.c
-> index c608d22ad2c6..ed00d3625467 100644
-> --- a/drivers/scsi/atp870u.c
-> +++ b/drivers/scsi/atp870u.c
-> @@ -1127,7 +1127,7 @@ static void tscam(struct Scsi_Host *host, bool wide_chip, u8 scam_on)
->                          }
->          while (1) {
->          /*
-> -        * The funny division into multiple delays is to accomodate
-> +        * The funny division into multiple delays is to accommodate
->           * arches like ARM where udelay() multiplies its argument by
->           * a large number to initialize a loop counter.  To avoid
->           * overflow, the maximum supported udelay is 2000 microseconds.
-> diff --git a/drivers/scsi/qla2xxx/qla_iocb.c b/drivers/scsi/qla2xxx/qla_iocb.c
-> index 88bae1166a24..62e85531a3ce 100644
-> --- a/drivers/scsi/qla2xxx/qla_iocb.c
-> +++ b/drivers/scsi/qla2xxx/qla_iocb.c
-> @@ -4425,7 +4425,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
-> 
->                  /* Allocate additional continuation packets */
->                  if (avail_dsds == 0) {
-> -                       /* Continuation type 1 IOCB can accomodate
-> +                       /* Continuation type 1 IOCB can accommodate
->                           * 5 DSDS
->                           */
->                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
-> @@ -4448,7 +4448,7 @@ qla25xx_build_bidir_iocb(srb_t *sp, struct scsi_qla_host *vha,
-> 
->                  /* Allocate additional continuation packets */
->                  if (avail_dsds == 0) {
-> -                       /* Continuation type 1 IOCB can accomodate
-> +                       /* Continuation type 1 IOCB can accommodate
->                           * 5 DSDS
->                           */
->                          cont_pkt = qla2x00_prep_cont_type1_iocb(vha,
-> diff --git a/fs/jbd2/transaction.c b/fs/jbd2/transaction.c
-> index 85d84d909f78..505a65ac3970 100644
-> --- a/fs/jbd2/transaction.c
-> +++ b/fs/jbd2/transaction.c
-> @@ -203,7 +203,7 @@ static int jbd2_max_user_trans_buffers(journal_t *journal)
->    * Note: because j_state_lock may be dropped depending on the return
->    * value, we need to fake out sparse so ti doesn't complain about a
->    * locking imbalance.  Callers of add_transaction_credits will need to
-> - * make a similar accomodation.
-> + * make a similar accommodation.
->    */
->   static int add_transaction_credits(journal_t *journal, int blocks,
->                                     int rsv_blocks)
-> diff --git a/fs/nfs/flexfilelayout/flexfilelayout.c b/fs/nfs/flexfilelayout/flexfilelayout.c
-> index 5c289737366f..f3b76c1f87ef 100644
-> --- a/fs/nfs/flexfilelayout/flexfilelayout.c
-> +++ b/fs/nfs/flexfilelayout/flexfilelayout.c
-> @@ -135,7 +135,7 @@ static int decode_nfs_fh(struct xdr_stream *xdr, struct nfs_fh *fh)
->    * I.e., kerberos is not supported to the DSes, so no pricipals.
->    *
->    * That means that one common function will suffice, but when
-> - * principals are added, this should be split to accomodate
-> + * principals are added, this should be split to accommodate
->    * calls to both nfs_map_name_to_uid() and nfs_map_group_to_gid().
->    */
->   static int
-> diff --git a/include/linux/i2c-atr.h b/include/linux/i2c-atr.h
-> index b52a7b9ec536..3f4d5dca5394 100644
-> --- a/include/linux/i2c-atr.h
-> +++ b/include/linux/i2c-atr.h
-> @@ -24,7 +24,7 @@ struct i2c_atr;
->    * @I2C_ATR_F_STATIC: ATR does not support dynamic mapping, use static mapping.
->    *                    Mappings will only be added or removed as a result of
->    *                    devices being added or removed from a child bus.
-> - *                    The ATR pool will have to be big enough to accomodate all
-> + *                    The ATR pool will have to be big enough to accommodate all
->    *                    devices expected to be added to the child buses.
->    * @I2C_ATR_F_PASSTHROUGH: Allow unmapped incoming addresses to pass through
->    */
-> diff --git a/include/linux/time64.h b/include/linux/time64.h
-> index 9934331c7b86..49f8f25e4644 100644
-> --- a/include/linux/time64.h
-> +++ b/include/linux/time64.h
-> @@ -36,7 +36,7 @@ struct itimerspec64 {
->    * Limits for settimeofday():
->    *
->    * To prevent setting the time close to the wraparound point time setting
-> - * is limited so a reasonable uptime can be accomodated. Uptime of 30 years
-> + * is limited so a reasonable uptime can be accommodated. Uptime of 30 years
->    * should be really sufficient, which means the cutoff is 2232. At that
->    * point the cutoff is just a small part of the larger problem.
->    */
-> diff --git a/include/uapi/linux/elf.h b/include/uapi/linux/elf.h
-> index ee30dcd80901..91995dbd3ad3 100644
-> --- a/include/uapi/linux/elf.h
-> +++ b/include/uapi/linux/elf.h
-> @@ -408,7 +408,7 @@ typedef struct elf64_shdr {
->   #define NT_AUXV                6
->   /*
->    * Note to userspace developers: size of NT_SIGINFO note may increase
-> - * in the future to accomodate more fields, don't assume it is fixed!
-> + * in the future to accommodate more fields, don't assume it is fixed!
->    */
->   #define NN_SIGINFO      "CORE"
->   #define NT_SIGINFO      0x53494749
-> diff --git a/lib/rcuref.c b/lib/rcuref.c
-> index 5bd726b71e39..6e7aa8dea2c3 100644
-> --- a/lib/rcuref.c
-> +++ b/lib/rcuref.c
-> @@ -147,7 +147,7 @@
->    * All reference count increment/decrement operations are unconditional and
->    * only verified after the fact. This optimizes for the good case and takes
->    * the occasional race vs. a dead or already saturated refcount into
-> - * account. The saturation and dead zones are large enough to accomodate
-> + * account. The saturation and dead zones are large enough to accommodate
->    * for that.
->    *
->    * Memory ordering
-> --
-> 2.56.1
-> 
-> 
+>  get evidence GET_MEASUREMENTS          GET_MEASUREMENTS
+>      	      				TDISP INTERFACE_REPORT
+>  accept       Load IDE Keys             TDISP RUN
+>=20
+> and the device trust sequence:
+>  trust=3Dfull
+>  bind         pIOMMU to DMA             DMA_ENABLE
+>                                         vIOMMU to DMA
 
+why is DMA_ENABLE not required on physical when transiting trust
+from none to full?
+
+btw how does mmio accept fit in above sequence? I can't tell
+whether it's relevant to attestation/trust or free to be done at
+any proper point in tsm driver.
+
+>=20
+> From a user flow on the attestation FD the same code works on guest
+> and host just as well.
+>=20
+> The goal of the secure world is to provide the fullest API surface and
+> make it 1:1 between guest and host.
+
+Above explanation is very useful, thanks!
+
+>=20
+> I don't know how the VMM will relay the TDISP locked/run ops right
+> now, but the guest/host side seems to be working out.
+
+seems relay is all via vendor specific protocol right now, though a new
+discussion just arose on whether to standardize it in another thread.
+
+>=20
+> > 'lock/unlock' sounds directly related to attestation, but I'm not sure
+> > about 'run'. Is 'run' state triggering any specific action from attesta=
+tion
+> angle?
+>=20
+> For SPDM, to be general, we have this notion of 'accept' which means
+> the userspace has looked at the connection and device then approved
+> it.
+>=20
+> Upon approval the kernel does 'something' defined by the driver
+> that created the SPDM attestation interface. So it is fine for Guest
+> TSM to define its accept action as RUN
+
+make sense.
+
+>=20
+> This is also convient because the session binding from LOCKED -> RUN,
+> that proves nothing unlocked it, is contained entirely with a single
+> FD under a single cookie, which seems much more robust than what we
+> had with sysfs..
+>=20
+
+btw there is one open (not sure whether it's discussed somewhere). Do you
+expect this LOCKED state recorded in struct pci_dev so other drivers (pci c=
+ore,
+vfio-pci, etc.) can block certain operations which may change the locked
+device state as defined by tdisp while a device is LOCKED. It may not be
+required in the initial support but there is a big table defined for tracke=
+d state
+in the PCIe spec implying real deployment may be problematic w/o fixing
+that gap...
