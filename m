@@ -1,59 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648081;
-	b=bHNyVpNIyysFxvO+IjyS2NlWCLf9PgBar1VRCp8JNdHi3+k9ldWrMRKY4a0PIKnHM05L
-	 BuIsPTzKsBrpncYeb43y6ZExFftz7he7F2TQEllxvhtzOZC6GIQPpt/xxxsbytU5c5UCF
-	 oWFxqvFEFDtRMhgc+upmNQXvOTpaZWY0eZIjuRXqcKIDuyfHw9rvj3MCS/vd6eToTNhPI
-	 i4JLECoBjIAEvKDboMvtCJSwAiyuQcq35dTPUULLQx6FKDa4wXU+4gdc+72jIQEACZHvo
-	 g7poZ4rMXgBYhaa8BauSXOLORUot5fqnMgAdritc36EintJ2/ZxmI6WIZ91V/VDblqA==
+	t=1796648701;
+	b=Hbkho3m/R7he5fo63psiSlYVWtZ51CSn1muUMGXJxzk0v+avf75RRSTFiQRBKXolneTq
+	 aZwYtDX56jOTP57LHguWjoZP+u5Ub5N6kalpDkeZCmA1lDgh6p4OFiVp++NxiunvyfEqf
+	 +Z7A/NZZZBy1j97KtZZyW9KMTU2uQwDEWZ2RAbr0DhrRhqvzsppDMQWYakQCr69CBze1/
+	 ifA/sthPk4P+y9i+fbi7lY6OpYcjNriZz72V7q7iyjI1IuqGzVtKCoAr11o65xSgp0Jhd
+	 pmH368PuA7UdjBKLUCucz0RMIGCniKXqlx1hzSj11aOoiQr1Rc7dfwPc7xq4T6rBh7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648081;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=74cRM1WKk06Vu/QkVwgt4WTz/D5CF56n4lvynRsYVyI=;
-	b=VA9O7x3u1InWuZ4OalDP4cIlEAsGA3lL6rIMjtTktJCR959gxH9Jjb8wuMaRFRYzHM2O
-	 tzRV9mRJA30fOPMDHe860uXzo62rGxlFeS6nuKGjoe5E+b46y3sAstBOOamHg6+IOEAVC
-	 /GM7SmWA0jjvGzh9ABHaa9CXcFrFT61eqoZ3C+rYPNGXFpVdS51FFEtacc3J4RyzjEQqP
-	 vb+TqCvRDUXJgPg/Nk7NbHmGI8mno9tjC4SVYNQV709sHTh1w2Cq0VA7z/dC2WfwwAQF4
-	 BTVDTn+XyqD0EzdMA7N3occjvZhMBhmsfaMKNceEgWtMacA8Blse25NaY/uyrzSw1hQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648701;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding;
+	bh=8NpOU2FNY0xY/LEF/4IH91vpLl9Lqd4RsHgPQ+TbS7s=;
+	b=SAIYFgJFpylpyUT5EUHqMUv6h/UK4OA8jGQWF09GePFI2xrBGpAU3tqWadwjR9LgiHwa
+	 G4ELFGcuVm4UmRATsYs/zDdOPDKnjpWBIeqbLscgkxI/DgokL8bLyJ2R6ihbwQrHLzb+F
+	 vpdb+UCph4ZSm0SRi6iHl6G7eEx1qVMjBiYbpO3k2vpRB5pjOFktQNM6yf4/dGbdRUBAE
+	 7+V5WD2QvjTrnR99PdUtNUOY2NE+bbXUgz/kmICROxYpdZR9PL4Hu+jvDouiVSyDBWu5r
+	 frty27x05yPQvYXoevVdDiFsurf2fU1DlV10cek7WdVmhGUMHE9I0eoZues508rDJxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrQwemA+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkJ3O66X;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29188606A321;
-	Mon,  7 Dec 2026 12:54:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 817B5606A326
+	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 13:05:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OrQwemA+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3E461F00A13;
-	Mon,  7 Dec 2026 12:54:38 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gkJ3O66X
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C61161F00936;
+	Mon,  7 Dec 2026 13:05:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648081;
-	bh=74cRM1WKk06Vu/QkVwgt4WTz/D5CF56n4lvynRsYVyI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=OrQwemA+DVyig0ylF4qJFQL7zFOuxVqYNUsqKcRH7lTYmsoOyVtEZvFLMEqGDM0uT
-	 JHzFiET0MRo9bpU/ul3PjdYodpBMHy+8VK9AYkewJlxHdupUSNKgozV8mJ4p3Lz3sT
-	 gz20A4Q0VcWWbwGIySCw2fbIbLji+/diUR1CMxDogMv3VtRmPzC1ZhSd0WaYIF5PRo
-	 gkOtDo8Cd/mFKqKCSZcOZpLNwG4KcxwieusZ2DtBhjXubontPM6vJNXydPIZbYzSS0
-	 e9jYCJzYncxsQpCEhbuFteE/mgprHd59/DASUOF+HK8x4QmviGK9sGSZ0RJAQ6f786
-	 2Ct2CbSJpcYvw==
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- =?utf-8?q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
- Sasha Levin <sashal@kernel.org>, Svyatoslav Ryhel <clamor95@gmail.com>
-Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
- linux-tegra@vger.kernel.org
-In-Reply-To: <20261127164436.292585-1-clamor95@gmail.com>
-References: <20261127164436.292585-1-clamor95@gmail.com>
-Subject: Re: [PATCH v2 0/3] ASoC: tegra: Consolidate and update
- tegra_asoc_machine
-Message-Id: <179641024519.164407.11738555699465575788.b4-ty@b4>
-Date: Fri, 04 Dec 2026 18:50:45 +0000
+	s=k20260515; t=1796648701;
+	bh=8NpOU2FNY0xY/LEF/4IH91vpLl9Lqd4RsHgPQ+TbS7s=;
+	h=From:To:Cc:Subject:Date;
+	b=gkJ3O66XARSjQR4ugHHMyGYRbSNr9H1+r5GNVhEoySIp7ps35o34HHPum6iBBsAcv
+	 KLOX9bCYpYMouyYf/uZPWIz2/Q7pmyYoW2kU9uH3ECawzZk1HyAXrA5ZL5BN1tRY+B
+	 o0i6vVOx7VoFIbKyC84QQjHSYqtyzBnbo7NgQ1qWef+5wDslLTAfBdK/rRRHc4EL0g
+	 zZlxZmoAK5jK2gvE20PaRFQ42f26rtt3RmHCSId0wmRkMruMpBrkBAGsLmi7HCunyU
+	 RexONOExMIl+zUYtebC7Au2ZEitShqn/R72/WrPCw8CBhntpYmQ/rZnHkTyT8w+std
+	 UMCfpRchO6Q+A==
+From: Thierry Reding <thierry.reding@kernel.org>
+To: arm@kernel.org,
+	soc@kernel.org
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+	Jon Hunter <jonathanh@nvidia.com>,
+	linux-tegra@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL 1/2] soc/tegra: Fixes for v7.4
+Date: Mon,  7 Dec 2026 14:04:55 +0100
+Message-ID: <20261207130458.1402943-1-thierry.reding@kernel.org>
+X-Mailer: git-send-email 2.55.0
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -63,59 +60,40 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1805; i=broonie@kernel.org;
- h=from:subject:message-id; bh=s8AICW9kN/i1A4BJhMzIQHm9qg2AAdjPXh1PeURovEk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLLF1vQ6cTo/C3oa5rlmzS/TwnQxp57lj6Vi+Qu8Txo2H
- 1upwOLSUcrCIMbFICumyBKXxf2yvuT1Gr6DC9tg5rAygQxh4OIUgIm8OM/I8OLSv1eKa0peWpis
- uDDD9/Er1q8/VZ49XCk9J/l944ziWHNGhh3ezE+XWk+9dONlnrqK6iWrY++kzDc9XTSvLSzW7FD
- RKT4A
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 18:44:31 +0200, Svyatoslav Ryhel wrote:
-> ASoC: tegra: Consolidate and update tegra_asoc_machine
-> 
-> Patch set consolidates remaining wm8903, wm8962 and wm8994 partial machine
-> implementations into tegra_asoc_machine which now is possible thanks to
-> conversion of codecs to use unified .set_jack callback.
-> 
-> Second patch removes repetitive, boilerplate codec-specific initialization
-> functions with similar content.
-> 
-> [...]
+From: Thierry Reding <thierry.reding@gmail.com>
 
-Applied to
+Hi ARM SoC maintainers,
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-Thanks!
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
-[1/3] ASoC: tegra: Consolidate remaining separate codec machine drivers into tegra_asoc_machine
-      https://git.kernel.org/broonie/sound/c/0b0e565788c2
-[2/3] ASoC: tegra: Generalize forced DAPM pin enabling via tegra_asoc_data
-      https://git.kernel.org/broonie/sound/c/a13a8b2861f1
-[3/3] ASoC: tegra: Reorder the codec structures and sort the machine OF match table alphabetically
-      https://git.kernel.org/broonie/sound/c/19845ee62afe
+are available in the Git repository at:
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.4-soc-fixes
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+for you to fetch changes up to c810a7d641c5daea788fd1e6e88cd9ca6d393006:
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+  soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file (2026-12-07 03:02:01 +0100)
 
 Thanks,
-Mark
+Thierry
 
+----------------------------------------------------------------
+soc/tegra: Fixes for v7.4
+
+This contains a NULL pointer dereference in the PMC's debugfs and adds
+support for nested power domains that are needed to properly boot up the
+NVDEC hardware unit on Tegra210.
+
+----------------------------------------------------------------
+Artur Kowalski (1):
+      soc/tegra: pmc: Fix NULL pointer dereference in powergate debugfs file
+
+Mikko Perttunen (1):
+      soc/tegra: pmc: Support nested PMC power domains
+
+ drivers/soc/tegra/pmc.c | 23 +++++++++++++++++++++--
+ 1 file changed, 21 insertions(+), 2 deletions(-)
