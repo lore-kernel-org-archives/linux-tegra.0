@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796606344;
-	b=ZWElb70syewwc6f8TC+2kQfuo8e12Eq8/YYId5paN31OgAlv7QJ5Qq94XknOQieT/06X
-	 nbYpYa1LgXFITSgGdgH8LuHZWSOR8dAfh538pReUDbvUiS4/stBH6V5FrneEWOCGE1EbZ
-	 jiRhllDUl0a1X4HzSdIdB1krmekxo+HRzTV0jB8pevv5u1bo+X+mbw5HhkGWvqc7lz9vB
-	 xqUMEAQD7y2p3o4T2BtSaEwsh+tpGM1AUoU2ZAfLjyZMlYI2wFMQHUOCZW4ue7Ztv/szp
-	 hlqrAl36fUeP9u6ZmaUp53HyxoLGW1GzDLKYDyAbKvgceLmmn0du9MMK8j/BSQUTrHw==
+	t=1796606347;
+	b=MsQ+mZw1gLSur5dCbWLXvDdyGBeQXYSRAQ0L5/o3znNpmQFAs5g88uNb/BtBXed3Jh9L
+	 fjLav2piDapWQDeMp8vmHlctVianc7wxizvKZmiIG4ASL/wwHAUVkXTy5r9lusJ0NhDjY
+	 kGfUEzxSc3pcuBNJo8I5fvjUW5KGUKLpaDcKQetRoQzB0kJQ9QucCK8Xl1XqMw8hX9YdF
+	 mFtCgzoXvElm+PzcOEizHKmCNmFM+XbbcMZUXYLIkp8XxL+lKYLm/rPPfaVjwciANt68U
+	 rZGbDpJ4w8+QB34u0BLqYW9LATom9qxj8osMrvBBThONZoopMx5WmoqShGuCpa9dCxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796606344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796606347;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aM+DKg9RUSSJUScLvCgOxzeubwySZfSUqcEGIHL74ck=;
-	b=U+oHP5PdD/lb9jBSTWJdHFVPY2gtZqyMxV+IwE46r7Q9Edp+fawBvHAa5Vd+EZ+XDQm7
-	 mymXxHWyWVYP9A2bFhEnbj/6BV4qoo5tGOlk3nwxJKXTcYMSjY5LW8l6srn4vmkf6DpJS
-	 I5yIQMkNoX7VYEiJhxIkkX1G0HWIaw1Pfijg6R+5bfgBlG9W/nvbHxbo6EfaIj2KsPaLo
-	 U8yJt9azOOdPx1eWw0rOxG3ra5Xi8IinWm9LYc+WkfucLKLiMDa6jb4G2DA3jDVssacGC
-	 uW8TWWPo+pOAFdlRH9Fo/k/GAxRG1AW8ecK809UhwO7zaktc+0CFtxreBEAc+dj7F+A==
+	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
+	b=AkyL4x6EFbwAN8FUX3YPQbBq6Exz26+n79v0dT17CVhkLBduLgvHtExO3La7pJ619EEB
+	 o8PAMvZVJGpiecqqIGhjsKf+q2k4TsKYY8mIloR9Vhu6+qdzS6j4yD1kbdRZ9MZbQRwZU
+	 WLFPFEVCtqx6MOuT1s60tyIBr6sAex0c6VM9895pzkmhlWzMh6tc+MtXV4FV0Eb7izcss
+	 p+JJVKmhJ5LRFvZ8BM4dHUCG0cXpqzY24kv5KJ5p3/AbZn7NM7GxzCvJ3kXPuot6xvGHk
+	 QjNH4v+h5PgpOf+RiUUkDk6fTwMsinauunKiETNkkH16lzP6E7tFHEos0/ApJMYjzcQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orXCA5Ur;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B135D606A31F;
-	Mon,  7 Dec 2026 01:19:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B900606A680;
+	Mon,  7 Dec 2026 01:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orXCA5Ur
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 072171F0093B;
-	Mon,  7 Dec 2026 01:19:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kA0KrMsS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C05511F00A11;
+	Mon,  7 Dec 2026 01:19:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796606344;
-	bh=aM+DKg9RUSSJUScLvCgOxzeubwySZfSUqcEGIHL74ck=;
+	s=k20260515; t=1796606347;
+	bh=E4v5pMbnGSY5XuB04iKbQ7Rbo64k4xPB2msaggCTQkM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=orXCA5UrAsyYIActt/+GwP6KPB3xkTkBTI6grewxlGvESKh/wNHiXHeyxaaHvuskf
-	 oWnj0mhKNwqL07UumI6kuIW08G23W8MA0Ycmij9xekopOlpSu7Yldud3x/YvG2ebuK
-	 Q7vIyUB7Dir5yZe4Qp8JFCT3QfN+ee/fz2aEabHbXguJwrpvGXX6XfsxJbRazuxc2w
-	 WqE1Tx1ym64y/bz4Hk6mjpdUhuOQzVc4mkgozGGaxrtXKrQjajjaRxYVbjhOw/bV+r
-	 iN1yW1j9dEnrL7cKn97r/OQL1FGVI+G1g5yRnddT/2Atm9djhCkgyNvknEZ06conpJ
-	 SuObSEzQMOmjw==
+	b=kA0KrMsSOFlCWJqW+pWSVWGJ4dqoztkKeJK3RMVjqyyrmy9Yo2MAHQp45tPYt9FB8
+	 gSY6eLtWgu6Azu5bLnkshfsR5R1I7mkFdnQmLewCsidDHeKZ3K6Ot0X0TrPK4O54Qk
+	 nxwZqW2O4IpY8FOS2g5NzRpgQJel6eErJq5A40LY/Y3u8bOWfz1ETt4KFKBcnklaaL
+	 G4FuOf9NObHq+RK5+ZO3deQzzrH1etfsAwrjfLeFBon27o6bOZKjGUimtcMfvj42BR
+	 5+JDlFWmD8NC75eP7zXyzsyer/kVspC4K0Fqsl55XFiAoONVUdfTeOeVE9qY7giaTg
+	 q7Gv/tEu5Lugg==
 From: Thierry Reding <thierry.reding@kernel.org>
 To: Frank.Li@oss.nxp.com
 Cc: Thierry Reding <thierry.reding@kernel.org>,
@@ -49,12 +49,12 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	imx@lists.linux.dev,
 	vkoul@kernel.org
-Subject: Re: [PATCH 1/1] soc: tegra: use dmaengine_desc_set_callback()
-Date: Mon,  7 Dec 2026 02:18:56 +0100
-Message-ID: <20261207011858.887248-1-thierry.reding@kernel.org>
+Subject: Re: [PATCH 1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
+Date: Mon,  7 Dec 2026 02:18:57 +0100
+Message-ID: <20261207011858.887248-2-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261102175034.3944745-1-Frank.Li@oss.nxp.com>
-References: <20261102175034.3944745-1-Frank.Li@oss.nxp.com>
+In-Reply-To: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
+References: <20261103215701.1818638-1-Frank.Li@oss.nxp.com>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -69,21 +69,20 @@ Content-Transfer-Encoding: 8bit
 
 From: Thierry Reding <treding@nvidia.com>
 
-On Mon, 02 Nov 2026 12:50:30 -0500, Frank.Li@oss.nxp.com wrote:
+On Tue, 03 Nov 2026 16:56:57 -0500, Frank.Li@oss.nxp.com wrote:
 > From: Frank Li <Frank.Li@nxp.com>
 > 
-> Replace open-coded assignments to callback and callback_param fields
-> of struct dma_async_tx_descriptor with a call to the
-> dmaengine_desc_set_callback() helper.
+> Use the dmaengine_get_provider_device() API instead of directly
+> accessing chan->device->dev to get the DMA provider device.
 > 
-> No functional change intended. Prepare make to struct
-> dma_async_tx_descriptor private to the DMA engine.
+> No functional change. Prepare make to struct dma_device private to the DMA
+> engine.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] soc: tegra: use dmaengine_desc_set_callback()
-      commit: 268c78449c60
+[1/1] soc: fuse-tegra20: replace chan->device->dev with dmaengine_get_provider_device()
+      commit: 2634720d330d
 
 Branch: for-7.5/soc
