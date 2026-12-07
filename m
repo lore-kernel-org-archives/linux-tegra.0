@@ -1,59 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796648704;
-	b=l/p9zawTiSUjRBdxKQXKz8Kz789yCZU7owO2uXwVWX4Us7/hTGKuu8QKcgsz/YHseb1W
-	 nOQJtfryui9aph+YuYRbvJi3Arfdiseigq08syqqHOS4pJ1pSTNU6tml1dkVeVk3nEQzR
-	 uYqazEWS2K1KKjjf7LmaAVeQ4u9NSDPVWDeW1dwEPNuSeQIz6tJ/3egqmtzzSC1RIRmXv
-	 sXEFOlMTAEshNMS3gOh60Z9O38iKODoYyolRzKaF2kiQcZ7Otju529sv97iMTpyk6R84n
-	 8sOW6t4agxsUlz8S/gbjRqb28hKy6tMnw9vWAdwpiH4oxnIJsmYrWtPk0wVFxvLq2RA==
+	t=1796648840;
+	b=DCH7533HQil1rremWSuIjIBobNBiDt09CroU40YoExMGsBwj2nNydgvjwVgROvDsGt2L
+	 3S2mRahpDredGKsKDTmiFFj4Ome0XIEtPo4z0LIDlIXxm/qZugmshvrQm3d4dWrkj2pgw
+	 QyKCb8M8qUual5hW2ldKDP/IOlZfv5tgB5xN9vWKHZUmqgfu6aOWmkdIlwWnz9rv5ZtPo
+	 e8TeqKCWDDGbKewuKVIPOkRgYvc9carkCckqk2mV1iKIlVz5cUDtg40XWdpaQFu5oYsdL
+	 EUJ6/UycSL5eL9E6WUUP2+/Xdt+CTSufSQvVpsY6oPLheuhcBohAelcv9+fKhH59K7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796648704;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bNkGU3bxzYO5vct4AEiBHETaNVWDgIsegupydf5bSWQ=;
-	b=scrdfFdFkyxHuRqg1BVusBGDLp4otOw98SZHYXSgDgbSC+lhVm0Ag4/aFPNHtQxBMxfY
-	 AydBdXjUhZjyxfsVVKXc3pC9gJQbm87RE1aFp0hMIJxvRboTF09m3qmW+NihN06nu3ORD
-	 EaaHpP/S8hdJEfHVJIQMDYKJr+mG0muO2r4Mduth6yKceACWL8uGhgO6LsPCLRVPlsmXb
-	 /QT8gdOeoldCokuRmxqbNF09t3sS1PT7wuoVKTPvb1fQdz9GLSPgF9QYXPkuPMo1qjKWo
-	 +YomIjyOaeUgK2oJc4DjNB3C+GOmxFCg3TCVKutw3v/ecBqWofCW2jimL0rJF7BtLbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796648840;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=cHSH5nL8DtKr2cRgQKnrSmVK9acXgY5b8G9VFxmqNxQ=;
+	b=jINOuawyceyBXvvH4xX0zVYxxsnIwTym9CN55kS1JQ5UndGBZuRYF6PIdoG0bEmzfqIh
+	 tTXMdFjb/4BYLcJ8A+A3hbAp9cwMveVwgxo5OHGKfymY4L90SBaj2tI8TMESxFCxbdOW+
+	 usYlHQzQioiFaqXbI5hl10rA5FJc7To66OWJxvfAcRE3SuC1DdYf/W2H8/Xfmb2p2VzD6
+	 6LuWvhNKV1aWuRefssQO0o2aQg8X6JH6SEFn0J0+XYPBym0poIQP7O0M1R+QjBltSWDFN
+	 CiWohfKrP4cUtvb2KqYnLDTfUs3LF6/tZ6ISGdSFfjShk/5DRYO80TnWu9Afa0o0cSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhTp4nWy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osCFAp7N;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25600606A326
-	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 13:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60226606A31D;
+	Mon,  7 Dec 2026 13:07:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhTp4nWy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DB031F0093B;
-	Mon,  7 Dec 2026 13:05:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=osCFAp7N
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79CAF1F00936;
+	Mon,  7 Dec 2026 13:07:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796648704;
-	bh=bNkGU3bxzYO5vct4AEiBHETaNVWDgIsegupydf5bSWQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LhTp4nWyBKVV+Twirv7CfNcJbEmNlA48WWS8IUQPE9uuCT8dCFOZimL5vG8Gm6V30
-	 3cTIJZl3IV5Pt9C9piywPYKgjpM2mFdm7Wh1hcORWoIApRcSpwdb4GVcy4BNygtPZH
-	 ZcjeuiIhjO/mpW3JNfxBj4epqyBQtQTue7PTIwzhEvlWqy7UEjNB3YVfbm8NLxZFxC
-	 CWe04+xqrYtqGzeDvJV38Ix5UpIO5ejoDjKiBWz9PsnS3UH7VTHmANE8wGu0OpGjYX
-	 ctfbY1VTr7zs8jywX3nlR5d7wA9KyUpS0L+tuMmZzA9Oqn6DC8cldq+Fs400z35IV3
-	 cFbGEcB9qsnhg==
-From: Thierry Reding <thierry.reding@kernel.org>
-To: arm@kernel.org,
-	soc@kernel.org
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jon Hunter <jonathanh@nvidia.com>,
-	linux-tegra@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [GIT PULL 2/2] arm64: tegra: Fixes for v7.4
-Date: Mon,  7 Dec 2026 14:04:56 +0100
-Message-ID: <20261207130458.1402943-2-thierry.reding@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261207130458.1402943-1-thierry.reding@kernel.org>
-References: <20261207130458.1402943-1-thierry.reding@kernel.org>
-Content-Type: text/plain; charset="utf-8"
+	s=k20260515; t=1796648840;
+	bh=cHSH5nL8DtKr2cRgQKnrSmVK9acXgY5b8G9VFxmqNxQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=osCFAp7Nx/Lak7XCFgJm75acgC6nKB5CyyU1vA4c6cW65yXb56Iq2mbmpYYlmhwZw
+	 DIxDzWftjdlnp0MuGTfa7BocEsnMdhdOMj1Vg+J8SUZDt1ueK6dcZtGPHn+fAyOmQp
+	 B/pg0NjOJf5kHHedULKo6MC0Uqldle/XNwpl7JMXjMrXDRa8lfMMi7y9h/3WYURWf6
+	 Jh8B/B1bvCNkcy4oYV55cuLGRAMslBs6BNDTsWVYL1mP5oSgbJ4LDJ+ha0oKTghyTI
+	 mIJjz77/ik3MB6ubOhzFjwsxO63DOL9n2jNO+xw7RdeePZpZcP4wL7r5X6T97O8gaB
+	 qFcCrz900t1KQ==
+Date: Mon, 7 Dec 2026 13:07:14 +0000
+From: Mark Brown <broonie@kernel.org>
+To: admin@tsv-stahl-riesa.de
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Ion Agorria <ion@agorria.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Dmitry Osipenko <digetx@gmail.com>,
+	Svyatoslav Ryhel <clamor95@gmail.com>, Sheetal <sheetal@nvidia.com>,
+	linux-sound@vger.kernel.org, linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ASoC: tegra: Don't report jack events to a freed jack
+Message-ID: <4fefe5a6-34b8-4842-b0a5-4c0bf081fd22@sirena.org.uk>
+References: <20261207-upstream-tegra-asoc-jack-v1-1-462865a0d2cb@tsv-stahl-riesa.de>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -63,59 +63,45 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="x1Zht4ImfiQttS/U"
+Content-Disposition: inline
+In-Reply-To: <20261207-upstream-tegra-asoc-jack-v1-1-462865a0d2cb@tsv-stahl-riesa.de>
+X-Cookie: Mother Earth is not flat!
 
-From: Thierry Reding <thierry.reding@gmail.com>
 
-Hi ARM SoC maintainers,
+--x1Zht4ImfiQttS/U
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+On Mon, Dec 07, 2026 at 12:17:18AM +0100, Patrick Fischer via B4 Relay wrot=
+e:
+> From: Patrick Fischer <admin@tsv-stahl-riesa.de>
+>=20
+> Unbinding the codec driver while the Tegra sound card is registered
+> frees the card and its struct snd_jack, but the jack detection GPIOs
+> keep reporting to it: snd_soc_jack_add_gpios() ties the GPIO, its IRQ
+> and its delayed work to the platform device of the machine driver,
+> which stays bound. On a Tegra Note 7 (Tegra114, RT5639) with a v7.3
+> based kernel and slub_debug=3DFZP, unbinding the codec and then toggling
+> the detection GPIO gives
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+This doesn't apply against current code, please check and resend.
 
-are available in the Git repository at:
+--x1Zht4ImfiQttS/U
+Content-Type: application/pgp-signature; name="signature.asc"
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.4-arm64-dt-fixes
+-----BEGIN PGP SIGNATURE-----
 
-for you to fetch changes up to 8ba5d858f3477d70ac5da09b7b887e79f5fa6cea:
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsWr4IACgkQJNaLcl1U
+h9Accwf/cxVQKdC2vgYqgNJL7jGft/a767IFm7aPDJMlOhfxhGzLMzyoelPhRB4M
+1d0X5IpggcuzaYYnOI4b/jFDdf819QzAWprLF0j25k5F2tldta44Nu/N/eM9CJJ0
+xpM8/CSG3FuobPqvcTGBntrYyed1/cK8LPBM7sQhM9JuEKN4FDAR82RIbfwbDm8P
+9qHkNC+EXtIuJ3ZnZ1TxNTLxjILAATdRDXILp5mekxIu2jTI6sD7XCZO8/gRZ7jc
+j34xWWB6CBGSaUkCTPRN4yTQs8eBNhWDUi7cUDgbvihoHxBCDRYkfUeOtQ3wxCmI
+jD4PeALHLSWgAd7Cdtz1jjnu26w1vg==
+=ihsR
+-----END PGP SIGNATURE-----
 
-  arm64: tegra: Override ethernet FIFO sizes on Tegra194 (2026-11-26 11:52:25 +0100)
-
-Thanks,
-Thierry
-
-----------------------------------------------------------------
-arm64: tegra: Fixes for v7.4
-
-Fix several errors due to missing power supplies for EEPROM chips found
-on various Jetson boards. Address range translations are corrected on
-the Tegra264 SoC and the NVDEC power domain is parented to the NVJPG
-power domain on Tegra210. To round things off, the RX and TX FIFO depths
-of the Ethernet controller on Tegra194 is overridden via DT because the
-registers report them wrongly.
-
-----------------------------------------------------------------
-Jon Hunter (3):
-      arm64: tegra: Add regulator for Jetson AGX Thor thermal sensor
-      arm64: tegra: Add regulator for Jetson AGX Thor system EEPROM
-      arm64: tegra: Add regulator for Jetson AGX Thor module EEPROM
-
-Mikko Perttunen (3):
-      soc/tegra: pmc: Support nested PMC power domains
-      arm64: tegra: Make the NVDEC power domain a subdomain of NVJPG on Tegra210
-      arm64: tegra: Override ethernet FIFO sizes on Tegra194
-
-Thierry Reding (4):
-      arm64: tegra: Fix address translation on Tegra264
-      arm64: tegra: Fix memory size unit in comment
-      arm64: tegra: Remove PCI ranges from VISION chiplet
-      Merge branch 'for-7.4/soc-fixes' into for-7.4/arm64/dt-fixes
-
- arch/arm64/boot/dts/nvidia/tegra194.dtsi            |  3 +++
- arch/arm64/boot/dts/nvidia/tegra210.dtsi            |  1 +
- arch/arm64/boot/dts/nvidia/tegra264-p3834.dtsi      | 19 +++++++++++++++++++
- .../dts/nvidia/tegra264-p4071-0000+p3834-0008.dts   |  4 ++++
- .../boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi  | 18 ++++++++++++++++++
- arch/arm64/boot/dts/nvidia/tegra264.dtsi            | 14 ++++++--------
- drivers/soc/tegra/pmc.c                             | 21 ++++++++++++++++++++-
- 7 files changed, 71 insertions(+), 9 deletions(-)
+--x1Zht4ImfiQttS/U--
