@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796601545;
-	b=NcggTlP+lQyxkHFckj4lslQ6Y05cJmVq9E4UGjgQloM1LdCt4uKExqTPZaOaSPT381wT
-	 RN06bdo2cJj0z7MJScXBKbvRv3DI+XE4jQbWq8ILxQF7zqZkNtsL5La+3tH1KD3T08vj2
-	 /xwEuVV4A3i+8EOB6EwaOHwnyTns4kbfA2cqOMo8yJbNNa06NRs0QgaaQlfOkh2WBsEu0
-	 ziwN+xPzexzCGITf1uL1y/60Ow1m6l1URxO3dKE/4HUw0T52sNfgtR7dJEU47Lg8mwK75
-	 C3O/CPhEP8ioS/RTN7AXcInDUAywRPwbtRafavxqxUqkyQG0UvXblw83zPGJqMcQTVw==
+	t=1796603842;
+	b=rMatp2kFULFrhg25BccfzeoVZhfPYA4NFqK7vgQ7kwRqUvM1FUSG1zcUa128euN2b75+
+	 rub8nsQ/CwwKdiucZZS1KxuCHfFbyB3LT5VigZ4qxuvJAt79tuBkNy0XMvbAVz57YmmkL
+	 5xIKjHIG88C2MBTzOfUo3AmXBD3UqcdlSQywVoTxVIoYBwdM8FbeJAA7t2rOfPQVlQl/4
+	 BecWiCASFm0Rsz5O6KJBHefjmE9mpGxC8aGnzCmsXSe6/2LbDYcYulPDMOIrhC9zvanWa
+	 /zFtOyGaaTRnQqzPC+KmcW7b9DQj+qjkBWWbs1qKrigqmDJkFziZCbNCT14sp0MCTeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796601545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796603842;
 	h=Received:DKIM-Signature:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZKBeteUhG7m4KOW9pbp4VSk6INniPnyr3ZKCkJ917VQ=;
-	b=KWD26vRrzDNVREzStRdpqJ37cjT5zPednN1TtHXrJ+oO7thMP21LVI9lpaOBMzfD3QrN
-	 2wY2+e1Xv86rwRKQMI1XgBjz+Sb09gx56suqRuy2p4flGvidV1swlCPuTp+dYoO2yuNDM
-	 MDhPF0JUXzSDKGs+uY7OTbMIAn8xLAsBtoDmTBnIpm1NEbfh+rUMM36+T5J0Q+n0qFc18
-	 ldIS6fSjFH1XC8T7Kt38nifbEvXsEACwqZtEa+sVx/o5oXuzZK6aU4jPlXA9+0d+6+xbD
-	 expUPyujKWTVIwJWrDLq7GLNmTiZ05jB1lCbDAB0MrLDrB2KOPZ55e9CT7OlroXocwQ==
+	bh=y/FnIK64LaLhqe67JJNgfYHVLW6Rx2LI1sFGlk4pnDs=;
+	b=iBgkBp2CoXk00g2a9LC27Wab0/Kt2fFiY6DIQPwSVGoWYe6e9SBeQciNezRtRw3MyrfS
+	 AJrJG8hnCSlcErjHkODNbypL/lg8FO5+ybJDV0pfhd6Rk1x7YoaabO1wPk3Y8hIByksjE
+	 G04Rl5BinG3AWaF7v3a6oonIeEDjkVTDetSiQTIMhHgKPnO7f7OpPrjrWqrChKp+vNfbv
+	 5z4rt4TS8oBXBtDRobeFZ5zcOQkV1SCrqTOJ2bjzTC9fIO8GWEGRXgIzN57fg7Gyjz3Xb
+	 HqCg7zEVnvEjeTTmr7LV8WM8kpZXs0WCaK8s3mxWwoo5lSJtacLQ7G3PGsURX1eWQiw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY4h7jSM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2BMyQUK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99395606A31F;
-	Sun,  6 Dec 2026 23:59:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7924B606A31F;
+	Mon,  7 Dec 2026 00:37:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lY4h7jSM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E33131F0092B;
-	Sun,  6 Dec 2026 23:59:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q2BMyQUK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79E9A1F00936;
+	Mon,  7 Dec 2026 00:37:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796601545;
-	bh=ZKBeteUhG7m4KOW9pbp4VSk6INniPnyr3ZKCkJ917VQ=;
+	s=k20260515; t=1796603842;
+	bh=y/FnIK64LaLhqe67JJNgfYHVLW6Rx2LI1sFGlk4pnDs=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=lY4h7jSMC+lCiiHbskjUz3GgrDczJ/S1LK1OWSOHR4UgunypeQtP5T4FRb3KR20ya
-	 vLj1bEa6j8wXfTusyUw926EFAu5CvhS9GqwWRbDl6Njd1pRvuOMEQFwS7GyRiYq4Qr
-	 1GcCxqwY/MtKZcGhdPzZI/BfcJ1gIUQQMimscDAE8xrpgU+hLCxnOr7qBhgSMm/IpA
-	 XbOjKqpYedqIxD1g+gtPSu/4KQGXdy7vjNFnpjFZIn/aOzF2jA7tJzWlMAz2IGPttS
-	 fsr5cRl2+qONSQEJ7w2E/TdVpSvJ80QIKp2rudItE6wZ7rv0O6me7PQCCBvtgvVXiZ
-	 pbnoZYeInATCg==
+	b=Q2BMyQUKxZrZsBVEnkH4B4OaqGlwUNQkRtiNWJosHOpbuW0p+3Y2ogB8q2YHLZds8
+	 /Mpmkke4rh/ZCO9UrKwMgPL7nz4hi10XUxbSrldbqNisiNAv9zoaQSQYE8U49HxLx9
+	 ilqSY3B7AT6zCP8HpPJGfifQvns2mhHXPAfuIbJ06HQqR7vguwgZV2nTbWNXZj/RXw
+	 w0QBET0jUqh8uHyts/NfKrA0oATclqvVaEv4EfsVQWk8RQxWAjk1KTO23RpmObRZwH
+	 MNuz9vGokXkcB9xJhM5KWw9dlx7k9JS2w5M6mQVetRMnWqAyyA8nvc5N8xh/Oox27e
+	 FbFsLbh/iWS2A==
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -51,68 +51,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mailbox: tegra-hsp: Reuse doorbell slots after failed
- startup
+Subject: Re: [PATCH RFC] gpu: host1x: validate the firewall source mapping
 From: Thierry Reding <thierry.reding@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: jassisinghbrar@gmail.com, thierry.reding@kernel.org, 
- jonathanh@nvidia.com, linux-kernel@vger.kernel.org, 
- linux-tegra@vger.kernel.org
-In-Reply-To: <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
-References: <20261203083330.3300442-2-jiangtianfeng@linux.alibaba.com>
- <20261203092937.3428647-1-jiangtianfeng@linux.alibaba.com>
-Date: Mon, 07 Dec 2026 00:59:02 +0100
-Message-Id: <179660154274.311732.3134534204212476542.b4-reply@b4>
+To: Slavin Liu <bolin.liu@seu.edu.cn>
+Cc: thierry.reding@kernel.org, mperttunen@nvidia.com, airlied@gmail.com, 
+ simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20260911060933.94619-1-bolin.liu@seu.edu.cn>
+References: <20260911060933.94619-1-bolin.liu@seu.edu.cn>
+Date: Mon, 07 Dec 2026 01:37:13 +0100
+Message-Id: <179660383363.311732.1675135110478937615.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1566; i=treding@nvidia.com;
- h=from:subject:message-id; bh=PPECvvSCkxdlqmRxWEQGiceMINZtQD7JbVYVW+Y3rR8=;
- b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFfbGVJPZcbEolwSh7r2DNX4+TNXg5W1Bmfv7l
- xuIB6FgvpSJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxX2xgAKCRDdI6zXfz6z
- oYV+D/4hqYdKlcKn4rQLYCmnXjaS6km+2UPdlh/1R53nRzrrCcihrzPNJqpqcu1SdbVHgSBaUPR
- a4lj7erbqvX+VxfsLZpIo+1JxLCbwvLw4DpHacDJIWCmigY6eKmgE0ZNyEL9kzOFKLvrOlEbJTH
- g+2KE1h6S0ElnvdBP3r6rhdWjE+N/sKXmnBPNVD0y/D5v7Y0ydW14BzyFSgrspV6+KsfG2nQtbB
- 6KxmuQVQgOClgiourrQ0kdGpFs1NtYEwpeCABzVXOj2hKFa+/SkpzOilkHRyNtRk9TUqyBMpYIZ
- KnQjHW0Hs69jMuwSkGIIqEf9TdHBWw8RljLw6gUKHyWST+7oILPtyTuP1nJuMnPQYt30dg8EMCM
- 7yJvhNhr3REWoJASeAitK4vMe+7l7/G8j9mJJvCcZrvCbNPElHr4O3zE1b/BrR9SY3Y4z47jJJZ
- TyC938sIcDaZGhzFT8o6G0RSoWHMVK5+WHgVslPTuvLzuKpfv+iNHkkiBY9QlyIxpoI90INBz2E
- vIhwSsHbTtYBwdrF5TWEh0G7tweQMOx0FeQddHlX67I89LLUo6hZlWvNsCbbBJDz6sYZ5DJFSgA
- daPpH8fYHz99ZlguptqgsoRfedkC78oUngY1wUl51bCanx3w0Rs3fMPuGBLubrH8yr1xwRqc2w5
- klN3FTVbeHaqxjg==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=980; i=treding@nvidia.com;
+ h=from:subject:message-id; bh=XcYagWgMuTXg7lB5092ed5AtEKZBpMrcNlNRdPqwIJ8=;
+ b=owEBbQKS/ZANAwAKAd0jrNd/PrOhAcsmYgBrFf+8tMA01sw0Vah5yD0GXkOow5AgoYs73Kq80
+ ufmENjt4FCJAjMEAAEKAB0WIQSI6sMIAUnM98CNyJ/dI6zXfz6zoQUCaxX/vAAKCRDdI6zXfz6z
+ oQnaEAC854jIImp0funA+vATaifWXDGg18eV3/CSnrM4NCs3qsottV+fdZqveBwWPEAikzbX/1U
+ hXzhKdsuFgNecKt8dLoi99NB1V5HUvHPvDw7cQckmZXK/tE8+Ld/PlBrpbCTodiCybrqv767LL5
+ KHxHRo7sj/JBcX5ot+r2c93u+Dsq9wMRWgK2DcQfnEd1rkIk1PzBNlc3JSbKlVc1nzYrRc+Snei
+ QaDFA3691GnVHI9R+eqWLfPd3CbC/Taya1+7qOoTq4BIpdTfM+RQNbth66I+/MmPHPDavcbhYMj
+ 1gjyzh9MCcfYPKD38QQABz9T721v3uKDWbKtO2MnACeZ0Q+sf8w3f7wk3Rz+IfU9yYhQbRpPUJO
+ fDu4TAatxljW4l2m/BACw/oXYQsY49LX3GSAF2Z4f65IqIbNWXzSid7ssqWSU3ax3fRkEQ8W1Pf
+ WixBZzyTB4Oeved/SDm3CUSgMqt6wX3k8zqrj3YGXl60JXYFQq0cCOVFVRyyJxpqtk3yEoIsgx+
+ WhfVXyqL2JFGveh6Db7UeCoXWEXOdP0A3M+Qeb6N3kjZpMIMogGZ2EDqPz0lPQUU2XyBxp/KPbi
+ bPBO1fPnzt2aIbyELItjmjLSQiP4OqTLTFqLsL1tb2Gf+hp05K/9/vijDBdxCbrDr8B3Oe78Jv1
+ QdpXSbcfHFr++8g==
 X-Developer-Key: i=treding@nvidia.com; a=openpgp;
  fpr=88EAC3080149CCF7C08DC89FDD23ACD77F3EB3A1
 
-On 2026-12-03 17:29 +0800, Jiangtian Feng wrote:
-> A failed startup leaves the HSP channel and con_priv bound after
-> mailbox core clears the client. The next xlate skips that stale slot
-> and allocates a new one, so repeated failures can eventually exhaust
-> all 32 doorbell channels.
+> DMA pinning and CPU mapping are independent operations. Reject an
+> ERR_PTR or NULL source mapping before copying gather commands. Return
+> the mapping error through the existing job-pin unwind path.
 > 
-> Reuse the existing slot when it has no live client instead of scanning
-> for another one. Active clients are still rejected with -EBUSY, and a
-> slot released by a failed startup or normal free remains available for
-> the next request.
+> Detected by static analysis and reviewed with AI-assisted source auditing.
 > 
-> Also restore MBOX_TXDONE_BY_ACK during startup. Generic channel cleanup
-> changes ACK to POLL, but doorbell clients expect their original ACK mode
-> and do not initialize polling. Reusing a slot without this restoration
-> would break subsequent message submission and TX-done handling.
-> 
-> Qoder, an AI coding assistant, helped analyze the failed-startup slot
-> lifetime and draft this change and description. The submitter reviewed
-> the change and is responsible for final validation.
-> 
-> Fixes: 0fe88461a0ec ("mailbox: Add Tegra HSP driver")
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
->  drivers/mailbox/tegra-hsp.c | 14 +++++++++++---
->  1 file changed, 11 insertions(+), 3 deletions(-)
+> Fixes: 3800391db1b2 ("drm/tegra: Add PRIME support")
+> Assisted-by: LLM
+> Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
+>
+> diff --git a/drivers/gpu/host1x/job.c b/drivers/gpu/host1x/job.c
+> index 71411bc344bb..b8e7a2752cd5 100644
+> --- a/drivers/gpu/host1x/job.c
+> +++ b/drivers/gpu/host1x/job.c
+> @@ -575,6 +575,10 @@ static inline int copy_gathers(struct device *host, struct host1x_job *job,
+>  
+>  		/* Copy the gather */
+>  		gather = host1x_bo_mmap(g->bo);
+> +		if (IS_ERR(gather))
+> +			return PTR_ERR(gather);
+> +		if (!gather)
+> +			return -ENOMEM;
 
-This doesn't apply cleanly to any recent tree, apparently. What is this
-based on?
-
-Also, shouldn't we do cleanup on a failed startup so the channel is
-freed on failure rather than keeping it bound? Seems a bit odd to do
-this type of cleanup in that _xlate() callback.
+All implementation of this return either a valid pointer or an
+error-code, never NULL.
 
 Thierry
+
+-- 
 
