@@ -1,101 +1,101 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796670428;
-	b=b1AQ+jOUFZ/xeSyIqGA9MJGpvYGK5IuCpwWxPxNnoOorIDqDonoqQXtvsYr01RieWgtV
-	 h74pgMD3KkTL4gKMFluRFgDxew0BNMce6lXXqawf3pQ6YSixJyi+NwnXpMsrFQUWx/EZC
-	 +hdlsU7zsJvlllRcv2GRWtPpTH2FLAQ1Zu61tn4rvR1udBoBnbyL2DfKppi/si12CtO/Z
-	 ulCjBmAFQH41g9Kf1Dfp3SGoMG2WLU8AjUQJNEXcKvFSBOcZJ3ZlDHReXH8FlCF/cEro3
-	 uOcRP6O7S3Hw0dSY7Krk7BSfvq34nnhbQHxx47utV0ded0bvMaG5v+NRtvn9ZUubt4w==
+	t=1796671716;
+	b=A2ofrv53ByT+NaNSj4voeo4wejyN2A7l9E0jxMtNsFF45S5e+0qXj1EfsoAaB1G1SRpE
+	 v4eH/AFNtsPopbIvrhPv0NS2DJ1FO8WLp5+m4fuQEV4im1W3HzP8VA2zEyiBHKnwmpgSC
+	 LSSLTG+jNea9merokO6XxzT9sbtSWG4liKw7pTTRVqx/8AHZ6i8Tif5WbxX5/TSs8oQwV
+	 L3JHTCoJ1D5n6D+uXaE0tZYdzW9KpIYRLQdCmZYdlZmPxd8Lcuxzqr1dqKTqWK/ZqQxVS
+	 h5WgxODPLUy5CfxHRvwueu1lMSYQKNvFZeGlcTc8XHODDB7iEs0oOKpXgevSzURygEQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796670428;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796671716;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gkfS4M588mtQDXygRFhVrFtboRX2R5lStVCPWrV+fc8=;
-	b=CblT8QWE0L257M7nsgOy98ibx9rjFgFaHLFOvjR6/pFPeM9HeujMERBNSvYgZSDXSErT
-	 r4V0+rDj73rnjSHUseV1K7rxiqjYLp0uVD4PZRL4E6OoTo+i2+L9Ex6iM5iRKMb5KX3KR
-	 20EYjQQ8BCnPIUm95z9MwgfGDmsIv92CPrHQogUDgWpe0q/A1oz4hlBaUaWVWau1ohxJ5
-	 za2lT3FLSKlcsU5rIvw+O5eM19rfGkIzvVyEKq3oLnq8u8yFKEu+DHclmbuA02XH2Xan2
-	 EKQ2RfYrFXpU3q7PC8YPMC9hRMnYos8KXuNxXVsXY8sVZI5VEfwUn0Tfb9vcZ52JuxQ==
+	bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+	b=WtaJ1aekovUlpe9SlYrNeeXdRNNNXVYiiwHPhccoEJ8x88GTrABIWKkbqY+alqC3Axs4
+	 BNZ6sjdJMwCP2u+qZkHlbtUdqkopnuIqWxlzHdeVAvjxYqxeqstBQ/yQtstQTCYB8tMxu
+	 JBWiPgRijq6KyKzTFLz0BPBNwn0W1CHhZnXl0zgsC3JJTypBBZ+NcJWw+e4Gs72+cLxT6
+	 D2qEmwkA86IkZpeNp+M/VD6ZYbS1elE1XMAYOIqK5apvH4jX7FZuWGLo0QzAc/8BNjHyb
+	 QlhHQD9ItqR9U5pd+T/1hYrbuRJS7YkGcAYya5U4/yUS1expH/D9wZOeemtCLisAUMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfOp4T0H;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNLEpsR9;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.182
 Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56F8606A333
-	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 19:07:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A56F8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA62C606A339
+	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 19:28:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA62C606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZfOp4T0H
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso8149837eec.0
-        for <linux-tegra@vger.kernel.org>; Mon, 07 Dec 2026 11:07:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796670427; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WNLEpsR9
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38692f62b22so7673990eec.0
+        for <linux-tegra@vger.kernel.org>; Mon, 07 Dec 2026 11:28:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796671715; cv=none;
         d=google.com; s=arc-20260327;
-        b=fRlgwALI9ZwRy0HGyUw3v+N7AHYNIvaG2RUWgZzR+AIUjBgRbvhuY8ASMWNpI438YK
-         Klua2UfqA13/VHBLqpcuQG3GiWKK47OSevE6W+5sHU5rOTTiTw5FSb2W88gya0b0m9MA
-         yMsg7c1pibdXHe4vK1U3aBe3YdGHWqLEihHHCzVW4M9+aS7pCBZqgp+jXcdwze7wN6x3
-         tMi1hNzVfLDl/fRsz2w4s3+GWdvhlLio4I1LanWGdv5zlxuL3ud+KTjyHGFYovmdgW7o
-         W2lJaZ/rzAl/ovDlSbpbOzYcUbmTFcKRnnG1H5qfqV6PTpKJuuGzGueuA5Rw0PCOCy4I
-         b/YQ==
+        b=A/q3EdNpzzQoNojFi+uNRkYBoIulLk3eGDbZMudodi6FJxKt1oQEQE8FOiiMF9dT9H
+         QSy2tYXUsEuvsqq9n87yJKA+NKspVvPli0mDn9pHkUAg3VK/StCeVyoaaRp80IMYuFjZ
+         RA0w22hG7DChxVcA1neIwsGmfFwhXwIv73HmMFvtIilovM8hVOMuGxydyCNYUHAZr522
+         niYSSzqHev8IEHZPZZJOFka1/FNZDiVQbINVs98nUMxvSpTZAHS64rPz5kTOo6K3gcnZ
+         +Z26MLWrPO62NL38B5EPIPHyyLbNvfwzrZ0yzA6YBjQuKFQQVeECtQQwLtC0vRlAlk+c
+         pd8Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=gkfS4M588mtQDXygRFhVrFtboRX2R5lStVCPWrV+fc8=;
-        fh=W36aFDOPG2MtYXbajHNHetQI3zf3tPM5kSe2GnlHBlc=;
-        b=UTsdkqVRhMxfsRX8Eys9NWDQdUvKk1C1S9p5fToRHrETD19AaEicZXlG6U6g8MaiOg
-         Y3d4+zhUe0R/8OHd+uAn0mF7K8xK7SZ5iP6XndrFH+NiQ1NFcEU3fouGr8bArvlOAJdm
-         V3DXW/OCT8nGtVWkh6pBMEfywKsZZ1iQEk+uUOOL+REfPc2yoxsJ5GV9ewdg7MflnPFk
-         n5n/Z2vMLszmumKVXDFTs0ns7Ebhd7yQnQHA9N4DTxYVD3fe684kX9uZOM/vGm4M5Z0h
-         IQ01v0NNz3kmr0SifpjVuCf88HWAxy0qNtJCpHrW7GXYin74Vxa1SFEQUlo/iDerSJGs
-         Bxwg==;
+        bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+        fh=7nK6V+Hpu7ck/isVWYoajI7UpNrH/lsBDVWZw8HR4/I=;
+        b=a3pIWSDyYLPpzxG7MouXnpXbbc7IGoeN7nit5kz5+Eu5w0GFKecE5vfOJtSEgeqI03
+         +aynQ2vUAq823y6IrOZd9Tx6BcQO178w9ApEcMz1eOF/NpSq9y8QusGEfpStfb8kq2OD
+         uSexwOtwsxbxxEyXzK8YmMICEGgwu3SDnf6KMKaQlTyAVtD3vIxtlZcfGIoT5iy56puf
+         NcXsWKyIUA/fqx7Lz9DtUc7TFbvzgs4bSxRsg6S/XKYMSfrLvSX8rgWuGNgNH69iRRJ/
+         YHI4ubHLbrGX+ALKiK2llk7035RyFXy17TfxJ4eLBeU/3ZUmdH2HNjg24GI9FWYBNlBo
+         T5dg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796670427; x=1797275227; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796671715; x=1797276515; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=gkfS4M588mtQDXygRFhVrFtboRX2R5lStVCPWrV+fc8=;
-        b=ZfOp4T0Hgi3/t8eJhShlWzwh9asvK5UzbvzIXMzdwgmI0SaH+1aiW/zbs700BLG0d7
-         0YBm6YbDKO/5a3jjMeHJ11BBJbHk/rsxYgULPMTyfSgqnbbzTuVtWUyCyLB3o4m5hJd2
-         gbPQhVXtjj7mGEZc1Gz5thXqBs4T9aiZZnWi8xjUDdix686NSYGUtVMkmEJBcJQxDFHh
-         G+6LaMGUaqbbpnLZk74g+9Cv95PkX5CtJ9xw/UvEMC1It8i2YySQ5+wAeWpgZgfqr6wh
-         xcc9uWE4vE92WSrESclHcFOlXGhgUCDaz17+HmMUQz2bcay0eHXNbnE4hLhM1LWLBZLz
-         xbYw==
+        bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+        b=WNLEpsR9zXjDCPu7yppRbidInmZ5OIbnIYSDJx7PGp8ltwy5Caas8VGqWiwce/xFuw
+         eJ7hPSYKcVoLHW9o1A2ScnOdoZhQzzhGJB+iu6jtIVFD7p9nvxogunZfWSpqQrKw4/t9
+         ZNgrnhuztj6Ps8gNS3pf97Z2cL/muzOuivBPisoJr8OkuQQz9jRfMkGoZD+sOR9Ua7Ia
+         X2MiPUfCeDqGlGGFO7OdcinEyfvX4ZCVJljNY2C+JIn4yI3vdWH36afG7js6fnj/QnAL
+         1P072Kgo9hKLrRXogH+et6suh6lhCkj5r919mYolaz6rz66y/7zZGSK38UKfXALs+7Lm
+         mPzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796670427; x=1797275227;
+        d=1e100.net; s=20260707; t=1796671715; x=1797276515;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=gkfS4M588mtQDXygRFhVrFtboRX2R5lStVCPWrV+fc8=;
-        b=kt3y1d18obZLhQYO2irhJw9Q/aVZFkTq/RNtoseZZfdMdXa36VK9CtFf8EMoihM8/Y
-         rX/ZOlHOS3ZHyW03CjCl3CXBiw1ObeTxBu2H600m8xu3KXNhW2DMALphDTIbe5nKQU/C
-         kHDKP+UNNTigaEIdNxDwN1mHHij8kSZO3jzkJtq/rnECRcPwtO14cxFmsihaEV5WPdZ1
-         JJ/pv6Gbkpx1ozKzBATtz/1oXWJljA44EnGrrcXCzPVSb1I3g4xgUcKalZnCyLU3U7Dx
-         tjB1ir++bZSajBATzizpAU5hguLiMdQikyXX8DhLQ3zR5SKveT+J2BKaim+LrT2p1Z3n
-         Vebg==
-X-Forwarded-Encrypted: i=1; AL+hErEQthdzqwymLWZHScpcc+Km2EMP5ZnMRd80m8gLQKuY6/6dB38zME4LFKdpot6ePPynHBYqyfGYcInykQ==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/oqlW4rofXJjrjEtNcgVnDMaW9TWaTuvovMMPVYIKiE4EeIudZ
-	fVx1PlGBeVaIeMfoZWbsbpJfNWs7nCACvVG3kpO4lgDWiAh/9aIRDS8wPRDTsJpQJEDxyBKuLCw
-	NT5PHia6uTB9JWW/vcSniv2V6S4EyJRc=
-X-Gm-Gg: AZFdTZcL1+hf9drjFuAoTVl0qzuRixCqsq9FtHHHM8QrTtWLt9zLNiUh8sniJc0mD6+
-	+pAN5f3fbufO2k84nGQtwA+PpHU8DtUDoAXCZQ7vf47Hnxb0i0MzJsRqIwgKrTRmzlfP+xXR+Gz
-	X8oZgJQDIWfYwmlvuHKleW9BeXgc5XyhzfuE49YbPcPL121y60UBZX93tO7V66OCI8KjzzMTTqZ
-	NyDzPPH5z+bCXgDRVxDngXAM7PsJp4eH/9iozZzXQcGG97B6dNHkIWvN3J2IEeCunStsoxOina+
-	PWw0yajUtvp8DZzmlJ3QYMcX/u80sV2XhyIwruNaSzDD5fy+EeqdEmw2sc2EhJbopSB+dmoNIh4
-	WrvhkkiujUp8SBb6jBI7aaQis/3i/D68yNaxEdT1Io+lyq3KR+kZajW7UjypqnK0a6InaqFMo+J
-	bCNNsuRxivhdEFILEGKEGpFy/oNmQEcw==
-X-Received: by 2002:a05:7300:c011:20b0:386:c4f1:bbdb with SMTP id
- 5a478bee46e88-38752130003mr14328413eec.21.1796670426535; Mon, 07 Dec 2026
- 11:07:06 -0800 (PST)
+        bh=FJJJYZIvYuI/8RU+In8PuE1l8qxMQSMEOWxIsnWcW7w=;
+        b=rbQ2wgmUupWsGlKEwpH8fbVQIqj6k1zNpd/O9wsEfDdkBuqORoVIEXu9O//zq7S9MP
+         H0RTPKhUUJAlHoXKvzHlnbAktvJ5DZSENCPBU7ks5fF+jTcZby2sB2EDopTQrLYnvxjZ
+         KevM3iGNQRZf8ED2Gb9vgepXNJZNrF6UyU9gI7HbCo+/n2XLIMnXLWx99ifaOAhBQo8V
+         x9XiEaLuYAK31gMsFFJnVL4DnlNq/99CHscMFOK/BltzI1tLZyns4krDOc0+C6Ae2Sti
+         rx3n8duFwyUx11ji1cvLDHKSA8qsLq7vreEv4jVKy4vFgaDoxM7v92KDlH51FxeHcVmd
+         8BDA==
+X-Forwarded-Encrypted: i=1; AL+hErHJhZnAiYplPFGhvJi40CfzsFAyg94exJ6C346pfXk98UedH5jmcyh0XEvMjUgdxUtvPEfJmSp/kg38OQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFr5PbfOY6S1EoaXKu38vhccfhgZZdn1dZWn7KyKhcKwMXZbY4m
+	v07PaJ0Ozlrwy1Mcz/hGEgzcSnvJjy9IrqhAQuhH0+v5jubcGM2a/DTPOnUN//gB8CwSfbB6gus
+	grrobKIuoa9NaBnkqJ3g9k5pLyDSCBgA=
+X-Gm-Gg: AZFdTZcMzZ9bEwQi+O+eL16neYSbFMsWBhkxyv0NONDFkcMWEXu8KDRmfSMjerSvKs2
+	7YT9z9+sltIz4ZcpEz0uG1dx1dChaPyqSgwq0qDu5J+sTK9GK54PaSZjHgJ5hr/TLQdF8fVQXRS
+	xcMHp1ebXWg2QzpRlWdnXIWRBknVn7866LFq6RbbnK9eE9COq2y8GXZWMzvoprkOL3lHqdlMEnm
+	phSzm7Y142273nMxAkxTRLgZRnLbzKWhG5Rl2b5FM5GmVGZZ3a9lR+aoBQJ/X2vy2dxB9Uvfbe7
+	FF6Bc9W4GJ2vnuUtTBmTWqHlN+KBkHsBGCi5Q9MYOO2ld69lz51ABEJw6SDvlOe/Jg3IHGxUK0K
+	Rw0sRvF4VS3kCCzrEIeopU2F6jUINQzPVRBTuk0vGVabe+Tx7cRVmp+VvqNWKrD1Ef5KkuMcwPE
+	sj0kLcmmzM42zdvJ8PpkcZF9Iy35SD7w==
+X-Received: by 2002:a05:693c:41d7:20b0:387:6345:48b0 with SMTP id
+ 5a478bee46e88-38763454b30mr9211878eec.31.1796671714865; Mon, 07 Dec 2026
+ 11:28:34 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,114 +105,74 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125112613.237333-1-clamor95@gmail.com> <20261125112613.237333-5-clamor95@gmail.com>
- <20261207153749.GA474919-robh@kernel.org>
-In-Reply-To: <20261207153749.GA474919-robh@kernel.org>
+References: <20261130114155.72920-1-clamor95@gmail.com> <20261130114155.72920-11-clamor95@gmail.com>
+ <20261203134100.GA2375065-robh@kernel.org>
+In-Reply-To: <20261203134100.GA2375065-robh@kernel.org>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Mon, 7 Dec 2026 21:06:55 +0200
-X-Gm-Features: Aa3M54oERPlvWfBhXkyd4C2PARFnazsA8y3zt0px9z4tsoYCHR5eM3zHizuzPg8
-Message-ID: <CAPVz0n3JoBfP-F47TGpXZZBZ6S+sigCdEiNBiM2ybo3iPtkd2A@mail.gmail.com>
-Subject: Re: [PATCH v2 4/7] dt-bindings: display: tegra: Document Tegra114 CSI
+Date: Mon, 7 Dec 2026 21:28:23 +0200
+X-Gm-Features: Aa3M54oH3fIYhwj6L7lWfC2fFT1hosy9F1XrpDrAdTnGpSM1RypASyAK6HEwR60
+Message-ID: <CAPVz0n0VNW-ovCRB6=iZjDjC7HJLvEqnRiM0Y7cNQV22__vKYA@mail.gmail.com>
+Subject: Re: [PATCH v9 10/13] dt-bindings: display: tegra: Document
+ nvidia,contiguous-rgb-pins property
 To: Rob Herring <robh@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Sowjanya Komatineni <skomatineni@nvidia.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Mikko Perttunen <mperttunen@nvidia.com>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
-	linux-media@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-staging@lists.linux.dev
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	Mikko Perttunen <mperttunen@nvidia.com>, dri-devel@lists.freedesktop.org, 
+	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D0=BF=D0=BD, 7 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 17:37=
+=D1=87=D1=82, 3 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:41=
  Rob Herring <robh@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
-> On Wed, Nov 25, 2026 at 01:26:10PM +0200, Svyatoslav Ryhel wrote:
-> > Add a separate compatible string for the Tegra114 CSI, as it has a
-> > different programming model, uses three additional clocks, and does not
-> > contain MIPI calibration logic.
+> On Mon, Nov 30, 2026 at 01:41:51PM +0200, Svyatoslav Ryhel wrote:
+> > Document nvidia,contiguous-rgb-pins, which describes the type of panel
+> > wiring used for RGB.
 > >
 > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 > > ---
-> >  .../display/tegra/nvidia,tegra20-csi.yaml     | 37 ++++++++++++++++---
-> >  1 file changed, 32 insertions(+), 5 deletions(-)
+> >  .../bindings/display/tegra/nvidia,tegra20-dc.yaml    | 12 ++++++++++++
+> >  1 file changed, 12 insertions(+)
 > >
 > > diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,teg=
-ra20-csi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegr=
-a20-csi.yaml
-> > index a1aea9590769f..6296f3ab1d0ce 100644
-> > --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-cs=
-i.yaml
-> > +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-cs=
-i.yaml
-> > @@ -14,6 +14,7 @@ properties:
-> >      enum:
-> >        - nvidia,tegra20-csi
-> >        - nvidia,tegra30-csi
-> > +      - nvidia,tegra114-csi
+ra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra=
+20-dc.yaml
+> > index 69be95afd5627..4d14fae3d606a 100644
+> > --- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc=
+.yaml
+> > +++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc=
+.yaml
+> > @@ -127,6 +127,18 @@ allOf:
+> >                $ref: /schemas/types.yaml#/definitions/phandle
+> >                description: phandle of a display panel
 > >
-> >    reg:
-> >      maxItems: 1
-> > @@ -24,12 +25,12 @@ properties:
-> >        - description: module clock
-> >        - description: PAD A clock
-> >        - description: PAD B clock
-> > +      - description: A/B lanes clock
-> > +      - description: C/D lanes clock
-> > +      - description: E lane clock
-> >
-> >    clock-names:
-> > -    items:
-> > -      - const: csi
-> > -      - const: csia-pad
-> > -      - const: csib-pad
-> > +    minItems: 3
-> >
-> >    avdd-dsi-csi-supply:
-> >      description: DSI/CSI power supply. Must supply 1.2 V.
-> > @@ -121,9 +122,35 @@ allOf:
-> >        properties:
-> >          clocks:
-> >            minItems: 3
-> > +          maxItems: 3
-> >
-> >          clock-names:
-> > -          minItems: 3
-> > +          items:
-> > +            - const: csi
-> > +            - const: csia-pad
-> > +            - const: csib-pad
+> > +            nvidia,contiguous-rgb-pins:
+> > +              type: boolean
+> > +              description: |
+> > +                Type of panel wiring used on the board.
 > > +
-> > +  - if:
-> > +      properties:
-> > +        compatible:
-> > +          contains:
-> > +            enum:
-> > +              - nvidia,tegra114-csi
-> > +    then:
-> > +      properties:
-> > +        "#nvidia,mipi-calibrate-cells": false
+> > +                Default is MSB, which corresponds to:
+> > +                LD[23:0] =3D {R[1:0], G[1:0], B[1:0],
+> > +                            R[7:2], G[7:2], B[7:2]}
 > > +
-> > +        clocks:
-> > +          minItems: 6
-> > +
-> > +        clock-names:
-> > +          items:
-> > +            - const: csi
-> > +            - const: csia-pad
-> > +            - const: csib-pad
-> > +            - const: cilab
-> > +            - const: cilcd
-> > +            - const: cile
+> > +                If the property is set, corresponds to LSB:
+> > +                LD[23:0] =3D {R[7:0], G[7:0], B[7:0]}
 >
-> Keep the names defined in the top-level and just limit the number of
-> entries in the if/then schemas.
+> My default position on this kind of property is every display controller
+> needs to describe the format of the pins, so we don't need any more
+> vendor specific properties and need a common set of properties to
+> describe it. Maybe this one is unique enough. Maybe not. We probably
+> need either a mapping that could define any component bit on any pin or
+> a property with values that encode specific formats (much like pixel
+> formats).
 >
 
-I know about this preference and I have tried every possible combo of
-limiting items in the condition section, none worked. It seems like
-items list has priority over limiting with min/maxItems in condition
-section. Maybe you can suggest how to resolve this?
+Hm, this seems to be used in some parallel bridges, but does not have
+a particular standard, unless I am missing smth. If you have any ideas
+how to describe this configuration, let me know.
 
 > Rob
