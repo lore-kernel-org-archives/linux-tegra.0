@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796649035;
-	b=jhv7JploHW4xAST8qe62jP6onOEOxl1VtmBO1WgwdWgk97ao7hQnLyFshB26DjGWpMBc
-	 MbhiU55e+vTSyix7S/vz1/Jo6w1wxdxhpuD2byaRzEH27vyQnc6T8e/eWjkMYeqR52Xfv
-	 TZOnPP+Ns6F33DnK1YNwUPiWplDYFqB1NqvIimm53ThPjVugx7CllJJJe6tzCYaQQAAHJ
-	 Z0r1O2tAHqvXBL9njKmPCcd3XHzh4Bf0vMPwDiqbQpuTU1RQWyitYF+s3WpYyRDb0BMaX
-	 8Rs8czAzxADeS8MZenp0z6+GNWR8G0HO6iaYrzDDG8A2oYFKWsqGtzWNkLhNJMw27QQ==
+	t=1796649083;
+	b=0zpkgPG60W0ti1E8XF00oF+qw2f7kuawQmrXvGfPZMYZb/hTiDUHl5sA6V5T5m4o43HS
+	 6kUr/wvQvrEs7yR9vNrC2xcxEpdw+mqHIKqWQ4Flx53xq+zOM7d/gy1jMaTA/f3fKfK7L
+	 772F2nNVK7hFQ3intAMigXBDToxY791osxMrF/BOLGwr3iexf2E7Tfg2kB2IXCLcVM8KR
+	 Y1m0daFqbspSQV9fCRAg9vZcZyy91YuHC8ASI/HJuf5Wt6I5xu+efrZGuUHhiW8IgApje
+	 spe2Q6G3A8+trE8TSxoCVIauy+ZNSoCqyOictGVsqBDMsMz03x247klnKyr4fQl2Whw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796649035;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796649083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=dTU6yUT2eJFgWMslGHGpipyg7Z6VvhDEym36jIvGeso=;
-	b=wYACgL41Xcck4OtqKzTdeOa5qFQVSr+3xsE/jQpHA6FDVg+KtlPjohOQorSf4tFjZWdl
-	 4YVCFVHT1GXTSvJZPXzh3qpheKorZW9VcQCzmH0mTwB6lB91cV4an+FKac8jM/uSVsiJu
-	 yESKgsg7CI3OcDBIhx2NU8oUf28ZSSK5q0qsoazgKlTqlS5qns72MN1RUMOdZQAItmeKU
-	 ajaQXTTUR0hU95ubjqTtn+FEk1URmo25aYpwxSBRNeiy52Cd3q62Bb+oOLLIa5feIfjBp
-	 K0ztcAK3Urq6YoxHW/QRDaRJFnfocFU71GlEcvzQnmCEU+hc+Co7vAvrC6A/0QQtMQQ==
+	bh=jZE/EyZTZEIXbgiOarshPj71QZqmCV72WrOdLdJ6J7M=;
+	b=FJWVNdmRcEN78YlRKjvBkJ/l6OjdC45hUV0NOne4YIgx1qrXsooU3zUC7ujwyhW7OEUg
+	 zUEVb3RhhCnt/0GWxgaRTGgYTPk/dC0Zvu8erkt8KL60fFVfVt6LExtvxYvj/IhYPcgMH
+	 /0FEuOJ6plVVnSlFnmRJ0hdboVci7bXPkfpSRjFw2gw3ymWfbhF7L1luH8ytFuTsz+qzc
+	 OHRJROpYrtLIupU2vYAP0BbGk2nG4uOt8a30856Hg8E/Ln38sxb1vApK6rP6xh/dPHjD0
+	 7D6BmybBkVujyJvgSiGiODnrdp0AEPbxeMwha842gOBw5b09VPlQFvYB+h21ikx0ZLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="bc8/4IzN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b03FR2Mv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC810606A322;
-	Mon,  7 Dec 2026 13:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C06E606A31F
+	for <linux-tegra@vger.kernel.org>; Mon,  7 Dec 2026 13:11:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bc8/4IzN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D5D31F00A07;
-	Mon,  7 Dec 2026 13:10:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b03FR2Mv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4577F1F00936;
+	Mon,  7 Dec 2026 13:11:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796649035;
-	bh=dTU6yUT2eJFgWMslGHGpipyg7Z6VvhDEym36jIvGeso=;
+	s=k20260515; t=1796649082;
+	bh=jZE/EyZTZEIXbgiOarshPj71QZqmCV72WrOdLdJ6J7M=;
 	h=From:To:Cc:Subject:Date;
-	b=bc8/4IzNJKTWZf5Dyc9+M7F6peb3L+6e7mWrp7xXpCISQdpR7eWfJOFF5HdvF7U2Z
-	 zdsPeJ1Dc+bgDzZlWptBE5nlKWs+sgxuUR3QmG6nxE+ZUsHYrcM5KnHIfTdUGbwtdx
-	 5eoPamiGBYcOYgn310JnBWpuY0uJRDsaxM8DG6lzYL97Klfo24JxN00WvawtqWznDU
-	 Czstsoo70gxXZEIIRoiXSYkxZgLV314u5Ikv1wPyIwWMaAr3nBSojwFXeTVI9yI9Tw
-	 3KdC6NfuMk2KTiI1OR6WtdCTgttBbScpx//DtUwfxS99fGvVbESX/2PlfVGEUuq30V
-	 wzStS1I3AytgA==
+	b=b03FR2MvJCSTH5ACirNhNMnXjT2WpIOD7UDJe80OpU8tl+VcNMC1DZhxlsrzNq1mO
+	 216LiksRHQtqWfUweyUuy2+2uMW25a1MbWiordrNuAZUkI2/C8lJmwiPQEA5ObHxJ2
+	 ED8oPC4R6cJgxDIcTtgvLuSPAJQhpCzFz0zWg7P1YVjBppqV1UYiVUhvvetTzeHxxu
+	 hv86Zjj0kSvhGDPx6IaiNPT2W2SUWAVjlNWaHoYMlthQARgQ2Fc+TIKcLVL3VstFFq
+	 dTfmbBpQzQtqQ5La1wriukJeOGoXn/KvMkVtuQrp6fQKf11TFj24awbtgBMGzeiDrb
+	 66YcL4dMRkUAw==
 From: Thierry Reding <thierry.reding@kernel.org>
-To: Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: [GIT PULL] clk: tegra: Changes for v7.5-rc1
-Date: Mon,  7 Dec 2026 14:10:31 +0100
-Message-ID: <20261207131032.1406877-1-thierry.reding@kernel.org>
+To: arm@kernel.org,
+	soc@kernel.org
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+	Jon Hunter <jonathanh@nvidia.com>,
+	linux-tegra@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [GIT PULL 1/7] dt-bindings: Changes for v7.5-rc1
+Date: Mon,  7 Dec 2026 14:11:12 +0100
+Message-ID: <20261207131120.1407443-1-thierry.reding@kernel.org>
 X-Mailer: git-send-email 2.55.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-tegra@vger.kernel.org
@@ -63,36 +64,34 @@ Content-Transfer-Encoding: 8bit
 
 From: Thierry Reding <thierry.reding@gmail.com>
 
-Hi Stephen, Brian, Jerome,
+Hi ARM SoC maintainers,
 
-The following changes since commit e6c898ae950542b8be9ee0c549af3c3039d29d97:
+The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
-  firmware: tegra: bpmp: Add per-SoC EMC clock ID (2026-11-27 15:21:58 +0100)
+  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
 
 are available in the Git repository at:
 
-  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/for-7.5-clk
+  git://git.kernel.org/pub/scm/linux/kernel/git/tegra/linux.git tags/tegra-for-7.5-dt-bindings
 
-for you to fetch changes up to 975410b484406d25bfc34ff95c871cd0372a7f9e:
+for you to fetch changes up to d7f941a094a46f0e1a6da345055d227a2b36d116:
 
-  clk: tegra: bpmp: Do not cache the EMC clock rate (2026-11-27 15:23:49 +0100)
+  dt-bindings: firmware: tegra186-bpmp: Add Tegra238 BPMP (2026-11-27 15:18:43 +0100)
 
 Thanks,
 Thierry
 
 ----------------------------------------------------------------
-clk: tegra: Changes for v7.5-rc1
+dt-bindings: Changes for v7.5-rc1
 
-This contains a patch to make the EMC clock rate uncached. It depends on
-changes in the BPMP driver which will be shared between the ARM SoC and
-the clock trees.
+This contains definitions for the compatible string and clock IDs for
+the new Tegra238 SoC.
 
 ----------------------------------------------------------------
 Johnny Liu (1):
-      clk: tegra: bpmp: Do not cache the EMC clock rate
+      dt-bindings: firmware: tegra186-bpmp: Add Tegra238 BPMP
 
-Thierry Reding (1):
-      Merge branch 'for-7.5/firmware' into for-7.5/clk
-
- drivers/clk/tegra/clk-bpmp.c | 3 +++
- 1 file changed, 3 insertions(+)
+ .../bindings/firmware/nvidia,tegra186-bpmp.yaml    |   1 +
+ include/dt-bindings/clock/nvidia,tegra238.h        | 279 +++++++++++++++++++++
+ 2 files changed, 280 insertions(+)
+ create mode 100644 include/dt-bindings/clock/nvidia,tegra238.h
