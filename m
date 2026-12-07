@@ -1,197 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796622564;
-	b=3yezqq+cWA1ejLYughIhlIyS/nFedCeyd5tn4V1qbrW6Mf6LxxfkrxCysDQQFCfQ1NRP
-	 Oy6E+uNpsFAPSa0UqoXJ+7wUMnKZ7+rGOLFiWXZa6ySIPwP0c7ZhMmwHysJyBDr3/bJe/
-	 /ash3voc1R2swJ/4Dxbq/8acEv5FxTiRz8C2nZATTvnR8+No/BsUXoe8pmKz0NGYW4IDy
-	 f2Nqv4bVqP1KMsrq5+agsnPdK9c9kn3KUm/8BMUiJaP50gQqwkmC5A1A9+VhFhX0r7J56
-	 lNq8skmNC5KPO2mczbcEiRM2U3gLsNDXxW/SIDCI/V4ykzYTWgpcvvrm+g90NiZParw==
+	t=1796623485;
+	b=WZX80iKPgWcYI+pOh/grFJgxFEosstlGrzDXuiDX1hZzXKmRjQc50JZYjZy6EBqTdz8i
+	 YNFcO4kf5DazO3R8jckEiu+g8zMLdJMaLYUcU0+3Yt1dYRyFBM8oCpggvqqd43oqIH3z1
+	 r1/+XNwsYh8hiDQG2w7B26LcDX5L6Sw5t59DXgPavbUDF+hmpQQweaIU5NeE4ofPzPMPO
+	 qcLZE//npxAoGXu2RDNU7ymGXHcgqQrQBgKAFSOGvW7Cbb8oMC1xVC0qybonlcezWHq7t
+	 RVVjPYsae+e4ylKCwoSAinDQDY3l/dCeFmNY+KdTbcwNQP1CZMZ4CeaAW+wOUzkz6OQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796622564;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796623485;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=4g/vzOSkgsv70GkrTbwrni5PSFEgZfzzUxdJ5RSPSjo=;
-	b=BrYew8jrqLx/c9KsK1liFjs9plrjBXZLcsFoDrOifpa3nvwRwqAJKCeaRSwybciCKRDi
-	 fb4eioUvBvUlIicOYewyVGLw0GriZQ7qzj5aMHfNsae5F8ZQQ+ldpIxlzRs/2Qva8YFt2
-	 VUJtgII0ouq68NMoKMmEe3/qPczvI10pQpanGuFk9LH0H8Mu9vixX2fU7k4Io2FU0kdjt
-	 EP/CQq5xgJT/7dDVKS1e9L1LC2gDBw3Co5sZXboP3UC9/NaNu4rgDPp4mcUfRX0D4Nky6
-	 hgrFL5Qxdv9NtlH/yvnoiTKOYtU6b8NGy7OQAic59ofCJPf5pB4nWzzkUjDaumNyKgg==
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=b8GIBh+x0wb/SNK4wNYliCE8BwgiKO69yTJEl1UChtY=;
+	b=jJnfRZFjvx9A+2CRxSarMv6mMNjJ9/Aq1OWH21FEIF8VWPlaVvpcKRVGtnxVi/sHGDRq
+	 8DRnsJekxc2Q7MHu3F8XG5Up99ELASo7iAW0uMXrHw80N/PNWIYouo0BFSuJnKUd2lqgp
+	 yKtsG2XvT+GweiPBEsxV0A+3o/SnC9GCPL4rw+GVBMXVldT3MT55jJYmmp8tMPHbkyImn
+	 ZCJCqQrOhGtBoumg1icZd1iws5NMmtc7sb8P2QrFyy+n8wunYhfpMb0XTWo8TP0vq9TGX
+	 17hMt8W+lRiPDjNihh8ewj8+3DcJtH9qCVpPRqRCZ0N+PlS9aFANgrviQL298j1bmlQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oeb3PUV5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Brq5AHeE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.17
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013017.outbound.protection.outlook.com [40.93.201.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DD7C606A31F;
-	Mon,  7 Dec 2026 05:49:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DD7C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 522CF606A31D;
+	Mon,  7 Dec 2026 06:04:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 522CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Oeb3PUV5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796622564; x=1828158564;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=4g/vzOSkgsv70GkrTbwrni5PSFEgZfzzUxdJ5RSPSjo=;
-  b=Oeb3PUV5twcj88Bp6Ns8zLzbLd9zCxBvzmkEpcUlp1iaovrkMFp1hXAI
-   7+MRM6GSQ/0btOJeb/5F7qv4z2CM2nttA3VIXDyzzdB+5vh0eHrw/6jnl
-   XPooTEpgYY8+48CDWJftJt9baAHpwI3WfAxGRvHKP5XlpfAY6Uty+rppt
-   XIS/ob3gWJbGS+YiWhiASYLT8TFjGuGQOJuD4SFyIzHZQNAVcCS6+/LVs
-   z/ytX5pMBQr5vEeFyECjoXiVoQJNVCo75qdar6L7+UsaK8uDydRzY2bll
-   03/6E2CoJWM29uz2ELcMiuKG3621nP3ZZAsAUzzMugvLRWT4LNBJBrFub
-   Q==;
-X-CSE-ConnectionGUID: 3GL4C3UjQIewdKncJKwvJQ==
-X-CSE-MsgGUID: C4YaJcGGQW6vS3StRz4yUQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5445058"
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5445058"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 21:49:24 -0800
-X-CSE-ConnectionGUID: YHmCOq2HSfqkWDCvKRT7dA==
-X-CSE-MsgGUID: BqweBzszQQ61LRx6mM4ukw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="16242277"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by fmviesa012.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 06 Dec 2026 21:49:22 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 21:49:22 -0800
-Received: from ORSEDG902.ED.cps.intel.com (10.7.248.12) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Sun, 6 Dec 2026 21:49:22 -0800
-Received: from PH8PR06CU001.outbound.protection.outlook.com (40.107.209.48) by
- edgegateway.intel.com (134.134.137.112) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Sun, 6 Dec 2026 21:49:21 -0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Brq5AHeE
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QAS7GVN131h2aTZ8WrLBRWjtvhu4LU1Tj+87rYHNDb6TNlcT1YjLu9p3r/wo2VNrtwp4fMG85s3dtPCExaiNHBoDEnR3odrPLDNwMS+QQ7dYTSJ2tg84LOUbnzgxUP784Yt71LTuYisUSb0EnE/Unv+BOE95pBArhXWYd0eklbQYT+T8ECm94YQc7ojUT7M0J+dMX857fnqV8/7iSmpxqa1rQ6ww0+RT8kIxQ4jGcASx2whwe9zjfIYE24mvhfTFkRq+OWnwn/Ae7PUTgrgtHanuudm7nCUMeJaXxAaKajZ1omdqvCcPaFwyg6OE+7NZwa6cqz1bqATPxv/0mLq37A==
+ b=vI4TSiKPI1gLi7n/ibCqTydzMXC79MaEANcjw2Gd4Fpg72bhaWzLeRgOqimckb05kmVPLcZPr47rAEmUqOJQHn6TaHdnpDlBITjs08SpW2oaUcno5IPTbXTgapDF/G0H/tIHaNnQ08oPFOIpEMQKt7dZONjY4GDIV4AOif+43eGRIFKa/HU2pMVUJndnYmbVQr8yaRCv5noYIgCAGtBNh0CAgVGsRzJX3BMNRFgwgWXiOVYlidWTFoliTOAo6bqnqb5IDY1lU0duuu6qfLVWh4ufZdrPtaz9r7p8vbfwA1XZvHjzjB1Gc809j7lSPIt1EbVxjV8WgRIOIL/9xadzYQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4g/vzOSkgsv70GkrTbwrni5PSFEgZfzzUxdJ5RSPSjo=;
- b=ieXT6U82XnTieJAW+SLlcA8o6dB+UKZevitFjW34oUo5bqa54Qftka/HU8Ty1bJqpmGGq6eLm68UvFKcmhCkk1q0PD/mlWe37B+A5VD4fIG3DecElJEv+8DS4iOMb5ovAgYLHnqQ+aLep4+WbvyWf2UqufFKzlKJZf+Ay0fzPNSLCgGfb8/vdI3ecmsgIzgcno/F9CEFYqB6pMlW7mf+Ca+v5UNqUORqoCuQbU8TAehsYPHpF+mGsDGfo4v+gJAiAdAY2+HJpQBVnbUWL9O1mNCcAAICysVft+d43w1ZzSxKFFZ3BHCgMhKGkTCVqypCxXqykwrnmxig8YryjO7tAg==
+ bh=b8GIBh+x0wb/SNK4wNYliCE8BwgiKO69yTJEl1UChtY=;
+ b=j8vLSv1wkw8lvo7AeiQHLr5XuEZ3ZU8tC1MNQSnoitwEbFxyLKasg7NvTgulFFTsmGQkm8YzsbalVI01eOrSgqqHmwXfcZ41Zv+O4H3IXbHx5C9XyW8f3EsgatTwSK9fkP/RORTY17a/Sdy67gaRV05yv043DiLpkumMsUgUtS4q5nVKEVhQjWw6rbYpoDsdgw4PFOP0D9M9CLN2ElK5MTnELoFElI2oLXezCqDOgT3IIF9lueW04xlHVSLNY8fUnoQ/p5qpLj2JjmX5Gx8NRfg8+dJwEkNTRuCzKKUb+yCYYbixrCyX/seN3WySj2Esi5X+Z3ewV1lWNJdPIHp37A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by SJ5PPF5DFCDEDFC.namprd11.prod.outlook.com (2603:10b6:a0f:fc02::82e) with
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=b8GIBh+x0wb/SNK4wNYliCE8BwgiKO69yTJEl1UChtY=;
+ b=Brq5AHeEp9WgU4adBJ5/shjnNo39ULzX2FHDXg9r9AQceghUsMZHs548GU6yU2LlLhTNjLkAMpSc/5+DMvfDwDXZ89MzlXmrFwRr5ZRhPVOTdicV/EdIXWa4isyBex5fr6o+xtIEx6hJuri+UuJem0OjlTJnG6RP2EgDhs071n9GNZncJH9jGBPGDGSW9DNLdfHiZTUhHU/HLFFlM2Tq/fsMZgWmdfKBQlEWOjH/orfD8TDbiaYXeOjNXwflmd2D4jLd2anfHl/vGLyOUeQOucGvYw+U1yioAzYObCZOKzAUH9T2rDGnNrc9RziFJCD0mVogmsUC3e9FWec8+WjIFA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
+ by CY5PR12MB6405.namprd12.prod.outlook.com (2603:10b6:930:3e::17) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 7 Dec
- 2026 05:49:14 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0688.009; Mon, 7 Dec 2026
- 05:49:14 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Jacob Pan <jacob.pan@linux.microsoft.com>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, "Aneesh Kumar K.V (Arm)"
-	<aneesh.kumar@kernel.org>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, Alex Williamson <alex@shazbot.org>, "Alexey
- Kardashevskiy" <aik@amd.com>, Bjorn Helgaas <bhelgaas@google.com>, "Catalin
- Marinas" <catalin.marinas@arm.com>, Joerg Roedel <joro@8bytes.org>, "Jonathan
- Cameron" <jic23@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "Krishna
- Reddy" <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>, Nicolin Chen
-	<nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>, Samuel Ortiz
-	<sameo@rivosinc.com>, Shameer Kolothum
-	<shameerali.kolothum.thodi@huawei.com>, Steven Price <steven.price@arm.com>,
-	Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>, Suzuki K Poulose
-	<suzuki.poulose@arm.com>, Thierry Reding <thierry.reding@kernel.org>, "Vasant
- Hegde" <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>, Xu Yilun
-	<yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>, Herbert Xu
-	<herbert@gondor.apana.org.au>, Jonathan Cameron
-	<jonathan.cameron@huawei.com>, Tom Lendacky <thomas.lendacky@amd.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-pci@vger.kernel.org"
-	<linux-pci@vger.kernel.org>, "linux-tegra@vger.kernel.org"
-	<linux-tegra@vger.kernel.org>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>
-Subject: RE: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU backing
- with a tag
-Thread-Topic: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
- backing with a tag
-Thread-Index: AQHdfLUlCtOGZZzz9EaVDDeUKDc1pbdK4cdAgACh7gCAALYRMIABbAiAgAN909A=
-Date: Mon, 7 Dec 2026 05:49:14 +0000
-Message-ID: <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
-	<20261125081121.379481-15-aneesh.kumar@kernel.org>
-	<CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
-	<20261203155422.GE1074888@ziepe.ca>
-	<CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204162855.00002cfc@linux.microsoft.com>
-In-Reply-To: <20261204162855.00002cfc@linux.microsoft.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|SJ5PPF5DFCDEDFC:EE_
-x-ms-office365-filtering-correlation-id: a8a0efc4-9e9b-4aec-aa3f-08df5425d322
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|376014|1800799024|11063799006|4143699003|18002099003|22082099003|10067099003|56012099006|261022105027099003|261022075727099003|261026121527099003|261028144727099003|261026140227099003|38070700021;
-x-microsoft-antispam-message-info: tKDmxLGdWTuVC8PvcIC+F/Ww59VN8+d5eM3iNHZa9gescGafvThB0tVgWeAreIrBL+TaE+Yw3fTEmq0x3kqJcY5OiAJJffOBdaHcfBxs5Wqnt0h0LhEM3yZ6ZLqSXtGJZZospGZh6aYj64DJUEtr2g6yNWdNYEjQiMEJDaFr69SCy1FrhQyEoer6km6hMhwia5wD+6Oc4/cgYNgVli1Jsjv1s+aumLND73TSwrNS194GT4ENYXWhEcUxi8r5y4l/24Qz6zcNGb1+A9sfLeXlNEn4t4lRK14t0BAaxcrLdFir4VM59yuWacz+nYyzAvpGpYPfREg/rKu8tKRqctE7Jsh7/a4MRdDlkhkt7UFix8ZuVkVRFr2gboxgm0zOetHkdhD+FuMQH4QsMqE9jVOpkUV09sgCH7myDl6OtufsznFCM1kmpimt7kfGhv8Or6yYis6rn+/ydI4nuLtxIhQra8mpooEA7e9Ke1KOEwBdDDERFd+qzMTDEVR0BYC7yZJjW8U73IvL0A2wd99gKeA+YaGdOJ/y47MsnM6OtU3+PnoJPrUMTGGKnyU+1u0FUr+BJ3n4SjcCJkcavUKcgUvvzAC3W9ywOKQBjEaGIKwaumoeSgIA38MiyJORqoSkLyKKEemt0zeQCYKORnqY5xU5PkCTm/zG9qii/c0nwjVhnxI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(376014)(1800799024)(11063799006)(4143699003)(18002099003)(22082099003)(10067099003)(56012099006)(261022105027099003)(261022075727099003)(261026121527099003)(261028144727099003)(261026140227099003)(38070700021);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?mGBU1owRTTl3+W4yHGvMlITkCL7d9eLm8H0sCTpojs9CChwBfWukaU5Yjfgr?=
- =?us-ascii?Q?gTCftqSRC9Ydi8ri8y2a+5qc53fjxSotwmpSHiBMQ+attjf1EdfKD95lXjUF?=
- =?us-ascii?Q?eSUtBXSH0SXXvPKGe/otPIvwIg6sXZs/xpK/cNViO96e/aT0wpoocEquppU5?=
- =?us-ascii?Q?g9pyNOdXs15cRQOpTw3zsTguzl/M4hC1w6HmoY3Rmso0/idRDNOn3+pPOVjD?=
- =?us-ascii?Q?+K24dn+UATJHiKFgLgOEnEGyGCq0El3tWTtM3LpRWlMFkyEdmwEKAA+DO9U7?=
- =?us-ascii?Q?K/YWgVtgU5bkXU3BN7m195zNtOeCgpGZ+YinHou2n+fj5Xe2Cfa4Pkv/xLTQ?=
- =?us-ascii?Q?PaRbuLrnbZ6KOFyGB2wZud3CeCIDksNwZ/8byKCSJ5So+o8o2UAO/8g6h0xW?=
- =?us-ascii?Q?s822mLZWkwcIax7+5EQXUyyxtxMAYCbC+qu+z+9rdPoBsHkoZ4HeRJrUrz3G?=
- =?us-ascii?Q?FqufliPktkTbjjCKKjKwLfPwdXESeRy/vnQArIpVxufQ165LRnBPO0XPQx05?=
- =?us-ascii?Q?3w8vVoauE1MjUSU/E/G7Vocmou9ScjfINDxVAGNf95B5r/UeMqC3sTabJ0Rd?=
- =?us-ascii?Q?hjLTtk7lTNLHAJSVpkTj+YXADvvM/yll16jHFBfqejC1RssOKrZ8jFXkkW4Z?=
- =?us-ascii?Q?U0nLJNowXQyaA+Cr279njkuImyPLiKZBl+N0gvEvr8hPSB7V3K8M3pkv5IGx?=
- =?us-ascii?Q?kLDxaAcSyHpV8WMivhHTCIghw9y8xyYphQzro7QVJnq0DQy7BVQTerMmK89p?=
- =?us-ascii?Q?wCzUAly5TUm0SMkWZ/aZYQaiVO5LYgThMUr9soiI3cqcC+cy9+pg0lkRGr8J?=
- =?us-ascii?Q?CUt2COMfQ27+uBWEzB85ZvgCkKsaUhr5Jf3Dhc3BlKE9zqzasaJ6G3VPYAty?=
- =?us-ascii?Q?toLUsMirdtA4CXcSTZVdoNfozvYhUZjO9MMqA1SmrQrS6Sc81p8rwkWEODuE?=
- =?us-ascii?Q?Iq/IT8s2zqpjOjd7IXqfZEY1PilW+eRi/AmAI6EfSN8Gj7qu7ILp9zNOunQ0?=
- =?us-ascii?Q?2H41hbjmXnBKBJAgPaYnb7TXSsL4UxksF9WKHRsSyZU0es8mJJLJI+uxEaqX?=
- =?us-ascii?Q?YS736CqkgqM7FozgfX/8zr7j+xMDMy0elUkW0J93SaCzjBHb9TCZQXyydXq7?=
- =?us-ascii?Q?R2pgzyH/URo+cp4izhNB8H1wLVOr1Qe3d6yTIDM9j4q9SWSBvp6FlRBehYOm?=
- =?us-ascii?Q?I/foIcLYjkBslogOVQL+6FCdAgqrdmshioIfPQeHjJBQ6XkX5VDJFJYrsaTq?=
- =?us-ascii?Q?nAqnd38SrJJA0VnpnV4PJQJSA87jaM7P592I5ty7ov7aC5U66uTeHPHp9V8M?=
- =?us-ascii?Q?P4TbDpYAmIRpsaCBzzxujuqJoWakHOPrnWdgvrUPoyVX9xbtuNPA0Bw4k/AL?=
- =?us-ascii?Q?ZivaY6huFF2+53g06C8cTt2GFk1veNwE3tHS6JJQEiX20sFIXXA1+Gh/jb/z?=
- =?us-ascii?Q?ogV/lHkaC02+m8FVkxMBM0cNwgGzyxet+9fdnxVv0wDXfaZ7qf0dG/7Mcq4Y?=
- =?us-ascii?Q?hKRU5B9QTTnJb/S8rN+sHDFjXOSDJyir2oMtyRJMSd6ZTbR+V1pKlOXBkRQO?=
- =?us-ascii?Q?a4QoWfhOaFoJb4qKr9pG9Es+BF0j8mlubQiRKRrCQTwuYU3rEIAi1u/IJR7D?=
- =?us-ascii?Q?eAJc7EY3O8ys5E+pvQmx212cL3NOSv5P1/ldduvQYqB2x+47VGNpYCHkG7oA?=
- =?us-ascii?Q?+Sf2gXmvph69WefxXyMbUouG06uTDyNdNr6b8uj5XuJr06da?=
-Content-Type: text/plain; charset="us-ascii"
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 06:04:34 +0000
+Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
+ ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 06:04:34 +0000
+From: Mikko Perttunen <mperttunen@nvidia.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, stable@vger.kernel.org
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, linux-pm@vger.kernel.org,
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Patrick Fischer <admin@tsv-stahl-riesa.de>,
+ admin@tsv-stahl-riesa.de
+Subject:
+ Re: [PATCH v2 2/2] thermal/drivers/tegra: Avoid SOC_THERM calculation
+ overflow on Tegra114
+Date: Mon, 07 Dec 2026 14:58:24 +0900
+Message-ID: <tWk_tOSCSO-ERQBNKCn24Q@nvidia.com>
+In-Reply-To:
+ <20261128-upstream-soctherm-t114-v2-2-abba0b143037@tsv-stahl-riesa.de>
+References:
+ <20261128-upstream-soctherm-t114-v2-0-abba0b143037@tsv-stahl-riesa.de>
+ <20261128-upstream-soctherm-t114-v2-2-abba0b143037@tsv-stahl-riesa.de>
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-ClientProxiedBy: TYCP301CA0024.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:381::14) To SJ2PR12MB9161.namprd12.prod.outlook.com
+ (2603:10b6:a03:566::20)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -201,92 +107,285 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: UBbcP1mjFMTO9OSgcNJRWGifMvYTop7v+kFYzX1LRIWro/JAZ2xgKKXFL7E7V2fyCh3iIHxD+q33d/cbOWET5jPzKjrfSwuS3KAInifF4lw6FxQLlTNm6uEb9iHxGVFT0AU7LIpahFB+qjqS6Zo7SGEYFLRdg3c7Osm9FSn/AK6kvQLEXS9hFq9wujjNvbj0E6sPiyQaD6XUk2G2Y1Y4zilkayNjzCOzU7tmFF3RrpnsJlIcYsXcXVDeS8Bc9ks1adMqH7aLYGjhzRg35LYvskekvfiRhayDVdyffaPP804BahcE97srFbZwHmZIeG1db6V144/t28psOAq2vEk3tQ==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|CY5PR12MB6405:EE_
+X-MS-Office365-Filtering-Correlation-Id: df7c0859-b1db-45e2-aeef-08df5427f6e2
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|10070799003|7416014|376014|22082099003|18002099003|10067099003|56012099006|261021123027099003|261026121527099003|261102123227099003|261022075727099003|261028144727099003|261026140227099003|261021121427099003|261022105027099003|261009223027099003|4143699003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	yzUeAvOfDMnnf9m9RkUaMCd0x35D00dfgYchIEXezhzHHlRlgGydSfrUal7BoAsRxOIY6bghyw0ebKwwQMi+DJL1/crFRIcQr/hYlRAjSrhW9S2EgpY1NZ5QrKYhQxvJdHATHTCKdaXgV6bpD50uefAivp6lkznJ0SiA6s0FRoEegadJNvpJo+7TzdUbc8pjvFTiSQRtvKYzxA95VhqDxgu/7/BLAel+J97zy6jq3LmhIajqxtNuIDELiUFg4NyQr8YWLkxcVLQ5ayuQ7dl+Ss6JO1b82armlwVwPbJV+mwFLf4NaxcB3wIrH4IqZMAVSySKf2QkntXr7b2nEHCP0iloIiokwIvlO57ELTgW4Qx0wiFSohDr/2KDmKP2OqZe4v6dVb78q8vnuAqQXzbX0crTP8WSBKYvVH1LegF1mOO2Chf3vUpXPElCyrX+x0e4jhhUVniXejYYpDnO1hVDWBHMtbwrbuQeFA8iRM8JrGS3X9hIH7djvHLUW/ARl5802VVw3rTBfxyKUJqkUKAzs3Lj158GsArVUqBJfN9VuAcxPZc1W7o45lfHfYdQaCzD8qlJb0MvMBKxZyl+wBkMjfkalBYwosRAu5c6xQ3OY5qVVeEr5hVx5UPJJ2mfWbi2QTvrtwZi2pmO/NbgE2qsVzwoTQCMMkZlkJ+MEQvGp3M=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(10070799003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261026121527099003)(261102123227099003)(261022075727099003)(261028144727099003)(261026140227099003)(261021121427099003)(261022105027099003)(261009223027099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?T044aFdoNmpQZjJyTS93ek5LankwQ1VZdVFETVMyb3lSZVhldGhwbzVaZzYy?=
+ =?utf-8?B?S2tpaFUxV05BTVVKSEpOYldFQVlPK3VKR245NFhhLzB6NklmWTk5eWdjZnZ2?=
+ =?utf-8?B?M2NFMmgrc3Q1VGxEdG15VE5kZFErdW5NQnlMTi9tMTBYalVzT1hFQS9FWlda?=
+ =?utf-8?B?T04wcndRVHJ0VXpJckhvdisyWXVUd1VlZHU2OVVtZ2lQeklGa29yWWhYRnNB?=
+ =?utf-8?B?U0tFd3k2V0hqKytSV1BBNTg1U041clQvczZ1aEdsMU5DU3U2cmJaQ0xrSG5y?=
+ =?utf-8?B?Tk1wdWpyK0lienNPeEFJRlJ0N0xxRng0RnYwbG9HaStBdlNJMUJxQmlTTGlY?=
+ =?utf-8?B?d2paRElqR2lmSTF2TWJINFl3MjVNeFVaWFg5VnhjcEY2Smk5VXMxUjNSelND?=
+ =?utf-8?B?ZEhFY2NXQUJwTFNjeW81b0lRWE5INHk0TmhPZnA2ajcxT3NPSDlmNVlRL3p0?=
+ =?utf-8?B?Wkp5SkdURXh3QmxHT1hJb1RsNjZrdlVxekQveVgwQjQzQmpwQlVHU0RTTVdB?=
+ =?utf-8?B?dlhaUmJvdm5TNC80ODRaYWpCMW0ycVdZYjRwVU93UERZdXJ4U01ocjVjK01S?=
+ =?utf-8?B?NGF1UFNESGs4SXhqZFoyaW5sN3hpU3BCTG1aVzh1bDQrRGR4RUk5d2wyVkQr?=
+ =?utf-8?B?N2lUdGdvc3BYbnJpR2RiQ29yZjV6NGFubEhtME1VL1pQNXNIYXRQVXExaXJI?=
+ =?utf-8?B?NEZKTGRxaUR0VEJveDVqSG5vWDI4WVZ1TXYxMkluV0N1cW8vVmplZkhIT0la?=
+ =?utf-8?B?RXZzRTlvS0g1RHd5aFNRREc0dUhmTDNUak1PK3pLclE5Lys3RzRVbjBXTnJS?=
+ =?utf-8?B?emRkdkZxSlpmYnNwb0pYdzZ1cjd2aE5sZ0tZcDhGb01iUmwrQ2swVnBaaU9q?=
+ =?utf-8?B?aDd1YnY0ckdqSVJhWDhHeXJBakhwV3dLdDh1MTVIS2RPcmhjWURtVFJ3b21Y?=
+ =?utf-8?B?dXlSWFU4ckJFelJhN2dUVG91clE5eEk0ZTVyMmQyam9CbStHM3IyT3ZkbmRp?=
+ =?utf-8?B?S0IyM0FIOGJIR0hmWG5TNG1LcDE0dXgxcmx2SUdINTY1T2tydkVrUkgrcUZI?=
+ =?utf-8?B?QkZ1QkQyY3Erb0xKSlUzd1JqdVRVbXB1QVpGVGVxcVdwdi80N1lUQU0rTkFq?=
+ =?utf-8?B?UXR1dzhTbDFmeEFNeTh4U3VHUldjS21DTTRnV1UxMkxkdDY1S2Z5cjByekkv?=
+ =?utf-8?B?WENxRXZvYmEzbE1od1lDNUt2UFI5VGxma1ArTDE3cGZONWNhaGMrY3FOMUx6?=
+ =?utf-8?B?eVl4eUNZb2pmSXBoejFLQVNuMThWalJzSllPZjVBWE1TTjcxbFh3amNjL0NO?=
+ =?utf-8?B?cHFoVWpBQkZyL2ZWNllaU0ZtdGIvdk5URi9NRmM2cGg4MzRxREhjVmUvVERF?=
+ =?utf-8?B?azVhWHZNQkxIZ1k3bzlJU1kzelU1USt6NTdHejdEKzdoQ0lTaGVYRy9IUkNU?=
+ =?utf-8?B?M0VPUXRlM09tblcrU3hNM0ZObG93ZGgxMGJMaUduUzdsWEtQN2M3TGJZOGFU?=
+ =?utf-8?B?aW1qSElEQ01yYlYwTFp1SW9Cb1NnOWFndGhqbmh0aXJwdmlBK3IyZitQREJG?=
+ =?utf-8?B?WmhUSVVzV3NkKzhFQUVxYVhRZm93ZGZhNUVNSG82MXBTRjgycDJ4V3hMSSt6?=
+ =?utf-8?B?MGpqVHg0MEtHVlpBaWxTMDh0U04zT1RBeXhQbjdlaXFqTEYzRXQyMkpEOEpL?=
+ =?utf-8?B?MFR2d2MzM01MRS9oNGRFd2tndmc2U25XamswSWIvYlc4NlVIcEFvdTkzYmd4?=
+ =?utf-8?B?MkdEM2gxK1hnT3FMOEg3bVdNYzlUb0hGZ2QrMUxUYTFEc3A0UXVka1c0NXd1?=
+ =?utf-8?B?YjBlQ3pHKzVEeS9Mdy9Jd05SZzZtZSs2dFdsNU9pdHQ4TEVhbXZoL1M2em56?=
+ =?utf-8?B?TS9UQjkxRWtxR1dxVUV6VS8xbUtodEJHVmVob1pTb0dXQVA2Q1M3eWozWmh2?=
+ =?utf-8?B?NERwdFJTWVppY25TeGtpd3pFMFVXQmV2UjhmckpBQTBpQlAvQTRkQUgyUXRm?=
+ =?utf-8?B?NkZ6dGZINmNsMDRaTGxudjhyeWd1MXJ1VlNsNmo5TG1meDlGTm1XVnZYU3hq?=
+ =?utf-8?B?R1A4ZGJJWE5KeG8vd0ZuQlByeHNKYks0aWJLTWI0SkRDaHk4TWJYdm9QdW1G?=
+ =?utf-8?B?aCtYMXY2NFF4ekkwMGx1TG5vbC9vOUQ4bHdKVzhGUHBGV2lkM2dQUDNqS3lm?=
+ =?utf-8?B?WHFFbnZpaEh1cW5URGxQT2JHV1dTRUlDdmRUaUkvWnlyYkFoaVdlYVBjb1hI?=
+ =?utf-8?B?K2ZENlN0Q3N4OHNPSHQwTG5SM3dLZkNtdlVadmRGNjlIR0hwZEtSb3YreUsw?=
+ =?utf-8?B?N0gramZ0K2JFSVhNQlo3T3JCNTdNYmJ2Snp1WmoveDhTUzliSXlJeUUyMjdv?=
+ =?utf-8?Q?XYnZzLtvYTQpeKaqRYXLEGRhdtjYV4LMhcymFElXp1vcd?=
+X-MS-Exchange-AntiSpam-MessageData-1: KSmvvPTqD5AYgA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: df7c0859-b1db-45e2-aeef-08df5427f6e2
+X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a8a0efc4-9e9b-4aec-aa3f-08df5425d322
-X-MS-Exchange-CrossTenant-originalarrivaltime: 07 Dec 2026 05:49:14.2398
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 06:04:33.6018
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: RxrPBd3LlP1gOH37Nsw+xFFPNz5nh1n+oquKIy/y0sXBplMO7Fm1KngzXky1YtYQoNqxBJ+ylTgnJjeOQa88iQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ5PPF5DFCDEDFC
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: BHuwsPf2BOjyu7AdUj3Ti8XvHlUUx30KxPAtvqDNYlGqpy0PLwPS9Sso2X/vfIyEc+bLbGOpN4PJ+wAaSjHcnA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6405
 
-> From: Jacob Pan <jacob.pan@linux.microsoft.com>
-> Sent: Saturday, December 5, 2026 8:29 AM
+On Saturday, November 28, 2026 8:44=E2=80=AFAM Patrick Fischer via B4 Relay=
+ wrote:
+> From: Patrick Fischer <admin@tsv-stahl-riesa.de>
 >=20
-> Hi Kevin,
+> The SOC_THERM hardware calculates each sensor temperature in units of
+> 0.5 C as 'THERMA * capture / 2^13 + THERMB'. On Tegra114 the
+> intermediate product 'THERMA * capture' has to fit into 24 bits; if
+> not, TEMP_VALID is not set for the sensor.
 >=20
-> On Fri, 4 Dec 2026 02:49:22 +0000
-> "Tian, Kevin" <kevin.tian@intel.com> wrote:
+> With the fuse values on the tested devices, this leaves very little
+> range given the current logic for calculating THERMA and THERMB,
+> topping out at values below room temperature and 53C depending on
+> sensor.
 >=20
-> > > From: Jason Gunthorpe <jgg@ziepe.ca>
-> > > Sent: Thursday, December 3, 2026 11:54 PM
-> > >
-> > > On Thu, Dec 03, 2026 at 06:42:51AM +0000, Tian, Kevin wrote:
-> > >
-> > > > this patch and next intend to put that constraint only on the
-> > > > legacy usage, probably based on the observation that there is
-> > > > only one tsm in a platform so one tsm viommu can support all
-> > > > kinds of devices behind different
-> > > physical
-> > > > IOMMUs.
-> > >
-> > > That won't be true for ARM or AMD. Any viommu that has a direct
-> > > bypass command queue to the guest must have viommu 1:1 with
-> piommu.
-> > >
-> > > For these tsm cases the viommu driver should be selecting if it is
-> > > compatible
-> > >
-> > > And maybe that is the proper generalization, make all the drivers
-> > > work that way and the physical drivers simple always require 1:1
-> >
-> > yes, that way we keep the current semantics. No need of various
-> > backing tags as done here.
-> >
-> > >
-> > > > We have two options here. One is to inherit the current uapi
-> > > > definition for tsm then abandon this patch. otherwise to not
-> > > > break the existing uapi we'd better introduce a new viommu_alloc
-> > > > flag to explicitly mark the viommu as CC type which then can be
-> > > > defined with a different semantics from legacy.
-> > >
-> > > Not sure I see the uAPI issue? The VMM basically needs to know the
-> > > rules for the viommu it selected when it selects it. If it is a 1:1
-> > > with physical or not is baked into the selection, I Think, or should
-> > > be returned by one of the driver's GET_INFOs ?
-> > >
-> >
-> > the 1:1 restriction is written in current uAPI description, while
-> > this patch seems to violate it for tsm viommu in iommufd core.
-> >
-> > I'd opt for inheriting the 1:1 restriction for all tsm viommus. It's
-> > simpler.
+> Fix the issue by introducing a lower precision mode where THERMA and
+> THERMB are halved before programming them into the hardware, and
+> correspondingly doubling the temperature values read from hardware.
+> TEGRA114_THRESH_GRAIN is also doubled so conversion of temperatures
+> into hardware threshold values divides by two. This is the same
+> approach as used by the downstream kernel.
 >=20
-> I think mshv/pkvm use case of viommu may present a subtle exception
-> here.
+> Tested on an NVIDIA Tegra Note 7 (P1640).
 >=20
-> In case of attaching device to a VM with hypervisor owned S2, it is mshv
-> or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-> mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-> viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-> the iommu_dev is synthetic, does not represent a physical slice of the
-> hw iommu.
+> Claude Code evaluated the register dumps from the device and wrote this
+> change from my measurements.
 >=20
-> I think this restriction "device->iommu_dev =3D=3D viommu->iommu_dev" sti=
-ll
-> works for mshv but just wanted to see if there are things I missed.
+> Fixes: 9d522a877b6f ("thermal/drivers/tegra: Add Tegra114 specific SOCTHE=
+RM driver")
+> Cc: stable@vger.kernel.org
+> Link: https://lore.kernel.org/all/22816196.EfDdHjke4D@senjougahara/
+> Tested-by: Svyatoslav Ryhel <clamor95@gmail.com> # Tegratab (P1988)
+> Signed-off-by: Patrick Fischer <admin@tsv-stahl-riesa.de>
+> ---
+>  drivers/thermal/tegra/soctherm-fuse.c     | 15 ++++++++++++---
+>  drivers/thermal/tegra/soctherm.c          | 21 +++++++++++++--------
+>  drivers/thermal/tegra/soctherm.h          |  6 ++++++
+>  drivers/thermal/tegra/tegra114-soctherm.c |  4 +++-
+>  4 files changed, 34 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/drivers/thermal/tegra/soctherm-fuse.c b/drivers/thermal/tegr=
+a/soctherm-fuse.c
+> index 2de1d0cb676e..bba563961da7 100644
+> --- a/drivers/thermal/tegra/soctherm-fuse.c
+> +++ b/drivers/thermal/tegra/soctherm-fuse.c
+> @@ -118,7 +118,7 @@ int tegra_calc_tsensor_calib(const struct tegra_tsens=
+or *sensor,
+>  	u32 val, calib;
+>  	s32 actual_tsensor_ft, actual_tsensor_cp;
+>  	s32 delta_sens, delta_temp;
+> -	s32 mult, div;
+> +	s32 mult, div, coeff;
+>  	s16 therma, thermb;
+>  	s64 temp;
+>  	int err;
+> @@ -147,11 +147,20 @@ int tegra_calc_tsensor_calib(const struct tegra_tse=
+nsor *sensor,
+>  		((s64)actual_tsensor_cp * shared->actual_temp_ft);
+>  	thermb =3D div64_s64_precise(temp, delta_sens);
+> =20
+> +	/*
+> +	 * With lower precision the sensors count in 1 C units, which keeps
+> +	 * THERMA * capture within the 24 bits the hardware calculates with.
+> +	 * Halve both coefficients in the final rounding step.
+> +	 */
+> +	coeff =3D CALIB_COEFFICIENT;
+> +	if (shared->lower_precision)
+> +		coeff *=3D 2;
+> +
+>  	temp =3D (s64)therma * sensor->fuse_corr_alpha;
+> -	therma =3D div64_s64_precise(temp, CALIB_COEFFICIENT);
+> +	therma =3D div64_s64_precise(temp, coeff);
+> =20
+>  	temp =3D (s64)thermb * sensor->fuse_corr_alpha + sensor->fuse_corr_beta=
+;
+> -	thermb =3D div64_s64_precise(temp, CALIB_COEFFICIENT);
+> +	thermb =3D div64_s64_precise(temp, coeff);
+> =20
+>  	calib =3D ((u16)therma << SENSOR_CONFIG2_THERMA_SHIFT) |
+>  		((u16)thermb << SENSOR_CONFIG2_THERMB_SHIFT);
+> diff --git a/drivers/thermal/tegra/soctherm.c b/drivers/thermal/tegra/soc=
+therm.c
+> index f74acf13b24d..0f6e5455ebb4 100644
+> --- a/drivers/thermal/tegra/soctherm.c
+> +++ b/drivers/thermal/tegra/soctherm.c
+> @@ -413,9 +413,10 @@ static void enable_tsensor(struct tegra_soctherm *te=
+gra, unsigned int i)
+>   *   TTTTTTTT H______N
+>   * where T's contain the temperature in Celsius,
+>   * H denotes an addition of 0.5 Celsius and N denotes negation
+> - * of the final value.
+> + * of the final value. With lower precision all of this is in
+> + * units of 2 Celsius.
+>   */
+> -static int translate_temp(u16 val)
+> +static int translate_temp(const struct tegra_soctherm *ts, u16 val)
+>  {
+>  	int t;
+> =20
+> @@ -424,6 +425,8 @@ static int translate_temp(u16 val)
+>  		t +=3D 500;
+>  	if (val & READBACK_NEGATE)
+>  		t *=3D -1;
+> +	if (ts->soc->lower_precision)
+> +		t *=3D 2;
+> =20
+>  	return t;
+>  }
+> @@ -435,7 +438,7 @@ static int tegra_thermctl_get_temp(struct thermal_zon=
+e_device *tz, int *out_temp
+> =20
+>  	val =3D readl(zone->reg);
+>  	val =3D REG_GET_MASK(val, zone->sg->sensor_temp_mask);
+> -	*out_temp =3D translate_temp(val);
+> +	*out_temp =3D translate_temp(zone->ts, val);
+> =20
+>  	return 0;
+>  }
+> @@ -1287,7 +1290,7 @@ static int regs_show(struct seq_file *s, void *data=
+)
+>  		state =3D REG_GET_MASK(r, SENSOR_STATUS1_TEMP_VALID_MASK);
+>  		seq_printf(s, "Temp(%d/", state);
+>  		state =3D REG_GET_MASK(r, SENSOR_STATUS1_TEMP_MASK);
+> -		seq_printf(s, "%d) ", translate_temp(state));
+> +		seq_printf(s, "%d) ", translate_temp(ts, state));
+> =20
+>  		r =3D readl(ts->regs + tsensors[i].base + SENSOR_STATUS0);
+>  		state =3D REG_GET_MASK(r, SENSOR_STATUS0_VALID_MASK);
+> @@ -1325,14 +1328,14 @@ static int regs_show(struct seq_file *s, void *da=
+ta)
+> =20
+>  	r =3D readl(ts->regs + SENSOR_TEMP1);
+>  	state =3D REG_GET_MASK(r, SENSOR_TEMP1_CPU_TEMP_MASK);
+> -	seq_printf(s, "Temperatures: CPU(%d) ", translate_temp(state));
+> +	seq_printf(s, "Temperatures: CPU(%d) ", translate_temp(ts, state));
+>  	state =3D REG_GET_MASK(r, SENSOR_TEMP1_GPU_TEMP_MASK);
+> -	seq_printf(s, " GPU(%d) ", translate_temp(state));
+> +	seq_printf(s, " GPU(%d) ", translate_temp(ts, state));
+>  	r =3D readl(ts->regs + SENSOR_TEMP2);
+>  	state =3D REG_GET_MASK(r, SENSOR_TEMP2_PLLX_TEMP_MASK);
+> -	seq_printf(s, " PLLX(%d) ", translate_temp(state));
+> +	seq_printf(s, " PLLX(%d) ", translate_temp(ts, state));
+>  	state =3D REG_GET_MASK(r, SENSOR_TEMP2_MEM_TEMP_MASK);
+> -	seq_printf(s, " MEM(%d)\n", translate_temp(state));
+> +	seq_printf(s, " MEM(%d)\n", translate_temp(ts, state));
+> =20
+>  	for (i =3D 0; i < ts->soc->num_ttgs; i++) {
+>  		seq_printf(s, "%s:\n", ttgs[i]->name);
+> @@ -2159,6 +2162,8 @@ static int tegra_soctherm_probe(struct platform_dev=
+ice *pdev)
+>  	if (err)
+>  		return err;
+> =20
+> +	shared_calib.lower_precision =3D soc->lower_precision;
+> +
+>  	/* calculate tsensor calibration data */
+>  	for (i =3D 0; i < soc->num_tsensors; ++i) {
+>  		err =3D tegra_calc_tsensor_calib(&soc->tsensors[i],
+> diff --git a/drivers/thermal/tegra/soctherm.h b/drivers/thermal/tegra/soc=
+therm.h
+> index aa4af9268b05..67d4ca149e59 100644
+> --- a/drivers/thermal/tegra/soctherm.h
+> +++ b/drivers/thermal/tegra/soctherm.h
+> @@ -122,6 +122,7 @@ struct tegra_soctherm_fuse {
+>  struct tsensor_shared_calib {
+>  	u32 base_cp, base_ft;
+>  	u32 actual_temp_cp, actual_temp_ft;
+> +	bool lower_precision;
+>  };
+> =20
+>  struct tegra_soctherm_soc {
+> @@ -133,6 +134,11 @@ struct tegra_soctherm_soc {
+>  	const int thresh_grain;
+>  	const unsigned int bptt;
+>  	const bool use_ccroc;
+> +	/*
+> +	 * Sensors count in 1 C instead of 0.5 C units: the readback and
+> +	 * the thresholds are in 2 C steps then.
+> +	 */
+> +	const bool lower_precision;
+>  	struct tsensor_group_thermtrips *thermtrips;
+>  };
+> =20
+> diff --git a/drivers/thermal/tegra/tegra114-soctherm.c b/drivers/thermal/=
+tegra/tegra114-soctherm.c
+> index 688104f28052..0a30103c3f74 100644
+> --- a/drivers/thermal/tegra/tegra114-soctherm.c
+> +++ b/drivers/thermal/tegra/tegra114-soctherm.c
+> @@ -23,7 +23,8 @@
+>  #define TEGRA114_THERMCTL_LVL0_UP_THRESH_MASK	(0xff << 17)
+>  #define TEGRA114_THERMCTL_LVL0_DN_THRESH_MASK	(0xff << 9)
+> =20
+> -#define TEGRA114_THRESH_GRAIN			1000
+> +/* thresholds are in 2 C steps because of the lower precision */
+> +#define TEGRA114_THRESH_GRAIN			2000
+>  #define TEGRA114_BPTT				8
+> =20
+>  static const struct tegra_tsensor_configuration tegra114_tsensor_config =
+=3D {
+> @@ -206,4 +207,5 @@ const struct tegra_soctherm_soc tegra114_soctherm =3D=
+ {
+>  	.thresh_grain =3D TEGRA114_THRESH_GRAIN,
+>  	.bptt =3D TEGRA114_BPTT,
+>  	.use_ccroc =3D false,
+> +	.lower_precision =3D true,
+>  };
+>=20
+> --=20
+> 2.56.1
+>=20
+>=20
+>=20
 
-yeah mshv could still fake a per-vm iommu_dev to ease it. I guess having
-a valid iommu_dev pointer may be helpful in other cases, but no concrete
-example now...
+Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
 
->=20
-> [1] https://lore.kernel.org/all/20261109184901.GQ663069@ziepe.ca/
-> [2]
-> https://lore.kernel.org/all/20260925190742.1575380-3-
-> jacob.pan@linux.microsoft.com/
+
 
