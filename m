@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.1
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796738042;
-	b=udQJT/2II4XMY6Bu3nL6nLVu8lcYIKObcQQh+1MAH/LsyRf1BdGP5Y1R7r1O6GBg4kuJ
-	 PXsRKKw9JvUiMn2cvVI51O+IyrLT75yGtiCj8ovpMccZlvDgPM77kzhUroWkSrGc8gc1r
-	 PKLs1WzDiUT//JYKClEgTEDB2FMYo2atJ19kHGcDBSEY3FzgdFVEtEvpc2VBlmZek+fMP
-	 gNE1taak99fkSnPV1lLuGZsDPusLz73QqTrypEsC58ezWXxGkW3kshu//IyMDPLL/oCZ9
-	 lDbKiQzj/DS7xfmQk6slkgye8zFxPGZa6OjLDfEaYLBo76SVZ1D4Of4j6IrVr+OzrjA==
+	t=1796738047;
+	b=NLFOuy9ILZuUVrwNhF53YmpLsTveBiZbNzxgeTZbUPAWw8QfxASn056jYcoDGzx/gsfl
+	 LsiLh1J9DKWuk93mV26IcADdY2WSwzEl7uqPsdVU4jSXGCssQ2jgZGwshwrT2/w0YdcxC
+	 4g2Jr33nu9x54xNXtlRQ9R41EgXmOzZ/zwq1OQibL+OuvRFyjZUo8Mew1UzxERmuPzKtl
+	 Lxhr3yJhU0JnJxXUhnGhJWT+VCEi7RDKifd6chRYc7AbjqkxWkDSGZOK+tP6r5/WGzIQv
+	 ahICBsyANytzPjV6Db6eVoz8co3kfIutFtM/jG/6ATuVLDO4iUgHEBP8j8sCeQI4SQQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796738042;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738047;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VYDGbezdth8nGkVopQ2sWBBOv6sdIxfRyw8q19j7zu0=;
-	b=y101dJBS/ZkD9GhJ3+SbsdP51l0ndharcNN31m7MFQn16mqBYPThX8ecFmhqFgcb/h/A
-	 mJCRUQvD5mKX1pkHy5XVTxwvHEKD2kt85/IXfa6DVIz6ZCyjXcBUGgOmEJRK6YMcvx4yE
-	 9kpD1nQlfBKQ9xwy9lLOetadFGrp1cUZm6b2yZmAijUI0lb29JxynZKcKghAx0xYUE5bb
-	 f4OI1XSZ7ci6AmPm8AGDOmUxOVN5fr+/LPFPMN2EVmUN9auC6eILc9G7LXalMY/K1cpRK
-	 Z1P4dGT9oXkndzka03p/IXwAkkWeP+XGIwKNltlOzag7VcibOL6yOh75W7r1w4cnhhw==
+	bh=69Q7hFRFxiED+4UwM12pXyFT3eg1rGfMBacQABSoZ8Q=;
+	b=DdyORn3ZvOotWWMSvTiTiEAiTJS+T+1XMkqbi2Q4Ue02WXbV8IaM0FgYDWOsOcoFi6xe
+	 CRPzKIZu3dTSzeVRb+4fy3jaLkqwu/ZfxBmijM/aetmd9Xf7xBB9jEv1py1guR94r2amp
+	 l2+V18scVaPVJmLRuRtxq7nvAMMFwl/qVWxOxdtOBf7JWi/vTFr2t0o/SLi/0Ae14iujH
+	 +nVwrsZP5GE+RsfdvmnMxX43OoYigK+csCLXDZc62aR5iRSXFpt+areKY6cjHTU8zhrK0
+	 oTyNYqOZ49aYt52eVt0JyHFQTekcU2NF08As2p2DuKdvL1ZjPkhQM9sgxLIfMK/hMcA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EnNUbUfK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.1
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012001.outbound.protection.outlook.com [52.101.53.1])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zoko2t6j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.25
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011025.outbound.protection.outlook.com [52.101.52.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87547606A31D;
-	Tue,  8 Dec 2026 13:53:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87547606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2094F606A335;
+	Tue,  8 Dec 2026 13:54:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2094F606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=EnNUbUfK
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Zoko2t6j
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=O3b7vtmuqPU5N4kSD0X1e9YDqyAP8TfqkURLOapAhLaCsFYAbp3foWltsAwBwn5DO9HqB6UTMyvYTotNOYfGK2AOtvV2wiYFga6vT30O7K172xObF9Bl7HtD8/Gd5sLqYFygKInBOsziJLvcRSo4k6qmlfr7W+aGGGBXHyRIvqOO8FG5YHke97Pjg8ZbI+BoPnrTZjlRuiCdWNH+mIxMkSpSM5aCTX3oX9Q1kBfors6GB2ByvzJo23Yjq0dXERHyZVUzaCJKGVUQzVBcAVmWKcytZlggz+cuHDTCnMda0lVHqnD+ViW64+uO8NIt/OCqRQ9OyWybKfNGN2fPq4o3gQ==
+ b=OYhWA08Ml6TQEwuWJtkj5oG8ku7K0vxeNZOLtkkAFZ/QbWE6sgMyCCjrd24/huQarswjNv2qlCB/kaSyA3HkAM3MGQzwcCFMn/LWkCh7DBYNb7OtAXwffgW0UiYhN8lEeMjWX+9AO3JXdNRp1ygofJeXCrGtY/LuMFpXnpts3iltLZhSi2OftDokE4iRVEt5NwJYGhUbzCgy2Q230/QCSvWKaeyN5KKsxO2ZiDuOip5prPQITpFEgvlcxVZCq7AfDf07iGI3APhOHzgrsedUwK6Vd83fIZBXVtz9GJ5YcbB7rT+9ZE4wtZfr85Sbr9cocBB4SnZDqqg9l0FqqztmIw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VYDGbezdth8nGkVopQ2sWBBOv6sdIxfRyw8q19j7zu0=;
- b=jzj6eGKGBgoeZQf4PJjZEguem4k2z4qRe2RZrss/kannv3v2nYPORTNTBakVTSPo8kvLGYE1zNvoRjnKuqrvcGeBxkMRyUvuIKlFUQy8ECB3CVbFVOgkzGn4dkBvH24wYs6vsYpKGQ7mN60NDy6d7NvZ8CJmgFhTW2hfCAHlur7hO1C557O7OXiXWGTrHw2hVtzsU4bpVDhGDOw0IAbZp2i/w9lpTiO92xOw9bhLHTI8UveWyzBJxOtU3okdii5HZeUs2Eh70lVwsin9yEfgvUfGfQkLT9QFedcLIXy+38bpNRhk5V50dyLDAG1f0SjMM7jW4AfOKH/FLK1gXlFfUg==
+ bh=69Q7hFRFxiED+4UwM12pXyFT3eg1rGfMBacQABSoZ8Q=;
+ b=WuSfi/I7lvvRtYtV7pgdmyELM5CFpd6Pj8WXVz1i4KSzODXCa6apjubW46Dya+Rw/w9nsyELMz/UhC++b+a5C9hRVpI9RgRVRLv8YhkuQCJIN032lkU1C89AHEYmtG1jZSdYnsbhvZWBx6C9mVEwLq4AnIHhylyG/6SuyMgzkxFDma4FDELGBVIko1Unt9nq/YpIqqy3mu3slR9ERzUE9fUV1lAgO+xxKQapvC9clyUY3dQmvkgt9WlrK0kZPH00teg9Ae3VQlUN5sei+n8EnGgXzDGq5rn3b6YEgEHeoLmNEH3ZB9BPfzqqQ8ZluUuSo2Uu4MRrpnQQEDBC9aK8Sg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VYDGbezdth8nGkVopQ2sWBBOv6sdIxfRyw8q19j7zu0=;
- b=EnNUbUfKcC5/0Wa096l43ifZiY1WKk/AebqJJ7H2VZwry7Cooi7pC0qq2Yf6MLp/xe7K8o8n6SMr5VbR0MC98JMhQ6UVAA+5v/X5ohnrOTbDqqV+uCUOVsfktAKJKrfC1UIMFj6dAwwULR55AXNrN3CKv2DBu/YYA8fBJZOWS5gBPr7cfB9g861h9Fi7kZkktgnYMreaMAnnNRKiWigaCmNFiRV8ijIDeAqLmZpfzY/W3e+Lx7qAvTI4ABggYH/I37uTnSod0wK/N1I0K9s0kL3g/GVQ83mj0HXlxOmRW08r02LBA2NYTJ3GVf/Hi5FkcSE0v8XS5Pouww1gZGe4cA==
-Received: from MW4PR03CA0058.namprd03.prod.outlook.com (2603:10b6:303:8e::33)
- by LY0PR12MB842067.namprd12.prod.outlook.com (2603:10b6:404:215::17) with
+ bh=69Q7hFRFxiED+4UwM12pXyFT3eg1rGfMBacQABSoZ8Q=;
+ b=Zoko2t6jEwfrai10as2D51JR1a0g7FTXdQ29MP2ZcCe/Poxrr4P4NsTx59aQYqoGLyp8CwNjoYvIw7U977u4hmK8jp8hZgZiaVspIEIBmFIarjMipV+eTwDqBtC8ICoQueV4tpFnihOr2A3mcbQXM+jjCOE/7kcRj/WJ5WpqFtQ2+u6lz5D4SPCMjIyehGD0UdfPhqokNZHUiCa/XgPhwyJ4IW0K0OjKG8mOrHlPLQV8GYgtiPA2L/JDBJhCfw4moY3V84iMnk+vrqwpzJL8VdzEEM2lYQkUaQRSnCy6jz+PiED2SR0eDAQn4hGkQDsReHDCdJAEaTB8CU9xcA6Gkg==
+Received: from MW4PR03CA0357.namprd03.prod.outlook.com (2603:10b6:303:dc::32)
+ by MN0PR12MB5833.namprd12.prod.outlook.com (2603:10b6:208:378::21) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Tue, 8 Dec
- 2026 13:53:53 +0000
-Received: from SJ5PEPF000001D3.namprd05.prod.outlook.com
- (2603:10b6:303:8e:cafe::32) by MW4PR03CA0058.outlook.office365.com
- (2603:10b6:303:8e::33) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 8
- Dec 2026 13:53:52 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Tue, 8 Dec
+ 2026 13:53:59 +0000
+Received: from SJ5PEPF000001D5.namprd05.prod.outlook.com
+ (2603:10b6:303:dc:cafe::18) by MW4PR03CA0357.outlook.office365.com
+ (2603:10b6:303:dc::32) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
+ Dec 2026 13:53:58 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,21 +81,21 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- SJ5PEPF000001D3.mail.protection.outlook.com (10.167.242.55) with Microsoft
+ SJ5PEPF000001D5.mail.protection.outlook.com (10.167.242.57) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:52 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:58 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:53:29 -0800
+ 2026 05:53:33 -0800
 Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:53:26 -0800
+ 2026 05:53:29 -0800
 From: Jon Hunter <jonathanh@nvidia.com>
-Date: Tue, 8 Dec 2026 13:52:44 +0000
-Subject: [PATCH v3 09/11] usb: gadget: tegra-xudc: Add SSPX register offset
- to SoC data
+Date: Tue, 8 Dec 2026 13:52:45 +0000
+Subject: [PATCH v3 10/11] usb: gadget: tegra-xudc: Add default settings to
+ SoC data
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261208-tegra-usb-v3-9-64bea49895d1@nvidia.com>
+Message-ID: <20261208-tegra-usb-v3-10-64bea49895d1@nvidia.com>
 References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
 In-Reply-To: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring
@@ -124,282 +124,190 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D3:EE_|LY0PR12MB842067:EE_
-X-MS-Office365-Filtering-Correlation-Id: a667761c-abe7-43a1-76cf-08df5532b174
+X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D5:EE_|MN0PR12MB5833:EE_
+X-MS-Office365-Filtering-Correlation-Id: b258f037-f9ef-491f-bd34-08df5532b551
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|376014|7416014|1800799024|11063799006|6133799003|18002099003|22082099003|56012099006|10067099003|261022075727099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
+	BCL:0;ARA:13230040|23010399003|1800799024|36860700016|82310400026|7416014|376014|56012099006|10067099003|261021123027099003|261102123227099003|261022075727099003|261021121427099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	9sT9VFOf4FKIoPYkqe2WfInnMMiOxN+nWKpbkrXDz6pVWa3+EIzRvmSeVPu8M/Vc1N+GsKn3XOA0P6JJ+jAeAF7OGjfPGcXopyiJSSq6FYTKWBzBKNJG6O8PmreNfhEwcRaegYf0sHnXw/x/ixQt/qmqVNFH91TFBIIkIopBpVkdD8P2XNIChzYBzWDN1UjeMgLjyA0eikQuFHGDCj+Xuwm10uKYcBAxbIhwh+PoNCawFa7cehPZzl2rNKyIslriST4fZmgZpAAB6mHixQhiV79hsU1XlkZOD2ObJ+Ke+iAo9k9juXL94LIhIqGDV+YWhzMBr5E9oaU4w8XDBmy2ZRFD5YgeGLHk0gSRWIcnLLSbUHlyzUMYL6/AqCQtcJyZlGcd3kkW4aendFQ9MeasPh+34Rp37WjkjjXrmZ0KnXH6OR4Bps87SfKpKQSUJIXPFSNE1N8vbAmpeXyckqy/IuhjXYAo2hgkKeiTNmPoYpjYsumJoQgAhT9Nxe8hEVrupo2wJHfQTWB/eimwcmfthOxwHboXMfV63KOzSa6h8u+ywrMmLhOGcMmIwm+SbQG64tecFZxxUgQHZh9Izm9YJhZwOKq0fAnzrsZrBJ/LOElJA9tnQoG/FQ7RzJqXH0zuu2ZY02FXnYZLrZXRAbSYMFczDq5UU81hFi3h5m2/uezBDsD7lPhR2BDCqtPWzDFnIZGJZbASqMVTfLmSWFecKQ==
+	63Jlz5ynrZrEEBbaXy7C4hW7uEvomP1MHIibqqBoygAglZamq/6uCgJMpS6uldKQdsjTnzy8zJdtbP6Xs6UGbzvA5U/uofQZP85rcCXgStQA+SOGXsKPM8WbJY8Nlsv2WqcMAY2a1s9B3/sTNHhIk2vxm44+DunwXItOB/uEYand/hTv929uo04qFYELkGPFmUeypp//f0FwMPzlf8DN4Y+BZFfsKlNjUNldMHXBOjjzJGezu5r+yhpr5Vh2Qovw00ZytTwCtSY8Puga0KROe21HVKH1BgC4qL66/xy5O/nxUBuPbBme2FlhHTBUyLe6tg4MskA8dVIP3e+LvFjeE5HYlfiOH1dlT58RDzXACn+qoeWjdJDDqv/MQJSHxHVzuS1DqJgV6+0QH6tSGqghuhd1fQxwJeAM6odB9NmvcTf5FwI8d3WpfIPvrEEUn1yHMY2jo8wme8VjnXYasAsQoF0yYZ3d7Th/iurHG4DHzudfolzIlPs9c45o2FuGRHQwoA4rFPvfLfSRWipwZ7TMLo756q+5iM/O5u7osEAOtcRAGCuX8KTnKVscW7AKpiIkKqiIfsaoz6Fup6uCTSCqRrTlUs5eke22w2UT/YHN/AcQHyIAV89JKfQmcaw/qLzmR5DUBgRJ6TUQqHq8pnrIACGfhwypBH3bo6jgIa4FP20JYD1i1qumYR7xkZFPnO3iG4wsXkZCjqTRJk8mdvTRZw==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(7416014)(1800799024)(11063799006)(6133799003)(18002099003)(22082099003)(56012099006)(10067099003)(261022075727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(36860700016)(82310400026)(7416014)(376014)(56012099006)(10067099003)(261021123027099003)(261102123227099003)(261022075727099003)(261021121427099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	cOWD/9wMGLAydfaDy94tZjM7vU+ZwUPEchG4+QR7WBwvcpraeIWPl1GRRbl6Qi/fgn9gJEPsTbJijMpKtr/0LLrijm/Sz1YjTJfRnlxTABYZ8ms0qNxASKACQ/i4Tvnp7mi06yyCpsJZSfQVTWZliY1y5gs5M3XhtWJR4hKVcnkYyqKe9u6fubpiu9o1UmiZuzP0rI+ZiHVSbNkPDJbmswTc07f9HbtR6zKrJ58UHs8M32Pi945nlgr8gNX71h998iwoZk9p2HB3GkjrigqV8RjrvgCnG7l9lIDR4NUcbozolOrCE180sI5fEHIXpHJafmXqBF7a2vd2ulINrX8Zd9R/FbPXoNHb5MLhouv1cmepY73qohg4f94ocRV9ZJCC/V5jqlcJmN4ghX2i95EuIjDu2KxY64GDZFzp5dGnaagcAabOi2bwPPjbZuUuL4GN
+	IlntnTWR71SNYs934aDTyfDRVp++vRs5wpWiSsPVrKbYMlSbW497S09a/qPGRxZjyadL+dl3QLm9kQ1YFWojkxMsNpxWzTeZCdAfPh0SZ58zPu0NkYhVp6PiUxHg/v6xWJqe+5DLnHzog1lzSAao3DRzneFIDl8dvBBn7PIWzPMC5mnrHSx0pamPxdj8QjkMPGScrFhbly02icfxsTdz//wMnQDgsXawvjaHlcHAUDUmU7PE08xN/gOcR3CgFI57Tcweg6xOd1IEUfbL8/arcl1viUEat+rz0cNQJ15gxJ63i8Lv2/ukXxA+lv2kkFS2BiCLUe0DmeZVW+9/F3WPJfsKT11jw+rq8VQKd7B6nIVjBepLWSy+FCsY3/Z/GCvbj/iapuDp+16eG7GjcZkmolAHN5H43TFy+gOmWjDtzfe/UM6O/nSPnNVrUTga7TdU
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:52.3050
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:58.8230
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a667761c-abe7-43a1-76cf-08df5532b174
+X-MS-Exchange-CrossTenant-Network-Message-Id: b258f037-f9ef-491f-bd34-08df5532b551
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001D3.namprd05.prod.outlook.com
+	SJ5PEPF000001D5.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR12MB842067
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN0PR12MB5833
 
-The SuperSpeed Port (SSPX) register offsets for Tegra264 (0x4000) are
-different to the existing Tegra devices (0x600). In preparation for
-adding support for Tegra264, add the SSPX register offset into the SoC
-data and update the register definitions and register accesses to use
-the offset from the SoC data.
+Some of the default settings that need to be programmed into the
+SuperSpeed Port (SSPX) registers differ for Tegra264. In preparation for
+adding support for Tegra264 move the necessary register settings into
+the SoC data so that different values can be programmed for Tegra264.
+Note that for Tegra264 not all of the SSPX registers programmed for
+existing Tegra devices are programmed and so only write these registers
+if there is a non-zero value in the SoC data.
 
 Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c | 90 ++++++++++++++++++++-----------------
- 1 file changed, 48 insertions(+), 42 deletions(-)
+ drivers/usb/gadget/udc/tegra-xudc.c | 80 ++++++++++++++++++++++++++-----------
+ 1 file changed, 56 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
-index dd196c20a8d1a160980f10a0714d84f68a45ef07..514c29fb198fd59936959c87e51edc6a5d497776 100644
+index 514c29fb198fd59936959c87e51edc6a5d497776..8ec49b25c349b03c47c95915c0c5c71771d9d70d 100644
 --- a/drivers/usb/gadget/udc/tegra-xudc.c
 +++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -143,42 +143,42 @@
- #define  HSFSPI_COUNT13_U2_RESUME_K_DURATION(x) ((x) & \
- 				HSFSPI_COUNT13_U2_RESUME_K_DURATION_MASK)
- #define BLCG 0x840
--#define SSPX_CORE_CNT0 0x610
-+#define SSPX_CORE_CNT0 0x10
- #define  SSPX_CORE_CNT0_PING_TBURST_MASK GENMASK(7, 0)
- #define  SSPX_CORE_CNT0_PING_TBURST(x) ((x) & SSPX_CORE_CNT0_PING_TBURST_MASK)
--#define SSPX_CORE_CNT30 0x688
-+#define SSPX_CORE_CNT30 0x88
- #define  SSPX_CORE_CNT30_LMPITP_TIMER_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT30_LMPITP_TIMER(x) ((x) & \
- 					SSPX_CORE_CNT30_LMPITP_TIMER_MASK)
--#define SSPX_CORE_CNT32 0x690
-+#define SSPX_CORE_CNT32 0x90
- #define  SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK GENMASK(7, 0)
- #define  SSPX_CORE_CNT32_POLL_TBURST_MAX(x) ((x) & \
- 					SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK)
--#define SSPX_CORE_CNT56 0x6fc
-+#define SSPX_CORE_CNT56 0xfc
- #define  SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX(x) ((x) & \
- 				SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX_MASK)
--#define SSPX_CORE_CNT57 0x700
-+#define SSPX_CORE_CNT57 0x100
- #define  SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX(x) ((x) & \
- 				SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX_MASK)
--#define SSPX_CORE_CNT65 0x720
-+#define SSPX_CORE_CNT65 0x120
- #define  SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID(x) ((x) & \
- 				SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID_MASK)
--#define SSPX_CORE_CNT66 0x724
-+#define SSPX_CORE_CNT66 0x124
- #define  SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID(x) ((x) & \
- 				SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID_MASK)
--#define SSPX_CORE_CNT67 0x728
-+#define SSPX_CORE_CNT67 0x128
- #define  SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID(x) ((x) & \
- 				SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID_MASK)
--#define SSPX_CORE_CNT72 0x73c
-+#define SSPX_CORE_CNT72 0x13c
- #define  SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT_MASK GENMASK(19, 0)
- #define  SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT(x) ((x) & \
- 				SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT_MASK)
--#define SSPX_CORE_PADCTL4 0x750
-+#define SSPX_CORE_PADCTL4 0x150
- #define  SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3_MASK GENMASK(19, 0)
- #define  SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3(x) ((x) & \
- 				SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3_MASK)
-@@ -552,6 +552,7 @@ struct tegra_xudc_soc {
- 	const char * const *clock_names;
+@@ -553,6 +553,10 @@ struct tegra_xudc_soc {
  	unsigned int num_clks;
  	unsigned int num_phys;
-+	unsigned int sspx_offset;
+ 	unsigned int sspx_offset;
++	unsigned int lfps_ping;
++	unsigned int lfps_poll;
++	unsigned int lmpitp_timer;
++	unsigned int u3_timeout;
  	bool u1_enable;
  	bool u2_enable;
  	bool lpm_enable;
-@@ -634,35 +635,35 @@ static void tegra_xudc_limit_port_speed(struct tegra_xudc *xudc)
- 	u32 val;
+@@ -3396,7 +3400,7 @@ static void tegra_xudc_fpci_ipfs_init(struct tegra_xudc *xudc)
  
- 	/* limit port speed to gen 1 */
--	val = xudc_readl(xudc, SSPX_CORE_CNT56);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT56);
- 	val &= ~(SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX_MASK);
- 	val |= SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX(0x260);
--	xudc_writel(xudc, val, SSPX_CORE_CNT56);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT56);
+ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
+ {
+-	u32 val, imod;
++	u32 val, imod, offset = xudc->soc->sspx_offset;
  
--	val = xudc_readl(xudc, SSPX_CORE_CNT57);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT57);
- 	val &= ~(SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX_MASK);
- 	val |= SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX(0x6D6);
--	xudc_writel(xudc, val, SSPX_CORE_CNT57);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT57);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT65);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT65);
- 	val &= ~(SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID(0x4B0);
--	xudc_writel(xudc, val, SSPX_CORE_CNT65);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT65);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT66);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT66);
- 	val &= ~(SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID(0x4B0);
--	xudc_writel(xudc, val, SSPX_CORE_CNT66);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT66);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT67);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT67);
- 	val &= ~(SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID(0x4B0);
--	xudc_writel(xudc, val, SSPX_CORE_CNT67);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT67);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT72);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT72);
- 	val &= ~(SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT_MASK);
- 	val |= SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT(0x10);
--	xudc_writel(xudc, val, SSPX_CORE_CNT72);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT72);
- }
- 
- static void tegra_xudc_restore_port_speed(struct tegra_xudc *xudc)
-@@ -670,35 +671,35 @@ static void tegra_xudc_restore_port_speed(struct tegra_xudc *xudc)
- 	u32 val;
- 
- 	/* restore port speed to gen2 */
--	val = xudc_readl(xudc, SSPX_CORE_CNT56);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT56);
- 	val &= ~(SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX_MASK);
- 	val |= SSPX_CORE_CNT56_SCD_BIT0_TRPT_MAX(0x438);
--	xudc_writel(xudc, val, SSPX_CORE_CNT56);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT56);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT57);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT57);
- 	val &= ~(SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX_MASK);
- 	val |= SSPX_CORE_CNT57_SCD_BIT1_TRPT_MAX(0x528);
--	xudc_writel(xudc, val, SSPX_CORE_CNT57);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT57);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT65);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT65);
- 	val &= ~(SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT65_TX_SCD_END_TRPT_MID(0xE10);
--	xudc_writel(xudc, val, SSPX_CORE_CNT65);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT65);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT66);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT66);
- 	val &= ~(SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT66_TX_SCD_BIT0_TRPT_MID(0x348);
--	xudc_writel(xudc, val, SSPX_CORE_CNT66);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT66);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT67);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT67);
- 	val &= ~(SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID_MASK);
- 	val |= SSPX_CORE_CNT67_TX_SCD_BIT1_TRPT_MID(0x5a0);
--	xudc_writel(xudc, val, SSPX_CORE_CNT67);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT67);
- 
--	val = xudc_readl(xudc, SSPX_CORE_CNT72);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT72);
- 	val &= ~(SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT_MASK);
- 	val |= SSPX_CORE_CNT72_SCD_LFPS_TIMEOUT(0x1c21);
--	xudc_writel(xudc, val, SSPX_CORE_CNT72);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT72);
- }
- 
- static void tegra_xudc_device_mode_on(struct tegra_xudc *xudc)
-@@ -3414,22 +3415,22 @@ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
+ 	val = xudc_readl(xudc, BLCG);
+ 	if (xudc->soc->has_ipfs) {
+@@ -3414,23 +3418,29 @@ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
+ 	if (xudc->soc->port_speed_quirk)
  		tegra_xudc_limit_port_speed(xudc);
  
- 	/* Set a reasonable U3 exit timer value. */
--	val = xudc_readl(xudc, SSPX_CORE_PADCTL4);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_PADCTL4);
- 	val &= ~(SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3_MASK);
- 	val |= SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3(0x5dc0);
--	xudc_writel(xudc, val, SSPX_CORE_PADCTL4);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_PADCTL4);
+-	/* Set a reasonable U3 exit timer value. */
+-	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_PADCTL4);
+-	val &= ~(SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3_MASK);
+-	val |= SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3(0x5dc0);
+-	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_PADCTL4);
++	if (xudc->soc->u3_timeout) {
++		/* Set U3 exit timer value. */
++		val = xudc_readl(xudc, offset + SSPX_CORE_PADCTL4);
++		val &= ~(SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3_MASK);
++		val |= SSPX_CORE_PADCTL4_RXDAT_VLD_TIMEOUT_U3(xudc->soc->u3_timeout);
++		xudc_writel(xudc, val, offset + SSPX_CORE_PADCTL4);
++	}
  
- 	/* Default ping LFPS tBurst is too large. */
--	val = xudc_readl(xudc, SSPX_CORE_CNT0);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT0);
- 	val &= ~(SSPX_CORE_CNT0_PING_TBURST_MASK);
- 	val |= SSPX_CORE_CNT0_PING_TBURST(0xa);
--	xudc_writel(xudc, val, SSPX_CORE_CNT0);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT0);
+-	/* Default ping LFPS tBurst is too large. */
+-	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT0);
+-	val &= ~(SSPX_CORE_CNT0_PING_TBURST_MASK);
+-	val |= SSPX_CORE_CNT0_PING_TBURST(0xa);
+-	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT0);
++	if (xudc->soc->lfps_ping) {
++		/* Default ping LFPS tBurst is too large. */
++		val = xudc_readl(xudc, offset + SSPX_CORE_CNT0);
++		val &= ~(SSPX_CORE_CNT0_PING_TBURST_MASK);
++		val |= SSPX_CORE_CNT0_PING_TBURST(xudc->soc->lfps_ping);
++		xudc_writel(xudc, val, offset + SSPX_CORE_CNT0);
++	}
  
- 	/* Default tPortConfiguration timeout is too small. */
--	val = xudc_readl(xudc, SSPX_CORE_CNT30);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT30);
- 	val &= ~(SSPX_CORE_CNT30_LMPITP_TIMER_MASK);
- 	val |= SSPX_CORE_CNT30_LMPITP_TIMER(0x978);
--	xudc_writel(xudc, val, SSPX_CORE_CNT30);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT30);
+-	/* Default tPortConfiguration timeout is too small. */
+-	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT30);
+-	val &= ~(SSPX_CORE_CNT30_LMPITP_TIMER_MASK);
+-	val |= SSPX_CORE_CNT30_LMPITP_TIMER(0x978);
+-	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT30);
++	if (xudc->soc->lmpitp_timer) {
++		/* Default tPortConfiguration timeout is too small. */
++		val = xudc_readl(xudc, offset + SSPX_CORE_CNT30);
++		val &= ~(SSPX_CORE_CNT30_LMPITP_TIMER_MASK);
++		val |= SSPX_CORE_CNT30_LMPITP_TIMER(xudc->soc->lmpitp_timer);
++		xudc_writel(xudc, val, offset + SSPX_CORE_CNT30);
++	}
  
  	if (xudc->soc->lpm_enable) {
  		/* Set L1 resume duration to 95 us. */
-@@ -3443,10 +3444,10 @@ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
- 	 * Compliance suite appears to be violating polling LFPS tBurst max
- 	 * of 1.4us.  Send 1.45us instead.
- 	 */
--	val = xudc_readl(xudc, SSPX_CORE_CNT32);
-+	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT32);
- 	val &= ~(SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK);
- 	val |= SSPX_CORE_CNT32_POLL_TBURST_MAX(0xb0);
--	xudc_writel(xudc, val, SSPX_CORE_CNT32);
-+	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT32);
+@@ -3440,14 +3450,16 @@ static void tegra_xudc_device_params_init(struct tegra_xudc *xudc)
+ 		xudc_writel(xudc, val, HSFSPI_COUNT13);
+ 	}
+ 
+-	/*
+-	 * Compliance suite appears to be violating polling LFPS tBurst max
+-	 * of 1.4us.  Send 1.45us instead.
+-	 */
+-	val = xudc_readl(xudc, xudc->soc->sspx_offset + SSPX_CORE_CNT32);
+-	val &= ~(SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK);
+-	val |= SSPX_CORE_CNT32_POLL_TBURST_MAX(0xb0);
+-	xudc_writel(xudc, val, xudc->soc->sspx_offset + SSPX_CORE_CNT32);
++	if (xudc->soc->lfps_poll) {
++		/*
++		 * Compliance suite appears to be violating polling LFPS tBurst
++		 * max of 1.4us.
++		 */
++		val = xudc_readl(xudc, offset + SSPX_CORE_CNT32);
++		val &= ~(SSPX_CORE_CNT32_POLL_TBURST_MAX_MASK);
++		val |= SSPX_CORE_CNT32_POLL_TBURST_MAX(xudc->soc->lfps_poll);
++		xudc_writel(xudc, val, offset + SSPX_CORE_CNT32);
++	}
  
  	/* Direct HS/FS port instance to RxDetect. */
  	val = xudc_readl(xudc, CFG_DEV_FE);
-@@ -3667,6 +3668,7 @@ static struct tegra_xudc_soc tegra210_xudc_soc_data = {
- 	.clock_names = tegra210_xudc_clock_names,
+@@ -3669,6 +3681,10 @@ static struct tegra_xudc_soc tegra210_xudc_soc_data = {
  	.num_clks = ARRAY_SIZE(tegra210_xudc_clock_names),
  	.num_phys = 4,
-+	.sspx_offset = 0x600,
+ 	.sspx_offset = 0x600,
++	.lfps_ping = 0xa,
++	.lfps_poll = 0xb0, /* 1.45us */
++	.lmpitp_timer = 0x978,
++	.u3_timeout = 0x5dc0,
  	.u1_enable = false,
  	.u2_enable = true,
  	.lpm_enable = false,
-@@ -3682,6 +3684,7 @@ static struct tegra_xudc_soc tegra186_xudc_soc_data = {
- 	.clock_names = tegra186_xudc_clock_names,
+@@ -3685,6 +3701,10 @@ static struct tegra_xudc_soc tegra186_xudc_soc_data = {
  	.num_clks = ARRAY_SIZE(tegra186_xudc_clock_names),
  	.num_phys = 4,
-+	.sspx_offset = 0x600,
+ 	.sspx_offset = 0x600,
++	.lfps_ping = 0xa,
++	.lfps_poll = 0xb0, /* 1.45us */
++	.lmpitp_timer = 0x978,
++	.u3_timeout = 0x5dc0,
  	.u1_enable = true,
  	.u2_enable = true,
  	.lpm_enable = false,
-@@ -3697,6 +3700,7 @@ static struct tegra_xudc_soc tegra194_xudc_soc_data = {
- 	.clock_names = tegra186_xudc_clock_names,
+@@ -3701,6 +3721,10 @@ static struct tegra_xudc_soc tegra194_xudc_soc_data = {
  	.num_clks = ARRAY_SIZE(tegra186_xudc_clock_names),
  	.num_phys = 4,
-+	.sspx_offset = 0x600,
+ 	.sspx_offset = 0x600,
++	.lfps_ping = 0xa,
++	.lfps_poll = 0xb0, /* 1.45us */
++	.lmpitp_timer = 0x978,
++	.u3_timeout = 0x5dc0,
  	.u1_enable = true,
  	.u2_enable = true,
  	.lpm_enable = true,
-@@ -3712,6 +3716,7 @@ static struct tegra_xudc_soc tegra234_xudc_soc_data = {
- 	.clock_names = tegra186_xudc_clock_names,
+@@ -3717,6 +3741,10 @@ static struct tegra_xudc_soc tegra234_xudc_soc_data = {
  	.num_clks = ARRAY_SIZE(tegra186_xudc_clock_names),
  	.num_phys = 4,
-+	.sspx_offset = 0x600,
+ 	.sspx_offset = 0x600,
++	.lfps_ping = 0xa,
++	.lfps_poll = 0xb0, /* 1.45us */
++	.lmpitp_timer = 0x978,
++	.u3_timeout = 0x5dc0,
  	.u1_enable = true,
  	.u2_enable = true,
  	.lpm_enable = true,
-@@ -3726,6 +3731,7 @@ static struct tegra_xudc_soc tegra238_xudc_soc_data = {
- 	.clock_names = tegra186_xudc_clock_names,
+@@ -3732,6 +3760,10 @@ static struct tegra_xudc_soc tegra238_xudc_soc_data = {
  	.num_clks = ARRAY_SIZE(tegra186_xudc_clock_names),
  	.num_phys = 3,
-+	.sspx_offset = 0x600,
+ 	.sspx_offset = 0x600,
++	.lfps_ping = 0xa,
++	.lfps_poll = 0xb0, /* 1.45us */
++	.lmpitp_timer = 0x978,
++	.u3_timeout = 0x5dc0,
  	.u1_enable = true,
  	.u2_enable = true,
  	.lpm_enable = true,
