@@ -1,18 +1,18 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.52
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.30
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796737999;
-	b=k5hw5rF2O7CwuTnj4MSJK0adbdaaeT8wc9sS51iKIsGOmzwsvI0cs83ztHaAyn7wFXnb
-	 c/e22BjpsyDQ1cwCxMcvcrJeCPEyNcrTUudVWdW+6hWKg60GgtWYkSox51palHitB+IwN
-	 +rG1WoFQo9FsMVtva1xiYWrf4EUiboCpjzE8WhgwWHYwyelm8GIsYuZRAVPNFH4lTz+K6
-	 B46ENS5mT7W7h5x09ltz9gyR0ckNrNWntssthfAlPeeWXDM7ZGRUyzcwLjo7+XrCaLI10
-	 ls2JFt6n58NqRddyca6fPvPWdCX0cA8j3CJWSLyfN/5ppmT6jeGFZHbZCPkx6iywMsA==
+	t=1796738008;
+	b=G2xsaAVBgumR3EcZlQmkKBMtn9SL1QCHk+mCSYslRCqEGKSRj3umzpDpKaXNJWMMtJtl
+	 ZH83IYJsJEdEFGqjJX6Me428OkYnwnMyUX3I8Ke9+YUMcyvUNqbK894aodOTmEjd6jkOk
+	 XCh5AvGwcC4y2yyMaLhszEsUB3lVQq83vuvePUobIMxkWBylgzYxPfmDn/s3nT8kH5RQA
+	 NqpplHAZCKhWf/utgOjU8RM6zoFXGhHU498oc/9kZMSSaHBgxidcLQWdff1hsHnAOeVVF
+	 UCmZfnu28FxICkzwmaPHpDB62uZ3zxsVJDTFdhHIwfALGK6mMKNnCsMLXrNGgv97H8Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737999;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796738008;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Subject:Date:Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=L78MTEMzZz7by0uas7NbX1g9U8eGPvmLdGGvRnpVxPs=;
-	b=sDrAC25qr5V3srRmsHhTpyC4HkPtQA9g1bbxBfh/WpCjm1VRimY8Ut4F2H3TSnxo3DQh
-	 DGel+4PEq8qlZ8rF8UiA+4CaOfIrnxSGFOg5h0jELYIkc/LouzPTXfwt+NpkDD+BZNlbB
-	 A+rzS4ZKWqaARNH3i5rIhldk8crvOXmqSXehJG58Xdd1KgrGSQrIPntwlp56HVYJQue/w
-	 EcCX0VKbuGAxEDG73Bm35xR+5fqOSUMOE0D4spsTkl9hxKvmHWESmOPneQ22ofnoSPCZZ
-	 LJcGJ49xuRTwFrjhnDFWSdYp2V7VrbZhJL3ZqyVu8KLxJhKR1umZo9o1qmIbwc6+Usg==
+	bh=gNq8e1XKruO1vg05/K+Ih4wd3CFzHIadYOQNwCNGE+M=;
+	b=3n81/Eu/TyLtSNHXlQxce8XM8iopb4AlYPwhRFNDsLZhUggY+N5GrSZdlIOiXJYxdj+Q
+	 yt+6lXyX3oi/s9eh23Y1Bo2mafKsSs0yUKa684ABRfOdoV6eEHpeBN0zhQwewH9PpFOWw
+	 fwAzj7EABCiP2V8fQYYbqecLj2Iu8viqf6FpjidH2W3URBd9OehCAp7fqhQKFQCDiGU/L
+	 LE/gnjJdnkdFPEbwkcG76L5sF+5cEQ7+P2z7uxBDueTYiTBWgivcB9ar14R9bh7bIDRaC
+	 sfNmwNwXfAe2YkrCPIRiq48VLwRZtvMclZRnKZACg7uTL3d2yZPvEuH1ueDCW/b5enA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZSR6oNCQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.52
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012052.outbound.protection.outlook.com [40.107.209.52])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tCPD5xJJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.30
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010030.outbound.protection.outlook.com [52.101.56.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89791606A31D;
-	Tue,  8 Dec 2026 13:53:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89791606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20006606A31D;
+	Tue,  8 Dec 2026 13:53:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20006606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZSR6oNCQ
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=tCPD5xJJ
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T731n9h9PlOpRTk2PsOTouWHIrTau+HPaIeqwW82VsmQYdFjWs5Wtmmgfe5DHMGaClnoi7NeL/4Z3uWOP5q2fpU2PRlwFhqiA71LPRAAh+D4RDwcWq19m571j4Zcz8IorJmArrMbEAF/QHBwDByVEgUFFcViEYXmTD2hXPhsizDSDlsbGSh5z9j/LoV9y9yUy2wc4v/HQaiGbFTXGxvV2XWO3fRCFyOJxZRxi2coCmd8Jap15uiRuKgNDQeEzCq0hBY73Bez1Dh/c89ZbKweA0pzdXtUxX3ephxjcqjSosAdkpFnVRleNFRfr8CyI2lOvcuYmU5JdLEVQpxs1S/D8A==
+ b=FJP9IjZL96f+RLF+b9ej2DunuCIFeP3Q5z1bq6mm7crDA7zxYmXo0GL7Pec7iIfM4PzQwKlPUEuBPRX6jJEu6Kw76yrG4xU0b5FuTaT0SMkZcURZevYWkxtB5k+4KL7TXAWlHITF5WL876DdlOznN3+yeBqfU0iGZzCaOSZ+3xS+tEdr0d2moFQ0L0qJLSsl3Qox88E/xbXDuzrcPe06lJaFXl8uVXdqEanEIBpfmqDI5tRdTn2JlAGsaRRn/i4MD1Ta3V1zUeIFROaGORaOVykxS2JgDmkiqb68SYYtQS7lVWO4Vi5Kzjkp103n4yW+LaGRuUHh/kwgO1DpC6oPww==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=L78MTEMzZz7by0uas7NbX1g9U8eGPvmLdGGvRnpVxPs=;
- b=O7HK9zjIoli38DmlZ/u1Z7FjCbxiAhNBmjWu/3KnEBtzNd+nE0lWynd7jgwuPMedVftjv6rpS+1iUgohIq17gJBY3upgBNUCwm0Tg+a9tlybRX/9ut2+Oww0bhkmdZRyS4RuS5wvHlT0Bv5z8A90EC2rjF6Nl9bSQm1IhaxwTouEKIOIBdlE0D5AlC6XQw1FuwN9yjWaHYu6P03R9ApaMP1b2D1GXUgG2kAm8brw61o2Eayx+AMZUoQEEtSgMGbipHfPXgXylJx6r1eUXOEmDa4vP5XluC5qCC35cXvdVCadiGLlB6F3Etm2sfc5M4miGA20kSEfdUCyVNRvUHLujQ==
+ bh=gNq8e1XKruO1vg05/K+Ih4wd3CFzHIadYOQNwCNGE+M=;
+ b=uIzBtmYOjo2pwMR34uJMeL2RZymSxlJ2fjn3mw6nXC1THsdaAlDwg0b2ok4oKrRa6PU+DriHg1xvcVHSHMcnM0nb3m7871CFVqsxDN4tIMnqVxVHOgZqbPXEB0t3LA3jMdnsU3elAPEOuaPoIQV6lVACNqxTZ9umufUMlMyWwFf771aQ2g3NpoorNh2dPbBT/7ZaR4UZUBwpAixlIvIUjuCLUm5IhMtmJgWG01ZY3NnV+B3bnIIyKLl0fL/q2H41PlHfFkCh5UfRIzsf2dYPkxjLnxTxAhsNVHv94vG0N7yi1cViY6QVXfIlnKFGDlBo4NZG4/qJkrKxj6ttSBTtEw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=L78MTEMzZz7by0uas7NbX1g9U8eGPvmLdGGvRnpVxPs=;
- b=ZSR6oNCQykp7+oPyQEOJsLtcSO+EjriNtwCxqGdPW/FkQcKoMPNgYKxJ7k0iTID2a2YjohMklU36sUqTCdbR3QzhR8PAovlm/PSEkyKU6Keugzu92mx4+8elJfBqt8uaczM8IfpaB+B3SAj8JkDvIK4zcz59TMOoC1BZuUqbPx9RRXhwoyB9oEAry9aaS8jhQqzNYL+VWHR9iZSX5a4zAxmI+GIGdQSAHesbm4goIep95YgNCarwz5h1Ae50kUcQCvh2t3mAKCKNBjlv/vteA+BNP62D2YufWplNzgC9G+l8u5rRvjrxcPRUooB3tDFSa+VTt1A9qSn4Bt++hfpd/w==
-Received: from SJ0PR03CA0200.namprd03.prod.outlook.com (2603:10b6:a03:2ef::25)
- by IA0PR12MB8301.namprd12.prod.outlook.com (2603:10b6:208:40b::13) with
+ bh=gNq8e1XKruO1vg05/K+Ih4wd3CFzHIadYOQNwCNGE+M=;
+ b=tCPD5xJJOwjWSCbfBN8v6YHhqHyTmgar7Q0wCv9dPZlEW80HAWvYyNTA8qC2qwpoNz0SA9SwaZi9PwjGI8nWp5cmPulxh+V3ytG3Bmd1cbwpXtrI/vLvfWAHDJjK6UFo4mZCPWziw7/8zxeopzm+jOdNfMhvegPXlUaCtlBUQvHiuJ8nNC/ltT69QACfthneIeb47BWcWgxIYuDdXJSidCxmzQeMZnu0S9lFa5ox5QNphl/qiaeIlf+9uoo1b9RvHwz5XFroOIHTa/yA7PZF0/rQ0vUf5ROEEB+7vg3N3+6nQNfYUMqWfmpIWUCSciFWd5HOnMGtVALYFjbXv7mL7A==
+Received: from SJ0PR03CA0231.namprd03.prod.outlook.com (2603:10b6:a03:39f::26)
+ by IA1PR12MB8540.namprd12.prod.outlook.com (2603:10b6:208:454::20) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
- 2026 13:53:14 +0000
-Received: from SJ1PEPF00002321.namprd03.prod.outlook.com
- (2603:10b6:a03:2ef:cafe::a0) by SJ0PR03CA0200.outlook.office365.com
- (2603:10b6:a03:2ef::25) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.522.19 via Frontend Transport; Tue, 8
- Dec 2026 13:53:14 +0000
+ 2026 13:53:22 +0000
+Received: from SJ1PEPF00002327.namprd03.prod.outlook.com
+ (2603:10b6:a03:39f:cafe::8a) by SJ0PR03CA0231.outlook.office365.com
+ (2603:10b6:a03:39f::26) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Tue, 8
+ Dec 2026 13:53:20 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,22 +81,21 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.160 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.160) by
- SJ1PEPF00002321.mail.protection.outlook.com (10.167.242.91) with Microsoft
+ SJ1PEPF00002327.mail.protection.outlook.com (10.167.242.90) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:14 +0000
+ 15.21.709.6 via Frontend Transport; Tue, 8 Dec 2026 13:53:20 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:52:58 -0800
+ 2026 05:53:02 -0800
 Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 8 Dec
- 2026 05:52:54 -0800
+ 2026 05:52:58 -0800
 From: Jon Hunter <jonathanh@nvidia.com>
-Subject: [PATCH v3 00/11] usb: Add support for Tegra238 and device support
- for Tegra264
-Date: Tue, 8 Dec 2026 13:52:35 +0000
-Message-ID: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+Date: Tue, 8 Dec 2026 13:52:36 +0000
+Subject: [PATCH v3 01/11] dt-bindings: usb: tegra234-xusb: Add required
+ properties
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -108,12 +107,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAKMLGGsC/2XNwW7CMAwG4FdBOS/ITtIm5cR7TBxCYiCHtVtSo
- iHUd59haGTiYum3/P2+ikI5URGb1VVkqqmkaeSg31YinPx4JJkiZ6FA9TCgkzMds5fnspedixg
- dkLGDFXz/memQvu9d77vfnOnrzJXzc3lKZZ7y5f6v4m37qFbYVFeUIK3xg+q87qJT27GmmPw6T
- B/iVlPVH0XEvqWKqVF0CKD9YAFeqH5SHi3VTKN1ngBtH/bhhZqW6pYapmANOWbU6/90WZYfCHV
- 5rGkBAAA=
-X-Change-ID: 20260918-tegra-usb-58d1d80e4797
+Message-ID: <20261208-tegra-usb-v3-1-64bea49895d1@nvidia.com>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+In-Reply-To: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
 	<conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>, "Nagarjuna
@@ -129,97 +125,69 @@ X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002321:EE_|IA0PR12MB8301:EE_
-X-MS-Office365-Filtering-Correlation-Id: 74130ade-8279-42d9-ad50-08df55329af5
+X-MS-TrafficTypeDiagnostic: SJ1PEPF00002327:EE_|IA1PR12MB8540:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5e83512d-2bbb-4005-1efb-08df55329e4b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|7416014|36860700016|1800799024|376014|11063799006|6133799003|18002099003|13003099007|10067099003|56012099006|261026140227099003|261022105027099003|261102123227099003|261022113327099003|261021121427099003|261021123027099003|261022075727099003|261009223027099003|261026121527099003|261028144727099003;
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|22082099003|18002099003|56012099006|261102123227099003|261022105027099003|261026140227099003|261021121427099003|261028144727099003|261026121527099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	eFNjHcpdc4kcBOcw7rnOx6Y3m2GbMV8iEpAjB+5W1xa4+0xUAq+obIlYV7cC+dsXpspk3R/1JWcphi5BsXBKrUJNQ0q52LPHSRBjhvt7a1WuDvUS0/kXeKOzrhleVZIZeQP2ehp32lPrj6m2tjXknxWmoJWauLSrlF9HpcB6K1r3gnqzm48c2TNeCyNi2XXfT50ABoY6TO4Ed5FkdnpukyGU3YJYnccYjanM569Vs5YN1apOnspJvcGMnNlnGbkfG4icRz2drtu3PEUCmMTfWNwGwWd7+bdwyaHHc2MiFjC8QjzuFF8mKf5Gbszh6gFv4ZZGA26RXi0YT64uaGd6sngHQDKrfo/0z5V1JiBcaIu3SOe3/8pPwM97rOGC/ufFL5JjShMJ8vZphX9lRNdiQGDcCHuGLiWnYWyaEfeaCBUbiWqV/4GFlkLFXHZpvylSJAkQz+BPrMTfnlDR5f/1fwJoE9IJr/G/Q77xd9bYE7H74nlZ0uQoYMpRc8iY+IReDRHoBG/SMbBlvn+leScDEZaleMFBN6oaWPl+17qSZFNICSRGxwqli+/2Vd78pYj38ob8A+pl0ky+QCpST5tygF7AhP2Q1xHBjUb7sRH+qL0zlgHhbL7fzincCg0nEmfjycFdtOrb9LAp6YqAWlIhzzXWZBHfbr6Od2hbtW4CHbN1u/If0tRpoTjii38l6obQcORDIwmIGsgOT/LoPoZqFQ==
+	ovlBd9rMX9kvth9S2tGpNAY7TYVCtOjEEDaL543uVa4vSjfw+BMm4m2tmPLqcWcSKHIGcBfsnGqqW2a1sEJ5f+UP3oqKft6ihs6U67A8LPBHPZgQo+W4+DTUzDvc3PkiBGpDdptDJI2sMjwVIAGCnOd9ZGIL1+wAj49lDxqNCS3oFXrnb7scWC+AGdhMkI03opcSSZQy/2lmt9RGN5ucuuUNBLGUM4Txxy2hOOLG4LUxAT6kk6wYuP+c4tdriemdJQKZYIzVNsrQyHGfRIkFkOsPwj3b1aXMM5a9Yu+a8Z2JIw96vCeYIxoVGzNDeS0swqoG+TIoMToqAY4Cp6oy0CvfYFgjI/fUc4IDo282BlQ2FmOXUnuk4+RVXpX6h5kYBby0WmHAP0JXSRCiShC4O96Sw3Wyn49yrycZM119qMfV573S/FnrZ8xi3q6miHD4ZF+z/0EIF9Z32i+wpkPcYPz/8WBNSoCVlOxHREUv+N5hs9d6Z8xXG8EOUsmlb9Qdp8pO/P7vhW1O7I6UnsMRIhgIv2bDgBKeA6xZ7kxWbC0J6WkVY361xVnC/F/aiui9PJba5eM98Ad3G4VtGdTq3B70Y8G3JrGo5YgOLZYJ1OQbcBlcQBot3NkUbW6Q8s/A/IOBh/sBrz3q8LLWCuyl11ksDAYZ6AWonu27Rs77F+TgasxNul0PX+E0uWlFed+ACbC5EycOUVUGw7RTH/Hqdw==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(36860700016)(1800799024)(376014)(11063799006)(6133799003)(18002099003)(13003099007)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261102123227099003)(261022113327099003)(261021121427099003)(261021123027099003)(261022075727099003)(261009223027099003)(261026121527099003)(261028144727099003);DIR:OUT;SFP:1101;
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261102123227099003)(261022105027099003)(261026140227099003)(261021121427099003)(261028144727099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	/ktxTHR4R4HxNxXIw4djOb9Dm83Fy/hbLp8Lg67aA4iui3pjNaQStjRk+DJrquDn5PMqmkvrQGe4OtY6fEuQjkJV1KU/DOTJMMpu+p0K6HsGwhr6dK1HK/9kmpz+Q0ib/72yhRzNgzv0KTYIjPeFwn61r/pKyShyZ5GB6+v6/I0Z45MipMKmmdG0QaRLFLy2tQFMkxF+WBhWfHfrF5OfIV/hXF8v8xFZzVMnUtZmYCCDmPP5qOceKH1By85A9UXCzLNhI1arXtJGGuZV0amlj0GZQ1TsThEIvuX6JtaolxwBX5/2Rp/arMG4nVGSke5QEdxfFOc4Y5wQJ54qJ1+baWxDyco0VDDYAY/kuIDR2uuLumgtwF5AAz/7LlZGMmrAM/CVXVXNxXAB7h3qjNKdanPGUGAuhhftFBPuyor+H8ROeRV/PSGkfEwukV9sfSwx
+	Y9rfrZxIMotUrMF/7PzKW/Iyt7taXr1xMZ7pVXkalFpDDe3s3FCJq1fqsBmUpWMef3zD1/7j4p22+mKXYj4P1TUG6eRQcFgckkWOtUf5tJGvCvY85C9Lzq3O+3qAif404wqJfpdzLV1IJsLymqVaNFjS8zXK/nRBjNvnI1z7lMC+vz2C4a679+kPOe7IVJqaUGmo0ZvPZqa8Zr90PwTM08fAvUugetisiqkbXRF2l6TirG1gvV0IaO11oGthm5Nis7Lb1RkBkfiv5Vmb/5GMeoi+NKVbB2QMEFEzHpRZUEm6/C5NbsDaR+/KI+3d8rIFxP4CgSNdPxN/saXAfugXF3ciPi0lkkkdk97+DZ78TbIzK8zcd37O9eBR70G+1X04rBoGmMfwb8rvxcqMpoV7rcrzOEKpoCDeOuAqLeqYDP+fnBhjg8HIndo1zKvx16pl
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:14.6042
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 13:53:20.2068
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 74130ade-8279-42d9-ad50-08df55329af5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5e83512d-2bbb-4005-1efb-08df55329e4b
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002321.namprd03.prod.outlook.com
+	SJ1PEPF00002327.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8301
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB8540
 
-Add USB device and host support for the Tegra238 device and add
-USB device support for the Tegra264 device. USB host support for
-Tegra264 is already present in the base tree.
+The Tegra234 XUSB binding does not specify any required properties, so
+nodes missing the resources needed by the controller can pass validation.
 
-The series adds the necessary device-tree binding updates for these
-devices and adds the SoC data to the USB drivers. For the Tegra264 USB
-device, the register offsets and default settings differ from previous
-generations and so the driver has been updated accordingly.
-
-The series also fixes CNT65 register programming and preserves runtime
-PM state across system suspend in the Tegra XUDC driver, and replaces an
-unintended comma with a semicolon in the Tegra XHCI driver.
+Add a required list for the registers, interrupts, clocks, pad
+controller, PHYs and power domains described by the Tegra234 device
+tree.
 
 Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
-Changes in v3:
-- Added Krzysztof's reviewed-by for 'Add required properties' patch.
-- Dropped 'xusb' prefix for reset-names in Tegra XHCI and XUDC bindings
-  and updated the corresponding drivers accordingly.
-- Added Rob's reviewed-by for 'Add Tegra238 XUDC support' patch after
-  updating the reset names.
-- The patch "usb: xhci: tegra: Fix missing semi-colon" has already been
-  queued up.
-- Added 'ss_reset_deasserted' variable to both XHCI and XUDC drivers to
-  ensure shared superspeed reset is asserted when needed on driver
-  removal.
-- Link to v2: https://patch.msgid.link/20261116-tegra-usb-v2-0-42efc03a9700@nvidia.com
+ .../devicetree/bindings/usb/nvidia,tegra234-xusb.yaml       | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-Changes in v2:
-- Added a patch documenting required properties for the Tegra234 XUSB
-  binding.
-- Updated Tegra238 XHCI and XUDC bindings to require resets instead of
-  power domains.
-- Limited Tegra238 XHCI bindings to eight interrupts and one IOMMU entry,
-  and clarified the PHY counts in the binding commit messages.
-- Updated Tegra238 XHCI and XUDC drivers to manage resets directly.
-- Added a patch replacing an unintended comma with a semicolon in the
-  XHCI driver.
-- Extended the CNT65 fix to cover both limiting and restoring port speed.
-- Added a patch preserving XUDC runtime PM state across system suspend.
-- Link to v1: https://patch.msgid.link/20260921-tegra-usb-v1-0-74a925a35d82@nvidia.com
+diff --git a/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml b/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
+index 3f56110be9154ca9bd41170e6e478c4fc47923a1..4e4d7fc352f151bff29d5ae0718b749961260ec0 100644
+--- a/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
++++ b/Documentation/devicetree/bindings/usb/nvidia,tegra234-xusb.yaml
+@@ -152,6 +152,19 @@ properties:
+ 
+   dma-coherent: true
+ 
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - clocks
++  - clock-names
++  - nvidia,xusb-padctl
++  - phys
++  - phy-names
++  - power-domains
++  - power-domain-names
++
+ allOf:
+   - $ref: usb-xhci.yaml
+ 
 
----
-Jon Hunter (11):
-      dt-bindings: usb: tegra234-xusb: Add required properties
-      dt-bindings: usb: Add Tegra238 XUSB host controller support
-      dt-bindings: usb: tegra-xudc: Add Tegra238 XUDC support
-      dt-bindings: usb: tegra-xudc: Add Tegra264 XUDC support
-      usb: xhci: tegra: Add support for Tegra238
-      usb: gadget: tegra-xudc: Fix CNT65 configuration
-      usb: gadget: tegra-xudc: Preserve runtime PM across system suspend
-      usb: gadget: tegra-xudc: Add support for Tegra238
-      usb: gadget: tegra-xudc: Add SSPX register offset to SoC data
-      usb: gadget: tegra-xudc: Add default settings to SoC data
-      usb: gadget: tegra-xudc: Add support for Tegra264
-
- .../devicetree/bindings/usb/nvidia,tegra-xudc.yaml |  38 ++-
- .../bindings/usb/nvidia,tegra234-xusb.yaml         |  57 ++++
- drivers/usb/gadget/udc/tegra-xudc.c                | 348 ++++++++++++++++-----
- drivers/usb/host/xhci-tegra.c                      | 140 +++++++--
- 4 files changed, 479 insertions(+), 104 deletions(-)
----
-base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
-change-id: 20260918-tegra-usb-58d1d80e4797
-
-Best regards,
 -- 
-Jon Hunter <jonathanh@nvidia.com>
+2.43.0
 
