@@ -1,104 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.51
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796756852;
-	b=rqxn1dYGAIU4LB1/IepiT1OiYZ6R6LrWhENKuvoRcFQnLQUfMap3znR5o7VxQLD+eeLE
-	 nbK+DbNepZW9HaPLE5185hEMFSOHSJMExRamabGd0zmn1lHt20r81X9JiaL4koVHXOykZ
-	 7hmfTvfl2vEHifthn9kb2UddoIA3md/DOXn2u40k4C/eR62EMBZjJdsjQVk1pS46TVrZg
-	 bCb6OMDOPJy+QWchYfhtfTOY43MAiwAO5uWJmgjle/kKRhJOBpaOhung5fmrm8AAu/PC0
-	 k797Rp1jq/CnpyCfP0+Y75EI4vHVZB+XF93bWyVLF8exB5hDT7FIzbx2KGzf+oZSrZg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796756852;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
-	b=mVXVvEcSMP3Ss7gCsRWKlWlL7rdgPabNjSN/pAZ93kG6oNzVJLlEh7t7zm1PM1r9dsBI
-	 Q2jUyzlhVbwvnNNoW/u2GItArxLpLRzx9UAw2dmpLSZVeD0qODQ48pifxy2cic3rFn0jR
-	 anxd/gh9hExPPpU2jv6+JwOtIY6aSkXE4scjw00SQAT2TDS8YF54s1VEYCOANWz2a5fPu
-	 chLk5+Ifj+JzHeW75IQTIhY1g5nTxwOI3N/z/uEt9kuZxaPvs2HRk7aB8PmeZhjHaiYFJ
-	 IMHXhxhzFV1iPQrHBFnFHZZkmmTGOMWRwZY1CNfFsOqSHrrnYnBViIgjG2xZ7KLm34w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DZz/M8Ry";
-	arc=none smtp.remote-ip=209.85.218.51
-Received: from mail-ej1-f51.google.com (mail-ej1-f51.google.com [209.85.218.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796758618;
+	b=4CVzNa7SqLFhj/YrDU97WBtn6mMgs5o+4VJ2aDb1M6RBckvqFKEdvNSZakrV0fVUGCAI
+	 Pxr0zmUwzZJcU9rzgHx/tpVuRFz/gvk9XAzlydQmFbmGd+i+rKuyIVvfLXmPXZMYKiJpj
+	 ai+E8Cf1BgKFh3Q6UF1poL6VCCB2wUcxx06cKBZTiD27/WC2YzFJ84DUZc4hlDnXLix7P
+	 UGx7rsugIsVVJeNEvXHm7WN1CXQOQZ+wv7xx3McLVMWUlzUCwSIYMQvslrdPBcOgiWo6M
+	 Qxoc8PFFZ7bLAGYV7u3LdNbQ+QrJ+sXW/Gp/DQ5/lealTd2iVlGCZZne/u06KwrqSsA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796758618;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oIX+dKJb30otq58lbctJV4zpkl6a8IIfA98M8Hc73eA=;
+	b=M7LvlkMii5ZriuJTPBamsEbWb8A02Z2YpWS85EQKGeqGalCVk6EbotA1u/GjVizRZS+c
+	 BuQ1IUOgEyq4zZumyybNhCON7xUJGQwgGapERnzPYP1wI0z3V3MqZ8M7Offw2KY6IPhAS
+	 wMlPc7Wc1g4rSgCSI80SbLDl/T69VTnlYjYfhhRzAohQBIlnJ3lLowXu4qQxlDlJEqFz9
+	 9rTrNlS70PD3dZZXyHEFD67byJ2iB5a7IYDlt+yGtMYxQt9ZLYA0MJIdsJox+FFOokIdn
+	 vhEHQ4ogP6p93Fs9CNKaQ59I1Qw5acEbR7K2qhh95m1s/7ClqpdhVoCAksvF3uWtuEQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SBNKk3V0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012062.outbound.protection.outlook.com [52.101.48.62])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66E960A5BEA
-	for <linux-tegra@vger.kernel.org>; Tue,  8 Dec 2026 19:07:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D66E960A5BEA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4979C606A31D;
+	Tue,  8 Dec 2026 19:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4979C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZz/M8Ry
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c5552e47aa3so7070666b.3
-        for <linux-tegra@vger.kernel.org>; Tue, 08 Dec 2026 11:07:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796756850; x=1797361650; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
-        b=DZz/M8RykY+6vVVm0A9kAsKsMRA2qBp74NGBE2M4Lir32wj7uU47DjUC8CMNd3Lbj3
-         +3Tr/FFfEDbaxFx18cGLVE8Fnz8xf+5zepP4gu6ELtuc9gzsx1aTKesX05hb0t958WvV
-         s4bcuhPM0hXKCBbXaJzVRpM3rgSdcQIm7m4Xh0MUOPyifMZI3+2lTKvygruRHwkyn7sj
-         R+81qVnbbsf5BrtnwKuFNsjd6BEv1ebqhLxqMyy83jY26KoypT/zgT1v/TXAvbCYe3LX
-         TnBIGqf0M7nHYUAvJTS28vImZ4kzjt/K5zrPYIeP89Riix/RI0DM+xbIaORmup/D+tii
-         Ob3A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796756850; x=1797361650;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=TD0E6fUOZZ13OjMPNgtpOnqeVrYSrptZUPxVVkZzKFc=;
-        b=uIUlegzNwULqwjzgwtTc4Fg/WbcDRKZS5ityl6LcFeCiHCRKEoxRFuCnPkm6pdhSl8
-         WqFf4MrNV1festfjpomBnCpUMpY4cQSjiKxBM5/UkAjDdGDrSDI9WOs3lGQoTHSDYkld
-         oSBm08+f7gQsC6HF7x4azD3/NT+ShGn1ui+3QKSNiZR0HWIgiiwi8tZLriADSzEeKF7U
-         r8FVIkIFu8iGAdy8O6cea7p15wPHvE5JKg0mJwzvs1P8A+AheNGy/ZcaK4jqfCA/ehJ3
-         Oso952AUCqwsfjFaBIUwZ4OAoeASeRrcS/56Ni9ADXBs+rebbNa8vZfzJ6Vp7TL47afB
-         dypA==
-X-Forwarded-Encrypted: i=1; AL+hErF6Nl0fPIBgRWw44gPMapc/Ky7DqKIJJYJu+444hU2v5Ysr2PGH05ktVnLW4RAAMyuLS8rSg4AKt5WxKg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9TwwA5Kmg5c79G3hC+TeUb/lupZgIcs0iW1ZoT+iYqQIhq+sM
-	q9nN9E+U/Q1+iAxAPmLVtkAEdUJp1R6Js3NJyztYTiS7juhZMbqrY/Tp
-X-Gm-Gg: AZFdTZd0nO3DV5Vo5puQ635kq/mhCqES/hqueayn91k7AaiJ0CFJ7PGv0v8iCD5ad2O
-	elxY1pwV3uUUwA8UN6KybH+YXXUVVpxWpVVAPnzGE709g68Ozfe3RVENe62Qq7/4LfpJjLDyYaK
-	kpJqGyGvhxFBcmSTqhMOwUI+rwDX6Tw114qIiy+s8tS6blQtHNGeWVBOPRaw0KzD5QTpihEwgjx
-	+M4UuoZm/V5m+YJlbgTZZd+/B+whPsxsz4c0Nw1rozWb5iOBEaFp/AWuh03Lpoeh5kV0Uo4AMcL
-	L1CBq4BVxHNH5Vd3Bq8AAmIK+AusmnC6SeZhes+Njl2eA3RTApAfNlK6+KX6JKwLHN+bCWhJh3c
-	MpkKXqXbjwwG3pVl0SNJuFhkMYYkGstB9OZnlOq7p4XB0e/pau1wV2My91CxsDFLErOqFSbyidp
-	aV3ZPEfwKamCkenKywhARc3Wo//8Md8Cfcbm2Skh/qzdvA2VFhM0bbnjmc8gk0FI1ixDCa/SSU5
-	UIBUKeozokqRrQSF79a4RuFhufYVDq8IUyMt9R8lvbH29dHceNoHkx/NNisRxsTyLGFh3yIKLRC
-	la6lySGm8tWGSWiZl51ZvfPIAxvCz16xTzfRbjCSgb/zC4U0qHpZRVdKiftCVRzK5TCDr9Swgqk
-	iI1f7qIUdLH6decSn2RoH1SSlOqZGRmQ=
-X-Received: by 2002:a17:907:3d44:b0:c44:9a32:b27 with SMTP id a640c23a62f3a-c55962ce017mr31621466b.25.1796756850418;
-        Tue, 08 Dec 2026 11:07:30 -0800 (PST)
-Received: from xeon ([188.163.112.54])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5597c9a4edsm3514266b.87.2026.12.08.11.07.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 11:07:29 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Sowjanya Komatineni <skomatineni@nvidia.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	linux-staging@lists.linux.dev
-Subject: [PATCH v3 16/16] media: tegra-video: vip: Add pad and media operations for VIP
-Date: Tue,  8 Dec 2026 21:06:45 +0200
-Message-ID: <20261208190645.69219-17-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261208190645.69219-1-clamor95@gmail.com>
-References: <20261208190645.69219-1-clamor95@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SBNKk3V0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pebWQQUSrLDL/Wnlne7ugk2/eg6W8192R0Rr13khJB7+5PViJDsZEMf6eP71wMiezvwE/JFym6ZE3WiYjCu7grRQ5yZe3UAcCw24+WYkZmvkRVHLg1m/yRkg8sHQJvFDLo0BgCwSkBUGxGrW4cF3GUExCYIWeQFeuGjAa8R1tldiMQxi1K/dXxr8PgIODs53/3LlO/8oIsXLgO4PeZ+ehICH4MfPOBkRPEA8e1xj/24ZA+sRYzHkPy4l8jy0A613iqGEXJT67Qg07kiRftUYjamNTvoIW+ZKDRe/ajMTWsBjFat7IOHdLRC0z4E4/3z3e4gx4AtG2N6jqspvfUOOjg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oIX+dKJb30otq58lbctJV4zpkl6a8IIfA98M8Hc73eA=;
+ b=XP9Rz+H92HDcla1dhLSsyPrp7SYDt/IW/kBztbsDv51sgAP3X6ay1jzMOKQ65gEGgj7Iqi0YtZ42kBk8b7W4UfJa9VZoqThOsvj0KzkRZbG9k5+5I9TJjdkJ+UGtZLGAq4H21v50iWy2WiDGtEkcxrE/6mvvj0Q7p+tuz6igicGVn30BQKQY6vpXcFd3UNfw7tmyQjZG93dNILfAWq7prGn9x39UDjsikH0+xRiBFM2DhUSbb0ls3iHSFihMs3VZ0yDqmH3PZJrz9/CN5M+cmIG2fcigMiEBSislpG4dA/funWFNFxSyZD9U/6p7EGDuIHV3HxKApuJ/uk58+sdoBA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oIX+dKJb30otq58lbctJV4zpkl6a8IIfA98M8Hc73eA=;
+ b=SBNKk3V0Gf6q5jJ1pOaz+KFWxV8WY/Ja09pQHJ7wLD1bHIotFLfGuvRHyPec1MFyc6K48aO/zUWc1MJ2Eh3u2XZYetg1df6ML9zZfut2NS3BmLFu4lxdaQpVekCGYWBW+T4NErv+1eGLJMuqgCE7udvlpfIB6QKxJq+Ncnl3U6QL+Jvn4AIfkzTqvUUxOIdwJyXFJ7OdKH2TMDiaeGopeB4pxsjiPDHf+absIqm50xihHdxtoyV/yS3+OtoulvjVVZHubB+D16njFmDmNjCViTRsVr6k0pQPvJUmQhltZHVFIyiwxBi2JNBkchpOkQwecWwsp1zefj4vBoLnKSiKOA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5) by IA1PR12MB6436.namprd12.prod.outlook.com
+ (2603:10b6:208:3ac::12) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 8 Dec
+ 2026 19:36:54 +0000
+Received: from LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522]) by LY0PR12MB727857.namprd12.prod.outlook.com
+ ([fe80::843e:82cd:41ca:f522%5]) with mapi id 15.21.0688.011; Tue, 8 Dec 2026
+ 19:36:54 +0000
+Message-ID: <3f6f1b81-a696-465d-9a6a-9531aca16a2c@nvidia.com>
+Date: Tue, 8 Dec 2026 11:36:50 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 2/2] cache: add SMCCC-backed cache invalidate provider
+To: Conor Dooley <conor@kernel.org>
+Cc: mark.rutland@arm.com, lpieralisi@kernel.org, sudeep.holla@kernel.org,
+ jic23@kernel.org, catalin.marinas@arm.com, will@kernel.org,
+ andre.przywara@arm.com, aneesh.kumar@kernel.org, Souvik.Chakravarty@arm.com,
+ treding@nvidia.com, jonathanh@nvidia.com, bence.csokas@arm.com,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-tegra@vger.kernel.org,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261021224557.1827361-1-smadhavan@nvidia.com>
+ <20261021224557.1827361-3-smadhavan@nvidia.com>
+ <20261029-feline-monastery-07bf67308136@spud>
+Content-Language: en-US
+From: Srirangan Madhavan <smadhavan@nvidia.com>
+In-Reply-To: <20261029-feline-monastery-07bf67308136@spud>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SJ0PR05CA0022.namprd05.prod.outlook.com
+ (2603:10b6:a03:33b::27) To LY0PR12MB727857.namprd12.prod.outlook.com
+ (2603:10b6:408:3ba::5)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -108,168 +104,106 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LY0PR12MB727857:EE_|IA1PR12MB6436:EE_
+X-MS-Office365-Filtering-Correlation-Id: b80c699f-fc1c-42c0-efe4-08df55629d4d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|23010399003|1800799024|366016|11063799006|4143699003|22082099003|18002099003|261028144727099003|56012099006|261026140227099003|261026121527099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	EHtHUxhWWtWbEPv4tVVGBAyJRCWHGrtTbPwAnf58MourcAEskatjmZa83DdgsxypzVIQ6g3Pb6qQj9HC6Zd3d22qBRu6tGcHLzpLrcDFmHwoR7G+qOowhTb9aFaQIowvsgJAuWeiv+iirEHjewpMuDotfwB4Y2PgIFtHzIS/TXaLQoMkZ3Ntap2Gq01pMcV7i34ZP0M4i6vudf5Rs88ykNmKmsgnWfSMNgOCb5EgIRF+8SATiBjQdxdHrV4teCjeKCyTNrkQs2iANalgVPk20MM2MixCYqcV5/cVx271DoV4sXrnWEXutZPgXudl6f3a9c6n8NKiSjzhNwPSr4+FhnqYxyrHrw7SlPHVdo1QBoFRaJuPTVmQpgwXVpKSlypvjsZ5zpmtfKAlDp5Lcf8vhWYZ7T6s4e8YCPb0E+jiRtM86X/vNYifxi7nL3ZUk3PZDN31pwZDp4Bavpu5hU3MfPPiTyY6Fwzw93mkb3E8jWUJG5+XxAcp4Y+aPU/L/KXxBNVI9k6PLZhCR9q1Z6TU9JtKTb4Lnnvn1Af/DndEmJh+hinHzXo1hYap2brOPJurNM4SgW7o+FQkbPhA5Pi1jZAJqA8EX3jLibp3qOq7hU3Q1kwd3AWcbabGdkfZ7/yM5b601h/zUwN1bkj8NqRe+i/3oZJXdHGrUR7BOLC+Ic8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:LY0PR12MB727857.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(23010399003)(1800799024)(366016)(11063799006)(4143699003)(22082099003)(18002099003)(261028144727099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z0tTU1lKbFBRUkhjdXVzcVVEY0h2R3hURXlMa1pZZUxTblpXaUkvZFVtYkJE?=
+ =?utf-8?B?ekpQMEJReGJNL0hKbHM1UjM0clBZeWQ5OSsyWThmdGRlTGFGUnduWmZWRkdt?=
+ =?utf-8?B?QjdrV1NveGZwb0x2eml2MVdESVFyd3lQVnFqRC8wNXREY1RQSzh0eDBiSXcw?=
+ =?utf-8?B?RTh1NXFjZmxRVnZRSzJBRjJQbEV1Vm1qeENscjVQam8rd21LRUZ0TzVQNGpJ?=
+ =?utf-8?B?YzlvM0E5Z2dIN2JVVDVJVkh0dVJ2WnQrbU92Rkt6L21oMXArMlU2U1QwbDg1?=
+ =?utf-8?B?L2U2VFp5OWJYajJJQ09MaEFQRTJRZW5nVlpScUVudVdkd3drbVhFUHkyY3dH?=
+ =?utf-8?B?OElmSDhjamJTVHhhU3lGUVluWmJVWDcvUzNrYUhnZTB0YXY3QUNTT3B6ckhq?=
+ =?utf-8?B?NDNncW9XY3paNmRsenlvUlpjLzR1R1J3VjZ6SEFadGtiUFkveEcwTXZUaGlL?=
+ =?utf-8?B?VllLTG55YVRCUExDc012U2puaUNNSC90N05PWDNrem1wS1ZZOGtUY1Z5MHpH?=
+ =?utf-8?B?d3hEZ09Rd2Y0dzB5V0VwMEtFby93KzZSNTRIS3lsL2ltSThrcmpmK1hJMDZW?=
+ =?utf-8?B?WUFyd01KQWV3amsvODlBRUFOdWZFaGF2bmoycEhJUzhyRFhJRDNvRjVlUkJv?=
+ =?utf-8?B?RmRVM3pjN2x2blJjYm43S0JVcUNZYW9aUXZuVFlHSnZvU0dKYTQ3YmY4SGdZ?=
+ =?utf-8?B?OVZoR3BXTjh3L1BJQkVUTG9HVndYTFgwaWZyQzI5eDFKRHNXcHZMcVYycnFX?=
+ =?utf-8?B?cndDc2JNdUJheFVNVlp2NXZ5R1YzN0RDR1VvV0VmRm1BTENRcmh6c2tSNWll?=
+ =?utf-8?B?bkwrQmNPRHM5clhwUlRzT2NjYlRzemRRWVZjU2ZaekJ2am5qUzl1WkVscTVW?=
+ =?utf-8?B?VjArTG9uc0YzOHpZek5Dd24yb2FoQzVoNjlIdXZMaHV2TVVqZGtuRnlkS2p2?=
+ =?utf-8?B?czBlWWRSeTJWdUFiaFBNaFFVU1A4L2xLai9GQU91V2FMY2ZRKzd1b2ZMMFJt?=
+ =?utf-8?B?YVJBdWlNdkNNNUI1OG9JdVAvU3dPMnBIN1dMU2h5cm1qTWw2WUJOa2dkaWtv?=
+ =?utf-8?B?cXBqTklBZ25WUi9sejFyMmVsZGFWUTFvSytHaEVMZmg5bUpCY2NTSVFUZ3pk?=
+ =?utf-8?B?MTJ0Q0d1RDRDTkM0U2JsRzE4bkNtUXFndlE5YVduNWVDbjcrU2l0QjdHaytL?=
+ =?utf-8?B?TUE1SzBVRW90Qzdoa2RGVzBZQUNvdHVsVHZOcFpCSGEvc3ZmRkJ0dm16eS9O?=
+ =?utf-8?B?cmphZW02Nmt3YmU3dWlCOTJUVVphcWg4NFIyVllnM1dlbTNsQ2VLdngrUDdQ?=
+ =?utf-8?B?RjQwTElqeUVCM05yWUFwRHdETy9Zc0s4bDlLYTdlWUJ1T3lkczFOMU92cHBS?=
+ =?utf-8?B?WTRkU0VYVlZDUllvMVBSTU1hUGtDalRQZTAvRGtZVWVCUmRmM1pBdlQ5dFFi?=
+ =?utf-8?B?V29hS0VPOTg4MXRKS0NVRXlrVjBMWGVsQndRMHdtSXNXMHVseEN4Nk0yU0Jj?=
+ =?utf-8?B?cGxOclZyYndWTTlRSklabTVIVzZURlJmMlFNcHg4YTJYVmdIRTJKVkZLWndG?=
+ =?utf-8?B?VFp1TGF4VUR3cGlxY3Juc1JiVHFMUW9VdkZIM2JUVThZUzhxWW9EK2hweHhk?=
+ =?utf-8?B?bnU2QkNURFY3Q0txb2E1WFdRb2djRlFpdXpGOFBnQjFyWWVRWFhZS0xqYUFu?=
+ =?utf-8?B?T1VZYTBRQVpmZlZQNWt6OUd2R1NYTnAvRDcrRnRPNDdXQW8xcnYwcHMvZVJL?=
+ =?utf-8?B?ZU11bmhxaEtVZkRkclNPZFdYd0J0MUJrMkFXSDJNOGxnZmRQVUFPeUhrNUE2?=
+ =?utf-8?B?YnpQeFF4UnpGM25uMFovMVR0SVJYdVcycVVlQ3U2VS9EWEF5TjFnckoxMjRu?=
+ =?utf-8?B?RjFwbjhHc1R3MWhDRkQ4Skd0L2p4T1FtSkxJdlZVM3NUV1FMUGZGRTJPQWhG?=
+ =?utf-8?B?em5lSlhrMm5yL1ZOWklXeGpEbVl2UEJLSkRUMzlsanhreTN3aEM2VkczYWYw?=
+ =?utf-8?B?bWtOMWVkRHVuaXhWRUh4ZG5kYmZJNDNUTnBhTlJBb2YrV1dzRzNPNWxubWJZ?=
+ =?utf-8?B?VUdGcTAvRG0rRndsa1ZKdjRMdGNpUFFEcnBCanI3enRlaCtzNysyWHJwVkhB?=
+ =?utf-8?B?dXJWZ2ZZOFhKR2R3NjBNTHhtRWdCaU5BN0cxUytDc3Z4RHNuWFRieVlHK3gw?=
+ =?utf-8?B?Sm1FelB0dS8wVEZUQXZSWURJa2dqWS85MWhZc0dBRVhSaTFzWmR5ejdleEo1?=
+ =?utf-8?B?QzhnQXNVYlcrKzQ0NFVNdG55dHR4Wi96eHJPQk4yMlpRU0lobHZ6RUVzV1lF?=
+ =?utf-8?B?SFpSQThvMHl1MmQveDJWemNtUktUMi9STkxxdjMzUVRvckZTWWZ0UT09?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b80c699f-fc1c-42c0-efe4-08df55629d4d
+X-MS-Exchange-CrossTenant-AuthSource: LY0PR12MB727857.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 19:36:54.6739
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wker+0J6Tdybx1xzEIapseYAbD+ZHHHH7VVZ8xohU3YTZ7VEVZqn7en4dlmyJKa+7H91aM+eRRW41Q72m9m6Fg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6436
 
-Implement pad format enumeration, format negotiation clamped to SoC
-limits via vi_fmt_align(), and v4l2_subdev_link_validate() for VIP bridge
-channels.
+On 10/29/26 4:21 PM, Conor Dooley wrote:
+> I acked this on v3, but I don't see it here or a reason for why it
+> isn't. Ultimately, you're only harming yourself but still.
+> 
+> 
+> Unless the arm64 guys pipe up and expect me to take this,
+> Acked-by: Conor Dooley<conor.dooley@microchip.com>
+> because it's so tied to arm architectural stuff.
+> 
+> Cheers,
+> Conor.
 
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- .../media/platform/nvidia/tegra-video/vip.c   | 105 +++++++++++++++++-
- 1 file changed, 104 insertions(+), 1 deletion(-)
+Hi Conor,
 
-diff --git a/drivers/media/platform/nvidia/tegra-video/vip.c b/drivers/media/platform/nvidia/tegra-video/vip.c
-index 040776775aacc..27001a8e01ded 100644
---- a/drivers/media/platform/nvidia/tegra-video/vip.c
-+++ b/drivers/media/platform/nvidia/tegra-video/vip.c
-@@ -21,6 +21,14 @@
- #include "vip.h"
- #include "video.h"
- 
-+static const u32 tegra_vip_mbus_formats[] = {
-+	/* YUV422 */
-+	MEDIA_BUS_FMT_UYVY8_2X8,
-+	MEDIA_BUS_FMT_VYUY8_2X8,
-+	MEDIA_BUS_FMT_YUYV8_2X8,
-+	MEDIA_BUS_FMT_YVYU8_2X8,
-+};
-+
- static inline struct tegra_vip *host1x_client_to_vip(struct host1x_client *client)
- {
- 	return container_of(client, struct tegra_vip, client);
-@@ -36,6 +44,80 @@ static inline struct tegra_vip *vip_channel_to_vip(struct tegra_vip_channel *cha
- 	return container_of(chan, struct tegra_vip, chan);
- }
- 
-+static u32 tegra_vip_get_format_code(u32 code)
-+{
-+	u32 i;
-+
-+	for (i = 0; i < ARRAY_SIZE(tegra_vip_mbus_formats); i++)
-+		if (tegra_vip_mbus_formats[i] == code)
-+			break;
-+
-+	if (i >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+		i = 0;
-+
-+	return tegra_vip_mbus_formats[i];
-+}
-+
-+static int tegra_vip_enum_bus_code(struct v4l2_subdev *subdev,
-+				   struct v4l2_subdev_state *state,
-+				   struct v4l2_subdev_mbus_code_enum *code)
-+{
-+	const struct v4l2_mbus_framefmt *sink_fmt;
-+
-+	if (code->pad == TEGRA_VIP_PAD_SINK) {
-+		if (code->index >= ARRAY_SIZE(tegra_vip_mbus_formats))
-+			return -EINVAL;
-+
-+		code->code = tegra_vip_mbus_formats[code->index];
-+	} else {
-+		if (code->index > 0)
-+			return -EINVAL;
-+
-+		sink_fmt = v4l2_subdev_state_get_format(state,
-+							TEGRA_VIP_PAD_SINK);
-+		code->code = sink_fmt->code;
-+	}
-+
-+	return 0;
-+}
-+
-+static int tegra_vip_set_format(struct v4l2_subdev *subdev,
-+				const struct v4l2_subdev_client_info *ci,
-+				struct v4l2_subdev_state *state,
-+				struct v4l2_subdev_format *format)
-+{
-+	struct tegra_vi_channel *chan = v4l2_get_subdev_hostdata(subdev);
-+	struct v4l2_mbus_framefmt *mbus_fmt = &format->format;
-+	struct v4l2_mbus_framefmt *sink_fmt, *src_fmt;
-+	const struct v4l2_frmsize_stepwise *stepwise;
-+
-+	if (!chan)
-+		return -EINVAL;
-+
-+	/* The format on the source pad always matches the sink pad */
-+	if (format->pad == TEGRA_VIP_PAD_SOURCE)
-+		return v4l2_subdev_get_fmt(subdev, state, format);
-+
-+	sink_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SINK);
-+	src_fmt = v4l2_subdev_state_get_format(state, TEGRA_VIP_PAD_SOURCE);
-+	if (!sink_fmt || !src_fmt)
-+		return -EINVAL;
-+
-+	mbus_fmt->code = tegra_vip_get_format_code(mbus_fmt->code);
-+	mbus_fmt->field = V4L2_FIELD_NONE;
-+
-+	stepwise = chan->vi->soc->framesize;
-+	mbus_fmt->width = clamp_t(u32, mbus_fmt->width, stepwise->min_width,
-+				  stepwise->max_width);
-+	mbus_fmt->height = clamp_t(u32, mbus_fmt->height, stepwise->min_height,
-+				   stepwise->max_height);
-+
-+	*sink_fmt = *mbus_fmt;
-+	*src_fmt = *mbus_fmt;
-+
-+	return 0;
-+}
-+
- /* Find the previous subdev in the pipeline (i.e. the one connected to our sink pad) */
- static struct v4l2_subdev *tegra_vip_channel_get_prev_subdev(struct tegra_vip_channel *chan)
- {
-@@ -104,8 +186,19 @@ static const struct v4l2_subdev_video_ops tegra_vip_video_ops = {
- 	.s_stream = tegra_vip_s_stream,
- };
- 
-+static const struct v4l2_subdev_pad_ops tegra_vip_pad_ops = {
-+	.enum_mbus_code = tegra_vip_enum_bus_code,
-+	.get_fmt = v4l2_subdev_get_fmt,
-+	.set_fmt = tegra_vip_set_format,
-+};
-+
- static const struct v4l2_subdev_ops tegra_vip_ops = {
--	.video  = &tegra_vip_video_ops,
-+	.video = &tegra_vip_video_ops,
-+	.pad = &tegra_vip_pad_ops,
-+};
-+
-+static const struct media_entity_operations tegra_vip_media_ops = {
-+	.link_validate = v4l2_subdev_link_validate,
- };
- 
- static int tegra_vip_channel_of_parse(struct tegra_vip *vip)
-@@ -165,12 +258,21 @@ static int tegra_vip_channel_init(struct tegra_vip *vip)
- 	v4l2_set_subdevdata(subdev, &vip->chan);
- 	subdev->fwnode = of_fwnode_handle(vip->chan.of_node);
- 	subdev->entity.function = MEDIA_ENT_F_VID_IF_BRIDGE;
-+	subdev->entity.ops = &tegra_vip_media_ops;
- 	subdev->flags |= V4L2_SUBDEV_FL_HAS_DEVNODE;
- 
- 	err = media_entity_pads_init(&subdev->entity, TEGRA_VIP_PADS_NUM, vip->chan.pads);
- 	if (err)
- 		return dev_err_probe(vip->dev, err, "failed to initialize media entity\n");
- 
-+	err = v4l2_subdev_init_finalize(subdev);
-+	if (err < 0) {
-+		subdev->dev = NULL;
-+		media_entity_cleanup(&subdev->entity);
-+		return dev_err_probe(vip->dev, err,
-+				     "failed to initialize subdev state\n");
-+	}
-+
- 	err = v4l2_async_register_subdev(subdev);
- 	if (err) {
- 		dev_err_probe(vip->dev, err, "failed to register subdev\n");
-@@ -210,6 +312,7 @@ static int tegra_vip_exit(struct host1x_client *client)
- 	struct v4l2_subdev *subdev = &vip->chan.subdev;
- 
- 	v4l2_async_unregister_subdev(subdev);
-+	v4l2_subdev_cleanup(subdev);
- 	media_entity_cleanup(&subdev->entity);
- 	of_node_put(vip->chan.of_node);
- 
+I'm sorry about that, and apologies for the slow reply. I dropped the tags on 
+patch 2 in v4 because moving it onto the SMCCC bus changed how the provider is 
+discovered and probed. The v4 cover letter noted that, but it didn't name your 
+ack and v5 didn't carry the note forward. Thanks for acking 
+  
+  
+                      it again, I'll carry it from now on.
+
+Will, Catalin: Conor would prefer this to go through arm64, since it is tied to 
+the Arm SMCCC interface, and the SMCCC bus it uses came in through the arm64 
+tree. Would you be able to take both patches?
+Let me know which route is better and I'll follow.
+
+The series still applies cleanly on v7.4-rc7, and I can resend with the tags on 
+a specific base tree (or on latest next branch) that would make it easier for you.
+
+Andre: v5 drops the latency handling and uses the explicit attributes function 
+ID, as you suggested on v4. If patch 2 looks good to you now, a tag would be 
+appreciated.
+
+Thank you.
+
 -- 
-2.53.0
-
+Regards,
+Srirangan
