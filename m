@@ -1,70 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796810977;
-	b=0hBDEzPLibb94lba8RjeFGrHYskwNYdHfLGmboD3rcnO5drDifTCKnVGKQf91/sTSopl
-	 LK5IA3qvusazMZpE3VldTnx4HfEoWWvlrF0VnYOw2FtGbFJy4ge4en8+CXOFRikMEtCNs
-	 hT4HhkLgkjJ/aGK0jIx3c1cr9H480/nZpDUyXt28qYKVrJa29kl9+snoF4TUKrwVgLptx
-	 Cfglo9a+oOV4VMmNtTE+1PvfegvSWNYKtO0qgBh8u/KFR85Ui0Z4LGJeVgUOm6ZENQwYw
-	 A0YRI/loDFCgd08bhDwfKsA9InMHeUo0wb3udsHTK2GaUC+4kYCD/isNcPgQi3Aq1Uw==
+	t=1796811763;
+	b=bXqGwV/aSnB8prHZEx7Wt1E2nbrAIUZYB/zqDhY66HS9s7Y25slsg4SXoLWqZP/fjyqY
+	 f7xkjw5JMtoGu3HisttyihXRqFtGiSherEylj/BhysSaK0TWh0HNtNKA6g1epDG0aEn8z
+	 vQfQLzB/8rCOLnSQcaTLG7cpDnpnuzi/QK4WJEf10tGXJ57Y8iQCEJ3oV5fHfMmVMa60U
+	 ekxPuqhjW6seQJWV+LGk2bboNwr73jXEr8B7JxWZlRHlSms/9hc7LgA8xliBanxM7x83g
+	 r0nwjUOgyRzutXtQESJvJmOJXJ9BfgihEngn7t0GtYXgX39hAigW5HHN3THohecgEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796810977;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=Z0zCHik5zLaP1dVS2w6e5PsdMs0yRyw1d67u1fYFgCM=;
-	b=gWs6+MWgcIJM6VX/p4IvRRq+hOsE1rX3vk1sqMWeIVKDfwcZE3GPG3IZpLe4TineMC0n
-	 EoPifwbPgSV4uHEGYVHry6y2aXJMDj6aZLYLyUeRHr+nlSC6o0hqzmoKaFhj7vHgY7+Am
-	 1mz3WNIy+E5TOXYdEaQZaY+lPpLFrQUUUj2KYVraCd3Ks03yYHwS0OUGUWDUQQjNLPx7H
-	 jz/i3GA4wMm/PUczVuKf3LrUNthrScLCE6RGIXkWNNcnflEdFEe3vEb26Gkt6BiShgKYw
-	 cUjqFc0J08ABF517Fza+UWd4TDXEltTnL3wDXdHAVqjXjV/qPl0iyGiV9z+Tz3kFjRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811763;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	b=vHP7P5PzLi8tIINlKfeZJfPE6bnVu28d40akt5swXHFeQ2tbnoms3S11nlNLj8C7dMD/
+	 OLBP5uk12YlTo1Wk/qK6y2GRe3CjZi4yuGH4WApAi7NaUTn5J5wPBdYUmPDse6+w7vYTC
+	 peMXzuTn1Y7Kj/Ri5VRiDZQJyeEjaGgt/zD9nBGa3dGOhhZDWC70WMMM0gxa709p8m4Xp
+	 FUnZ18i5Ps/3NkMe5Wxuhk6TkoJyPDHvthjsPVirIdmrGM46/MGD9aHZx+iwL1NP0BPd1
+	 myDMrCadLVBaSg/frhRtpV61IJ1nvEm1pQOagcxtYPq1NpI8ikonQzOGWyeu+s4IrRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqSgzAwc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CB2F606A31D;
-	Wed,  9 Dec 2026 10:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0689606A31D;
+	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WqSgzAwc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A00E91F00936;
-	Wed,  9 Dec 2026 10:09:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
+	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796810977;
-	bh=Z0zCHik5zLaP1dVS2w6e5PsdMs0yRyw1d67u1fYFgCM=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=WqSgzAwcJtgxFtwVUNL8IsJnjxhzeq5hOKpqQQAU5YtP7LT9jkpAMIUFx+ONEmy1d
-	 8dZAwTQixPJDf99AKqfu/+XYL9Ar6JKakmju/6eXMeUGYmzwxlOI9O43umNDoRCPYV
-	 e5CKpjLtwLMhvtGVR7GMVlhuaBoP1Sfp7Q36UxUJcSG5ppLfT3xa8zyNdV8nj36hlU
-	 GIPJCoGlNFyiwL6s9JDBUgrAifqOukMT3yLUqqn76h8wnadR+DCY9ojBsYyDRZhx1G
-	 gBzzjpNCUPm/5p9dT7+zGAfBCj13wtuVDCCqIcmYFLBHIvVbmSU6tAtP/XXQ3NyVSt
-	 dOr8BY+z+dvzA==
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, Aneesh V <aneesh@ti.com>, 
- Benoit Cousson <b-cousson@ti.com>, Boris Brezillon <bbrezillon@kernel.org>, 
- Christophe Kerello <christophe.kerello@foss.st.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Grant Likely <grant.likely@secretlab.ca>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jean-Jacques Hiblot <jjhiblot@traphandler.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Joseph Lo <josephl@nvidia.com>, 
- linux-arm-kernel@lists.infradead.org, 
- linux-stm32@st-md-mailman.stormreply.com, linux-tegra@vger.kernel.org, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>, 
- Santosh Shilimkar <ssantosh@kernel.org>, 
- Thierry Reding <thierry.reding@kernel.org>
-In-Reply-To: <cover.1796203994.git.lee@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
-Subject: Re: [PATCH 0/8] memory: Fix Critical and High issues reported by
- Sashiko
-Message-Id: <179681097284.84286.5119020817249720926.b4-ty@b4>
-Date: Wed, 09 Dec 2026 11:09:32 +0100
+	s=k20260515; t=1796811763;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
+	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
+	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
+	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
+	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
+	 gl7edB0vRWNzA==
+Date: Wed, 9 Dec 2026 11:22:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
+	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
+	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
+	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -74,46 +83,30 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 
-
-On Wed, 02 Dec 2026 09:33:47 +0000, Lee Jones wrote:
-> memory: Fix Critical and High issues reported by Sashiko
+On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
+> DMAengine drivers commonly use a per-channel tasklet to invoke client
+> callbacks. Add helpers that initialize, schedule, and kill a channel
+> bottom half, with an initial tasklet-backed implementation that preserves
+> the existing execution context.
 > 
-> These issues were reported by Sashiko.
+> Convert virt-dma to the new API and remove its private tasklet. Update all
+> drivers that directly kill or override that tasklet in the same change so
+> no stale users remain. While touching the completion handler, avoid forming
+> a result pointer from a NULL cyclic descriptor.
 > 
-> This series addresses all open Critical and High severity reports in
-> the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
-> fixes a devm lifetime use-after-free in of_update_property(), timer
-> teardown and re-arm races during suspend/resume, child depopulation
-> ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
-> shifting/masking, __fls(0) undefined behaviour, and stale invalid
-> custom_configs pointers.
+> This establishes a backend-independent API before changing how channel
+> bottom halves are dispatched.
 > 
-> [...]
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> ---
 
-Applied, thanks!
+...
 
-[1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/4ac6fc45a6295ef639fb4271f13b6b6418c156f4
-[2/8] memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/f9b16112e9b1eba14f7572c61a4035c2a67fda77
-[3/8] memory: stm32_omm: Depopulate child devices before disabling clocks
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/830695c2f589b6bd56a32ae32c4dae3145099d7f
-[4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/6ce17de330cb9de9818ef0922c45b1c176f71596
-[5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/36d97e4777f672d9882f6b09141e6f301b23b490
-[6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/5f0dfd303c9f0c5d6e6efcf9681272f6e063c15c
-[7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/f438dda7268b822caae9f1b2824082d8d663cbb1
-[8/8] memory: emif: Clear invalid custom_configs in get_device_details()
-      https://git.kernel.org/krzk/linux-mem-ctrl/c/9e21906a85bdc79ede434a30ed77f5c42613065f
+>  drivers/dma/qcom/bam_dma.c                    |  4 +-
 
-Best regards,
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
-
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
