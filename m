@@ -1,72 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796813413;
-	b=2Al05e7brEbmLf7VUJ+6Fyw0wUVntBUX5MB1ObWGO2dUoFV296kn191AeJaawdXV3A32
-	 5xctfgeFW5eBran1nGzVs75uS1kpCxhGLAt3+hUF0ZB87E0wp50UKdRvRzOyNf3VQNfuS
-	 a9kdyQOzMbjOaLaS0ai1ynomunoLRgCyCGeR25KLy1ixPEepOLJKKwjpDjQnOoJPHqLFk
-	 tq7Pul0biw2U+DkO2RHiv4j9y3ddn1SGO6Y8iHpArI0hZ96gC7x1BbBLMebVgHBeKqelD
-	 5u874eICJhykKnYJm1Zv2/Et1STtnBSCdzj2PTRiGNt8ILlaawKoAVHRjSYex1CwKNA==
+	t=1796815118;
+	b=lp1r0jK3xRJDYXKo/V0V2N5q1BXMLQ0BQwdwyz5jspJejKW1X7phjsR8VOqnqmmCFurf
+	 I4GDSJ1yyd76aavlNRG4U5hlsoBIQjGnNu1aLKXIENYnzDB5tpE0wEeKu7eM75QSXUZS7
+	 cT2je2CLCodQ5nN3V3O3N8lyZA9YD5bDaZtTPiRbWN+y7zcXqkrIraWxUoFRzBiHHPNUy
+	 JlFmoHm5eF59H2S62H1tTfzDliCU5YgS/lC4n5Z7Tz9v1sRRxqb8TeFtbvNt1kUVpw2tz
+	 mX6geo7FEGhtaeExR0gexHhXjo1o1L9oknBxkzfjDP6mqy157iOpkypKe/VTp3BiXsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796813413;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=;
-	b=kfds0XuxyYRofx+AaPN8Ztnbr8tBOwEkg9QVcGdxPL6mQM6f5eHNuRtA9ERm0PJ+joqO
-	 fsVhtb3rx6HJxKEXJkH2zuZLI7i9UIra9wV1yUMwVLGJTIBwoUiCvS2a175PNLM65G4YY
-	 RunYt/khu1Qgs4lhtE4ouPefJvDtzG1M8VRo7eyhD4qGB7HyPRH/rYUK9yhFE9E5hyViA
-	 xSbNpCBA8RENRLrmiYPqce3I/S0rXaO5r4uxiKapbrEoPgygmOBxP98P4+Gux+SiAatOO
-	 w7s3Geztj7/V2U48M5UxZR4dlmR64K+XzE9WwkZZaYJ9l6jiai6v3z32J71rPlcDdLg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796815118;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+	b=x4DzdZLxmcU7OQqNgQqe+GlWnl392A6R0ZS0Qj3h43OB9m923aqR3yOzE/ry7mc3PxxT
+	 0Jml9Hea0B6pizfuBIgm+438/ZDbGWK0CTUVUMstSLP6uAOkJy/fsIs84tfdc1ZDQvBqg
+	 v5Y5GJFY7S+3J1Rgd4iD32GDv6YSTPCJZ3XSUuHzai8x3L3mb5PeELRFhjBhrHIsQff9f
+	 3ZpYCXHE1/3OOnY09ew3WJx5ocDCK1xyI999HHYmDajWFre5WEInpR7AVkSw8dtdIu01Q
+	 /BBF2xdoJynn1CE1FQtWiff27LGOpBPUC4o3wHNA3EZt+wI2EliKquOOPVg4iB+7rtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bdyVCN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ImS0hR7j;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kPO291di;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53014606A31D;
-	Wed,  9 Dec 2026 10:50:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A036D606A32D
+	for <linux-tegra@vger.kernel.org>; Wed,  9 Dec 2026 11:18:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A036D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f6bdyVCN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7DFC61F0092B;
-	Wed,  9 Dec 2026 10:50:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796813412;
-	bh=48Lks4Pa+dXHmwpAEPzLo70+pvnozqqHhjJvw+VEm4M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=f6bdyVCNDMX+xBJ7AiFsXQbBXstZw4KHBljMRmfcIk+X3tf1whhScOGa87puL0GvN
-	 J5fBtCqViomkLp/chSx/jmm3u149kvzYzcSiv8vAcr98WN/5S65c+kxg6gyw/3aoli
-	 mXpQXjBnkS0nde+pryy6+EQ4u8yDhbe63a4jDyI5Mo9yC3ZQE/7FmOVWQiSeZ50v9C
-	 7dtyzAhtk/u/F4lCmaQzhOUiNIDNbdGFP2YzenV3KlpuzBaMBC98Z+2+S3DLeWVInZ
-	 7qllKJ/rVL1EHyzOiMIrt9QrFqOcNJiR4m4+yy9j6tX62+qZLVV93eCUkqx8S2s6xi
-	 lgZghaRo+nhxA==
-Date: Wed, 9 Dec 2026 10:50:05 +0000
-From: Lee Jones <lee@kernel.org>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Aneesh V <aneesh@ti.com>, Benoit Cousson <b-cousson@ti.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Grant Likely <grant.likely@secretlab.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Joseph Lo <josephl@nvidia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-tegra@vger.kernel.org,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>
-Subject: Re: [PATCH 0/8] memory: Fix Critical and High issues reported by
- Sashiko
-Message-ID: <20261209105005.GJ12361@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
- <179681097284.84286.5119020817249720926.b4-ty@b4>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ImS0hR7j;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=kPO291di
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9ASWfe3721520
+	for <linux-tegra@vger.kernel.org>; Wed, 9 Dec 2026 11:18:36 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQl
+	I9TP1+7Q=; b=ImS0hR7j3NhBDdlDJvWkfHWtX0rirBEx6SSVWjLOt0tt3jRYypQ
+	GLCtTLglddHHEBpeTndBJ0khzT4yLTpFg4AV3f6nU1RzIKN+w64S9b0uVlK+PjMz
+	vy2CHnhPlYbK/9hxr++nTaPccyBmxgS6mV9650hZDeaCs95C7qMsZPX8N4qcSji+
+	fQeTlBuJgEmCfpP4IXeSfYFUZtlYqgxltdxp9EfCBQ5vvokaDvWwY6GpyNH7x6ne
+	SG0HQWBARqbwuD7Be/UAPq84Ab2s8KovAEsRfXSmN5WqlW77ejTFygvtxrotYZjy
+	XjB6E1hJKI1UrlvV1db+mAbKPuG6DKVmINg==
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jerf233uv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-tegra@vger.kernel.org>; Wed, 09 Dec 2026 11:18:36 +0000 (GMT)
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4eb0b989f0eso979597b6e.0
+        for <linux-tegra@vger.kernel.org>; Wed, 09 Dec 2026 03:18:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796815116; x=1797419916; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+        b=kPO291dit2bSxMaKEr7B+CaJu6CJiWbM+ckIQPpbsUFWhA/w9cFwY8ytvH+5znZjrm
+         nbZFL1zDGUKhEYrP5iMsd6dLwg4N4ktD9SFxsMCstdxakgGKndvJE3KcRWBZIlJJnDaZ
+         o1PyHY2js9yYNEF8nxgfl4dR9n6gl3fskU85qVsY3OgI6bhdJNyq9sYNqruQJv6ZpVIl
+         iBBza8EDWfJAQGmPk3GR9DYh9erajxIXG00/BLSQ46eQLFZDcdpiRes1Nac+RwDIDFNt
+         donJVV4wzd9cGF4N7m1Do6wn+oxRCXITyxT9HgIfIOZ0HtV2t4v5Q7y5v6HGwynHUzWD
+         k0zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796815116; x=1797419916;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U9FBaWilqJGDsRXiMuFGl/M/YNkGrWXmBQlI9TP1+7Q=;
+        b=u5YkyhyhWOy+89hmFyvjPFUTaUonEcwxi4J7PKYHyR2oOCrdu5I2LU5/YbxIeUdI9u
+         +cHaRNBVuWMGd2sevFlzR04XAPZ8Wwk/Y+F2KraSUKTGdYPOY9QWJRcbC4p2WPJ8OjiX
+         5JbyAYDvCAipQ2L1IGEBtsUvG1tt0xqHAKY2+qYuCNLQvDxxMrm8EITh8hALI5p9V9Uw
+         67fPTP+UsLGSkN1oS5+1z9db1zK5acVnmXdLFSaSR11e0t3HzrdMMGv6KDVPi9blh6tq
+         iNHcfh5zhBP/7rnjwC6nyqRr31v6lW/UsJ3wH28BBJ6QHX0wuPiB9YZxzfbY+vuQv15R
+         IUTg==
+X-Forwarded-Encrypted: i=1; AL+hErGuRr9Xlt23y8GgrUlNa81BkDt5ARmjrwPi8jC2X5qE5Vw0M8MqIEqdk2lNToPxFldXqcmn+61h459lsg==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9T1scQ+vmAC2eB0HVCQBWQytVwSonxc6s9TwASBCLgpwqcVyij
+	IdgL+4pgVfEGBrIsLkCva81DkZg8COWNr/cFWjsP2VfhtQxjsGwSBNrV7AycQPxZs5VeJdrIXqM
+	iDsnoHnx6LsQuVLZT/B18XiCg5+caAEG+er8t9ApF1HWq/+a/eHdcRSbpqM5LM7N0Tg==
+X-Gm-Gg: AZFdTZduKJKHVa9QBjM82VNjvVjFL4md+VvxCAZSC7ggDQCewtJwsov7xyD02+tXWey
+	NrbTqGF55a4vDyUw4HpUzAEbrzuEcybcIQQqZc6hclm5XEKjJXQLDPQspedp9V6pap9/Fj6MP9j
+	skanWKHLxIYsnAgwoBmgG5YiKQ7q9n7Wx/Kb4PY98m9LpqN05lDbBdUzkeIsfPTwtIzH4cYGktG
+	EBV4wope6CHkY1qqvi8rlxsZ+nznKmntDLm1tUViAxp1J+3xFVH8s98ersHTxwasWJlvBf3JljF
+	SN39daYvCPOGOlhUyRMVEdsBAENoRjHjKe2HcGMNheXzQNWcWZBdAT8/LWiOIowvvQXzVQRlM8z
+	EltktUvz7ZGQt68ZGsVLAK0p9tAgWZ7m6ujZIhYRbKPrWkYLufOq/gdx/MqWfb5eXI+HwM3PxM8
+	67q1RsZn7CIfxFkJunxuSh4yZXRNldcEVm/4OBmA==
+X-Received: by 2002:a05:6808:199f:b0:4f1:5068:b93b with SMTP id 5614622812f47-57f7ade736dmr4309196b6e.14.1796815115853;
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+X-Received: by 2002:a05:6808:199f:b0:4f1:5068:b93b with SMTP id 5614622812f47-57f7ade736dmr4309180b6e.14.1796815115462;
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+Received: from hu-ggarmidi-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-57f96097180sm1368324b6e.13.2026.12.09.03.18.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 03:18:35 -0800 (PST)
+From: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+To: thierry.reding@kernel.org, will@kernel.org, joro@8bytes.org,
+        robin.clark@oss.qualcomm.com, konrad.dybcio@oss.qualcomm.com,
+        dmitry.baryshkov@oss.qualcomm.com
+Cc: vdumpa@nvidia.com, robin.murphy@arm.com, m.szyprowski@samsung.com,
+        sibi.sankar@oss.qualcomm.com, linux-tegra@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+Subject: [PATCH] iommu/arm-smmu: Zero the extended implementation structure
+Date: Wed,  9 Dec 2026 03:18:24 -0800
+Message-Id: <20261209111824.3059787-1-gopikrishna.garmidi@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -76,48 +122,86 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179681097284.84286.5119020817249720926.b4-ty@b4>
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: 8rEDed8lTl2suNnouFvYOmvuKQYmEdSZ
+X-Authority-Analysis: v=2.4 cv=CdOdd7rl c=1 sm=1 tr=0 ts=6b19390c cx=c_pps
+ a=yymyAM/LQ7lj/HqAiIiKTw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=MvQxESXISQyttu3FnhAA:9 a=efpaJB4zofY2dbm2aIRb:22
+X-Proofpoint-ORIG-GUID: 8rEDed8lTl2suNnouFvYOmvuKQYmEdSZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX/1YVTB3twzIL
+ 2y6swurG81FBPYWLq+l4NQTa3aQSBvNF8gy+BwMnMz6mHmlQSqDHFdrEEyeghduQoZt8b8nluBB
+ jIpvZeTddRjxIVUgPTqHA63k5KUpLvdU4WR2eH1MYr1Duh4T793J87moECHSBE6Pv3581V1g183
+ VehAunw7X3EDbdOKuq8NoehCaglCsguGbR5+KSoMK8ZHxHCzkZjjZBbylM2Iv8Rpnuyysm6TToG
+ +h/AYviK8X4MARev786lKWWcuVMXyRCjGUMGVdIPWQeFNaGVkTzokWNqLd5aDw+XsDFY4Vbu63u
+ 4wfo6xjzsMl14u+BGc0W9//vUU3nEM/+cn5yRgTXgG2d7MNxMRj68jxJzqRa+zMZHgEQkhZX8kk
+ UUGQerNwFdKqkpXdJtFBO1GovFWzBg2n5AjBHYQ97LwfnGN6WpjIL3hIvTNmv+2PDTl4/gv3Egw
+ G3dXxuUw3xnN6bTVPCg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA0MSBTYWx0ZWRfX9SIHz5zBAMdr
+ Cn7n8J+UZhR97/nt1COdI4qbbNuA1lK9cvgV4gDfECwIaG2ErheCuTaRmQn0qGPtDGCO8Rg9Qkb
+ FxHkE8hEldO3dzyW3k9f8iP1Y44Ky1E=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 adultscore=0 spamscore=0 priorityscore=1501
+ clxscore=1011 malwarescore=0 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612090041
 
-On Wed, 09 Dec 2026, Krzysztof Kozlowski wrote:
+arm_smmu_impl_init() implementations grow the arm_smmu_device that the
+core driver allocated with devm_kzalloc() into a larger private
+structure with devm_krealloc(dev, smmu, sizeof(*priv), GFP_KERNEL).
+krealloc() semantics only preserve the old contents, the added bytes
+are not cleared unless __GFP_ZERO is passed.
 
-> 
-> On Wed, 02 Dec 2026 09:33:47 +0000, Lee Jones wrote:
-> > memory: Fix Critical and High issues reported by Sashiko
-> > 
-> > These issues were reported by Sashiko.
-> > 
-> > This series addresses all open Critical and High severity reports in
-> > the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
-> > fixes a devm lifetime use-after-free in of_update_property(), timer
-> > teardown and re-arm races during suspend/resume, child depopulation
-> > ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
-> > shifting/masking, __fls(0) undefined behaviour, and stale invalid
-> > custom_configs pointers.
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/4ac6fc45a6295ef639fb4271f13b6b6418c156f4
-> [2/8] memory: tegra210-emc: Stop timers on suspend and prevent training re-arm
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/f9b16112e9b1eba14f7572c61a4035c2a67fda77
-> [3/8] memory: stm32_omm: Depopulate child devices before disabling clocks
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/830695c2f589b6bd56a32ae32c4dae3145099d7f
-> [4/8] memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/6ce17de330cb9de9818ef0922c45b1c176f71596
-> [5/8] memory: stm32_omm: Avoid division by zero in req2ack calculation
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/36d97e4777f672d9882f6b09141e6f301b23b490
-> [6/8] memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/5f0dfd303c9f0c5d6e6efcf9681272f6e063c15c
-> [7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/f438dda7268b822caae9f1b2824082d8d663cbb1
-> [8/8] memory: emif: Clear invalid custom_configs in get_device_details()
->       https://git.kernel.org/krzk/linux-mem-ctrl/c/9e21906a85bdc79ede434a30ed77f5c42613065f
+For the Qualcomm implementation this leaves bypass_quirk, bypass_cbndx
+and stall_enabled uninitialised. bypass_quirk is only ever set, never
+cleared, so stale slab contents can enable the S2CR bypass quirk on a
+SoC that doesn't need it and rewrite every bypass/fault S2CR entry.
+Garbage in stall_enabled can set CFCFG on arbitrary context banks.
+Whether it triggers depends on the slab contents and size class slack,
+and init_on_alloc=1 hides it.
 
-Superstar.  Thanks Krzysztof.
+Pass __GFP_ZERO so the new part of the structure starts zeroed. Do the
+same for the NVIDIA implementation, which follows the same pattern.
 
+Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
+Signed-off-by: Gopikrishna Garmidi <gopikrishna.garmidi@oss.qualcomm.com>
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 3 ++-
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c   | 3 ++-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+index 2fce4f6d4e1b..818807e46cf1 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
+@@ -310,7 +310,8 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct arm_smmu_device *smmu)
+ 	struct platform_device *pdev = to_platform_device(dev);
+ 	unsigned int i;
+ 
+-	nvidia_smmu = devm_krealloc(dev, smmu, sizeof(*nvidia_smmu), GFP_KERNEL);
++	nvidia_smmu = devm_krealloc(dev, smmu, sizeof(*nvidia_smmu),
++				    GFP_KERNEL | __GFP_ZERO);
+ 	if (!nvidia_smmu)
+ 		return ERR_PTR(-ENOMEM);
+ 
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 795e8ec7e8fa..a369d0a1578a 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -685,7 +685,8 @@ static struct arm_smmu_device *qcom_smmu_create(struct arm_smmu_device *smmu,
+ 		return ERR_PTR(dev_err_probe(smmu->dev, -EPROBE_DEFER,
+ 			"qcom_scm not ready\n"));
+ 
+-	qsmmu = devm_krealloc(smmu->dev, smmu, sizeof(*qsmmu), GFP_KERNEL);
++	qsmmu = devm_krealloc(smmu->dev, smmu, sizeof(*qsmmu),
++			      GFP_KERNEL | __GFP_ZERO);
+ 	if (!qsmmu)
+ 		return ERR_PTR(-ENOMEM);
+ 
 -- 
-Lee Jones
+2.34.1
+
