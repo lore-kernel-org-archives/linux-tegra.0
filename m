@@ -1,99 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796829899;
-	b=43cf55LaEYUUlDpbh3Ey8Vl2goW35231EUrq6RxGqLo52hdAkaQVjarChfOI6sK9HHl8
-	 F/cOjkejkK3Qn0Q0R4SGGC4JlDtJn83JqBUrdGimCOuWlQd1Z8HvRk0ZtQy3Cj8kYT0RJ
-	 cLGyEP59vfXUwthJVDwyK3YH5G+E0OQn25z1/3H4gfwuPRdKm6Ek/fQlegV5AZP48Te68
-	 k2akL/YtX4pAgi3eJtYCsQZIwf9QSAfdMv6HgJuCSP6+p25maH+Tp4SdQFBAeNLDZPTb4
-	 hbbiyyMCic+zqOn51oVGtdbKf4aLHXZXgU6w6T1wkqlSewgasJx75+ee81cQ9iXzCpQ==
+	t=1796830096;
+	b=N75rT+P8Ow93sOHMdzcIIfBW1hPqm4Nfxo8Ln8wClxWj8jq7WIwlV7d+sZhE80fOy3I+
+	 /jvTZO9B0ZZSwwJRcJnNONxPU+fnFgv0rrRORb9UWD798aj+hwcWdtf4HJtBAwH+hJzkD
+	 FLJSTtHalNZ2NsxZSKJiOYM7erk1IymoOahmoyol+5l3yBLePAgGqHkf7AZakgLD56OeU
+	 X90lNxCelyh3OB7ktvLH14zBiHKbQuYxBr/FCfgDWKVj7mL/3mD47taV+TY9ZUKnfblsc
+	 0MKhrXz0Zz5XPyNreoC8pwXSj/B8NfDdDFeWliDyYLHRH2fqlmlWZ2xLcmiulDcglag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796829899;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830096;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-	b=v+295ByS3cRxQNQ/DfmHXvYEbkJsGr1HEaHkM2zCyh739+QzZpwczqfbhnTs2fE1hCTn
-	 IVj9lCE2s5p8qOH01gFTde9v8n/ANCQ4PGioDoKS5bISMNgrU8Ys4FHZXNzS5SL5Qtqo3
-	 f9tH02xSLanChLz///aDBBoWaHZsKLEURQpX/2M2CnaJZzYI33uGQ0XiQPhx9ffKWAiJP
-	 j/lOCsYy5ILlIgcWEIaxxjksHeiERmFxEy0P5Mt6dgX1V/oXf6ml0/xfzBsQ4/7if0LtD
-	 s5UycBONGrML15QcFCWJvWIAgMFIMjb7b+UBRcdgPU2LKWrdfOKc2XeFHkevrTVVZwg==
+	bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
+	b=kOdUJ4TQbsnDgkBQwFcvECtOMHA+naptDovCvZ/nIIWpuHIOtxZNAisyuObtPAfbJH7q
+	 JoMqt33aMDMu+JG5vemteQHZnCnCfG3gW0wPW6wgmwwHwEIJBhH5S/5KQjqcJ5/xeQTMh
+	 ruQOLyisKzLYfV+kd+sgMKJywHI4aOh9TPGL+qLRoaTa41/q3nESiHJA/B9DMvwXN/ED7
+	 eZci1RmICxb1I05Jfcoi9VyLq6hFwUUWVyCTVKwm4mqNtEuEgHeZZvO7kYAK0/LvVP42d
+	 kIiC/yzEk95FFqQnji995Akj079xAjcHVbHqehnj5JeA7HD+B14RYoLA0A3Wh2UhuaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=ziepe.ca;
 	spf=pass smtp.mailfrom=ziepe.ca;
-	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d36FMA4C;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=odlTYRLU;
+	arc=none smtp.remote-ip=209.85.222.174
+Received: from mail-qk1-f174.google.com (mail-qk1-f174.google.com [209.85.222.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C82F606A6B0
-	for <linux-tegra@vger.kernel.org>; Wed,  9 Dec 2026 15:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C82F606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72232606A68E
+	for <linux-tegra@vger.kernel.org>; Wed,  9 Dec 2026 15:28:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72232606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=d36FMA4C
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-9495f083657so121747585a.0
-        for <linux-tegra@vger.kernel.org>; Wed, 09 Dec 2026 07:24:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=odlTYRLU
+Received: by mail-qk1-f174.google.com with SMTP id af79cd13be357-94961d90b79so87663785a.3
+        for <linux-tegra@vger.kernel.org>; Wed, 09 Dec 2026 07:28:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ziepe.ca; s=google; t=1796829898; x=1797434698; darn=vger.kernel.org;
+        d=ziepe.ca; s=google; t=1796830095; x=1797434895; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=d36FMA4CYx6vPiFHgtjYPXZgYtb8C2UMPvJnS2l1zI15A8JqHb1OJvRKaebEKP8mm/
-         A2+psixNaetvxiHd0a5PIqNA64LZNH0cwjr2Avep3Q+M9XW+5oi6T+Rfw+ZaRJlh+CXK
-         L/cmj6UwjvjdYcDl0oCJvuUqUtfxeIAXutCEX6VxVFgESPE1EbXKh7nRPVQJnSlV+ezR
-         V9eljM7Q1pjQ3U4G3nW0W8GNkxj/FZbFk+E6b6UuwV76siApRjFZk6a9qhnpAhnnAFat
-         fvbh+uxhte2ZwGlBK4layEzvFJjJ24UW5+JYnFYzGF5vjddJ7tjFdf2rAEm0BhXrlp31
-         QHvQ==
+        bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
+        b=odlTYRLUT+OyYZHdt3BpwTIz5qFExB23sDa6JrB4wTs7hYBKj01PI5TwsyRQ8dP4/y
+         OL6pkcsvhyNhKcurZO5Y/GfJr4Kg+rU4hHA13aqc+hKdEGA3aqEI7iDCHbRtaG9otZhA
+         u4jsZAMCl99VmmIfvhbeCui+OOTNCBqyJoJQnWA38HfwhtHaBWq6zH9Q6Y+6CAWr7n2B
+         in3UNPKbRFQg7XChQbBqwwwxfGLFm3F2yQZb24S8vJtie4Kg51ZwHiwKTQXqPPoBceTz
+         i2wWW2newHoXYUyp6HhmPygCFVTqT6CI1rGCmJXdpElQy5Ujcq4Taqr4sSLa9kENNUap
+         Hh4w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796829898; x=1797434698;
+        d=1e100.net; s=20260707; t=1796830095; x=1797434895;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=yAF/7HfoK3FRIdQro44RFk6Kt52szgU5hmXkHazntXA=;
-        b=tYwXpAVjkhITJbjSqNr5hBh5qxYEJpOoYYUdUWVmooQLGWCov5fuVb6hBeQXgRr/Ar
-         SwlnKFH8YMjAp0fQJFzGx3XnoHeUIwqReo92vIHRWmDki9ueIPHOsy4W0y8bocsjITuT
-         kULujxaqRq/c92fCwtZbzRfWwuj8nSc6gZw+a2XglkRiPYg/IEjXnOqonyXoW6o7Nx+6
-         rMqMu5SZzLITwu+yRqe7bAxAwRgiI8LwsM+9t4/g3Io3Ez4UUD0QY0+WCFCbfSY4q/gg
-         OK00KJQen98P/mjUEuKZihDPBQUCJKuhlJ19j++kErrMhuaV5ovHagubUXMLC+QBUoca
-         8H4A==
-X-Forwarded-Encrypted: i=1; AL+hErEoL9Vt01YV1Q4hmMYBas/CJ+oZLA9S8YjevUvFoqzqN6B8yCWC6ApKa+dJGimMlTbZocgsoxGNHsg4cw==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X1B/2nleKG8OOuNci92pYQorIlBJ3iRJARg+TPmUCCICe3PUI
-	varTExEy0VD+OSUW6GmYFn6XjoFfeHzeFBE740HTm32T9UW5rRZ7dlvqFUh/hhDmY+o=
-X-Gm-Gg: AZFdTZc0lygGTZkZ/eQNKCFjhoJLW4KIjf1YT+j581bPLo/4SUWjx2p53j9JZuTE9Co
-	WQ16HSjScrwI9xwyK64Gvgxm6dd9BJy3Wyg3SKxyCSbCC3s+FLn/fhfYgrolHqmyqv5WQ6RxsHe
-	tknU+UJUh2gDQwiKNiNeirdBuT4SxsDpF45+CJ+G3ZIfCXkJUcChd5x6NnzhNc0H0sK6i85PhqG
-	DNqSGdNDDXnMHpG2XCMUHKAXM21wTxlA9kHUGZrA1TX4D5d5RkyD7ssfi9RPUH0Iz7ShL7yOP56
-	GOIUPN4LRQ9u9bNnMmPvlH0ik9pOkYgiXAN/oEB2IGdOvYtNtJxIcpv2dpZm1UlbEJI3Fb68UXX
-	w7p2xJQe/aQ8CsAjSfmHm23seoIFwiE9EI5qfr0NsJxXRNonfH/ODA3ey8tgyr96ELl95GwgHj1
-	5Oe1nllSp4rN6ATDAJVnS8eiF5GR0YrKgAACntTz/t3j+SbLwztMQ5fDGibzGv+5aQnBS0FYbhm
-	nQvQbV5xN8132d19gLOAFmTTWg0Oj1txnrmjCgrCRqF5R3SJxtx/YoQIMtG0KV6iCZs5VECa0ng
-	UE6zsIq4XDcekbfnQs4Rd3efBrB2SonXTumdmv+HXhdSK+YufZoQa4T+ue0x+kEfJ5eYN7gA69U
-	trTqXfjxX
-X-Received: by 2002:a05:620a:29cf:b0:94a:889:5a33 with SMTP id af79cd13be357-94ac2d3e5a0mr563016385a.30.1796829898111;
-        Wed, 09 Dec 2026 07:24:58 -0800 (PST)
+        bh=Nh3ElKYbYOXVmqrsBEXMhk4WdfjthkCV8OOQDsv0iRw=;
+        b=nG7r7FoJs5+2XZ/aOKfoQZ9oqnMb0Z1BBYxi8GjQVHng3NcBMvUePgt3UhPz46AjbA
+         BKBXCPORlSSz/PMoWHgQO9KqpBPknjM3MYZwLkcN2m14uXinQbAxT5kFbilUV3dylypw
+         YxAAVOq9KXtMt34JtqUyzlDsKcsG1k5PbQCWGtfm9I5P+X/G2iHNKsTjGQVo1/U4jKgH
+         SuOMJh62AWd5fUfm8tC7sSgtUbksLy0hCU057SCwUwSJ+exKdWyHubhivLypFAtNc/cg
+         Bh4BTX+PLTg9754/cjH1tJIAYAoe0RmymU6whBop15f5PfklqreFowI4DHu3HQMJTTbl
+         iB5Q==
+X-Forwarded-Encrypted: i=1; AL+hErF2JRn6ErFtK4qFyZKg9mBSVqzdAEWiiq1IHrLBuLR3Kon6+zopUHSYIvnbBoS5pWOkXuWaxnYV8c2TFw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Z40BAkGCLXBLb+5oU1wBmN7jSc29WusBaipDhIhwjLQE8wfZa
+	bsQHEl6XdoY1urYDEoccPX2AJQs7C53Atj6PggFuGa9TA9AiBtJVUBBv7fjq2T4rzy0=
+X-Gm-Gg: AZFdTZeBhzvSm7WLvJUzDSFojktZhMp1yZSOMqvukbM3zWcA79TcYhuUffLc0i+8mcm
+	SseMJrOfdMVDrTFvqt9E/xOkQgv9ZKSLbtxLFyoIk5RxQs7kWDWrCgh2XuWID7p137TgphBouLv
+	J3oa2wqk7lGZ7q1zyNe19boCyF2NEDgtiK94UWexTyyLxdnv8V5izUANSHBQvZBeYtnRMeVg2Fi
+	rkEIFnFa4ARibRzaGxtvANc7NdPXNCMYPFr5SaYS6D9iY3nfchINsZQDg14l5vJ4pa8mQH1yqzd
+	/MQU1PmIY/skwBaMD/MOSq3gvT6XhHtzKzrVTBWh+Q+CR6lJ6oazxs+DfqI/+YxbEWmqiKdeAFY
+	kAFA8tjnnGBIMar8WHbFjzNZSRpjd0/fA5XerIJTcKVGp3oZ8tQsoXNwHvBqCCNNmmL6HAbdIW9
+	ns+JFV1l8n3xTG8872YPB19Ue/318wFiwcTVbLUvlaMSWWQb3cL6rCalolcIDIJ/q2xm3tcEPHe
+	e2GfuBj4bOeIGBTU+WhsRI9IJNIXbUkJD4G5CVTQJ6jbaI+3SAZda9Mz/BliyFqaEN7FQfNMvJi
+	iX1MweFeJzcQDiNo6t/LIb6yYAy7ZAISHNzE8mGk04+jHYX9SogjlW8IYbrJoEeiwIJGE4dWZtk
+	3G9MQFNjy
+X-Received: by 2002:a05:620a:488f:b0:949:3f0b:4cd5 with SMTP id af79cd13be357-94ac2ea58dbmr572409485a.71.1796830095242;
+        Wed, 09 Dec 2026 07:28:15 -0800 (PST)
 Received: from ziepe.ca (smsdpe0106w-142-68-97-81.pppoe-dynamic.high-speed.pei.bellaliant.net. [142.68.97.81])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac44773a5sm200873285a.40.2026.12.09.07.24.57
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94ac43f9b34sm202370485a.12.2026.12.09.07.28.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 07:24:57 -0800 (PST)
+        Wed, 09 Dec 2026 07:28:14 -0800 (PST)
 Received: from jgg by wakko with local (Exim 4.97)
 	(envelope-from <jgg@ziepe.ca>)
-	id 1xbJXN-00000007B3C-02dA;
-	Wed, 09 Dec 2026 11:24:57 -0400
-Date: Wed, 9 Dec 2026 11:24:56 -0400
+	id 1xbJaY-00000007BMD-0Z85;
+	Wed, 09 Dec 2026 11:28:14 -0400
+Date: Wed, 9 Dec 2026 11:28:14 -0400
 From: Jason Gunthorpe <jgg@ziepe.ca>
 To: "Tian, Kevin" <kevin.tian@intel.com>
-Cc: Jacob Pan <jacob.pan@linux.microsoft.com>,
-	"Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
 	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
 	Alex Williamson <alex@shazbot.org>,
 	Alexey Kardashevskiy <aik@amd.com>,
 	Bjorn Helgaas <bhelgaas@google.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
+	Jacob Pan <jacob.pan@linux.microsoft.com>,
 	Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
 	Jonathan Hunter <jonathanh@nvidia.com>,
 	Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
@@ -119,14 +119,14 @@ Cc: Jacob Pan <jacob.pan@linux.microsoft.com>,
 	"patches@lists.linux.dev" <patches@lists.linux.dev>
 Subject: Re: [PATCH v10 14/18] iommufd/viommu: Identify physical IOMMU
  backing with a tag
-Message-ID: <20261209152456.GF1074888@ziepe.ca>
+Message-ID: <20261209152814.GG1074888@ziepe.ca>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
  <20261125081121.379481-15-aneesh.kumar@kernel.org>
  <CO1PR11MB4835458425AAF082CFFBAFF68C4B2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261203155422.GE1074888@ziepe.ca>
- <CO1PR11MB4835B828576D75D3BB1E62CA8C4A2@CO1PR11MB4835.namprd11.prod.outlook.com>
- <20261204162855.00002cfc@linux.microsoft.com>
- <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <yq5azeul1pfl.fsf@kernel.org>
+ <CO1PR11MB4835E28E0DD69128E26D11BC8C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <yq5ay0a1bnqd.fsf@kernel.org>
+ <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -138,40 +138,25 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CO1PR11MB4835C3DEAC79712FD58A09958C572@CO1PR11MB4835.namprd11.prod.outlook.com>
+In-Reply-To: <CO1PR11MB4835213FB8A3A4FE1944ADE38C572@CO1PR11MB4835.namprd11.prod.outlook.com>
 
-On Mon, Dec 07, 2026 at 05:49:14AM +0000, Tian, Kevin wrote:
-> > I think mshv/pkvm use case of viommu may present a subtle exception
-> > here.
-> > 
-> > In case of attaching device to a VM with hypervisor owned S2, it is mshv
-> > or pkvm that owns the pIOMMU, so host IOMMUFD has no visibility into the
-> > mapping of 1:1 mapping. As we discussed earlier [1], we could fish the
-> > viommu ops from partition vm file. viommu is per VM[2]. So in this case,
-> > the iommu_dev is synthetic, does not represent a physical slice of the
-> > hw iommu.
-> > 
-> > I think this restriction "device->iommu_dev == viommu->iommu_dev" still
-> > works for mshv but just wanted to see if there are things I missed.
-> 
-> yeah mshv could still fake a per-vm iommu_dev to ease it. I guess having
-> a valid iommu_dev pointer may be helpful in other cases, but no concrete
-> example now...
+On Mon, Dec 07, 2026 at 08:05:13AM +0000, Tian, Kevin wrote:
 
-There is HW where mshv cannot hide the per-iommu differences. Unless
-you fully give up on guest command queue.
+> IMHO the iommu_dev association is fixed in hardware, no matter which
+> software component manages the vIOMMU. It's simple to follow the
+> current uAPI definition to keep the 1:1 restriction in the core. Then the tsm
+> driver may add more restrictions on their own.
 
-So you need *some* way to create viommu objects linked to specific HW
-resources that encompass specific sets of struct devices.
+I think we can start here because it keeps things simple
 
-And userspace has to discover this so it can create the right
-groupings.
+But I forsee an expansion where some TSMs will be able to support a
+single vIOMMU per-TVM and that single VIOMMU can handle devices from
+all the pIOMMUs.
 
-You are probably right that a fake iommu driver per grouping is the
-right way forward for a future mshv.
+Intel might implement this because they don't have iommu command queue
+offload and it will give them huge performance gains for certain
+system configurations vs a 1:1 approach.
 
-TSM has the same general issue, but it should be able to use the
-physical iommu as guidance for the grouping, and userspace already has
-visibility into this.
+But it is easy enough to add on top an all:1 mode later.
 
 Jason
