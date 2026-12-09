@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796772698;
-	b=CAQUneqrIcNNR3NSpC2Tfrt25S+XMXNR/t67JH/XILSLlEIAd6b//zIdjAdoyQXA9kyD
-	 TUChuJI0KINggxfZywSBFxCb0M6hdJGgEqA+zWvkAjxf35TD4v6WBwwTeuixZVwhIKunf
-	 jFh4XBZxRBvxY8BAYM++kqqb9iion0rep6qFNIbmug4bJpUX0nhH5mGbrm2olRIqwH5rF
-	 YaUMaR/p11ElObSnm6XBT0FE0V+LEcuwYp8vhNGrz/Dx9bZMWtsIfq0A2uveLiudSGIb8
-	 CmvFCpxySE0XUoAEPnaj4QknBSsUY8oNvMGOYQ/AjjsZ3C932xLNpvjCAJenAT44VZw==
+	t=1796787587;
+	b=UtrguPxjiGCA2xhijztEGhdSDQThzuYvg+AYMOXj8KxzHAf8P/JRhZqoouiwRIxjv+15
+	 aa6UBwveRaI6vWM0UVInyNwuMSkwcICT3+WJR8T6hBZ6XiOb75WuDjAMS+wwMIUhUHP/z
+	 ue+1yzIYThmJHPausKMJeemdKtYnXZrDiHH2MAMQ++LzguG0SE2u8FutoYKbnBWSQf/Uy
+	 4X0RMNLVEeYgWVMOtbzZN5wS17PIGtNrDESbiOi0lvmPE4XPwFunc8fhkGfEcHrgeHR35
+	 TGf2sXzkaEQNCdET1Cn47OyHL7UzwyjfnA02mddG6wBNSkEWplSrReogeK14l16RwqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796772698;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
-	b=nrHlIm08Yhge2LEVR1JD6xmjI4djFKDxdLaWEknJxKfMzTmrwK4hFAh5N1UQdlPXxcn1
-	 6Y4RRwEJUI1TIuZNs/VIj8sVEFu800ZAxgN8QghA/ev4emgqoWhnXfTjznTThjx6STmik
-	 mI6aJqTFd3/bphZh3LCLOKTd02WdZp6dtumur0YAXix4ZX0KPeGIGk46uBNQ9WVf/zjYt
-	 Ig2xTEwLDmHRKxvraws2/p2YwutM5l44pD93QtatCtUFVNXf9s331NXRSDzWCsHuX7c/h
-	 7KQgDkaEQMaeucN1GqyyEwrgmwtkYdPQtjFUTI+HcTlLtlknyO3XT0h1Bsnzf7aWg3w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796787587;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=9ck9P6zrSr9FIdyndnFaBA+MfuTjXcAD4Z4l7cSG1cw=;
+	b=4CSPQumVD19f4GX+vWu5X5yCpMKVV6xGEYdwjquo/CWxm6NoFZNvoaxBIOFUHczLRssF
+	 QToe37U663dQB+Vu+tUDfKxXbsDKFKd+eSeY8FXEfnWEDw5noT6nyfzsOeeDo7h2C9rpI
+	 XYyQmgiw4RjPTX6IPLC+MHUDJH32jENhbUNwisCcOL9XHAO6m4Q09vGpehZhetTjFURVY
+	 kNZigWtJDGRLzDjWkZHbA7gK2FTVQhutfS4mczoyyT5Nha4JeDDZVrrqIyxoTxaqwuh7W
+	 5fZW5ix1Apj7yDDq8XgqfTyEi2wxbqRH0alVlW43uBDrI/qa3MIzr7zllYs3/Ur5Mpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CJSnhW9f;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8629606A31D;
-	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA0C606A31D;
+	Wed,  9 Dec 2026 03:39:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA0C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GdHW4y+M
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D69E1F00936;
-	Tue,  8 Dec 2026 23:31:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796772697;
-	bh=vXccMsG8wESfsGbtTtOZWUlwegHVXw1fj9xCCIutAR4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=GdHW4y+MCSAPWnfuI1epBin0+4KxoxuHMx3G2sEq5tbXRFER3pFEMpMqHfpoysB8h
-	 4HgWq29sXdiPEatRa/lsGbHHg82dT2tw1qzz6/M9fyGxsYbay8ynRfDOGkYfCFTl2G
-	 RuwDqNdf8u2jgqNNZtOy2rwXsMvY8C9oACiDO5pSthhVppy5clLZi6LQkS7DVOWqfg
-	 QiYOBBVBxXgT/Agg9Fu1tD6yCr5trzdMA/q2BLB8y+NqhHZnw5TQtl6d8c5qad7tfO
-	 ZSjiguGIQR5mAw+w5PMj5K9p19S0Q4FsCruHeaM0q9DTA8Gxc4uff+WwRepDMtz4RO
-	 TD81+A/fwpxXg==
-Date: Tue, 8 Dec 2026 17:31:36 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v2 1/5] PCI/pwrctrl: Enable pwrctrl for devices powered
- by a power domain
-Message-ID: <20261208233136.GA1610699@bhelgaas>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CJSnhW9f
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=9c
+	k9P6zrSr9FIdyndnFaBA+MfuTjXcAD4Z4l7cSG1cw=; b=CJSnhW9fM+5fnBhX/P
+	nR9QqwiWC6DgT7pm23xr8UeO0XbvPHVD5FxUwEYYWETSRTp40Akkuhd4NEIZD5HA
+	Vuthi/PtiI8QZ/VWDVGe4fX/B8u3FwrrhXwYrWWoc1bno6NVcKcy+mrOWB0a2t6e
+	PjjZ4MFcwfatGMIyoHACs6q3I=
+Received: from DESKTOP-8BCJEBG.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-0 (Coremail) with SMTP id _____wD3Fy5tzRhrtnkvOQ--.52676S2;
+	Wed, 09 Dec 2026 11:39:26 +0800 (CST)
+From: Yi Lu <cod2643377464@163.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Yi Lu <amatri@whu.edu.cn>,
+	Jing Chen <chenjing@whu.edu.cn>,
+	Cong Wu <cnacwu@whu.edu.cn>,
+	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] soc/tegra: pmc: Fix powergate clk_rates cleanup leaks
+Date: Wed,  9 Dec 2026 11:39:25 +0800
+Message-ID: <20261209033925.399-1-cod2643377464@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -67,55 +64,82 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-b4-t264-igpu-pci-v2-1-e36cd85f4778@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3Fy5tzRhrtnkvOQ--.52676S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxur4rZFyDur4kZw48Jr4xZwb_yoW5GrW7pa
+	ykGryYkw1UJr1rt3WDJay8u3s7uFWxZFy7G3y5u3srZFs0gryvgryavrWUGFZ3Aas7ta1U
+	tw1jyryUAF129F7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UWT5LUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC9A5vXWsYzW6WLgAA3g
 
-On Fri, Dec 04, 2026 at 12:05:13PM +0900, Mikko Perttunen wrote:
-> Update pci_pwrctrl_is_required to return true for devices that require a
-> power domain specified by the power-domains property, such as the
-> integrated GPU on Tegra264.
+From: Yi Lu <amatri@whu.edu.cn>
 
-Add () on pci_pwrctrl_is_required() above.
+Commit 66ee50c6e234 ("soc/tegra: pmc: Ensure that clock rates aren't too
+high") added dynamically allocated pg->clk_rates arrays to powergates,
+introducing three heap memory leaks on error and teardown paths:
 
-> Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+1. In tegra_pmc_powergate_sequence_power_up(), if allocating
+   pg->clk_rates fails, the error path calls kfree(pg->clks) instead of
+   kfree(pg). Because pg was just zero-allocated and pg->clks is not
+   assigned until later (to a stack pointer), kfree(pg->clks) is a no-op
+   and leaks pg.
 
-Acked-by: Bjorn Helgaas <bhelgaas@google.com>
+2. In tegra_powergate_add(), the remove_clks label frees pg->clks after
+   tegra_powergate_of_get_clks() has succeeded, but omits
+   kfree(pg->clk_rates). This leaks pg->clk_rates on any subsequent
+   initialization failure as well as unconditionally when
+   CONFIG_PM_GENERIC_DOMAINS is disabled.
 
-Most of this series is pcie-tegra264.c stuff, so I assume Mani will
-handle it.
+3. In tegra_powergate_remove(), pg->clks and pg are freed without
+   freeing pg->clk_rates, leaking pg->clk_rates when powergate domains
+   are removed on probe unwind.
 
-> ---
->  drivers/pci/pwrctrl/core.c | 7 +++++--
->  1 file changed, 5 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/pci/pwrctrl/core.c b/drivers/pci/pwrctrl/core.c
-> index 0e2387cf4657..437507699beb 100644
-> --- a/drivers/pci/pwrctrl/core.c
-> +++ b/drivers/pci/pwrctrl/core.c
-> @@ -146,8 +146,8 @@ EXPORT_SYMBOL_GPL(devm_pci_pwrctrl_device_set_ready);
->   * 1. Presence of compatible property with "pci" prefix to match against the
->   *    pwrctrl driver (AND)
->   * 2. At least one of the power supplies defined in the devicetree node of the
-> - *    device (OR) in the remote endpoint parent node to indicate pwrctrl
-> - *    requirement.
-> + *    device (OR) in the remote endpoint parent node (OR) a power-domains
-> + *    property in the device node to indicate pwrctrl requirement.
->   */
->  static bool pci_pwrctrl_is_required(struct device_node *np)
->  {
-> @@ -165,6 +165,9 @@ static bool pci_pwrctrl_is_required(struct device_node *np)
->  	if (of_pci_supply_present(np))
->  		return true;
->  
-> +	if (of_property_present(np, "power-domains"))
-> +		return true;
-> +
->  	if (of_graph_is_present(np)) {
->  		for_each_endpoint_of_node(np, endpoint) {
->  			struct device_node *remote __free(device_node) =
-> 
-> -- 
-> 2.56.1
-> 
+Free pg on pg->clk_rates allocation failure in
+tegra_pmc_powergate_sequence_power_up(), and free pg->clk_rates before
+pg->clks in both tegra_powergate_add() and tegra_powergate_remove().
+
+Found by static analysis and cross-compile tested for arm64 with
+CONFIG_ARCH_TEGRA=y and CONFIG_SOC_TEGRA_PMC=y.
+
+Fixes: 66ee50c6e234 ("soc/tegra: pmc: Ensure that clock rates aren't too high")
+Cc: stable@vger.kernel.org
+Reported-by: Jing Chen <chenjing@whu.edu.cn>
+Reported-by: Cong Wu <cnacwu@whu.edu.cn>
+Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
+Signed-off-by: Yi Lu <amatri@whu.edu.cn>
+---
+ drivers/soc/tegra/pmc.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
+index 721e959..3cdd08b 100644
+--- a/drivers/soc/tegra/pmc.c
++++ b/drivers/soc/tegra/pmc.c
+@@ -1134,7 +1134,7 @@ int tegra_pmc_powergate_sequence_power_up(struct tegra_pmc *pmc,
+ 
+ 	pg->clk_rates = kzalloc_obj(*pg->clk_rates);
+ 	if (!pg->clk_rates) {
+-		kfree(pg->clks);
++		kfree(pg);
+ 		return -ENOMEM;
+ 	}
+ 
+@@ -1417,6 +1417,7 @@ remove_clks:
+ 	while (pg->num_clks--)
+ 		clk_put(pg->clks[pg->num_clks]);
+ 
++	kfree(pg->clk_rates);
+ 	kfree(pg->clks);
+ 
+ set_available:
+@@ -1555,6 +1556,7 @@ static void tegra_powergate_remove(struct generic_pm_domain *genpd)
+ 	while (pg->num_clks--)
+ 		clk_put(pg->clks[pg->num_clks]);
+ 
++	kfree(pg->clk_rates);
+ 	kfree(pg->clks);
+ 
+ 	set_bit(pg->id, pg->pmc->powergates_available);
+-- 
+2.43.0
+
