@@ -1,89 +1,206 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796892209;
-	b=rZexMoMK9XJYHM4p18jJ0Xq6diiXd/7/qm1IOjeJe0SdOQ9YTv7QCMKRZjBUiZ6YsPlW
-	 0TXCaUA6emEeOCgw4qJT0/+qYQY3nMwBuvlpILgaccKA/EMcZrsW7Tqkt+Nl2fnqqa/pe
-	 uBepAEXSBE4633LnPDGC16/EcDM2R8glcsFbr83qjeCFF4edIBd97kSgi6K2hId9iSJdc
-	 qsiehq8KkXjAcOJzcBG9jmi7WLJktTBqTknKAzG8uqbBUux/R6M5vJ2fcIM4emRncn1BT
-	 2uSZSOGrLR0KCL5r7j0hLRTWiq0gwRqCdC5Tl1o86hEeJypZ5UZ/c/8KuLPYw1Bds7Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796892209;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-	b=gYPR6W+Gi9KRG2h6Ll/N+5jRjEb2HoHGlpjJRmSYwDHxKc6eifZZvZvpWKaC8m55u5Qg
-	 np6VospPU/POqTlBDHrkNHuP4nZkgOQg0Ca31logRxN1RgmN8fgOKkKp7nhyJW92DJ4Rc
-	 Z5UOSvp5nqA+zmx/ok4BAQnxEVTJGklE47j8lY9rJokmAC+s9sOdA+q8kRPiH2xpkv5Hi
-	 Jb8pE7X0EynqqeNGUQvfOeeUeNXXgih+rVJYqcPuGQJmcG3iHt+JdblaHAw1FuuU1gowG
-	 kPZHyi0oI9N1hKZJshnuLi4NHDctYxbjA0XKvnVHxOITh51hHXkpERXDhWWExrRtSYg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=flipper.net;
-	spf=pass smtp.mailfrom=flipper.net;
-	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796896611;
+	b=FuFTLF1QeVY5FUZn4n+20IEXePfmPf0f09N+6uDM4fIzHZ9xlKrRDD93gZFoYJdPBLVa
+	 6/WcOGJbEWWWAAZnJvm4UJrEeg69mqVfJwNiAMGSGVmH2aFLcVACYDmk1nSO7ccQqaud8
+	 rCl2RejvLVu2IreSIVY4k2dK5hezEVMwt9hY2ATqbRuK6hQVBHirke6kFa+NaeBvOXTpT
+	 iDpvZ8uTnORaClvgKvwXccBUdHrkAAlebfoTU1TP44rdDOsqtioQAjwW2AxozxMK3aXqd
+	 aG7y1TQtAQNfOmxtzOZXpcDRhUhqHv6bbIyZki2pavRTBpLlCUMat50SGXtjDYi5xlQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796896611;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:
+	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=4D32CzIdQo1211M/pnqi3oWIfSgIsPTLgaBXAOrgaHA=;
+	b=YkSRTjlOvinfdW5begH0nC8OZyK2nkFzezmWYYAx7xsiqepCL+I5ARsGpG6fPS8kkPvR
+	 wD/ZBDs9KrxrpjuDSpnnAH4dAbpoR2LR2Pt0WAaAJGALt84RIrs6RV+q1lFoJOULe8hjr
+	 535+ja+bc45G74W1w2e45zCcVm2Y9/bNilPLoK8AXvCkOTntoTtJGJDObndWc9rT3AK0P
+	 TzHnnQrV0N+G+r6uOMG709GE1RTrQvWKIOA3r2YbA1ZlNd4BqEuKY0ur5qVaDVvJzQXi9
+	 NgYkf+FaCTl13GdmC0Df0YC7w/M5kGkr9dj/0wJF9sNcOv3O3D455fsjsNrnWN0AbpA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jO3C53b+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BB9C606A31D
-	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 08:43:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BB9C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05E71606A31A;
+	Thu, 10 Dec 2026 09:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05E71606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=vJ+whdD9
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so17530245e9.1
-        for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 00:43:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jO3C53b+
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796892206; x=1797497006; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-        b=vJ+whdD9TUMTd2kQa9ddVuFkaU4GlnOo79Qxi7GlC34F18weok/oWy8b58oRKQJP0B
-         9xIP+EziKCHVKPsvJBFKKKFk4DaVWuTfIj8DthmxOPbg5bWkQKaRblgDms2CwIQXqVf2
-         P+R53BqgaHqM5Y6ojN0kNuzXufQQ6GuOTHxA/ji5OuL+6P9m2H7M9cBUrivI/dxh5P+Q
-         KDd1IgubzhSQwYd8tnOrTnmVOAzDmNBw8QONzQ5xpQr4wHPJxwnMpIVh2EHndPTI9wOU
-         5z9DYALivOAP3t/FP/VIfT54pdKXefxPrXU3yK3nAO7/W3JTMuiiGxmalp1v+yINBfQg
-         U+7Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796892206; x=1797497006;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=iRFiz5kFT8TFfjpzVZWu9TRuwX239hGHDhURD1gPhOE=;
-        b=wtWs4/yk94Nh8CHMeNB8o5i01NIZD2tWyDTgaA1A8rDY3hOLA17bSV9fIX5NbNEvnp
-         thCDv62tXy7oC9uMLbXlPrwWcpdaRYk1snk00zol2MLzhfEk8cDEmZvJk8mJQTnOVSsF
-         KgWWlr6HP5yUKO6xSRcv+MjEibuSJjgiqYRMKopfw8atC6g9fz2kHX4BGnu0jrAn8l0G
-         1s0xUSZpMrKd3vc4IdlRBkWkD5KlGXdkCR42atCnF+NaVaTfVKH+S7JlLi8NQbB+8ate
-         cEt3Rq8AZjLlrCBBh1F+f6qr6XZJFKj5l8RFcJXleeQITIx21743HPIoaFU0uxJFcnUe
-         GHlQ==
-X-Forwarded-Encrypted: i=1; AL+hErGkHcJK7kp8F4X3kNXEuC9BSKCzsR1dhr0DLJqWemJ11UIDGznvEY8jfMUwjDYAJHHsG+1rDxzQTaG6vg==@vger.kernel.org
-X-Gm-Message-State: APuU4Z/xhHvmwaSxCePS1hCpnnLl2TQaFSXjzbsisCmDBE6BavCiMyGg
-	5j1sVXTQdH4BeE6NF/w1fn9GUyts59PoIYjPyy/MRnR7Yeg/RyErRDW90idyu3JcSnI=
-X-Gm-Gg: AZFdTZeDQyhyP9jjKepCVHBQl4MfkOfji1FwgqL/q8uHyzddoebBQZdQXSABiYpjtht
-	y5qitdvF1oKiXJsTBgzqYiRL9TxGlWjXHdspnZbDv6B7GXWHUTNFsFrFnD3BvnL8nk+YPxo74By
-	bbjH+h0N7MwgzckqDSDHe6/3MBZEet0jF0jGOcxAIfCVhaHGjYb1jsDatlMI+c+CBMgxesFMR1+
-	bXbMkTLOOD3dgXSsXFsNh7bSYgez6ASvF1nYV7YFMH4zn4DqZwvart608zlDK8V17/NINGptCTQ
-	6yGwkhpOm6jcdExxByW5WqkT3IQnC0F74VDlwu9i0vTpDDhvHKcTiJow3uRVUL5OBJ/enFUDDOH
-	Wgi+4ui9DE8Nw4aF1Rr3F97UELYy6XChpXVO5DfjOn5lpNIkhux0xIDb98Qq0KwyR1a4AAX3TOg
-	cJXf4BHGeCZWVYajr+3eTRdn+EXwi+c6KHfT9QG9oWotyE8JYtl/7PJmg3BRdrpI9qwbswaTqp8
-	F42z805lbZ0C4sIUv20K3Y7/cgyVXsaF4hMQ1cHo+Lz+wjeBR9rDaGCjDtTCcPq58CezeHlbTmw
-	YwhLWYdP7owaFrUCTlyDpw/9ABBRbQU6DFlunKSQ0sdckWXza2YLhnchvuOxikoALOHin/JeTVo
-	YgMp6BQWkKlo23PCpzZmnOY1hx9OGnSE=
-X-Received: by 2002:a05:600c:8b46:b0:4bb:fb24:c507 with SMTP id 5b1f17b1804b1-4bc0ed59e36mr100604315e9.30.1796892205609;
-        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
-Received: from alchark-surface.localdomain (bba-86-98-194-229.alshamil.net.ae. [86.98.194.229])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc1a12c1f6sm49182175e9.0.2026.12.10.00.43.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 00:43:25 -0800 (PST)
-From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 10 Dec 2026 12:42:50 +0400
-Subject: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform
- devices
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796896612; x=1828432612;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=4D32CzIdQo1211M/pnqi3oWIfSgIsPTLgaBXAOrgaHA=;
+  b=jO3C53b+byGJL7mIzOMNRQ81vEefE0YygNjGHDbWEmIsQhU6lP4hWHMi
+   vOnm37K4nQndJdce8l/Z724ZZ1XRXy/2Ocq+h7lVDST1BZ7T6s/nNKASc
+   O2tYu+fusEgDeHUob8mYfBpYV2JxuhebcCGUqQyU7Kzrh9TVGeWYjBK7D
+   HDD7I/oZZg2SGccjHpaOCGjh5/5cF8U0yzvRSpTXmmn6FK86wry/CxbVL
+   tS2rnUjStvr9qksG4DgTgEN7xyBd7D1l4oPa2Fg1E5N4448hHqI6oCDZn
+   6rW25vy8mAlmUUbmG4Jv41qlR6z0/uazFnYI38HhRapiRhQ+ySyVTAp1/
+   w==;
+X-CSE-ConnectionGUID: WwcgsnCRSMqbygPH+PC4JA==
+X-CSE-MsgGUID: 1T3F9mWOShaJzW4FYSDSKg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5831420"
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="5831420"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:56:50 -0800
+X-CSE-ConnectionGUID: VjBW1oi2TIWvgOEezrvrdg==
+X-CSE-MsgGUID: TaRoKXc6Sn+SoGWcvrqjZA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,89,1794902400"; 
+   d="scan'208";a="17278796"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by fmviesa011.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 10 Dec 2026 01:56:49 -0800
+Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 01:56:48 -0800
+Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
+ FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 01:56:48 -0800
+Received: from CH5PR02CU005.outbound.protection.outlook.com (40.107.200.4) by
+ edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Thu, 10 Dec 2026 01:56:47 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oV9TxKsp4kA3URdWyNNK4QKWKxPlSlaRHftga+PKs/K+eoFYsOy33kXWDRjxwNLyOSSNsbkYpzKXTbfJ69h56br9/8VYaWwmXJkXgvuwE7NO66k85OVOo6U6C98ANFwCwp4dLId9DWyfrtGepphqoUqnCQHtviM61J4KlBKHUYKvP1VXEofyt/WdPsPCEpklRmlYq32xKbDSDZ389f8/FSsZMvlH13KnzNN72nb9P9a1ckBKp1Gh8SeapQDqEt+QvMvwt/cWxdHN7I8RvudkHNjDV8FZ9wKk6s6jt8l1i1mBN3BrdTQuJ0yigDYfEpxrI29OGO28zWabIg+HXCK5XQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4D32CzIdQo1211M/pnqi3oWIfSgIsPTLgaBXAOrgaHA=;
+ b=pzgruR08kQLMhJDeXTZeuRxwl/YsjfPrjQYz9yMKfcoRsR4j/hMQpaqH7qRB5ZcHWmXmecQUWGXXaodKnb5+sAzjKMnE8Jv+51Q/PF4qNy/fjqAU9cchTuHyXyXJAELsYGiS/BbSzrVsr3YVuTShsVtsYz+z2Yyv/B3fb/4af+VqIvTNSoDPnBJIWes0+X76ZTSoL7CK8ElvslNkfJfVxdX8+H4Gg6UarnqwJS34Yp0ChQzLkwXgMs7lD4g4GnHJ2rcjMxW5rt4MRn4i6+0i+T8HBuSjSPHrfBbnBPkhUdNYfLIV2+TCcOaGdFKOT1NUj6FejndMQXLhJfTV5g9g4g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Received: from SJ0PR11MB5039.namprd11.prod.outlook.com (2603:10b6:a03:2da::22)
+ by BL1PR11MB6004.namprd11.prod.outlook.com (2603:10b6:208:390::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
+ 2026 09:56:39 +0000
+Received: from SJ0PR11MB5039.namprd11.prod.outlook.com
+ ([fe80::d9f2:247d:ca72:fc1e]) by SJ0PR11MB5039.namprd11.prod.outlook.com
+ ([fe80::d9f2:247d:ca72:fc1e%6]) with mapi id 15.21.0688.013; Thu, 10 Dec 2026
+ 09:56:38 +0000
+From: "Murthy, Arun R" <arun.r.murthy@intel.com>
+To: Ville Syrjala <ville.syrjala@linux.intel.com>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>
+CC: "intel-gfx@lists.freedesktop.org" <intel-gfx@lists.freedesktop.org>,
+	"intel-xe@lists.freedesktop.org" <intel-xe@lists.freedesktop.org>, "Erwin
+ Springer" <aot.lerwin@gmail.com>, "amd-gfx@lists.freedesktop.org"
+	<amd-gfx@lists.freedesktop.org>, =?utf-8?B?QW5kcsOpIEFsbWVpZGE=?=
+	<andrealmeid@igalia.com>, Boris Brezillon <bbrezillon@kernel.org>,
+	Christopher Snowhill <chris@kode54.net>, Dave Stevenson
+	<dave.stevenson@raspberrypi.com>, Dharma Balasubiramani
+	<dharma.b@microchip.com>, Dmitry Baryshkov <lumag@kernel.org>,
+	"freedreno@lists.freedesktop.org" <freedreno@lists.freedesktop.org>, "Gustavo
+ Padovan" <gustavo.padovan@collabora.com>, Huacai Chen
+	<chenhuacai@kernel.org>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, Jianmin Lv
+	<lvjianmin@loongson.cn>, "linux-arm-msm@vger.kernel.org"
+	<linux-arm-msm@vger.kernel.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-rockchip@lists.infradead.org"
+	<linux-rockchip@lists.infradead.org>, "linux-tegra@vger.kernel.org"
+	<linux-tegra@vger.kernel.org>, Liviu Dudau <liviu.dudau@arm.com>,
+	=?utf-8?B?TWHDrXJhIENhbmFs?= <mcanal@igalia.com>, Manikandan Muralidharan
+	<manikandan.m@microchip.com>, Maxime Ripard <mripard@kernel.org>, "Mingcong
+ Bai" <jeffbai@aosc.io>, "nouveau@lists.freedesktop.org"
+	<nouveau@lists.freedesktop.org>, Qianhai Wu <wuqianhai@loongson.cn>,
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Simon Ser
+	<contact@emersion.fr>, "wayland-devel@lists.freedesktop.org"
+	<wayland-devel@lists.freedesktop.org>, Xaver Hugl <xaver.hugl@kde.org>, "Xi
+ Ruoyao" <xry111@xry111.site>
+Subject: RE: [PATCH 05/12] drm/atomic/uapi: Eliminate the confusing
+ drm_atomic_check_prop_changes()
+Thread-Topic: [PATCH 05/12] drm/atomic/uapi: Eliminate the confusing
+ drm_atomic_check_prop_changes()
+Thread-Index: AQHddaq3/Mi5aE36fkWJ5iDR5ZbA8LdWLHMA
+Date: Thu, 10 Dec 2026 09:56:38 +0000
+Message-ID: <SJ0PR11MB5039041045450FF7A31EEF8DBA542@SJ0PR11MB5039.namprd11.prod.outlook.com>
+References: <20261116091130.13950-1-ville.syrjala@linux.intel.com>
+ <20261116091130.13950-6-ville.syrjala@linux.intel.com>
+In-Reply-To: <20261116091130.13950-6-ville.syrjala@linux.intel.com>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: SJ0PR11MB5039:EE_|BL1PR11MB6004:EE_
+x-ms-office365-filtering-correlation-id: a23bca48-e67d-4785-f79c-08df56a3e26f
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|7416014|366016|1800799024|23010399003|376014|38070700021|261026140227099003|261022105027099003|56012099006|261022075727099003|261009221227099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|261022115727099003|22082099003|4143699003|11063799006|18002099003|10067099003;
+x-microsoft-antispam-message-info: bl/M1bmSlPpiilShRz8o/pFvIZJGKaRVxICAtEnojxnhhzTJZK7df9nSjU44K5GqtMY2PO8QtV2Y0kVStf96xK7AG7w1wd/rQMRchPWGP7F/f8LPvkCdPbgRHlBZDLswEhIk3U4lXEvNkKFCC6v4tiuVpIzOB5+6btj28uxTBqFgD41Vm36mdkZ/NjYIjN7JjQWBeRfyA5vgkMQr9P/hQQVGjx33l9L6XtsvpcMK0kvAgeov4MRrUZufWS/Ioa7wnpqAlydElY86GjEh6ND4ZRBiLzlomr/J5Mo8LBeswE9IogsrLOI4i0v85CXIZ4VGLPx4fI5sZRPAv9XMkHDQYNQWBM04iA3mQdK5H5SMp5XBjLC30OoNjRVcJvpE5d+3YqSTiWHeg6LtPwa+B5y61SLrNw0JejIQtStGFEMNNTbP7EzYZxQLAphG2vKI3gicRpSpp1dAwzQ9gZoXatAYoYPBe0Bm2MINaKBDYa/kAKucJILxIb0ZrWxVpflDhOLTbfyOLqjb0sTmjZ6D58JgOgl9BwOYc6snfsvJheTPnkQ+YZWk3WKBcmZMGQGX2sf7vx2ZvfEgLorqXgKYXshyMts94be05WAubL7pqeyqDyYEsJVW74npWFCaRdTyqMgtbgZtlO7errSzYJQYwBEj0TiG6+V2/btO51+Kry1Q864ji4gKc5CU1dR5nCO5L1G1SYqtZ7Dy29BkI/ol1bjw7fRQE8GAzlFaDcCau5opl44=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR11MB5039.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(366016)(1800799024)(23010399003)(376014)(38070700021)(261026140227099003)(261022105027099003)(56012099006)(261022075727099003)(261009221227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(261022115727099003)(22082099003)(4143699003)(11063799006)(18002099003)(10067099003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?alZWaEgydVBhYzBBY0FscDVPRlVsaVY3VU9XSmdkQ3laeWtHenRtaHpjWlds?=
+ =?utf-8?B?alVTOFFyU2NXSVJ6UUUwWEViVUw2L01QMVdiMHpjZllMekg3SWJldDZTOVJq?=
+ =?utf-8?B?dE5WZzF5VWFYeC94Rm90dmNWM2g0OE1aVTZmVjBhU1FZMXJ5WVpwRVNaQTlC?=
+ =?utf-8?B?cUo3ZlVxREJ1OFR3eUsrWE5WT2wyZ2dJQUtzSnNaSis0VGlBY0czNThqN014?=
+ =?utf-8?B?N0cvRGRFVXpTUFJRTG50a3JxeEl3RlMvNHQ1WXo0b2F3VFFxUEh2Q210MGZJ?=
+ =?utf-8?B?UE1yU2RtL3J6ZWlhcEd3VFM3VG8ybWErQTBSMk9nOVBQUlJmYVlxMUxCV1E3?=
+ =?utf-8?B?ZlVabFhlck91aGpIV2VJSmU4Q2kzQ012aGxqWDdYWDIxTXhJeng4SldvVk1K?=
+ =?utf-8?B?YjJiTmU1RFdnWDNBZ1pCOXlYanZ0OHBTS3hyU1llYTU1VmgxUUs5eW8xMnpy?=
+ =?utf-8?B?aHFjUmVibUZ1TGJlZkhFRFgyUVlMRWJVTWFRTWRJVWZTRlpmRm9yM0x4azB2?=
+ =?utf-8?B?ZE5ZWmpBNEhNSkQ1UGJOMjFEdXV0SFY5N2M1SlA1eFlneDViUHVPaDdYbUpV?=
+ =?utf-8?B?YklIckJKM25qSWphcGpCUElvTUl3YU9JcFpzYUFZOWF1NG80azdnK0NndUh1?=
+ =?utf-8?B?bDBGWm1Ud1RzN0Z6MmlXUXpYRm5MbkdCMlF4Z2hMVjVqT0tLUm9KdDNPZW9z?=
+ =?utf-8?B?U1RybDhaUFRRTkhJSDdQZkcrWkozV3c4cmJRNmRhY2NTelZtSDVBS3U1WmYy?=
+ =?utf-8?B?RFdDb1NGem5MWUJhT2FSNVVYeUNaSk0wRndQcCszcFFNa3FFRWFBVVJJSTVV?=
+ =?utf-8?B?NXF0OUhSUmVkem85ckxiUXB3M2lvVStxVFo0R1ByUVJJVVQyS0NuZCtmVjZ3?=
+ =?utf-8?B?V202WEFtQUZwTjJlQ1pxVkJHOEZMTFU2c1V5NlpjRWwzVm5NZ2wxMnlWaXpF?=
+ =?utf-8?B?cmptaWRTZUx2eGZUc2M1b24rMFhRdHFvMy9uemdReWpOaXlQdE5xK29GY2sr?=
+ =?utf-8?B?NnZ1akp5ZlZicHZScDJkVGFEUWI1UDUvL0dVVys2eE1DUG1VZ1Z3WU5UVHdr?=
+ =?utf-8?B?aGQvbGlQVEd5bWR1NU5DZDlXNXB5anNIT3k4WUpXbllDNUFEZEdnbG5GTUtK?=
+ =?utf-8?B?UUh5NFpuZmwvL3h2Skp2QTdXSTNCbGpXUEZaazhTQ0c4TnhuQ2RvdUFwbDV3?=
+ =?utf-8?B?TENRYmFLanlNOUZZeER1YVBYN1l2RWVkcEpwcnRDdXZJL1NWSS9zTTNENXVN?=
+ =?utf-8?B?amhyOTh0U0Rqd1ZTeFBRNWxKOHZRU3REdHFZWklTWko5d1ErVFI1TlBIbWRG?=
+ =?utf-8?B?M1Jvb290dGlHeUFzWnhrUHo3Q3N0ajVyckZqeEEzZHlQeTFiaWw0amJsVE9B?=
+ =?utf-8?B?ZzcrOGhjYXdOTXk5ZEZLQ0c4WjRDVGVzNHQwVzkxWkc2S0JoU0ZDZWEwMXBk?=
+ =?utf-8?B?elNrNjV4TGt1TGkyZzI4a1ZqOUQvWHlNYVljcVVpNENXZHg5ZHBxT0hkc2Zj?=
+ =?utf-8?B?bzEyYkpQY0ZyQjJHRHE5UVlOanNWNmxqTVRvRUJqMHZIN3VHaDFuK09YWDdo?=
+ =?utf-8?B?TEp4dXRiRWszWjh2b2FsOWRZTUsrL1RCeCs0ajdLVGFVWUd1a0VDYWhsV0Ny?=
+ =?utf-8?B?SktpTzhDWlRBWHliU1kvNHN0QXdQTU9ud0NKU1MzazdLOURVbitPYVFsbzRW?=
+ =?utf-8?B?VnYyRldFTDgzVFJmcFZ2bUFMN3NCRmRBYmZuQTNrQ2hGL29jcFlDS1A2MERt?=
+ =?utf-8?B?NXFxMmcybmViRWpTblRta09LWExidnptVkd0Qk1wOUhNVUFMaVVDcEdUaTEr?=
+ =?utf-8?B?WWczaHF2MHVwZUpjT0lLTlZkQnhIWUI4TTFuZ0swZTlIRHNKNncvb0xIWXVK?=
+ =?utf-8?B?NjUxMzNtak9xMlhTUklNK0ZmR1hLRHRyOGE1RTVkZGc3WUV6aFc2R25KRzN1?=
+ =?utf-8?B?bC9oQmVnbm80OW84QUUyQ2d4RGQ4c0gwVStITFZUemZmcm5OdGdjODhtam15?=
+ =?utf-8?B?ZGxCNVo2NXE2VGR4am5lb2xWY2NtWWl2Y2VkbDlNQXNVb0haaDJiVGMzNjgy?=
+ =?utf-8?B?UDI2YmJSVG1UUEN0UDBlaXVwc2cydGhFZ0RHSFNYYlZuN1J0UWJJakcyTVhY?=
+ =?utf-8?B?Nm1YN3FrNmJocnNhaXBBM2hCKzZUVnJxZW8vQ2tZNXZYbjhIenUxaUVlU3FJ?=
+ =?utf-8?B?eENKUE1JYTRjdkRaOFEyVHJncFlLQ21SNncxUVQvenlRWkFKWlV0Q0orY09a?=
+ =?utf-8?B?U05PbE9OUnkwL0pMeVJ2SjZocm43SkpvL2F2QUhxUjBJOGpvYlkrWEhQN2lv?=
+ =?utf-8?B?bmFLMTZqaWJpYWJVbHpOUFdINzdpTWVDQ1B6bG5Wd1VwakNXa3FPdz09?=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -93,600 +210,155 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX4Xs2TVt0SZ48j2MB2i3sv4U0hbQE
- N5dqHeP32RmvhkiBaYIp2KGQCNH7vwKaleAaWt/I2S7MiihtFSiwvBAO71qg7Edku0mj2VjanE
- QwrijhHXXB3L8zp8X8JTg+gvj0NzJpO1tq7UcUxc+2TzKXP4jGSVKJKEbXcpK29Kd3ZP7nsI+G
- 5Zl+QIBqLlDywAAAA==
-X-Change-ID: 20261209-rk-dwmac-shutdown-3bca0400cf51
-To: Heiko Stuebner <heiko@sntech.de>, 
- Maxime Chevallier <maxime.chevallier@bootlin.com>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
- Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
- Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Drew Fustini <fustini@kernel.org>, 
- Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
- Jia Wang <wangjia@ultrarisc.com>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Giuseppe Cavallaro <peppe.cavallaro@st.com>
-Cc: linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
- linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
- linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
- spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, stable@vger.kernel.org, 
- Alexey Charkov <alchark@flipper.net>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=25666; i=alchark@flipper.net;
- h=from:subject:message-id; bh=G4FWCh74Tt2x3qppMqLe/Re+OlAKWHBOStI09yN0ofc=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWRLpcmueHLN0mvFgw18J97+iD/ff+r0nnsnrz+zbQu73
- 2bVetz/VsdEFgYxLgZLMUWWud+W2E414pu1y8PjK8wcViaQIdIiDQxAwMLAl5uYV2qkY6Rnqm2o
- Z2ikY6xjxMDFKQBTXaPIyLCaUz34wWNWZk692FuBN1/7Mn4JvLBuTsFbM/NLa7+z7bBnZOiXXPS
- 63Vd9wp3UJzN5LQ4wSK9fmzU/WH7dR72s6Z1PozgB
-X-Developer-Key: i=alchark@flipper.net; a=openpgp;
- fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
+X-Exchange-RoutingPolicyChecked: OxdACnOZiPlalF1Hxu8fAHt+f+nwuQvI5HTwsu/A0Y6Fb1QlGrk2jGBaLIG7FSFaG/UxFFwpZtTQqjxGYx8bOrZ422pfDNqjrVw5ajWa7YMDIPq4yD/Hcch0Uvv0cHg/oXAbdWYsG5HPwjZalpM1LXkNiivfm5BZFg4pq/ZBQ+kwoO/Tlj8zZI8aiSE4Ss2/7XUAif5MvaeNYFcF0TuxcuO7dWrc1lSvtdYYqf/fEIP5dDNU1FENnCkV3w7PBwZTCshWQxDooFpL/pPn6qxPSntk8h0Gh5QgnPY19Hav2Gklshx8RTiggY4OFKjJDExs4YX5GZwo67qC/BBRlbd0ew==
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR11MB5039.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a23bca48-e67d-4785-f79c-08df56a3e26f
+X-MS-Exchange-CrossTenant-originalarrivaltime: 10 Dec 2026 09:56:38.8046
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: hYKTwYClq86xGRWSV+paOGdx0yckNFM24gz0xWx7p9VgT6cIK/NursAseLrmIZEghEO/BKqM4g5JTgZsnIp0Xw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR11MB6004
+X-OriginatorOrg: intel.com
 
-Close a running interface on shutdown, so that the DMA stops before
-kexec hands its memory to the next kernel. Do it in a helper shared by
-the platform glue drivers, as none of them but dwmac-sun8i has a
-.shutdown callback and nothing else on the platform bus stops the
-controller: received frames otherwise keep landing in buffers the old
-kernel had posted, until the next kernel probes the device and resets
-it. Leave the PCI glue drivers alone, as the PCI core clears bus
-mastering ahead of kexec.
-
-Don't rely on userspace taking the interface down first, as kexec-tools
-does by default but not with --no-ifdown, nor an initramfs loader that
-issues the kexec syscalls itself: on an RK3576 board with the link up
-and LAN traffic flowing, the next kernel then fails to unpack its
-initramfs ("ZSTD-compressed data is corrupt") or oopses later, with
-frames sent after the handover found in its memory.
-
-Leave an interface armed for Wake-on-LAN alone on power-off, as closing
-it detaches the PHY and asserts its reset, while a running DMA is
-harmless once the power is cut.
-
-Hook the helper up in every platform glue driver, and call it from the
-dwmac-sun8i shutdown callback ahead of the PHY power-down there, which
-leaves the DMA running.
-
-Cc: stable@vger.kernel.org
-Fixes: 47dd7a540b8a ("net: add support for STMicroelectronics Ethernet controllers.")
-Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Alexey Charkov <alchark@flipper.net>
----
-Testing: only Rockchip hardware was available, an RK3576 board. To make
-the problem visible, kexec with --no-ifdown while another host sends
-frames to an unused unicast address and the old kernel's interface is
-in promiscuous mode, then scan the new kernel's RAM through /proc/kcore
-for frames sent after the old kernel printed "Bye!". Without the fix,
-the next kernel failed to unpack its initramfs, hung before mounting
-the root filesystem or oopsed, and the scan found such frames in pages
-the old receive ring had posted. With it, 3 of 3 kexecs booted with no
-such frames. The other glue drivers are build-tested only (arm64
-allmodconfig, W=1).
-
-The Wake-on-LAN exception on power-off is there because dev_close()
-ends in phy_detach(), which asserts the PHY reset: a board waking from
-power-off through its PHY would lose that, while a running DMA does no
-harm once the power is cut.
----
-Changes in v2:
-- Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
-  it in every platform glue driver, calling it from the dwmac-sun8i
-  shutdown callback too (Maxime)
-- Leave an interface armed for Wake-on-LAN alone on power-off
-- Point Fixes: at the original driver, which every platform glue
-  inherits the problem from
-- Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
----
- .../net/ethernet/stmicro/stmmac/dwmac-anarion.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-eic7700.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-generic.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ingenic.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-intel-plat.c |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ipq806x.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-loongson1.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-mediatek.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-meson8b.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-nuvoton.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    |  1 +
- .../ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c    |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-spacemit.c   |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-starfive.c   |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c    |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c  |  1 +
- drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c  |  1 +
- .../net/ethernet/stmicro/stmmac/dwmac-visconti.c   |  1 +
- .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 23 ++++++++++++++++++++++
- .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
- 34 files changed, 56 insertions(+)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-index 97f94aee6c00..180810c0fefe 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-anarion.c
-@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, anarion_dwmac_match);
- 
- static struct platform_driver anarion_dwmac_driver = {
- 	.probe  = anarion_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "anarion-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-index 12d97c0c7726..8b0c70eaadeb 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-dwc-qos-eth.c
-@@ -359,6 +359,7 @@ MODULE_DEVICE_TABLE(of, dwc_eth_dwmac_match);
- static struct platform_driver dwc_eth_dwmac_driver = {
- 	.probe  = dwc_eth_dwmac_probe,
- 	.remove = dwc_eth_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwc-eth-dwmac",
- 		.pm             = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-index 287f717ab3ed..7363906960d2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-eic7700.c
-@@ -336,6 +336,7 @@ MODULE_DEVICE_TABLE(of, eic7700_dwmac_match);
- 
- static struct platform_driver eic7700_dwmac_driver = {
- 	.probe  = eic7700_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "eic7700-eth-dwmac",
- 		.pm             = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-index b9218c07eb6b..d0be07786122 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-generic.c
-@@ -68,6 +68,7 @@ MODULE_DEVICE_TABLE(of, dwmac_generic_match);
- 
- static struct platform_driver dwmac_generic_driver = {
- 	.probe  = dwmac_generic_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = STMMAC_RESOURCE_NAME,
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-index f4555f46e83f..2dc5c862e74a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-imx.c
-@@ -392,6 +392,7 @@ MODULE_DEVICE_TABLE(of, imx_dwmac_match);
- static struct platform_driver imx_dwmac_driver = {
- 	.probe  = imx_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "imx-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-index 2d777959d6df..1a2f26932eba 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ingenic.c
-@@ -271,6 +271,7 @@ MODULE_DEVICE_TABLE(of, ingenic_mac_of_matches);
- 
- static struct platform_driver ingenic_mac_driver = {
- 	.probe		= ingenic_mac_probe,
-+	.shutdown	= stmmac_pltfr_shutdown,
- 	.driver		= {
- 		.name	= "ingenic-mac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-index 6755dddd601d..563e96f99f47 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-intel-plat.c
-@@ -139,6 +139,7 @@ static void intel_eth_plat_remove(struct platform_device *pdev)
- static struct platform_driver intel_eth_plat_driver = {
- 	.probe  = intel_eth_plat_probe,
- 	.remove = intel_eth_plat_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "intel-eth-plat",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-index ad380c092274..d952788cc342 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ipq806x.c
-@@ -497,6 +497,7 @@ MODULE_DEVICE_TABLE(of, ipq806x_gmac_dwmac_match);
- static struct platform_driver ipq806x_gmac_dwmac_driver = {
- 	.probe = ipq806x_gmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "ipq806x-gmac-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-index f7fef8436c87..9fd656cfa623 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-loongson1.c
-@@ -228,6 +228,7 @@ MODULE_DEVICE_TABLE(of, ls1x_dwmac_match);
- 
- static struct platform_driver ls1x_dwmac_driver = {
- 	.probe = ls1x_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "loongson1-dwmac",
- 		.of_match_table = ls1x_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-index c68d7de1f8ac..d1e670dd3bc1 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-lpc18xx.c
-@@ -77,6 +77,7 @@ MODULE_DEVICE_TABLE(of, lpc18xx_dwmac_match);
- static struct platform_driver lpc18xx_dwmac_driver = {
- 	.probe  = lpc18xx_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "lpc18xx-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-index 859ec5873081..2119e29477f4 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-mediatek.c
-@@ -766,6 +766,7 @@ MODULE_DEVICE_TABLE(of, mediatek_dwmac_match);
- static struct platform_driver mediatek_dwmac_driver = {
- 	.probe  = mediatek_dwmac_probe,
- 	.remove = mediatek_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwmac-mediatek",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-index 455594d8c031..2d0bce797566 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson.c
-@@ -82,6 +82,7 @@ MODULE_DEVICE_TABLE(of, meson6_dwmac_match);
- static struct platform_driver meson6_dwmac_driver = {
- 	.probe  = meson6_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "meson6-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-index d8c23b280b59..872b2889f90c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-meson8b.c
-@@ -566,6 +566,7 @@ MODULE_DEVICE_TABLE(of, meson8b_dwmac_match);
- static struct platform_driver meson8b_dwmac_driver = {
- 	.probe  = meson8b_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "meson8b-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-index 065e8f07cec2..284c13af033a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-nuvoton.c
-@@ -124,6 +124,7 @@ MODULE_DEVICE_TABLE(of, nvt_dwmac_match);
- static struct platform_driver nvt_dwmac_driver = {
- 	.probe  = nvt_gmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "nuvoton-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index d24509a4b4d7..8b7d4de33dce 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -971,6 +971,7 @@ MODULE_DEVICE_TABLE(of, qcom_ethqos_match);
- 
- static struct platform_driver qcom_ethqos_driver = {
- 	.probe  = qcom_ethqos_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "qcom-ethqos",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-index 41842f6bfa19..d5bd1fb26249 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-renesas-gbeth.c
-@@ -226,6 +226,7 @@ MODULE_DEVICE_TABLE(of, renesas_gbeth_match);
- 
- static struct platform_driver renesas_gbeth_driver = {
- 	.probe  = renesas_gbeth_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name		= "renesas-gbeth",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-index 01fec12aa16a..1bb4833964b1 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-@@ -1813,6 +1813,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
- 
- static struct platform_driver rk_gmac_dwmac_driver = {
- 	.probe  = rk_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rk_gmac-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-index 01df4776edb3..d37a906a2f58 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rzn1.c
-@@ -84,6 +84,7 @@ MODULE_DEVICE_TABLE(of, rzn1_dwmac_match);
- static struct platform_driver rzn1_dwmac_driver = {
- 	.probe  = rzn1_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "rzn1-dwmac",
- 		.of_match_table = rzn1_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-index 1f51df491370..f86a88ba4429 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-s32.c
-@@ -222,6 +222,7 @@ MODULE_DEVICE_TABLE(of, s32_dwmac_match);
- static struct platform_driver s32_dwmac_driver = {
- 	.probe = s32_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "s32-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-index 76922cbc4526..bdbf180b626a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-socfpga.c
-@@ -717,6 +717,7 @@ MODULE_DEVICE_TABLE(of, socfpga_dwmac_match);
- 
- static struct platform_driver socfpga_dwmac_driver = {
- 	.probe  = socfpga_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "socfpga-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-index f62c803665ad..de18796cb5d6 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sophgo.c
-@@ -75,6 +75,7 @@ MODULE_DEVICE_TABLE(of, sophgo_dwmac_match);
- static struct platform_driver sophgo_dwmac_driver = {
- 	.probe  = sophgo_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "sophgo-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-index 1c16aecb2d83..a8694ae1c382 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-spacemit.c
-@@ -216,6 +216,7 @@ MODULE_DEVICE_TABLE(of, spacemit_dwmac_match);
- static struct platform_driver spacemit_dwmac_driver = {
- 	.probe  = spacemit_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "spacemit-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-index b21a58bc1b15..1bbf5147c3c2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
-@@ -167,6 +167,7 @@ MODULE_DEVICE_TABLE(of, starfive_dwmac_match);
- static struct platform_driver starfive_dwmac_driver = {
- 	.probe  = starfive_dwmac_probe,
- 	.remove = stmmac_pltfr_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "starfive-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-index 33c31e37e5ab..63147c65f9c0 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sti.c
-@@ -301,6 +301,7 @@ MODULE_DEVICE_TABLE(of, sti_dwmac_match);
- 
- static struct platform_driver sti_dwmac_driver = {
- 	.probe  = sti_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "sti-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-index 4b8a177046cc..cd2c8a5f4ee7 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-stm32.c
-@@ -671,6 +671,7 @@ MODULE_DEVICE_TABLE(of, stm32_dwmac_match);
- static struct platform_driver stm32_dwmac_driver = {
- 	.probe  = stm32_dwmac_probe,
- 	.remove = stm32_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "stm32-dwmac",
- 		.pm		= &stmmac_simple_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-index 862df173d963..2a793fdad350 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun55i.c
-@@ -146,6 +146,7 @@ MODULE_DEVICE_TABLE(of, sun55i_gmac200_match);
- 
- static struct platform_driver sun55i_gmac200_driver = {
- 	.probe  = sun55i_gmac200_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "dwmac-sun55i",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index fdd0f53b4123..c4327783a7b8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -1278,6 +1278,7 @@ static void sun8i_dwmac_shutdown(struct platform_device *pdev)
- 	struct stmmac_priv *priv = netdev_priv(ndev);
- 	struct sunxi_priv_data *gmac = priv->plat->bsp_priv;
- 
-+	stmmac_pltfr_shutdown(pdev);
- 	sun8i_dwmac_exit(&pdev->dev, gmac);
- }
- 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-index 79446601c998..8d0adf9159bb 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sunxi.c
-@@ -155,6 +155,7 @@ MODULE_DEVICE_TABLE(of, sun7i_dwmac_match);
- 
- static struct platform_driver sun7i_dwmac_driver = {
- 	.probe  = sun7i_gmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "sun7i-dwmac",
- 		.pm		= &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-index f786b6ce4480..7bad86c62891 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-@@ -405,6 +405,7 @@ static SIMPLE_DEV_PM_OPS(tegra_mgbe_pm_ops, tegra_mgbe_suspend, tegra_mgbe_resum
- static struct platform_driver tegra_mgbe_driver = {
- 	.probe = tegra_mgbe_probe,
- 	.remove = tegra_mgbe_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "tegra-mgbe",
- 		.pm		= &tegra_mgbe_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-index b9c9b666e53c..759651e6ec77 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-thead.c
-@@ -272,6 +272,7 @@ MODULE_DEVICE_TABLE(of, thead_dwmac_match);
- 
- static struct platform_driver thead_dwmac_driver = {
- 	.probe = thead_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "thead-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-index 0b62a75b782a..2572a3c3a3b2 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-ultrarisc.c
-@@ -40,6 +40,7 @@ MODULE_DEVICE_TABLE(of, ultrarisc_dwmac_match);
- 
- static struct platform_driver ultrarisc_dwmac_driver = {
- 	.probe = ultrarisc_dwmac_probe,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name = "ultrarisc-dwmac",
- 		.pm = &stmmac_pltfr_pm_ops,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-index 1826e732c55b..d3464b77d030 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-visconti.c
-@@ -261,6 +261,7 @@ MODULE_DEVICE_TABLE(of, visconti_eth_dwmac_match);
- static struct platform_driver visconti_eth_dwmac_driver = {
- 	.probe  = visconti_eth_dwmac_probe,
- 	.remove = visconti_eth_dwmac_remove,
-+	.shutdown = stmmac_pltfr_shutdown,
- 	.driver = {
- 		.name           = "visconti-eth-dwmac",
- 		.of_match_table = visconti_eth_dwmac_match,
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-index fc5c62b77588..a7ccd67ae00e 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-@@ -17,6 +17,7 @@
- #include <linux/of_net.h>
- #include <linux/of_mdio.h>
- #include <linux/phy.h>
-+#include <linux/rtnetlink.h>
- 
- #include "stmmac.h"
- #include "stmmac_platform.h"
-@@ -913,6 +914,28 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
- }
- EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
- 
-+/**
-+ * stmmac_pltfr_shutdown
-+ * @pdev: pointer to the platform device
-+ * Description: Closes a running interface, so that the DMA stops before
-+ * kexec hands its buffers to the next kernel. Leaves an interface armed for
-+ * Wake-on-LAN alone on power-off.
-+ */
-+void stmmac_pltfr_shutdown(struct platform_device *pdev)
-+{
-+	struct net_device *ndev = platform_get_drvdata(pdev);
-+
-+	if (system_state == SYSTEM_POWER_OFF && device_may_wakeup(&pdev->dev))
-+		return;
-+
-+	rtnl_lock();
-+	netif_device_detach(ndev);
-+	if (netif_running(ndev))
-+		dev_close(ndev);
-+	rtnl_unlock();
-+}
-+EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-+
- static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
- {
- 	struct plat_stmmacenet_data *plat_dat = priv->plat;
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-index 6e6561e29d6e..6da0f0d403d8 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-@@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
- 			    struct plat_stmmacenet_data *plat,
- 			    struct stmmac_resources *res);
- void stmmac_pltfr_remove(struct platform_device *pdev);
-+void stmmac_pltfr_shutdown(struct platform_device *pdev);
- extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
- 
- static inline void *get_stmmac_bsp_priv(struct device *dev)
-
----
-base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
-change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
-
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
-
+DQo+IC0tLS0tT3JpZ2luYWwgTWVzc2FnZS0tLS0tDQo+IEZyb206IEludGVsLWdmeCA8aW50ZWwt
+Z2Z4LWJvdW5jZXNAbGlzdHMuZnJlZWRlc2t0b3Aub3JnPiBPbiBCZWhhbGYgT2YgVmlsbGUNCj4g
+U3lyamFsYQ0KPiBTZW50OiBNb25kYXksIE5vdmVtYmVyIDE2LCAyMDI2IDI6NDEgUE0NCj4gVG86
+IGRyaS1kZXZlbEBsaXN0cy5mcmVlZGVza3RvcC5vcmcNCj4gQ2M6IGludGVsLWdmeEBsaXN0cy5m
+cmVlZGVza3RvcC5vcmc7IGludGVsLXhlQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgRXJ3aW4NCj4g
+U3ByaW5nZXIgPGFvdC5sZXJ3aW5AZ21haWwuY29tPjsgYW1kLWdmeEBsaXN0cy5mcmVlZGVza3Rv
+cC5vcmc7IEFuZHLDqQ0KPiBBbG1laWRhIDxhbmRyZWFsbWVpZEBpZ2FsaWEuY29tPjsgQm9yaXMg
+QnJlemlsbG9uIDxiYnJlemlsbG9uQGtlcm5lbC5vcmc+Ow0KPiBDaHJpc3RvcGhlciBTbm93aGls
+bCA8Y2hyaXNAa29kZTU0Lm5ldD47IERhdmUgU3RldmVuc29uDQo+IDxkYXZlLnN0ZXZlbnNvbkBy
+YXNwYmVycnlwaS5jb20+OyBEaGFybWEgQmFsYXN1YmlyYW1hbmkNCj4gPGRoYXJtYS5iQG1pY3Jv
+Y2hpcC5jb20+OyBEbWl0cnkgQmFyeXNoa292IDxsdW1hZ0BrZXJuZWwub3JnPjsNCj4gZnJlZWRy
+ZW5vQGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsgR3VzdGF2byBQYWRvdmFuDQo+IDxndXN0YXZvLnBh
+ZG92YW5AY29sbGFib3JhLmNvbT47IEh1YWNhaSBDaGVuIDxjaGVuaHVhY2FpQGtlcm5lbC5vcmc+
+Ow0KPiBJY2Vub3d5IFpoZW5nIDx6aGVuZ3hpbmdkYUBpc2Nhcy5hYy5jbj47IEppYW5taW4gTHYN
+Cj4gPGx2amlhbm1pbkBsb29uZ3Nvbi5jbj47IGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3Jn
+OyBsaW51eC0NCj4gbWVkaWF0ZWtAbGlzdHMuaW5mcmFkZWFkLm9yZzsgbGludXgtcm9ja2NoaXBA
+bGlzdHMuaW5mcmFkZWFkLm9yZzsgbGludXgtDQo+IHRlZ3JhQHZnZXIua2VybmVsLm9yZzsgTGl2
+aXUgRHVkYXUgPGxpdml1LmR1ZGF1QGFybS5jb20+OyBNYcOtcmEgQ2FuYWwNCj4gPG1jYW5hbEBp
+Z2FsaWEuY29tPjsgTWFuaWthbmRhbiBNdXJhbGlkaGFyYW4NCj4gPG1hbmlrYW5kYW4ubUBtaWNy
+b2NoaXAuY29tPjsgTWF4aW1lIFJpcGFyZCA8bXJpcGFyZEBrZXJuZWwub3JnPjsNCj4gTWluZ2Nv
+bmcgQmFpIDxqZWZmYmFpQGFvc2MuaW8+OyBub3V2ZWF1QGxpc3RzLmZyZWVkZXNrdG9wLm9yZzsg
+UWlhbmhhaSBXdQ0KPiA8d3VxaWFuaGFpQGxvb25nc29uLmNuPjsgUmFzcGJlcnJ5IFBpIEtlcm5l
+bCBNYWludGVuYW5jZSA8a2VybmVsLQ0KPiBsaXN0QHJhc3BiZXJyeXBpLmNvbT47IFNpbW9uIFNl
+ciA8Y29udGFjdEBlbWVyc2lvbi5mcj47IHdheWxhbmQtDQo+IGRldmVsQGxpc3RzLmZyZWVkZXNr
+dG9wLm9yZzsgWGF2ZXIgSHVnbCA8eGF2ZXIuaHVnbEBrZGUub3JnPjsgWGkgUnVveWFvDQo+IDx4
+cnkxMTFAeHJ5MTExLnNpdGU+DQo+IFN1YmplY3Q6IFtQQVRDSCAwNS8xMl0gZHJtL2F0b21pYy91
+YXBpOiBFbGltaW5hdGUgdGhlIGNvbmZ1c2luZw0KPiBkcm1fYXRvbWljX2NoZWNrX3Byb3BfY2hh
+bmdlcygpDQo+IA0KPiBGcm9tOiBWaWxsZSBTeXJqw6Rsw6QgPHZpbGxlLnN5cmphbGFAbGludXgu
+aW50ZWwuY29tPg0KPiANCj4gZHJtX2F0b21pY19jaGVja19wcm9wX2NoYW5nZXMoKSBpcyBhIHZl
+cnkgY29uZnVzaW5nIGZvciBtYW55IHJlYXNvbnM6DQo+IC0gdGhlICdyZXQnIHByb3BhZ2F0aW9u
+IHRocm91Z2ggaXQgaXMgY29tcGxldGVseSBub24tb2J2aW91cw0KPiAtIGZvciBwbGFuZXMgaXQg
+cHJpbnRzIHRoZSBkZWJ1ZyBtZXNzYWdlIGFib3V0IHJlamVjdGluZyB0aGUNCj4gICB1cGRhdGUg
+YmVmb3JlIHdlIGFjdHVhbGx5IGRlY2lkZSB3aGV0aGVyIHRoZSB1cGRhdGUgbmVlZHMNCj4gICB0
+byBiZSByZWplY3RlZCBvciBub3QNCj4gLSB0aGUgZGVidWcgbWVzc2FnZSBpcyBhbHNvIHByaW50
+ZWQgaWYgdGhlIHByb3BlcnR5IGRvZXNuJ3QNCj4gICBleGlzdCwgd2hpY2ggaXMgY29uZnVzaW5n
+DQo+IC0gdGhlIGRlYnVnIG1lc3NhZ2UgbGFja3MgdGhlIEtNUyBvYmplY3QgdHlwZS9JRC9uYW1l
+LA0KPiAgIHdoaWNoIGNvdWxkIGJlIGhlbHBmdWwgZHVyaW5nIGRlYnVnZ2luZw0KPiANCj4gSnVz
+dCBnZXQgcmlkIG9mIHRoZSB3aG9sZSBkcm1fYXRvbWljX2NoZWNrX3Byb3BfY2hhbmdlcygpIGFu
+ZCBkbyB0aGluZ3MgYnkNCj4gaGFuZC4NCj4gDQo+IEFsc28gcmVtb3ZlIHRoZSBkZWJ1ZyBtZXNz
+YWdlIGZvciB0aGUgY2FzZSB3aGVyZSB0aGUgcHJvcGVydHkgZG9lc24ndCBleGlzdA0KPiBhcyBk
+cm1fYXRvbWljXypfZ2V0X3Byb3BlcnR5KCkgd2lsbCBhbHJlYWR5IHByaW50IGl0cyBvd24gZGVi
+dWcgbWVzc2FnZSBpbg0KPiB0aGF0IHNpdHVhdGlvbi4NCj4gDQo+IENjOiBhbWQtZ2Z4QGxpc3Rz
+LmZyZWVkZXNrdG9wLm9yZw0KPiBDYzogQW5kcsOpIEFsbWVpZGEgPGFuZHJlYWxtZWlkQGlnYWxp
+YS5jb20+DQo+IENjOiBCb3JpcyBCcmV6aWxsb24gPGJicmV6aWxsb25Aa2VybmVsLm9yZz4NCj4g
+Q2M6IENocmlzdG9waGVyIFNub3doaWxsIDxjaHJpc0Brb2RlNTQubmV0Pg0KPiBDYzogRGF2ZSBT
+dGV2ZW5zb24gPGRhdmUuc3RldmVuc29uQHJhc3BiZXJyeXBpLmNvbT4NCj4gQ2M6IERoYXJtYSBC
+YWxhc3ViaXJhbWFuaSA8ZGhhcm1hLmJAbWljcm9jaGlwLmNvbT4NCj4gQ2M6IERtaXRyeSBCYXJ5
+c2hrb3YgPGx1bWFnQGtlcm5lbC5vcmc+DQo+IENjOiBmcmVlZHJlbm9AbGlzdHMuZnJlZWRlc2t0
+b3Aub3JnDQo+IENjOiBHdXN0YXZvIFBhZG92YW4gPGd1c3Rhdm8ucGFkb3ZhbkBjb2xsYWJvcmEu
+Y29tPg0KPiBDYzogSHVhY2FpIENoZW4gPGNoZW5odWFjYWlAa2VybmVsLm9yZz4NCj4gQ2M6IElj
+ZW5vd3kgWmhlbmcgPHpoZW5neGluZ2RhQGlzY2FzLmFjLmNuPg0KPiBDYzogaW50ZWwtZ2Z4QGxp
+c3RzLmZyZWVkZXNrdG9wLm9yZw0KPiBDYzogaW50ZWwteGVAbGlzdHMuZnJlZWRlc2t0b3Aub3Jn
+DQo+IENjOiBKaWFubWluIEx2IDxsdmppYW5taW5AbG9vbmdzb24uY24+DQo+IENjOiBsaW51eC1h
+cm0tbXNtQHZnZXIua2VybmVsLm9yZw0KPiBDYzogbGludXgtbWVkaWF0ZWtAbGlzdHMuaW5mcmFk
+ZWFkLm9yZw0KPiBDYzogbGludXgtcm9ja2NoaXBAbGlzdHMuaW5mcmFkZWFkLm9yZw0KPiBDYzog
+bGludXgtdGVncmFAdmdlci5rZXJuZWwub3JnDQo+IENjOiBMaXZpdSBEdWRhdSA8bGl2aXUuZHVk
+YXVAYXJtLmNvbT4NCj4gQ2M6IE1hw61yYSBDYW5hbCA8bWNhbmFsQGlnYWxpYS5jb20+DQo+IENj
+OiBNYW5pa2FuZGFuIE11cmFsaWRoYXJhbiA8bWFuaWthbmRhbi5tQG1pY3JvY2hpcC5jb20+DQo+
+IENjOiBNYXhpbWUgUmlwYXJkIDxtcmlwYXJkQGtlcm5lbC5vcmc+DQo+IENjOiBNaW5nY29uZyBC
+YWkgPGplZmZiYWlAYW9zYy5pbz4NCj4gQ2M6IG5vdXZlYXVAbGlzdHMuZnJlZWRlc2t0b3Aub3Jn
+DQo+IENjOiBRaWFuaGFpIFd1IDx3dXFpYW5oYWlAbG9vbmdzb24uY24+DQo+IENjOiBSYXNwYmVy
+cnkgUGkgS2VybmVsIE1haW50ZW5hbmNlIDxrZXJuZWwtbGlzdEByYXNwYmVycnlwaS5jb20+DQo+
+IENjOiBTaW1vbiBTZXIgPGNvbnRhY3RAZW1lcnNpb24uZnI+DQo+IENjOiB3YXlsYW5kLWRldmVs
+QGxpc3RzLmZyZWVkZXNrdG9wLm9yZw0KPiBDYzogWGF2ZXIgSHVnbCA8eGF2ZXIuaHVnbEBrZGUu
+b3JnPg0KPiBDYzogWGkgUnVveWFvIDx4cnkxMTFAeHJ5MTExLnNpdGU+DQo+IFNpZ25lZC1vZmYt
+Ynk6IFZpbGxlIFN5cmrDpGzDpCA8dmlsbGUuc3lyamFsYUBsaW51eC5pbnRlbC5jb20+DQo+IC0t
+LQ0KTG9va3MgZ29vZCB0byBtZS4NCkkgZmVlbCB0aGlzIGNoYW5nZS9wYXRjaCBpcyB0cml2aWFs
+IGFuZCBjYW4gYmUgdGFrZSBvdXQgb2YgdGhlIHNlcmllcyBhcyBtb3N0IG9mIHRoZSBvdGhlciBw
+YXRjaGVzIGluIHRoaXMgc2VyaWVzIGlzIGRvY3VtZW50YXRpb24gY2hhbmdlIG9yIG5hbWUgY2hh
+bmdlLg0KDQpSZXZpZXdlZC1ieTogQXJ1biBSIE11cnRoeSA8YXJ1bi5yLm11cnRoeUBpbnRlbC5j
+b20+DQoNClRoYW5rcyBhbmQgUmVnYXJkcywNCkFydW4gUiBNdXJ0aHkNCi0tLS0tLS0tLS0tLS0t
+LS0tLS0tDQo+ICBkcml2ZXJzL2dwdS9kcm0vZHJtX2F0b21pY191YXBpLmMgfCA1MSArKysrKysr
+KysrKysrKysrKysrLS0tLS0tLS0tLS0tDQo+ICAxIGZpbGUgY2hhbmdlZCwgMzEgaW5zZXJ0aW9u
+cygrKSwgMjAgZGVsZXRpb25zKC0pDQo+IA0KPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9ncHUvZHJt
+L2RybV9hdG9taWNfdWFwaS5jDQo+IGIvZHJpdmVycy9ncHUvZHJtL2RybV9hdG9taWNfdWFwaS5j
+DQo+IGluZGV4IGViMDAyNzk5NDk3Yy4uMmVhMDNiNGIwYmU5IDEwMDY0NA0KPiAtLS0gYS9kcml2
+ZXJzL2dwdS9kcm0vZHJtX2F0b21pY191YXBpLmMNCj4gKysrIGIvZHJpdmVycy9ncHUvZHJtL2Ry
+bV9hdG9taWNfdWFwaS5jDQo+IEBAIC0xMTk0LDE5ICsxMTk0LDYgQEAgaW50IGRybV9hdG9taWNf
+Y29ubmVjdG9yX2NvbW1pdF9kcG1zKHN0cnVjdA0KPiBkcm1fYXRvbWljX2NvbW1pdCAqc3RhdGUs
+DQo+ICAJcmV0dXJuIHJldDsNCj4gIH0NCj4gDQo+IC1zdGF0aWMgaW50IGRybV9hdG9taWNfY2hl
+Y2tfcHJvcF9jaGFuZ2VzKGludCByZXQsIHVpbnQ2NF90IG9sZF92YWwsIHVpbnQ2NF90DQo+IHBy
+b3BfdmFsdWUsDQo+IC0JCQkJCSBzdHJ1Y3QgZHJtX3Byb3BlcnR5ICpwcm9wKQ0KPiAtew0KPiAt
+CWlmIChyZXQgIT0gMCB8fCBvbGRfdmFsICE9IHByb3BfdmFsdWUpIHsNCj4gLQkJZHJtX2RiZ19h
+dG9taWMocHJvcC0+ZGV2LA0KPiAtCQkJICAgICAgICJbUFJPUDolZDolc10gTm8gcHJvcCBjYW4g
+YmUgY2hhbmdlZCBkdXJpbmcNCj4gYXN5bmMgZmxpcFxuIiwNCj4gLQkJCSAgICAgICBwcm9wLT5i
+YXNlLmlkLCBwcm9wLT5uYW1lKTsNCj4gLQkJcmV0dXJuIC1FSU5WQUw7DQo+IC0JfQ0KPiAtDQo+
+IC0JcmV0dXJuIDA7DQo+IC19DQo+IC0NCj4gIGludCBkcm1fYXRvbWljX3NldF9wcm9wZXJ0eShz
+dHJ1Y3QgZHJtX2F0b21pY19jb21taXQgKnN0YXRlLA0KPiAgCQkJICAgIHN0cnVjdCBkcm1fZmls
+ZSAqZmlsZV9wcml2LA0KPiAgCQkJICAgIHN0cnVjdCBkcm1fbW9kZV9vYmplY3QgKm9iaiwNCj4g
+QEAgLTEyMzUsOCArMTIyMiwxNiBAQCBpbnQgZHJtX2F0b21pY19zZXRfcHJvcGVydHkoc3RydWN0
+DQo+IGRybV9hdG9taWNfY29tbWl0ICpzdGF0ZSwNCj4gIAkJaWYgKGFzeW5jX2ZsaXApIHsNCj4g
+IAkJCXJldCA9IGRybV9hdG9taWNfY29ubmVjdG9yX2dldF9wcm9wZXJ0eShjb25uZWN0b3IsDQo+
+IGNvbm5lY3Rvcl9zdGF0ZSwNCj4gIAkJCQkJCQkJcHJvcCwNCj4gJm9sZF92YWwpOw0KPiAtCQkJ
+cmV0ID0gZHJtX2F0b21pY19jaGVja19wcm9wX2NoYW5nZXMocmV0LCBvbGRfdmFsLA0KPiBwcm9w
+X3ZhbHVlLCBwcm9wKTsNCj4gLQkJCWJyZWFrOw0KPiArCQkJaWYgKHJldCkNCj4gKwkJCQlicmVh
+azsNCj4gKw0KPiArCQkJaWYgKG9sZF92YWwgIT0gcHJvcF92YWx1ZSkgew0KPiArCQkJCWRybV9k
+YmdfYXRvbWljKHByb3AtPmRldiwNCj4gKwkJCQkJICAgICAgICJbUFJPUDolZDolc10gTm8gcHJv
+cCBjYW4gYmUNCj4gY2hhbmdlZCBkdXJpbmcgYXN5bmMgZmxpcFxuIiwNCj4gKwkJCQkJICAgICAg
+IHByb3AtPmJhc2UuaWQsIHByb3AtPm5hbWUpOw0KPiArCQkJCXJldCA9IC1FSU5WQUw7DQo+ICsJ
+CQkJYnJlYWs7DQo+ICsJCQl9DQo+ICAJCX0NCj4gDQo+ICAJCXJldCA9IGRybV9hdG9taWNfY29u
+bmVjdG9yX3NldF9wcm9wZXJ0eShjb25uZWN0b3IsDQo+IEBAIC0xMjU3LDggKzEyNTIsMTYgQEAg
+aW50IGRybV9hdG9taWNfc2V0X3Byb3BlcnR5KHN0cnVjdA0KPiBkcm1fYXRvbWljX2NvbW1pdCAq
+c3RhdGUsDQo+ICAJCWlmIChhc3luY19mbGlwKSB7DQo+ICAJCQlyZXQgPSBkcm1fYXRvbWljX2Ny
+dGNfZ2V0X3Byb3BlcnR5KGNydGMsIGNydGNfc3RhdGUsDQo+ICAJCQkJCQkJICAgcHJvcCwgJm9s
+ZF92YWwpOw0KPiAtCQkJcmV0ID0gZHJtX2F0b21pY19jaGVja19wcm9wX2NoYW5nZXMocmV0LCBv
+bGRfdmFsLA0KPiBwcm9wX3ZhbHVlLCBwcm9wKTsNCj4gLQkJCWJyZWFrOw0KPiArCQkJaWYgKHJl
+dCkNCj4gKwkJCQlicmVhazsNCj4gKw0KPiArCQkJaWYgKG9sZF92YWwgIT0gcHJvcF92YWx1ZSkg
+ew0KPiArCQkJCWRybV9kYmdfYXRvbWljKHByb3AtPmRldiwNCj4gKwkJCQkJICAgICAgICJbUFJP
+UDolZDolc10gTm8gcHJvcCBjYW4gYmUNCj4gY2hhbmdlZCBkdXJpbmcgYXN5bmMgZmxpcFxuIiwN
+Cj4gKwkJCQkJICAgICAgIHByb3AtPmJhc2UuaWQsIHByb3AtPm5hbWUpOw0KPiArCQkJCXJldCA9
+IC1FSU5WQUw7DQo+ICsJCQkJYnJlYWs7DQo+ICsJCQl9DQo+ICAJCX0NCj4gDQo+ICAJCXJldCA9
+IGRybV9hdG9taWNfY3J0Y19zZXRfcHJvcGVydHkoY3J0YywNCj4gQEAgLTEyODEsMTIgKzEyODQs
+MTggQEAgaW50IGRybV9hdG9taWNfc2V0X3Byb3BlcnR5KHN0cnVjdA0KPiBkcm1fYXRvbWljX2Nv
+bW1pdCAqc3RhdGUsDQo+ICAJCQkvKiBuby1vcCBjaGFuZ2VzIGFyZSBhbHdheXMgYWxsb3dlZCAq
+Lw0KPiAgCQkJcmV0ID0gZHJtX2F0b21pY19wbGFuZV9nZXRfcHJvcGVydHkocGxhbmUsDQo+IHBs
+YW5lX3N0YXRlLA0KPiAgCQkJCQkJCSAgICBwcm9wLCAmb2xkX3ZhbCk7DQo+IC0JCQlyZXQgPSBk
+cm1fYXRvbWljX2NoZWNrX3Byb3BfY2hhbmdlcyhyZXQsIG9sZF92YWwsDQo+IHByb3BfdmFsdWUs
+IHByb3ApOw0KPiArCQkJaWYgKHJldCkNCj4gKwkJCQlicmVhazsNCj4gDQo+ICAJCQkvKiBmYWls
+IGV2ZXJ5dGhpbmcgdGhhdCBpc24ndCBuby1vcCBvciBhIHB1cmUgZmxpcCAqLw0KPiAtCQkJaWYg
+KHJldCAmJiBwcm9wICE9IGNvbmZpZy0+cHJvcF9mYl9pZCAmJg0KPiArCQkJaWYgKG9sZF92YWwg
+IT0gcHJvcF92YWx1ZSAmJg0KPiArCQkJICAgIHByb3AgIT0gY29uZmlnLT5wcm9wX2ZiX2lkICYm
+DQo+ICAJCQkgICAgcHJvcCAhPSBjb25maWctPnByb3BfaW5fZmVuY2VfZmQgJiYNCj4gIAkJCSAg
+ICBwcm9wICE9IGNvbmZpZy0+cHJvcF9mYl9kYW1hZ2VfY2xpcHMpIHsNCj4gKwkJCQlkcm1fZGJn
+X2F0b21pYyhwcm9wLT5kZXYsDQo+ICsJCQkJCSAgICAgICAiW1BST1A6JWQ6JXNdIE5vIHByb3Ag
+Y2FuIGJlDQo+IGNoYW5nZWQgZHVyaW5nIGFzeW5jIGZsaXBcbiIsDQo+ICsJCQkJCSAgICAgICBw
+cm9wLT5iYXNlLmlkLCBwcm9wLT5uYW1lKTsNCj4gKwkJCQlyZXQgPSAtRUlOVkFMOw0KPiAgCQkJ
+CWJyZWFrOw0KPiAgCQkJfQ0KPiANCj4gQEAgLTEyOTYsMTAgKzEzMDUsMTIgQEAgaW50IGRybV9h
+dG9taWNfc2V0X3Byb3BlcnR5KHN0cnVjdA0KPiBkcm1fYXRvbWljX2NvbW1pdCAqc3RhdGUsDQo+
+ICAJCQkgKiBkZWNpc2lvbi4gRHJpdmVycyB0aGF0IHdhbnQgdGhpcyBuZWVkIHRvIGp1c3QgZG8N
+Cj4gIAkJCSAqIHRoZXNlIGNoZWNrcyB0aGVtc2VsdmVzIHNvbWV3aGVyZS4NCj4gIAkJCSAqLw0K
+PiAtCQkJaWYgKHJldCAmJiBwbGFuZS0+dHlwZSAhPSBEUk1fUExBTkVfVFlQRV9QUklNQVJZKQ0K
+PiB7DQo+ICsJCQlpZiAob2xkX3ZhbCAhPSBwcm9wX3ZhbHVlICYmIHBsYW5lLT50eXBlICE9DQo+
+IERSTV9QTEFORV9UWVBFX1BSSU1BUlkpDQo+ICt7DQo+ICAJCQkJLyogYXNrIHRoZSBkcml2ZXIg
+aWYgdGhpcyBub24tcHJpbWFyeSBwbGFuZSBpcw0KPiBzdXBwb3J0ZWQgKi8NCj4gIAkJCQlpZiAo
+cGxhbmVfZnVuY3MgJiYgcGxhbmVfZnVuY3MtDQo+ID5hdG9taWNfYnlwYXNzX2NoZWNrKQ0KPiAg
+CQkJCQlyZXQgPSBwbGFuZV9mdW5jcy0NCj4gPmF0b21pY19ieXBhc3NfY2hlY2socGxhbmUsIHN0
+YXRlLCB0cnVlKTsNCj4gKwkJCQllbHNlDQo+ICsJCQkJCXJldCA9IC1FSU5WQUw7DQo+IA0KPiAg
+CQkJCWlmIChyZXQpIHsNCj4gIAkJCQkJZHJtX2RiZ19hdG9taWMocHJvcC0+ZGV2LA0KPiAtLQ0K
+PiAyLjU2LjANCg0K
