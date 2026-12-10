@@ -1,79 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796912055;
-	b=eSHYlWNFyWEDzHxYKHb3INBRj2fOcUxazVGjMybHASKRmnrFiF/VuhRaHfmAEcjUni3h
-	 jJWSKQ5Fh04iRprnIX9ibQo42EbuQwtmnH1UuvYOWpU5tiAa4ZUpCJ4d0eNdXTTzNN5MG
-	 07xeyP08GFM//ue3SmK0HcH38UiQ+KDNoWcWvDx6Ou+qhp/PuZLft7IelaO81Boau+oAC
-	 FuyuCMbDxgmd26Of+QamTctARUdvoxI/7e6KnpsC2UEoppewpp2Htc54/eEYAmexYaXRy
-	 FCq2t0VhaoiSjLfvNDUVDccN3EKDLSFu4Y/K3MwsdYtrpAcz9r9SHtIncrpruqk6Agw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796912055;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=xB5coP5U6Ll+Ssu2rFA+Hom3eL+QFIqRipg9Q1zZKMA=;
-	b=uhluwXNLth816N+zKVGsD3Wr1eb0OA28kMDKRM0yERwlVmqqqzXxt3uhfcQoJIak/pgb
-	 AV30x/fl0edl0nQdCGHbVH792iWs7ZF0kGYYvfAuLS2ZleKKTEK32fhr+opWv13UcHXIf
-	 cEr5Hi/HhLtJcQ7UaLLz2FtoJRPKYRe66qcDJxpXCFSR/XaHSEU+uetykHR+iSZrP6ENp
-	 MtbpkIcTSnnqOThjeakjqQIoPU4qQ7SfwmKbkaLUlROTnVphkfL+7AN8a/CBYSlN2rBDq
-	 GZzPKRFMENAEu0n+TprCVa1t0PqyIGW10JaXBu4I4NPJmlAENubdSFXkKuaBChxBloA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ns/X0697";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796937286;
+	b=Mj/UOgGhv5+y/hA72MzfZRNIk0lnRnOlRWllw/ue1rfMfbMOHs5fi1DkUV/aSg901eug
+	 L24lOih1Hson7Vf/FtXOlMNq6LunPv/sxzyhOF+AaYubQ3Ega3/uXl5bOYFNDnpyA4Y7Z
+	 izC8wvMx1g+CZnVHeN1OJlkX+antQzIGzUgvIUiMChW/BoO78YGj6xu+aMwj5YcHVfD/1
+	 hsAKLCKAX3fRQWK+8cxe1Ml7NB7ncJYqqx+PKDqQUqIJxpHQla3vPrvLBZ3/eO8UWaCBW
+	 OAopRzZc78UgSZlbZyc/ta/nLaaVFSy2RTR8GhRle86ADqnmeRbSyKd7rQJFUUrqtww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937286;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	b=b+kf5DBmS1WY5eHByFYUmG/1WJiQp0whmxkn4OjSR5HlJezus+VrdL/sIqJDUOXVv1bG
+	 /N4m5th1DaOekCHLh1+74/P4lfEDiIWhOKUis/kk2saj0DRnMm35fOdhLbf0+gD+Q5zom
+	 fcsu/mnnw3jJrZEAgLyk7yii981vLrzNbIelfQuK6zVCE+Jnp6nsOq3vr77mFqeHXOgKt
+	 HD+IZhSUFItd9GNuB1AD4vIG2xdyXNnXR9kEhz6LfpSkEdlMwRb9ntVSxaLsHYiFR8xS1
+	 9z2hpvpGewNjGivZYIIajwWjmIIzjRT8BfhXnl55VxpHHLSn8JoWd0N2Vc/Ve3HCstw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C54B606A31D;
-	Thu, 10 Dec 2026 14:14:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BDD9606A336
+	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ns/X0697
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796912055;
-	b=xkXSJ4dqw0R7g+z71VOPyhdv9FDT+O2dbvsoQbfsO8P5feNzyW+0MqHNIGyJVo7UHLRz
-	 bgRsQU7eOkB1l7IibDMtqUUzpguYeVXTwAfK725z0r8tgQljRzW5+kr8iYOVWkawW4OZG
-	 8Pn1Q7yh1RlCo5pHFLcTt5EcMC3oiEdpvyE9Nfw8v/t2NYXhfVKAmxajiFv4QtU2asTHZ
-	 c8CLPS/ggLDn4N1bIF9PyaojmqAaHMyIB4K1N4GEn6y+22Ovm26kCmJ6HRruMDmSy9aJM
-	 YwNcxVTX7BJUNX1dOuMSwrYpT/bC4LUmw3KIa5P30vuTAYaHFd1UsnzvBJHt3DXuJwQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796912055;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=xB5coP5U6Ll+Ssu2rFA+Hom3eL+QFIqRipg9Q1zZKMA=;
-	b=XdSKA93QbPSTtKp5NCmnKJpBy9/JjqBSgLvQbwmiwaS0sVcz1o7rGzcrqEHbjpNuErmw
-	 bhUjv2okqakLvvw8knohCzMBvsw5tE5SLV58asS0nZht4cEJEldgVmQiQz8xHAYNHl9LO
-	 4zhi+9slEIYnPHyszdJ2gIuSCc7k0GZeVG6sShL6b8L06bWcafA/LkZqmHArePOKpnCdB
-	 63XCQdCNfNwtUJIkGOxiMIphxGAsEjjY2/Z0ibbIszoGeC4dboqJ/8MgYSEpayZMe6bDr
-	 AEq9WUMB9sqLoJYx+H7VEUE89VNxfXeSnw+WO+cmvjeHLYWeLlLvjCAB960IPTD8Eow==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F9A51F0092B;
-	Thu, 10 Dec 2026 14:14:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5E7qEZO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 72E651F00A14
+	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 21:14:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796912055;
-	bh=xB5coP5U6Ll+Ssu2rFA+Hom3eL+QFIqRipg9Q1zZKMA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=ns/X069750MTIm2tfCx4P2fMn7GuzO0lCeTHg8D1TIl7uio2PF+uNbvYfXq1bp5gU
-	 9IQrooyHH5dNW+xaNQwYYKHNkWpA44alklo+gjCaYkoiaEJfMbzpeG57so6GkpQmg/
-	 iJLxi4Zk/zZNsh3Bib2iYn5qC1vvv5vBsyRrcub0GRgc4TZQfJwguW9H1w8OUyyJRj
-	 RpusU+CvUKJugCW8lXkmtFaTShd3kJTV+FV+xWq7kSEIWnQzmD/nXtvwXUjpfxcStV
-	 253yWzeed//nD1JSa2YVzaj+233tVxf0zx4OTLqMCCsqfKz7cxM/0gur16l5UQP5T5
-	 bCXIHUh6rQzOw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AD2DC52085;
-	Thu, 10 Dec 2026 14:14:13 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Thu, 10 Dec 2026 14:14:12 +0000
-Subject: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
+	s=k20260515; t=1796937286;
+	bh=K1Govr0e/gsJxmXml7XjKJpf/ZDBiMD2ZJO1/d+MSiw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=E5E7qEZOmtErzi9ESmRT+8BMcJV/OM1venfaAH9Qo2ia2xex5NLcErixtRrmeBr/U
+	 epxESYqHbWG6J0ur6Z7poPXPTWhXj9bak+cr70lX4o32NguO0ZQWQiDbmSzelkXuKg
+	 0fZL2ymnKkdClxwRPuuyw59y5dr1bzqSjTRxTEYUS2taT/SGxYKyt0ZwKOOl3odEWe
+	 sDCqM7nyleXm55WGpbV43F4ayUaKpWmTDYGd6c85qBAJT/s+D+YydwLsvrZJLuGHFH
+	 OT+1nMhXtMYhiLe/xIIN6Wg+six3NceVwh1xVk5m7az8HOtX6bk4F4QVA69LYlZAQJ
+	 LvL4PSmvogc5A==
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c3a2facce9so109171e87.2
+        for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 13:14:46 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGTPdLVnuUz3jxZHoTSY+2bwuvShIsYP6s59yHGyFqDwVpm/+F4Yg2742atFIbl3b7L6d4N2cy8JzXuvg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uE4ejk/BV8jU3/0uqnZxmyM09NM3b7LChov6oi7sRb0HFVW09M/
+	Dxl9htiiyKrIZslH+TKUw6PT5C5WJZOOLxLTR7rTBnbqMu/ZwMoLfBPB7eu3Kat0GR/LfrhtgRo
+	vzlBKqaU1k/RGNIeENIvWj2rVVYY7a8k=
+X-Received: by 2002:a05:6512:138f:b0:5c3:a764:15e8 with SMTP id
+ 2adb3069b0e04-5c50551af2amr104419e87.40.1796937284452; Thu, 10 Dec 2026
+ 13:14:44 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -83,86 +59,64 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-X-B4-Tracking: v=1; b=H4sIALOzGmsC/yWMwQrCMBAFf6W8s4FNkFr8FfGQZrftFholiVYo/
- fdGPc7AzIYsSSXj2mxI8tasj1jBnhqEycdRjHJlOHKtdZYMr4sPpsiYvDlz1xKT9Rcm1OKZZND
- P73ZDlIL7X+ZXP0so3w/2/QB2XKK/dAAAAA==
-X-Change-ID: 20261210-dwmac-tegra-4d860d01a7d0
-To: maxime.chevallier@bootlin.com, edumazet@kernel.org, 
- andrew+netdev@lunn.ch, p.zabel@pengutronix.de, pabeni@redhat.com, 
- mcoquelin.stm32@gmail.com, kuba@kernel.org, jonathanh@nvidia.com, 
- thierry.reding@kernel.org, davem@davemloft.net, 
- alexandre.torgue@foss.st.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- james.hilliard1@gmail.com, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796912052; l=1932;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=KDt1BlBDNfuU4iukhhKb7Ripb4dCXlE4ysAgCCOr0dw=;
- b=GRJsmpWvDa/tbmhBz4QytgSETTLH7vyAEuU+YsCetCLKSg1RuVs+rm/JcXpmw34tRwwjKQy+E
- vRfdHcNU4XpAzw5IOFVmZgb5x0nAN6rfW3jzct4kBqOaHKmAv5Lukgd
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+References: <20261207-topic-clk_chore_nulldev-v1-0-c6e928b44ea4@oss.qualcomm.com>
+ <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+In-Reply-To: <20261207-topic-clk_chore_nulldev-v1-4-c6e928b44ea4@oss.qualcomm.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 22:14:31 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+X-Gm-Features: Aa3M54pwEluI035EztL5eV2cx03L0ORbzJjnXDo5mAMTZLGOKgDn5v5vLfpNON8
+Message-ID: <CAD++jLmyFMq+2Y+dWqe8ArOP=UVTGLDFkq2EMaJPuqGOtrGWUA@mail.gmail.com>
+Subject: Re: [PATCH RFT 04/19] clk: gemini: Pass struct device * in clock registration
+To: Konrad Dybcio <konradybcio@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, Len Brown <lenb@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Tan Siewert <tan.siewert@9elements.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Taichi Sugaya <sugaya.taichi@socionext.com>, 
+	Takao Orito <orito.takao@socionext.com>, =?UTF-8?Q?Duje_Mihanovi=C4=87?= <duje@dujemihanovic.xyz>, 
+	Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>, 
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
+	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Abel Vesa <abelvesa@kernel.org>, 
+	Peng Fan <peng.fan@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Santosh Shilimkar <ssantosh@kernel.org>, 
+	Martin Tuma <martin.tuma@digiteqautomotive.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Lee Jones <lee@kernel.org>, Jiawen Wu <jiawenwu@trustnetic.com>, 
+	Mengyuan Lou <mengyuanlou@net-swift.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
+	Krzysztof Kozlowski <krzk@kernel.org>, Sylwester Nawrocki <s.nawrocki@samsung.com>, 
+	Chanwoo Choi <cw00.choi@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>, Nishanth Menon <nm@ti.com>, linux-acpi@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+	linux-media@vger.kernel.org, mfd@lists.linux.dev, netdev@vger.kernel.org, 
+	linux-gpio@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Suyuan Wang <stevewong@hust.edu.cn>
+On Mon, Dec 7, 2026 at 5:42=E2=80=AFPM Konrad Dybcio <konradybcio@kernel.or=
+g> wrote:
 
-tegra_mgbe_resume() enables the MGBE clocks first and then deasserts
-the MAC reset. If reset_control_deassert() fails, the function returns
-without disabling the clocks again:
+> From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>
+> Clock registration functions allow the clocks to be associated with
+> their provider, e.g. to track their runtime PM state. Pass the nearby
+> struct device ptr to enable that.
+>
+> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-	err = reset_control_deassert(mgbe->rst_mac);
-	if (err < 0)
-		return err;
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-The later error paths in the same function (the TX lane timeout and a
-failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
-the clocks stay enabled only on this one path.
-
-Disable the clocks on this error path too.
-
-Found with a static analysis tool and checked by hand.
-
-Fixes: d8ca113724e7 ("net: stmmac: tegra: Add MGBE support")
-Cc: stable@vger.kernel.org
-Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-The same reset-deassert cleanup is part of a larger change in James
-Hilliard's stmmac series, which is deferred in net-next:
-https://lore.kernel.org/all/20260927-submit-stmmac-reset-fixes-v1-v5-13-feec6c14dd06@gmail.com/
-
-This patch sends just this cleanup separately for net.
-
-Compile tested on arm64 (W=1). I don't have the hardware.
----
- drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-index f786b6ce4480..102faa960d0c 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-@@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct device *dev)
- 		return err;
- 
- 	err = reset_control_deassert(mgbe->rst_mac);
--	if (err < 0)
-+	if (err < 0) {
-+		clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
- 		return err;
-+	}
- 
- 	/* Enable common interrupt at wrapper level */
- 	writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
-
-
-
-
+Yours,
+Linus Walleij
