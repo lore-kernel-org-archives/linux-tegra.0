@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796908656;
-	b=5HnqruTsaokCr7RAj7n6wC3ZXD5YdCBlUBjSFR0i+HHiuj8W/YXywRnM6hpzahLfR2U7
-	 rXL5qtBQgf9xdKtwtfVi6UgPYtmX6KVAfRfOx3DU4Tb+SBuw/wlwLKIRQIfXthTUVW6xs
-	 2ajC8uYHg97nLr5KUbqKRjwewnlJ2/f6dCwPC/7Mh8lntz+LbPiyIhWMAuMHeBmgY6pKc
-	 mzbsE6k/ia7UHtyPKtmO9Y7QX7CmhTcBeht4wioE6s7wlu8Tazds2sLRKRPoF0UymBVEi
-	 2biwv70MgMbnw4aGAFylGFqu48OOcyZYYKhFyKxW/SDn1qe1SOcrbaqGgPBW5Ml+3cg==
+	t=1796909659;
+	b=sbLXm+i6kenjPea/iW91E/j9YvFDwUWVF9HKqQLFXxOyXQluv7AeeT9okkM1lRuAdb4y
+	 8i5yuh6sgNnIRHFwyOrK68jFV0qOy9FZP0u+JBZNcq+LoW8cCVj6U5MLoAEhGWicKtWsM
+	 dEvB/xuO/EzZHjhT+ELKyOLDpUisMkmsi70N5s66I0VSZD6ftbkj3aVkneMFI1mS1K/vX
+	 oYHPvUuur7oxmWsMzWEosWaTDEXavxff9zh2Ohfb59zUwZq3iScsq/UprwcCfL4z/DbDG
+	 Rz9tvtXeaaip/UjijlLUrC8o+TV0VqtWsnzqM5cwhgdm3zTC6kNiV8cYt/AdjiZCoMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796908656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796909659;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
-	b=i64w8x+d/oS3G64k0bc0o2unkRJ97CcDHdNZlO02I54RRmkPI5La0jPSi8PeWzcTrbhu
-	 bQgFPsiGYNxCW0VFz2DKK0ZA2+4E06+mOoagMiSHgyzJmQlV4vgXAhzfWXzcE/wo6xrvT
-	 2ludXHUWZ1qmgXQhnTkTUQ56qKnzGT/PMZw7to5pxTBCvkaClmKthcyofrYq+ZiUy6xf1
-	 R3njfBqYrThNMAYK5FghnAWbcnl8LeLYzYFhaUMeTKDGo+pPHQXp5bb6yU9ntYABvTOpZ
-	 NieXCgPkcaO9XS5UUjTJDT9KTB1+3VwbB3gUIYH2tJBxliQJVfcMeiT1iE1lUTrYi3A==
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
+	b=XqWV3ADqeRee8merg/ACCJAoG+8tWrLN0LZIuUhuri5bV/CNOIMVweS+ANuA24gG5DXo
+	 6EUvz7JlpNhoC0s93cASWJ8/ux6f5Uta0fVCkc7mjJq2hKdTJrJSyiEzIhHZ+Ezk3v6pN
+	 Wlg1/M2xcDv+9AgX4dDtm2byV3icJF++/NxoJ52la6LDQmEljgeuj7tNWyw+ZhCodLY3a
+	 i1UWVzyyxbUpIcw7ccWfFdVt8QN9awRgyXJNzOlJth+kiTQkJbbb+aYOOGSM/SSEyHz9c
+	 h2ku1Pqr+cnYgd+rlcscGlQ6i64pPED5MFKIjF1+joFhoZSIpc7Gib2TuwoTkuUqUDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxkQzHay;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8601F606A31D
-	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C325606A329
+	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 13:34:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpPMH03Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8471F00A11
-	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 13:17:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QxkQzHay
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D78151F00A04
+	for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 13:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796908656;
-	bh=j8oEjyN1Biz0AE5gqk77ubUOdVdagJ2ZREtEliSo1ms=;
+	s=k20260515; t=1796909658;
+	bh=PeDpC0tqGeX6fY0bLBcju8zQdlrWKMlica+Q4M1CfrI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=OpPMH03ZArjmlJp1E0/F8sERpxDna6XFnRYRLPGeuk/TaBuTS4R5kx5meX4cim8Zu
-	 bEY7bkVKv0ikC2CAg7YDGndJcL5VCR9PmRBr+lk7DDrstDP6nFj1WV2S2iyqrq4+bm
-	 zyM+yRcRlqLccVc+plEt5nAOUQ06mX9xLqmS4lB0wyShSMStNa304pZv1nL+C9K/Kb
-	 woRgnWu9fVTthQOWFQlLClxE1V9p/+7mcOPrn4bSRm9AvPOFClGetoRHx9dFRDLmCa
-	 x+G88hs5kPpc0t36KCzl5K3GA0nnki30mAnq77OxijbGC2DSPs/4bVodrKuB2MEzZt
-	 9vUGFwk9TvQTQ==
-Received: by mail-lj1-f180.google.com with SMTP id 38308e7fff4ca-3afdc36f3abso18121651fa.0
-        for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 05:17:36 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHIl8vvM8NulV1YvuxL93KHbr4bQ1e4m3yvBX0dMcO7CUOEfUx80k9eOxlGxsRBEIS7GoflpfLA//K44w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/3sZSa1zqT9JNyWeussZUAiJQCmSvI2khj9I9Rhi8BHqJwUb5
-	WMXcJJTAnWmNhxMtBcB8z2+GhaY50OmnEROqDhbRn2Q4F+6bk3PfRSj2O5xCQ8S27nr/gGRXC1p
-	8MzZKDPQVEyM24Hg8NxJOCFWzQHH9Oec=
-X-Received: by 2002:a05:6512:1103:b0:5c3:9bae:198e with SMTP id
- 2adb3069b0e04-5c3b4c1a817mr1477627e87.29.1796908655178; Thu, 10 Dec 2026
- 05:17:35 -0800 (PST)
+	b=QxkQzHaypnT4KzyaQw9oggX6CzmIJzcaZ5vpdM/Fkm+D53WL8Sh3IWdle3U1GIkCx
+	 uxSc8l93lcKimNFA/fkPcLwZpwQKEYt3liukS6XUV4D7FInG5ww2S2iIoZukBV1myk
+	 HOeY6PLf6sOHtcAyETFFGigBxCMSO+1hehF+IpuzQyDK90YMvTW8Y3Bn29vko+Tdzg
+	 NbiMHBNM41Pguu1YDw0+p4N3DO7ty1PPtLHm9pfJ6wpK0sq89l19x9AA3JnBhyGZRS
+	 SAhAGzbPuJ0fCxpaR99QCm0Ciae1t8BExAX1dWPqJsFn7Ko8qaOHcHHs5XiFsFHHqM
+	 q7lGHjrPwnvPA==
+Received: by mail-lf1-f49.google.com with SMTP id 2adb3069b0e04-5c39bb7bfc0so452757e87.3
+        for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 05:34:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHkdS3r0RpM2pLesJqxaU4Gc1L8k5eiUxUHYOhGLfbo26VxbhXywpte1JebCDpobOxaL6osvRwIQFLCMQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcNeu/LfVVdkx8VOgAtEz1xpTqP3A9y+yGpfjMu8iajV42XqT4
+	O9wqxDsasFTLL2ttSfENsaDLuPKJeZVHHBtyu8hasu2IACw7PT59KYq3OESnD2FDKIl38NWFh/y
+	/C4/EdAHEVbXmZhOw8B+8iHN6ZPnS36U=
+X-Received: by 2002:a05:6512:3a94:b0:5c3:a845:c336 with SMTP id
+ 2adb3069b0e04-5c3b4bb3df0mr1485100e87.32.1796909657666; Thu, 10 Dec 2026
+ 05:34:17 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -59,65 +59,82 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119065249.2425224-1-praagarwal@nvidia.com>
-In-Reply-To: <20261119065249.2425224-1-praagarwal@nvidia.com>
+References: <cover.1796203691.git.lee@kernel.org>
+In-Reply-To: <cover.1796203691.git.lee@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Thu, 10 Dec 2026 14:17:22 +0100
-X-Gmail-Original-Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pgZUIf3eQxd_EnuKD64-RjlsD1ldGP9pWyukK7psewj2DktWgvGf0wYyQ
-Message-ID: <CAD++jLn4xM0C3FdkRzXHWWGk8eKU5XR9npwb0eBgAG0Kx4mvhQ@mail.gmail.com>
-Subject: Re: [PATCH v3 0/3] Add Tegra268 pinmux support
-To: Prateek Agarwal <praagarwal@nvidia.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thierry Reding <thierry.reding@kernel.org>, 
-	Jon Hunter <jonathanh@nvidia.com>, Prathamesh Shete <pshete@nvidia.com>, linux-gpio@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
+Date: Thu, 10 Dec 2026 14:34:04 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+X-Gm-Features: Aa3M54raA5WZgytcnn7Uidc41k22HoE4a_peoHObdL80pmS6Nl9tYp5V5ESBK2E
+Message-ID: <CAD++jLkxFA7JjXfQYpMgDLhrabzKW62Cws-Vw88CFODnzU6m=Q@mail.gmail.com>
+Subject: Re: [PATCH 00/12] pinctrl: Fix Critical and High issues reported by
+ Sashiko (batch 3)
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+	Alexandre Torgue <alexandre.torgue@foss.st.com>, Andre Przywara <andre.przywara@arm.com>, 
+	Andy Shevchenko <andy.shevchenko@gmail.com>, Antonio Borneo <antonio.borneo@foss.st.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Bjorn Helgaas <bhelgaas@google.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Dmitry Osipenko <digetx@gmail.com>, 
+	Dong Aisheng <aisheng.dong@nxp.com>, Fabien Dessenne <fabien.dessenne@foss.st.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Gary Bisson <gary.bisson@boundarydevices.com>, Gregory Bean <gbean@codeaurora.org>, 
+	Haibo Chen <haibo.chen@nxp.com>, Haojian Zhuang <haojian.zhuang@linaro.org>, 
+	Husaini Zulkifli <muhammad.husaini.zulkifli@intel.com>, imx@lists.linux.dev, 
+	Jacky Bai <ping.bai@nxp.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Ju Nan <junan76@163.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-omap@vger.kernel.org, 
+	linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+	linux-tegra@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
+	Mark Gross <mgross@linux.intel.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+	Maxime Ripard <mripard@kernel.org>, Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Nishanth Menon <nm@ti.com>, NXP S32 Linux Team <s32@nxp.com>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, Sascha Hauer <s.hauer@pengutronix.de>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Shawn Guo <shawn.guo@linaro.org>, 
+	Sowjanya D <lakshmi.sowjanya.d@intel.com>, Sowjanya Komatineni <skomatineni@nvidia.com>, 
+	Takashi Sakamoto <o-takashi@sakamocchi.jp>, Thierry Reding <thierry.reding@kernel.org>, 
+	Tony Lindgren <tony@atomide.com>, 
+	=?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>, 
+	Vijayakannan Ayyathurai <vijayakannan.ayyathurai@intel.com>, 
+	"Vineetha G. Jaya Kumaran" <vineetha.g.jaya.kumaran@intel.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Hi Prateek,
+Hi Lee,
 
-On Thu, Nov 19, 2026 at 7:53=E2=80=AFAM Prateek Agarwal <praagarwal@nvidia.=
-com> wrote:
+thanks for persisting with these patches, much appreciated!!
 
-> This series adds pinctrl support for the three pin controllers (MAIN, UPH=
-Y
-> and AON) found on Tegra268. The pin, function and pin group data is
-> self-contained in the new driver.
->
-> Patch 1 adds the ARCH_TEGRA_268_SOC Kconfig symbol. This symbol gates the
-> Tegra268 specific support code, and PINCTRL_TEGRA268 in patch 3 uses it a=
-s
-> its default. It is kept as a separate patch because drivers/soc/tegra is
-> merged through the Tegra tree rather than the pinctrl tree.
->
-> Patch 2 documents the three compatible strings and describes the pins and
-> functions they provide. Patch 3 adds the driver and the PINCTRL_TEGRA268
-> Kconfig symbol.
->
-> Patches 2 and 3 build without patch 1. PINCTRL_TEGRA268 only references
-> ARCH_TEGRA_268_SOC in a "default m if" expression, and Kconfig treats an
-> unknown symbol in that position as false, so the driver simply defaults t=
-o
-> off if patch 1 is not present. Patches 2 and 3 can therefore be applied t=
-o
-> the pinctrl tree independently of patch 1, and no temporary build break
-> occurs if the trees are merged in either order.
->
-> There is no Tegra268 device tree in the tree yet. The device tree nodes f=
-or
-> these controllers will be posted together with the Tegra268 device tree
-> once that work is ready. If it is preferred that the bindings land
-> alongside their first consumer instead, patch 2 can be held back and
-> reposted with the device tree.
->
-> Changes in v3:
+On Wed, Dec 2, 2026 at 10:31=E2=80=AFAM Lee Jones <lee@kernel.org> wrote:
+> Lee Jones (12):
+>   pinctrl: stm32: Validate npins against STM32_GPIO_PINS_PER_BANK
+>   pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
+>   pinctrl: single: Protect group and function updates with
+>     pctldev->mutex
+>   pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
+>   pinctrl: tegra: Require at least one register bank in
+>     tegra_pinctrl_probe()
+>   pinctrl: imx: Serialise MMIO register updates with a spinlock
+>   pinctrl: nuvoton: ma35: Avoid double free of shared pin configs
+>   pinctrl: keembay: Check src before calling keembay_find_free_slot()
+>   pinctrl: ti: iodelay: Protect generic group addition with
+>     pctldev->mutex
 
-The v3 patch set applied!
+All of these applied. Some had trivial conflicts that resolved
+with patch -p1 < patch so I think they are OK.
 
-Sashiko have some moanings on the last patch. Look into this
-and if there is something to it, follow-up with additional patches.
+>   pinctrl: sunxi: Serialise per-bank regulator request and free
+
+This one has nontrivial conflicts with my "devel" branch
+probably due to other changes I applied.
+
+>   pinctrl: stm32: Protect irqmux restore with hwspinlock during resume
+>   pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
+
+Those two applied.
+
+Keep these coming! (Less work for me, plus avoids the
+buzz of inexperienced contributors sending the same but not
+as nicely done...)
 
 Yours,
 Linus Walleij
