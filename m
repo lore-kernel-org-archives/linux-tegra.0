@@ -1,59 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797001079;
-	b=CNJhxmYCKBvlavzpmAfUG0Qu7dhg7+gkvu6ep++NUz3V9UL25m0VvJBXEWFNUBW0edBx
-	 uvG7oLeJl6TmYDguJDKUJz+8lSB2sqqpeJ4cXQvQ4wUHukgaY4V4XMgSGKO/GdAmDLikL
-	 vsqqL6I2m6SLNrfUrbUzFHwnjFzUgDxrP927y6TJtABeloOtNJd7JgCKqW3nKq4fvChUE
-	 JEO2IC/o0ux4fAyIkTfLm+/rsKq3rYRPEDiBJWZwMvK8LLBmyNWGml5ccI6bDVOFr43UL
-	 NGSGvNVpypFTlA4WQ1sl/Ce8vxJcCzVqpyWVtgukpPHT/DXw+ljdoHZzPRIPvIT8RYQ==
+	t=1797002656;
+	b=dyR+775Io/+jVo+X4i+Cswmh/xmVNx0tSGxdH07v2M5khdIHkaizjEUrn1hz9ZDuIZxH
+	 zcr7i5DjXGf7ylBl6rlw9fFw/VMWIslqAunIAQIdfUW7iIOlaNy9rTGxQJSuDVo5hDK67
+	 UX6zNnwpXkq4bRSrcb3YoXcLUVr7kPyFyhbbonh4V2NutOj2GhwQmv5RlEfv3xgbElJ45
+	 8FY11T6Hw3ZdHK5RdXBqyr8ROmpZPZ50JSzZEPPhApVPBug9z91kMazBeJCTEcubQYOgv
+	 vwOu11YDCL9CHkPV1UN7vH6gJnQ2j2tRofwW2v6P5ku8X677jrbt+q29VK1G8ob5DpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797001079;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IqHTmWzGHIPSNrecVcdqgNB56dtyWBGbTyc+2rgkyGY=;
-	b=1LOqe2vdsD+Y51cvpgDIeRV4PDcDSRGUA7c7Uw0anS7h1mWE5Tz3+Gb4fG/x/d03OHV+
-	 c5Q2l4zfRb8xTAfGsf3XhNtI1OCw0E1Wop7LZhorAq+NRX4DCCWyDtxu7IaIrsb0Wpmic
-	 wsbj0uAlyXxO+oURoXQyT2yB3CnQoSRNeGD2FJKaBKqXalL/nooufnLkbT13KpQB+T9te
-	 V4w5WCnVGKJNQlemTwm8TDF6G2w/yArqnJm6SZlZi0o9PG8ojXvVRgsVAD1wmZzt7BDo0
-	 U2ssjUOrtW7z4rvQfqf4khJTd4iqfGwWYrdBF+DI7PIh4KTEqKhXX/29PQnZHh6LMbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797002656;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=OQEAdKXi8D1IukuShTR64YLEMBoV92d90MOuL5l/3Io=;
+	b=WoDgJEVCBxIIOtUdwCjiVBTgbpyxv6uj++Q5PJpTJ6HOwGvIMAISW2CCGzuUirmt1SYy
+	 NQd4PAYdL+rbYJyrpx4C+2+Ne4ZXO9PaM2YecpbGSNGjwaT3vinZcjpPpFmQKu8feh5Sg
+	 A2HELOVi6fo3r7PsF5HIMLNdc8ra4M9mWriEnWCZjIipKiHKo4ibHTHIvZwhviKyr16cG
+	 3YHWYJlwu6SlUupv3Zrgem9GgBtjGCXCE9BBTptZgVLJODwlekh+WGRA+/6SWTB89Up3v
+	 SGhtHGpYOdRLi9C98EdTxWiJf/eiLQ4BazZUH3RzentM7ypDtXeow6xuQllEStm1Z2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b="ta/Mepz6";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UQsvmK1I;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9475D606A32D;
-	Fri, 11 Dec 2026 14:57:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8704F606A329;
+	Fri, 11 Dec 2026 15:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8704F606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ta/Mepz6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3DCB1F01564;
-	Fri, 11 Dec 2026 14:57:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797001079;
-	bh=IqHTmWzGHIPSNrecVcdqgNB56dtyWBGbTyc+2rgkyGY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ta/Mepz6ZO67zBwVemGTMSLRBGjsAt1HewcLVd2bWBUy8l5S8g7trMUErDrjNogeF
-	 ZMkGUUyOdhqtxkfGsPdQ2YYw+Rwks6tF5tmOvORH0IrvIseBQvMrAXGQ3lBJaJvQGo
-	 1nvg2yW2ZNwOv8MT3+9JralZ+5M2N17/Z9l61u8M=
-Date: Fri, 11 Dec 2026 15:57:23 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Jon Hunter <jonathanh@nvidia.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Thierry Reding <thierry.reding@gmail.com>,
-	linux-usb@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-tegra@vger.kernel.org, Thierry Reding <treding@nvidia.com>,
-	Wayne Chang <waynec@nvidia.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 00/11] usb: Add support for Tegra238 and device
- support for Tegra264
-Message-ID: <2026121109-garden-speller-45d2@gregkh>
-References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
- <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UQsvmK1I
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709f23570;
+	Fri, 11 Dec 2026 23:24:10 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Dmitry Osipenko <digetx@gmail.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	linux-media@vger.kernel.org,
+	linux-tegra@vger.kernel.org
+Cc: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] media: tegra-vde: init m2m before registering the video device
+Date: Fri, 11 Dec 2026 23:24:08 +0800
+Message-ID: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -63,37 +58,117 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa265b4649903a1kunmadcb1d31e3e08
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEMYVkhJTRoYHUhDGhlLSlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=UQsvmK1IaNs8jLdKSu+wsdsfa057mbJzIuiNnBZJazBaTmagzGlGy4KCHo2Sbci1dAxeJOYsVTpVQiXwZ/0KtHRR0nekmdjkbMVKBSCr482UjkqpiS/5gSPgt7Ainlzu/8JKBOKZKkc2BJrqcdpigzJEj0dPsDWjALsZYjJSpEA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=OQEAdKXi8D1IukuShTR64YLEMBoV92d90MOuL5l/3Io=;
+	h=date:mime-version:subject:message-id:from;
 
-On Fri, Dec 11, 2026 at 01:49:58PM +0000, Jon Hunter wrote:
-> 
-> On 08/12/2026 13:52, Jon Hunter wrote:
-> > Add USB device and host support for the Tegra238 device and add
-> > USB device support for the Tegra264 device. USB host support for
-> > Tegra264 is already present in the base tree.
-> > 
-> > The series adds the necessary device-tree binding updates for these
-> > devices and adds the SoC data to the USB drivers. For the Tegra264 USB
-> > device, the register offsets and default settings differ from previous
-> > generations and so the driver has been updated accordingly.
-> > 
-> > The series also fixes CNT65 register programming and preserves runtime
-> > PM state across system suspend in the Tegra XUDC driver, and replaces an
-> > unintended comma with a semicolon in the Tegra XHCI driver.
-> > 
-> > Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
-> 
-> 
-> I have reviewed the report from sashiko [0] and posted a fix for shared
-> resets here [1]. Technically, this is needed for all shared resets and
-> not just those being added in this series. Hence, I have posted this
-> independently of this. There is another medium warning from sashiko and
-> that one looks like a pre-existing issue in the probe clean-up. We
-> should fix that and I have a patch, but I can send that later if
-> everyone is OK with this series.
+tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
+before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
+new device node in that window.
 
-Just send them on top of these, I've taken these as-is now, thanks.
+tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
+NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
+it, so the open succeeds.  When the file is released, tegra_release() ->
+v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
+m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
 
-greg k-h
+Move v4l2_m2m_init() before the media/v4l2/video device registration and
+release the m2m device on the error paths that now sit after it.
+
+Trace (v7.3, opening and closing /dev/video0 during the window):
+
+ BUG: KASAN: null-ptr-deref in range [0x230-0x237]
+ Oops: general protection fault, probably for non-canonical address
+ RIP: 0010:kasan_byte_accessible+0x15/0x30
+ Call Trace:
+  <TASK>
+  __kasan_check_byte
+  lock_acquire
+  _raw_spin_lock_irqsave
+  v4l2_m2m_cancel_job
+  v4l2_m2m_ctx_release
+  tegra_release
+  v4l2_release
+  __fput
+  __x64_sys_close
+  </TASK>
+
+Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
+calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
+video_register_device() has returned but v4l2_m2m_init() has not run yet:
+before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
+null-ptr-deref), after it the same sequence completes with no report (3/3).
+Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+
+
+diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+index f2ca1c7ed9ba..f74b356bed5f 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
++++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+@@ -946,31 +946,34 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+ 	if (!vde->wq)
+ 		return -ENOMEM;
+ 
++	vde->m2m = v4l2_m2m_init(&tegra_v4l2_m2m_ops);
++	err = PTR_ERR_OR_ZERO(vde->m2m);
++	if (err) {
++		dev_err(dev, "failed to initialize m2m device: %d\n", err);
++		goto clean_up_media_device;
++	}
++
+ 	err = media_device_register(&vde->mdev);
+ 	if (err) {
+ 		dev_err(dev, "failed to register media device: %d\n", err);
++		v4l2_m2m_release(vde->m2m);
+ 		goto clean_up_media_device;
+ 	}
+ 
+ 	err = v4l2_device_register(dev, &vde->v4l2_dev);
+ 	if (err) {
+ 		dev_err(dev, "failed to register v4l2 device: %d\n", err);
++		v4l2_m2m_release(vde->m2m);
+ 		goto unreg_media_device;
+ 	}
+ 
+ 	err = video_register_device(&vde->vdev, VFL_TYPE_VIDEO, -1);
+ 	if (err) {
+ 		dev_err(dev, "failed to register video device: %d\n", err);
++		v4l2_m2m_release(vde->m2m);
+ 		goto unreg_v4l2;
+ 	}
+ 
+-	vde->m2m = v4l2_m2m_init(&tegra_v4l2_m2m_ops);
+-	err = PTR_ERR_OR_ZERO(vde->m2m);
+-	if (err) {
+-		dev_err(dev, "failed to initialize m2m device: %d\n", err);
+-		goto unreg_video_device;
+-	}
+-
+ 	err = v4l2_m2m_register_media_controller(vde->m2m, &vde->vdev,
+ 						 MEDIA_ENT_F_PROC_VIDEO_DECODER);
+ 	if (err) {
+@@ -985,7 +988,6 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+ 
+ release_m2m:
+ 	v4l2_m2m_release(vde->m2m);
+-unreg_video_device:
+ 	video_unregister_device(&vde->vdev);
+ unreg_v4l2:
+ 	v4l2_device_unregister(&vde->v4l2_dev);
+-- 
+2.43.0
+
