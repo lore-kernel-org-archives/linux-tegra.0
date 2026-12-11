@@ -1,53 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017216;
-	b=4RuX4qhkGwQ8pLdiMCkxKDFdqosKO1u5beIfN4fXmB/2WKgUnMsm/YCmdkXebtm+EoCl
-	 nJpIu6UEeQpySN1ZVZvwMTVCdh8j9678RvodNBQR0GsFL2XMhsYb3JahdTKVZoWWs8xs1
-	 W543bTl0gtOluO/pNhnnAOKaz2lWi2jYhyGTKl+xxRJPRBEn20ATbo1VBnG7YKpzdt0rH
-	 MoWuD3VAucZW5PPthrfnnuXR1xwfqxI3GqSgUNmTRH06hNj7mc7Xt78D27CrWwKNxEoru
-	 O6/JvOfrODSHU/SFYoy2D1SYPaV3vtyq2zsILgwnyApLdkuai8oMYYEqiAYFTAi6yNA==
+	t=1797027768;
+	b=DeAWpOdtB1SQHRXSRtbQHozPTMCnPHB0KxawTyycQ/6/3Xh4QHhjNZIjYJ5q1WVnxcrp
+	 ZSLUtAXiZWd1iOBgbmJULmHIGt/CbTk9BIeesFKlyFUgN2lGWz7Vkjd4JXhC2iQxd7AUN
+	 O4ctJNBnMvpNCFNfxk7RyPNIfrHtk3U4qD4AHhjOexi9wpq7IngNeZEU9ToSJR4mdAFAB
+	 8mXI9aSwLtxT6IFM9TduSzyzSJUr2Y9jGX/sfO47DHazfgAR9/kqdDiKVf9B7gfZkhhch
+	 oCfWjje6jKnWpZBjlyln4Hur/2tJBLjXdrpZh8GMdDDohrfMm0UjWiy6Z9aIiu1Jm1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017216;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=7QplKlJCKmYeqOx6/HlrAj2N1k0J5YqIKoRIMMRyY7k=;
-	b=uhSpWq7SGOTbGuXmmbi6IXw5JhZzFaooe7fYQDgN8geRczc5+NMZxQ/bMLCyDmStMsme
-	 zsxr7hup1/YBmNvR40MNF+nW4szZXnBwsj/KAXX3VdaRIJwV2mJkzVRAoxUJo7JkbbC0F
-	 lT8sNHQ3wFc+bgDLX61t5ykD932RDnAJwK1Te2mSR7O/gtoGpG6ltIYpj3gR8wTEkurSs
-	 Yre5lirC8aBh/l0ZbWna12WlRhGuMBEjm9uP3WE8EwwABIqCQlgz4jPZnOEuFNsGsE5ov
-	 d+uYHCGJXl+Q8gYdrcrBDdiqndcqpzvedd/EkKQ170phCfMB9ZrlTVoFLq3cHQBKTrw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797027768;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9nJ0X76piba6FGlbMrUeUl4bTxt+QIEu1dTkglXLMVA=;
+	b=AIzJmEGqNoIMHyIeRDjFo6dmU62LFPpNN4vW8+PmcXU8s0+z5l4tVzyl2OQCiriOnB+m
+	 /h+xqCpaw8rmH+myDdR2HyN+cR/Q5UvS8mBYyX1/xShqIjQfDPOVIcjy8VGbtbhQV9au+
+	 rWk9TY7j7TJTcZMsu5SLmBqucZNolbZhHMLE5VSGEupgxBl9M9Sy9Gck5q7s+thr9AOLi
+	 g/gcoO2d6tpdsMX93i3fnq7b3xEyU2VGepjmQBILoy63mI4tR5dLqFFLiTXB8t4ALIdOh
+	 TYUT0L+s5Lk/0CM7QzAO2PBBv8B3W4+oOczLVNSEZUIQlPdRzUTkjOfizfi8zLMT+cQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MPM2y6zq;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ4BvZAx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9699606A68A;
-	Fri, 11 Dec 2026 19:26:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9699606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1857A606A31A;
+	Fri, 11 Dec 2026 22:22:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=MPM2y6zq
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a2d5078;
-	Sat, 12 Dec 2026 03:26:51 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: tegra-vde: init completion before requesting IRQ
-Date: Sat, 12 Dec 2026 03:26:47 +0800
-Message-ID: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CJ4BvZAx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1563A1F01562;
+	Fri, 11 Dec 2026 22:22:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797027767;
+	bh=9nJ0X76piba6FGlbMrUeUl4bTxt+QIEu1dTkglXLMVA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=CJ4BvZAxcWehKYJ3iGLKRKZb4uznOmpapTvM25f3CD8EBZkxsr77uRTye288jtuGU
+	 cXI1jzJx9sRb+34suXwKWc+FSzrZZblAAqJPHhnfahbLJgqzZCd0qCwHoyZOqJbMuJ
+	 /zFqsrvTQxoKOI4OSZ/1L7u7VjUX0tJUPNulTA/Psh8nD7Dtg7IV334AUCh+wu1Zol
+	 6x9x7yfVlH/TMsgMuBRO4NoHu0g3azbVgmQwr+vdooxBVUAMV1wXsIamNkKzfvHPK3
+	 sH5btt5xI6Fm+SaI05OTmKmqU8jYadXP59DMxdMy7y+t+acxLp7+N3Qg0tJsssYWV/
+	 ih8NHgNsyiFlg==
+Date: Fri, 11 Dec 2026 22:22:38 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Srirangan Madhavan <smadhavan@nvidia.com>
+Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
+ <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
+ <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
+ <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
+ linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
+ <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
+ Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
+ alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
+ <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
+ <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
+ <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
+ <alejandro.lucero-palau@amd.com>
+Subject: Re: [PATCH v18 07/19] cxl: Share HDM decoder register unpacking
+Message-ID: <20261211222238.1e71024f@jic23-hlaptop>
+In-Reply-To: <20261205041453.3946529-8-smadhavan@nvidia.com>
+References: <20261205041453.3946529-1-smadhavan@nvidia.com>
+	<20261205041453.3946529-8-smadhavan@nvidia.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -57,95 +70,138 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26692925403a1kunm015b41f9ecae1
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaQkNLVkhIS0JDHhkdS0wZGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=MPM2y6zqY8POT+iBLdO+h0slRQPPdWF2dfT3jUcSgqtSHjw0jLz8oOci4XD7xsVpmgtHl0DD2qEdZBTysOzXP+LyfYm2TqRD8kVNwPqy2YA2gOc8BdJZ1pEZYjfKVghapyqEN3SvJCep3p/ip+cwRdwypHM7h06keRyGB7cVCsg=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=7QplKlJCKmYeqOx6/HlrAj2N1k0J5YqIKoRIMMRyY7k=;
-	h=date:mime-version:subject:message-id:from;
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-tegra_vde_probe() calls devm_request_irq() for the sync-token interrupt
-at drivers/media/platform/nvidia/tegra-vde/vde.c:307 and only calls
-init_completion(&vde->decode_completion) at :337, with the OPP table and
-the IRAM pool allocation in between.  vde comes from devm_kzalloc_obj(),
-so until :337 decode_completion is all zero: done is 0, and wait.lock
-and wait.task_list are uninitialized.
+On Sat,  5 Dec 2026 04:14:41 +0000
+Srirangan Madhavan <smadhavan@nvidia.com> wrote:
 
-devm_request_irq() passes flags 0, so __setup_irq() auto-enables the
-line before returning, and tegra_vde_isr() can run on another CPU in
-that window.  The handler's only guard is completion_done(); it returns
-false while done is 0, so the handler proceeds to complete(), which
-takes the zeroed wait.lock and calls swake_up_locked().  On a zeroed
-swait_queue_head list_empty() is false and list_first_entry() yields
-NULL - offsetof(struct swait_queue, task_list), so the handler reads and
-dereferences a near-NULL address.  The offset is 8 on the x86_64 test
-guest and 4 on the 32-bit Tegra SoCs:
+> Factor common HDM register parsing into cxl_hdm_unpack_decoder().
+> Validate range and interleave parameters in locals before publishing the
+> decoder configuration, including enable and lock flags. Reject nonzero
+> ranges whose end overflows the address space while preserving the
+> zero-size range representation.
+> 
+> Read decoder base and size registers low then high through a shared
+> helper used by enumeration and the reset snapshot.
+> 
+> Read switch target lists and endpoint DPA skip in their respective
+> branches of init_hdm_decoder().
+> 
+> Preserve the decoder ID allocated by cxl_decoder_init() when publishing
+> the parsed configuration.
+> 
+> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
+> Reviewed-by: Richard Cheng <icheng@nvidia.com>
+> Reviewed-by: Dave Jiang <dave.jiang@intel.com>
+> 
+A couple of minor things inline. For the enum one, I don't have a good
+answer, but thought I'd raise it as a possible area for others to think
+about.
 
- INFO: trying to register non-static key.
- BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
- Read of size 8 at addr fffffffffffffff8 by task kworker/1:0/27
- Call Trace:
-  <TASK>
-  complete+0x5f/0xe0
-  tegra_vde_isr+0x77/0x90 [tegra_vde]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
-  </TASK>
+> diff --git a/drivers/cxl/core/hdm_regs.c b/drivers/cxl/core/hdm_regs.c
+> index 53d2f236e49c..cc5d77c4abf5 100644
+> --- a/drivers/cxl/core/hdm_regs.c
+> +++ b/drivers/cxl/core/hdm_regs.c
+> @@ -116,3 +116,77 @@ void cxl_commit_start_switch(const struct cxl_decoder_config *config,
+>  	writel(ctrl, hdm + CXL_HDM_DECODER0_CTRL_OFFSET(id));
+>  }
+>  EXPORT_SYMBOL_FOR_MODULES(cxl_commit_start_switch, "cxl_core");
+> +
+> +int cxl_hdm_unpack_decoder(struct cxl_decoder_config *config, int id,
+> +			   u32 ctrl, u64 base, u64 size)
+> +{
+> +	bool committed = FIELD_GET(CXL_HDM_DECODER0_CTRL_COMMITTED, ctrl);
+> +	enum cxl_decoder_type target_type = 0;
 
-Move init_completion() to just before the interrupt is requested.  It
-only touches vde, which is already allocated, and the statements in
-between do not touch decode_completion, so the completion is fully
-initialized whenever the handler can run.  It acquires no resource, so
-no failure path needs to undo it.
+Setting an enum explicitly to 0 isn't pretty.  Previously it happened
+but implicitly.  Particularly when that isn't
+a value that the enum can take.
 
-Fixes: cd6c56feb591 ("media: staging: media: Introduce NVIDIA Tegra video decoder driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/nvidia/tegra-vde/vde.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I don't have a good answer though.  If we added an enum for 'not set'
+though it would kind of imply anything should rely on that value.
+I'm not sure we ever clear the decoder on uncommit, so it's not like
+it returns to this value when 'not set again'.
 
-Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep, with
-the tegra-vde module built out of tree from the unmodified 7.4-rc6
-sources.  A kprobe test module held probe() for 1.5 s right after
-request_threaded_irq(), and a second module raised the sync-token
-interrupt from another CPU inside that window.  With the unmodified
-module the run reported the trace above in 3/3 runs; with this patch
-applied the same test produced no report in 1/1 run.  The natural width
-of the OPP/IRAM interval was not measured.  The module builds at W=1
-with no new warnings, and checkpatch --strict reports nothing except
-the missing signature.  The order and the surrounding code are the same
-on master b3b75d4f18c4, where this patch applies.
 
-A reproducer is available privately on request.
+> +	int interleave_granularity;
+> +	unsigned long flags = 0;
+> +	struct range hpa_range;
+> +	int interleave_ways;
+> +	u64 end;
+> +	int rc;
+> +
+> +	if (!committed)
+> +		size = 0;
+> +	if (base == U64_MAX || size == U64_MAX)
+> +		return -ENXIO;
+> +	/* A zero-size decoder maps no HPA; its range is empty at @base. */
+> +	end = base - 1;
+> +	if (size && check_add_overflow(base, size - 1, &end))
+> +		return -ENXIO;
+> +
+> +	hpa_range = (struct range) {
+> +		.start = base,
+> +		.end = end,
+> +	};
 
-diff --git a/drivers/media/platform/nvidia/tegra-vde/vde.c b/drivers/media/platform/nvidia/tegra-vde/vde.c
-index 878a5b37846c..aa20d8aac526 100644
---- a/drivers/media/platform/nvidia/tegra-vde/vde.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/vde.c
-@@ -300,6 +300,8 @@ static int tegra_vde_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(vde->pmc),
- 				     "failed to get PMC\n");
- 
-+	init_completion(&vde->decode_completion);
-+
- 	irq = platform_get_irq_byname(pdev, "sync-token");
- 	if (irq < 0)
- 		return irq;
-@@ -334,7 +336,6 @@ static int tegra_vde_probe(struct platform_device *pdev)
- 	INIT_LIST_HEAD(&vde->map_list);
- 	mutex_init(&vde->map_lock);
- 	mutex_init(&vde->lock);
--	init_completion(&vde->decode_completion);
- 
- 	err = tegra_vde_iommu_init(vde);
- 	if (err) {
--- 
-2.43.0
+Just do this along with everything else in config below.
+
+> +
+> +	if (committed) {
+> +		flags |= CXL_DECODER_F_ENABLE;
+> +		if (ctrl & CXL_HDM_DECODER0_CTRL_LOCK)
+> +			flags |= CXL_DECODER_F_LOCK;
+
+Add a blank line here to separate setting up flags from the next bit,
+
+> +		if (FIELD_GET(CXL_HDM_DECODER0_CTRL_HOSTONLY, ctrl))
+> +			target_type = CXL_DECODER_HOSTONLYMEM;
+> +		else
+> +			target_type = CXL_DECODER_DEVMEM;
+> +	}
+> +
+> +	rc = eiw_to_ways(FIELD_GET(CXL_HDM_DECODER0_CTRL_IW_MASK, ctrl),
+> +			 &interleave_ways);
+> +	if (rc)
+> +		return rc;
+> +	rc = eig_to_granularity(FIELD_GET(CXL_HDM_DECODER0_CTRL_IG_MASK, ctrl),
+> +				&interleave_granularity);
+> +	if (rc)
+> +		return rc;
+> +
+> +	*config = (struct cxl_decoder_config) {
+> +		.id = id,
+> +		.hpa_range = hpa_range,
+
+		.hpa_range = {
+			.start = base,
+			.end = end,
+		},
+
+> +		.interleave_ways = interleave_ways,
+> +		.interleave_granularity = interleave_granularity,
+> +		.target_type = target_type,
+> +		.flags = flags,
+> +	};
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_unpack_decoder, "cxl_core");
+> +
+> +int cxl_hdm_read_decoder(struct cxl_decoder_config *config, void __iomem *hdm,
+> +			 int id, u32 ctrl)
+> +{
+> +	u64 lo, hi, base, size;
+> +
+> +	lo = readl(hdm + CXL_HDM_DECODER0_BASE_LOW_OFFSET(id));
+> +	hi = readl(hdm + CXL_HDM_DECODER0_BASE_HIGH_OFFSET(id));
+> +	base = (hi << 32) | lo;
+> +	lo = readl(hdm + CXL_HDM_DECODER0_SIZE_LOW_OFFSET(id));
+> +	hi = readl(hdm + CXL_HDM_DECODER0_SIZE_HIGH_OFFSET(id));
+> +	size = (hi << 32) | lo;
+> +
+> +	return cxl_hdm_unpack_decoder(config, id, ctrl, base, size);
+> +}
+> +EXPORT_SYMBOL_FOR_MODULES(cxl_hdm_read_decoder, "cxl_core");
 
