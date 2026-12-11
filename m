@@ -1,97 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995809;
-	b=M4rGUV66X29QB5EHxdN1z1IKtQTD9FVvE88xHWfmWm1u07NvY0v6Nkv7SZHm3fzHlQYd
-	 GbgDyzNSkjlK6dQW1Cf4xnNK7ZPxuuuyKNPz9OqQZtAbePB53kCg/fpkysYJpKDw9/kxY
-	 zJmLCHyMMruCKVCAdwOUGXpqzNqc/rOdiLnSbLX24LnWL8pRE5tSNSynwMsh6HmdS8rys
-	 T9a/3MfD/PiueMV8gXhZQgIVW7m4dWcIDGw+LXZSDHMlqRh3FypQ+Wny++ZDoug5gCk7h
-	 V5ArMPN437Y3mKDI1CcLoLVVSSgED/VCQfRjerbEMT+vl36emXzqQUypMrXnFlVmZ3A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995809;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=lHPsbO4XmFXcVhTcAPbvKuXACoTwFjA3KeGsAbTVIl4=;
-	b=LEdCxcDaWH38R1eYL9RDnw/buNxJcx+8gPiqPS83Tkb7HDtzM86tX09TFfdgCf3Ipznl
-	 dTQNpt+vbv1eW/SjejHerKqvKv/R8hH7ztRquBI94BQEvJ1oqh+uQMJerEXLwK7+2GPsU
-	 rT9+pdycXveosdmQ5u+MtMoa6JhNLiOe548t7ZxKDqS/+nefVMfLD6m1BgGto9F3N3Wk6
-	 poUY/g9QIXFeVwuWUlIDKDjlGCJQAL4dnX7ZKbyT7x6WRKsGZ63T5PuWetff5XLq7Gnil
-	 IZkntCb1vvlh21mY765N1KCk1SYvjkPnJrjyZL92sI3ULHG449kyjBOGIojjt3SMapw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsbnzrXA;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796996277;
+	b=teGVXgH3Uo55EFvww6n8RwmG2TB6N6AGAJjYQEnLOzOA7Xqpgrv7jTyGnOC9rLqSvYoP
+	 nVD7SlwKz02oPUags94gZo2QaM48KYX2d6hKqGS3X6HkutfRpd3dLlA+U33cj0khwSb4h
+	 aPRer/arVoHtDRRVyS/BJSqzN6DfD+GxB5dSDualS3LAsanRNZPx8fa85c4vG720fx7pi
+	 TgAORdUfvLRSbu7Vs99i9+DTFE54ZPzUKNgb99TVEICMERdmE4axCa6ojBZXVU2/XUMag
+	 xIoulaO7gMeFyay8fwy6wq/w6N8uzXm0H2UDTsTM0nSy2jrHDkOLWib0O45FgHbR/4Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996277;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-ID:X-B4-Tracking:X-Change-ID:To:CC:
+	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=oEY0nnR/ZXTm+xo6JelGPgmST4xy8bevufzJU+J/EBI=;
+	b=bCCVhOCAUABIMtmBF0m/AuIqRs43ldXZPYHmM94qKjz/Lm0xso1WU0isvEZHaK69QHYN
+	 a5ynDmdQmJzbcmkD+EQMBUglmciGbbd+GkYWjRt2DyHrjjqZfnnkVzPo+h76R3MBo84uh
+	 tYU4DLo0PQPtWPHE5Y+yrsQOz6a8j11zZjZzWUm2eoPriNkxlsNFNCRa63zSWTwDlkN4w
+	 FZ+3HLYIZlLEAPwpMsJk6+LN07PTlowI1x/aFj5vtdX/3TIz8QeK1ElcYE8vA/PNTdrL1
+	 BVBBbdBkQVhrYNJD2BedmL7LRBwNoq4Y32nX2LM5xg2FIbGWHXQhuIw57Egd+p/gr1w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ji+VskkJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.53
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010053.outbound.protection.outlook.com [52.101.85.53])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC05606A31D
-	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 13:30:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33331606A33B
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 13:37:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33331606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZsbnzrXA
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so739350f8f.1
-        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 05:30:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796995807; x=1797600607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lHPsbO4XmFXcVhTcAPbvKuXACoTwFjA3KeGsAbTVIl4=;
-        b=ZsbnzrXAMh+qT6mDI38DHsvBatuBcY5bM6VWmQz2krJm0MLxqzpXwN69EtQuj9GHz0
-         K7DrlOuZ9sL8j6myuoObZ5DHd6hI0Pq713LmtID8WvwC/osbVyhB8BuBd7nQE4J+mbSW
-         F1kHjMWpBev97W0XAyciZnIcUvt5NVq9sJQZ99eLhCkKONqaipUD68Vq7RrKefmKHEbG
-         gbtqmSgYMt0pGSEFweIMaqfusY11wzQGT2L5kPBOXeJOR0JKi8c+gFYe/bUCSvAFJ2b/
-         0rskn6gSGQnXqgt8242I2icqiHl0tJOxfjIlhuRHhA4ksRZzIHAJBBDM75oBBEJGLh7f
-         SL9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796995807; x=1797600607;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lHPsbO4XmFXcVhTcAPbvKuXACoTwFjA3KeGsAbTVIl4=;
-        b=fhGD396AKG0Lo60pSjiXyAsCX9fENVPgAR62TDD5oqfO1P+uSKtHn04hmDNeiTqGQw
-         qKq8ovFUMjMHoE14uZqP5KxbaiwMuWB+w63RyoUtsi4dGec3El4m4mpbUPM3JvMQ/5XL
-         lgfiUUv+fd6RnbdZ4QDu3XAYQ/Iplv30/IGI5sd1fgbtV0ji2RPttYVSvN64HnhQ1Bco
-         ToQ0t9R64SStI8O6ydCXSLNkWHBay/+DYjzhliQmDCQCqe6am2lvt7o21QBsBcY3fiWI
-         yWA4JXbRpqMwDLeosH/0OVIfBDC7knLkHXr7Dj4PjBBSTSOiRuyBZlPt6S7EySB00kAN
-         53XQ==
-X-Forwarded-Encrypted: i=1; AL+hErFOpLK4zJupUkrOu2ztUhszR1zk4YWkQmwftQt8i4qEaNvno88FLkl6JUikH3YbDurvAzcOjvtR0LkKdA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFLmYsd9EBlw0T1wEyRd7ixao3xjY3Mg8OAc27TuMgV6dP89pU
-	b0eJZorAPGIY6le0Z8zakchCHozRH2ni17KvLTUxN/tiVL/yVgEcRtn7AeG4OwiL
-X-Gm-Gg: AZFdTZcznmVnCxhYW855KOmR00Y6wV+js2z8xvWdg++7/xWVrRGbHlPa530tMtc4c11
-	uDpTBaKwLMIwezXD8dnXELLr7h7+7tA29nu6NHUycUcAHmAljCCz/WJ31flP2XvcybD3oCb3eEF
-	tcOgtBA7FL4ztqTknEd8W5NN2Xa31DFAEj8Y+rTmH6MkAHebZJXjKscb82wn4UE9O9qQyyYEu1S
-	+7z5gJ8CYmVqoastqboVfCKBjNbIn6AbDAYqfgkZa/CgIzLSbHkalEAccvxlYeeQfnZ/3byk2yO
-	OfZZz6J5w2+qDmCWVM1PNv3g1tq6K0oWX4hA/Rr8mpgPKFbEN5V1zCBGNB0jmsiHes88kMdCDpD
-	5d+NdXrfH24ydq9bg8UyHGP6BrIhIiXmAai6KhBxf+jSoyY/qNlyM6LctXfBR6oZDFbPTyw12kK
-	1lKH7FvGnnHFzBt+DD0ILJ6nyScrW3rE+QumGCdHe+BZvT+8rci5qcxGczA5WUN5YiXftV2SrdM
-	vroYQ0iqsc4ImYBOEKB1sb3xTXLK2tyAmVWt1Hd3j9tZTrbKZ38y1StDNycZWENeAlr2zBjVtl8
-	KDhXi1uyB8iLmHuXbnFm2r/tpA6duNa1/0Wvbw89SHNu+bjh+5wM/yuagSw=
-X-Received: by 2002:a05:6000:607:b0:4a6:ed6f:7a6d with SMTP id ffacd0b85a97d-4e33e3b679emr4657828f8f.28.1796995807080;
-        Fri, 11 Dec 2026 05:30:07 -0800 (PST)
-Received: from macbook-m1-fed.lan ([159.147.128.1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b1d99sm5677940f8f.11.2026.12.11.05.30.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 05:30:06 -0800 (PST)
-From: =?UTF-8?q?Manuel=20Jes=C3=BAs=20Romero=20Mateos?= <manu4.2012@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org,
-	=?UTF-8?q?Manuel=20Jes=C3=BAs=20Romero=20Mateos?= <manu4.2012@gmail.com>
-Subject: [PATCH] drm/tegra: Use the imported dma-buf's reservation object
-Date: Fri, 11 Dec 2026 14:29:39 +0100
-Message-ID: <20261211132939.190237-1-manu4.2012@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ji+VskkJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d9vnlgTJIfqGXtwbTXnn9NOgtxu5LC4zX9wqBQux5GtgnpZIpeY0uL/iBbi3yhZg4WOT5HTCbxsP3UZMEtJasgCfYmMqrQ6LJQ+MdvHrMi349w0ZHfBPKbhhcgdfCMQ0F+FmkP06H4qU3X7qElIvuhTAVVZF5LcFMukMQEGj0Y+7u02Pc6UHpz510sprAQUXWQj7fwRrwibKHimwmJ0E4e2z6pdTMaKV8khsvHGQ8VL+U0YgNiFkyiKvL7IQw000tuWyTqiGuO5GO0epGUDGgSdVrd79JDyr7NgbyF5Ie/Z2o8WGRuz2vOU0Dqvqn1ylFVxkdjlPRxNd5vymZVkRlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=oEY0nnR/ZXTm+xo6JelGPgmST4xy8bevufzJU+J/EBI=;
+ b=vDurWXl+WnnMVWyFzougG5C0BJzGPOde/Q2DYOOxDCPmcyjJInMwx+73DSlyR58hUSfJG8aA678+XXr3IsbOqFTEENGaKDSOQu7UxEmcRt9NKUSVO3yDm7CJhu+EftiV/lzRPN33KvTuBHJUoTIlZvgf7KTR93Ik92mBW0aOJ/f6i1De9nRqNf+NsMCYvfizFFVs0xSEEuSoD1xuXCBxtXq39+/UHnTcgTPnrQQcSlVUA6WzaCAiPJr3Lpr0g1TBcg5xttD0oeIpvuHasheFd7sJf9Z5Yr/XA2OH5jAqBpKXuJyeKSiTLBc5CZa0jORC2nHe0ZsZ454JZSpvEj609A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=pengutronix.de smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=oEY0nnR/ZXTm+xo6JelGPgmST4xy8bevufzJU+J/EBI=;
+ b=ji+VskkJKg+cudrQ/jzMu+1tntLiySG0Fw1MrPiQ8NnDednFmE1TzlnoTOfWLCYkDaNiKUSC6DQ1nzwmzyd/hcKqctql+2D6zWeFaYZ//XGcohN+xxZ0aJhLpFuHmQ6++f/R2mKB2WRukABulUCqc9VRBIxxSMl56VCrhb4Vpo1b4s+XkTrZiV1mC6hAjDA01Cv9k8HBL35vwHXIrNMmfDusB/TRV5J+pGXO2E9ratg+b1M7Bxb6cKcwB9Wh8k53+LzzQk38+dR4kAzMsxorwvRMcmc793hnuLNfYpHRhOD9JkAVqEySXRYFvroScnAEi4XjboBjwjz1jnJL1W8EBg==
+Received: from MW4PR03CA0222.namprd03.prod.outlook.com (2603:10b6:303:b9::17)
+ by PH8PR12MB6988.namprd12.prod.outlook.com (2603:10b6:510:1bf::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
+ 2026 13:37:48 +0000
+Received: from PH1PEPF00062F2C.namprd03.prod.outlook.com
+ (2603:10b6:303:b9:cafe::96) by MW4PR03CA0222.outlook.office365.com
+ (2603:10b6:303:b9::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Fri,
+ 11 Dec 2026 13:37:47 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ PH1PEPF00062F2C.mail.protection.outlook.com (10.167.243.133) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Fri, 11 Dec 2026 13:37:47 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 05:37:22 -0800
+Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
+ (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 11 Dec
+ 2026 05:37:21 -0800
+From: Jon Hunter <jonathanh@nvidia.com>
+Date: Fri, 11 Dec 2026 13:37:18 +0000
+Subject: [PATCH] reset: tegra-bpmp: Set can_sleep for shared reset
+ serialization
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -101,84 +105,76 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261211-tegra-bpmp-v1-1-92951fea044a@nvidia.com>
+X-B4-Tracking: v=1; b=H4sIAI38G2sC/yXMTQ5AMBBA4avIrDUxJf6uIhZag5GgaRGJ9O6K5
+ bd47wZHlslBHd1g6WTH2xqAcQR66taRBPfBIBOZo0QUO422E8osRkgs07TKq6JXGYTAWBr4+mZ
+ N+9sdaia9vwfw/gFqSandbgAAAA==
+X-Change-ID: 20261211-tegra-bpmp-218339697db4
+To: Philipp Zabel <p.zabel@pengutronix.de>, Thierry Reding
+	<thierry.reding@kernel.org>
+CC: <linux-tegra@vger.kernel.org>, Jon Hunter <jonathanh@nvidia.com>
+X-Mailer: b4 0.16.1-dev
+X-ClientProxiedBy: rnnvmail203.nvidia.com (10.129.68.9) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH1PEPF00062F2C:EE_|PH8PR12MB6988:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2a344020-424f-41ee-6271-08df578bf166
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|36860700016|376014|82310400026|23010399003|18002099003|10067099003|261102123227099003|56012099006|261022105027099003|261026140227099003|261028144727099003|261022075727099003|261021121427099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	9mNNJJdJQjzXW3VHafeHDYgwbKX7Tiw24kaQ+QzAlHyvw+O6DqQtXTX1t/2uwNEDbf2s+2I+B6HfYVaggsdAwifz2wThiTbv61WZHq7UOh8+ejqNvod7ykg9g9MyhsJeVvtryjmUMEwa87XnLPnHd0B8dQD/m0Vz4EvifTLLlo3K+AxezaWeDPefzRGZyqWvpRVIynQuH8ylL3D2a+PJLjDOCC+dsh/Ar6tKiOJslk5FLOhKKzZx8zxsTejGS0OOIb3icyZXd6y5/Mc6WwuJ5S4p/2oJkfow3XiXF3yyzMPWSbdy8dSVW2V2KkTwa9+BO5tT3NWCoKauVEHAOKkzqECTjbUGJWJD5IRb9JZ/wha/1DxXt5GfEffmN+qnm4GJrcl0K6WWBxHtL+UrOx+n/Q7QIamXl0aZ0hNJKtW3cetA02ozuyD0uQFDQi8aBCvyi6M+I2hpc5Eyj6PHDdPoghEGW8M1NV5l9tnLtPZOubvTn3+nnx97cFEthL9PFjzVK+AKeKoLFKtFEx06QGwLidbNGSNR+lL0FAczzs0zVj+r0HSJI5iGzRNagfyd9pBaX2qrd11flE08ex3Ico63bJLf9iVN5e1Ioftbg1xe/vAQm5DBzr2IxGlUkZi1+uCreQmn2m08Z4iB8532cRukUrYzqiyQ4noLrjkTKShe+FwrqFnm0uRoMhJJAzzq07x4pxWZb5LCm/x+hwLNjd29pA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(376014)(82310400026)(23010399003)(18002099003)(10067099003)(261102123227099003)(56012099006)(261022105027099003)(261026140227099003)(261028144727099003)(261022075727099003)(261021121427099003)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	VfpkeBmMDkLLQe6S2HViTFtxXmfZasiVGA4mBvpzBGkqI8noAxF8M5AEc2K+ezfAd1j4LTMufua2YwjIvt6883Be7NYfzTEOfen5jKeOb0JeW1bmyxmE85NllmEBYX9Y66KpR+yly1Y8QTnD1Z/GAYydgUcwKmvxPZL1Zrr3BdGFEWK09xVsOOQrhFRZA06VJXncms98wZS/pY7B5UesAD01s7YziMRJStbJs4boT59GLp47Go/5CFQBGQWYt01+BiYwD5SJVEo1GctxVZ9ufjYka51pE0QwL4ZKzvr/kqU++ZP4KCEcpPUtisRwILTC0DkUYe9TBkW0RnKKKaqDtbwbG7CzVwlpspVy528zPMWHTpvKu0uKOTtJujQYKASBIHFQS+su6DumqrnTmXBhsYvzKq5nB/gxyTyuh7r/WWBTkIyZEhWaWOoH5HzQB035
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:37:47.1071
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2a344020-424f-41ee-6271-08df578bf166
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH1PEPF00062F2C.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB6988
 
-tegra_bo_import() creates the GEM object with drm_gem_object_init(),
-which gives it a private reservation object, and never replaces it.
-drm_gem_prime_import_dev() does replace it for the drivers that go
-through it (obj->resv = dma_buf->resv), but Tegra DRM has its own import
-path and skips that step.
+Commit bd357ffa1145 ("reset: core: Serialize concurrent deassert/reset
+of shared resets") added a 'can_sleep' flag to indicate if the reset
+operations for a reset provider can sleep in order to serialize shared
+reset operations. The Tegra BPMP reset operations can sleep while
+waiting for IPC completion and therefore, set the 'can_sleep' flag for
+this provider to serialize shared reset operations.
 
-The private reservation object of an imported buffer is always empty, so
-the fences that the exporting device attaches to the dma-buf are
-invisible to the plane: tegra_plane_prepare_fb() calls
-drm_gem_plane_helper_prepare_fb(), which asks obj->resv for the write
-fences, finds none, and the atomic commit does not wait for anything.
-The flip is applied at the next vblank even if the exporter is still
-writing the buffer.
-
-This shows up when a buffer rendered by another DRM device is scanned
-out by Tegra DRM, as on Tegra X1, where nouveau (GM20B) renders and
-tegra-drm drives the display. With a Wayland compositor (labwc/wlroots
-on Mesa NVK + zink) rendering a linear XRGB8888 buffer on nouveau, a
-band of tearing is visible whenever the compositor's GPU job takes
-longer than the time left before the vblank.
-
-Tracing dma_fence, drm_vblank and gpu_scheduler events for 4 seconds on
-a 60 Hz panel, with nouveau adding its job fences with
-DMA_RESV_USAGE_WRITE (as upstream does), and the compositor's job
-(about 10 ms of GPU time) depending on a client's job:
-
-                      flips applied before     dma_fence_wait_start
-                      their GPU job ended      events
-  without this patch  66 of 77 (85%)           0
-  with this patch      0 of 77 (0%)            79
-
-Without the patch the flips were up to 33 ms early. With it, every flip
-waits for the compositor's job and the tearing is gone.
-
-Sharing the dma-buf's reservation object is safe: bo->dma_buf holds a
-reference to the dma-buf for as long as the GEM object lives, and
-drm_gem_object_release() only finalizes the embedded reservation object.
-
-Fixes: 2e8d8749f6f9 ("drm/tegra: Support DMA API for display controllers")
-Signed-off-by: Manuel Jesús Romero Mateos <manu4.2012@gmail.com>
+Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 ---
-Notes for the maintainers (not part of the commit message):
+ drivers/reset/tegra/reset-bpmp.c | 1 +
+ 1 file changed, 1 insertion(+)
 
- - Tested on a Nintendo Switch Lite (Tegra X1, T210B01) with a v7.4-rc6
-   based tree (Linux-NX) that carries the board's device tree and the
-   nouveau support for the Tegra GPU. The patch only touches tegra-drm
-   and does not depend on those; I have not tried other Tegra SoCs.
-
- - The fence-wait counts above come from the dma_fence_wait_start
-   tracepoint; the early flips come from matching each
-   drm_vblank_event_delivered with the gpu_scheduler job of the
-   compositor that was queued before it.
-
- - I looked for other users of the reservation object of an imported
-   object in drivers/gpu/drm/tegra and found none that this would
-   change: the only other match of "resv" there is
-   iommu_get_resv_regions() in drm.c, which is unrelated.
-
- drivers/gpu/drm/tegra/gem.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/gpu/drm/tegra/gem.c b/drivers/gpu/drm/tegra/gem.c
-index e6aa6dae4ec8..563d4e9ca615 100644
---- a/drivers/gpu/drm/tegra/gem.c
-+++ b/drivers/gpu/drm/tegra/gem.c
-@@ -495,6 +495,9 @@ static struct tegra_bo *tegra_bo_import(struct drm_device *drm,
- 	get_dma_buf(buf);
- 	bo->dma_buf = buf;
+diff --git a/drivers/reset/tegra/reset-bpmp.c b/drivers/reset/tegra/reset-bpmp.c
+index 4c5bba52b105..ef33bdc94b0b 100644
+--- a/drivers/reset/tegra/reset-bpmp.c
++++ b/drivers/reset/tegra/reset-bpmp.c
+@@ -70,6 +70,7 @@ int tegra_bpmp_init_resets(struct tegra_bpmp *bpmp)
+ 	bpmp->rstc.owner = THIS_MODULE;
+ 	bpmp->rstc.of_node = bpmp->dev->of_node;
+ 	bpmp->rstc.nr_resets = bpmp->soc->num_resets;
++	bpmp->rstc.can_sleep = true;
  
-+	/* Share the exporter's fences, or plane fences never see its GPU jobs. */
-+	bo->gem.resv = buf->resv;
-+
- 	return bo;
- 
- detach:
--- 
-2.56.1
+ 	return devm_reset_controller_register(bpmp->dev, &bpmp->rstc);
+ }
+
+---
+base-commit: 065bc586f60ad077f3887e9d1ebf3b8b9600aecf
+change-id: 20261211-tegra-bpmp-218339697db4
+
+Best regards,
+--  
+Jon Hunter <jonathanh@nvidia.com>
 
