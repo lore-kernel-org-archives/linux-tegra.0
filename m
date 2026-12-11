@@ -1,106 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.67
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796975043;
-	b=CRxT+zWSfbwyxtj3KS0KeijXjtQBATraBy7V+N7Lyrk1fqorDRMzjX4IxnQ4hKI+U3US
-	 REHN1ncMcvpUw7aJoseb7J9oIPBW/oTCCVQdJxNLgrPQ40c1MFO8zGptH0eRveu2TwrxW
-	 B5pdJy+mizJ5dL2lcJUgNc+5hzlo4Emjd6z859mlbSU48Xxln9q2/1Z5DY5AKBJCEEjdT
-	 iI4wKDvFANFOPh2g9XF7M1/2LppQulK3ZnU6WC2vODIrUUUQC07wPieQBesc9+0Itv8WY
-	 FzN5gTvhkRPNkAKTqbCq5FUgD1HMywOgz1vyX1o7upcj958B7XVxl55rUS7iTfBCwOQ==
+	t=1796975418;
+	b=cs5pHw8PDBPbAoQa7DyaSH8NM4HePW4mR9gqcd6AzCalymXXlJzJBLVV+iLo9cI43StN
+	 rM9IQPSn74VdT6kle/q8k1BGU59pUHP9d8gGHQQM8FbRFLWIH8Evfd5BPlevS7aqv03bW
+	 Xqwmuami/9D8o4t+nmJfAosLVLJEwrhSQko7qdcKDDuJjK6U/RSwKWCQ5yROp42D/Bw6F
+	 cOb+he+jq0XmvAtgfqQg/rjQZo7xuPZ/eV3m178tprQ4KeqjWJCkJF2qYIdoH71U6YMxP
+	 2NKBgMYvr7c84GUVVAJeE5kIrN/TxdNUIvCZQ1xRahzlDnVcOWPa34oiNJVfrJWPXrw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796975043;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
-	b=sqLfyBRDUdwhLsKPFKFwdsa4a+PiWJOlgQESo+MwiFYf92L+9LVUkePcqa61dzsM+QHQ
-	 WmxIusNZO0I72G+6L/1cftPsIiQBzHZZ9C+2tYQH+pXICykCwNkKLQbmc1ltpe2QZHlM2
-	 JBjBWGmif5XkwrUidHKle6i9SEKKbU1EVD51LEzY4REicOWhPDIGRpgsM/0VROl8a1z4H
-	 AKTYEtDoxfMncyFEedxu6kSI0NxTAdw5gv+qRCMoFZ4h0Y5ZYVWrbIpELn+5t4Bd+Zxtd
-	 VnAEl2s4hRwQ0wi27TQ1lHPdI/TGhW1Zrg9+b3PZaeURU9lfpO/wN3boeLX7sZwtPUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796975418;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MurSw15h8tDUeMX0/s9lPIlzCGnsQvU557SmhiVGaBk=;
+	b=YwhgX1cylh1BSbYDqT6lRXfIy7AC4i8p0bqvAXtbnBnqKgaDP6qi613yrAVtP1AfYYe3
+	 tSssMlmsml/OJKj4LeAvLFZsyn/LdCawh5eFqvrOBN0Nn2IXTynLY3x+U39NzXBoG2bXV
+	 fwqsSVSJfTJPVo7iJNcrtfUVX75PXAR9wIx2HIaKvf8DpsjW7447vktWD6Y+HRLW0jX6L
+	 P0roB2TNp8FQNaDxZEVfTSwztSY8WWYaeHfgzqhLfJCofVBhIAV/+fJFBMYjpUyPvQ5gV
+	 fuGKYkiWVbBgMOcOBekjCZY2NKuCNcDXaEqSDei9ZXw6BGLejZYDmSuypozniLIpHRA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gJ5JCm2Y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.198.67
-Received: from CY7PR03CU001.outbound.protection.outlook.com (mail-westcentralusazon11010067.outbound.protection.outlook.com [40.93.198.67])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+WAJjNx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D914606A31D;
-	Fri, 11 Dec 2026 07:44:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D914606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2B7606A31D
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 07:50:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2B7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=gJ5JCm2Y
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=KFwq/WNV+MTpSWu4e6no4R47II3oNED0+w7QVfBGVKXeJP8uAIAc22TDiO7lhV8Q3BNf7BoLQFNXhyAmAo81xe5LMV1c75xLQ6iI21lZfHKBtaCAEar8johBayCmSjG8NOnlJvc4GU7Q3Av3bWkIYEktnqQ0L+y6bznBFvqnoTB9bIFFRuXU24WdJ3C6bqQacqN/iU3vFixs0f4gg1aR3/cO68wRnWgXDgy0XttVCIorXknqWOnCvdbrR9gy/MjfmDddZrfIJiVqYd2uDaqxOtfO0COflmoPiRHWGUvBiLYKg2bEMxK9Q7K5I4IfwFfPA6Pc7oUcH98y36iPNRQqnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
- b=mk9ffoJr77OZwtQB0RxWXfFmKY0PaShZSYJZDoFGE0mTUfmBm66dhxzYtBZZwhq7YoSk+NaDm7bNbI8KyDD9/itH5leXRc1qPKLSQ9xxjlBIKdBBlcvUzhZaqUx6bZB5uBlXPKNf5TILgmSl8B43uDZfMVr6UifeKa3ZA9VazM6LPmABJYFPPBqaC7gufxj+VddqKqvBTgRXuTRl1IJHL8oW8z/qzngZ8vZ8wTLQ35Ocivd17wQY02mrtGqE+5tIl7ihN/VllGjKXslADuFiJgMO9v9wXcRFHcu+5zqJWJYogDgXXNGDJ8RyOt0/TnLZM799sMoQSA39z0DWLj+cRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=asWuWS2pLEOW1ElZk/IGHqpLGgVNqYixQ7uBeVwQ4T0=;
- b=gJ5JCm2YV7C6GqtkQyDowo9VGkVB+7J+ricg7xw8oqm6QqNn3yxZrfDt+5GFHbgQkRuW4PRMWe/XrmDWaizuo/XoRhSNWFr+4j4wgG2Mvd2GmRw8Bu0SoLSAfMWaiPwaQdnorp0dp7cEL88fNh6pr569xvpnEoTqsBp9eSUxchqLLaaszUgDgoiT9Bsc2SAmFf6lTBioJRENOJPwaAbbNjv83p6dA2mAPtstFKiuw87872+xC1HrOxkdjt82qF+iSA0oBi8x9nVFIvFlQf0GcKlXMnRnUT+XZPTar0370sXX974wfgLlY3KdssIBpieh1s+ayk/go7qIzhRUQeJ0Ew==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by DS4PR12MB9561.namprd12.prod.outlook.com (2603:10b6:8:282::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 07:43:57 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
- 07:43:54 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Thierry Reding <thierry.reding@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Svyatoslav Ryhel <clamor95@gmail.com>, devicetree@vger.kernel.org
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org,
- Svyatoslav Ryhel <clamor95@gmail.com>
-Subject:
- Re: [PATCH v10 10/12] drm/tegra: rgb: Parameterize configuration based on bus
- flags
-Date: Fri, 11 Dec 2026 16:43:50 +0900
-Message-ID: <rD2kI0J3R9WlfDQx4Vv9eg@nvidia.com>
-In-Reply-To: <20261208124141.181932-11-clamor95@gmail.com>
-References:
- <20261208124141.181932-1-clamor95@gmail.com>
- <20261208124141.181932-11-clamor95@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TY4PR01CA0012.jpnprd01.prod.outlook.com
- (2603:1096:405:26e::14) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z+WAJjNx
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-3866a784546so784307eec.0
+        for <linux-tegra@vger.kernel.org>; Thu, 10 Dec 2026 23:50:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796975417; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eE1MI2xUD9H/DWthnAfEoHw1uSZdwXfMb4PmI2tBrAUjGH+OFdKw1aqm2vR8T+03jp
+         vkXE4yEnQi+EmXG8E2MeCWHJLQ6Te44stl41bR8gsGmtjYzJ9yijxsuw1g8APJR071UV
+         pBW1l0EDrFaoVazZean5Sdp/hhRlKyfQ8RPPlCQ16WaVgaefQ9xD8Cb6lBUrzboG571K
+         AOwvuW7tlXFsyTfIHKKr2bTX6/s4X1uztzwhoX2UFwBhS95FzQ7VnnGbHzPSQyCElVZ/
+         AIQF9CCIxt9d17oiLWdVMfnsOcrCXw1BINhPYiL24AHJOFabupipx1UjDu/nPsjTF7cS
+         Bbng==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MurSw15h8tDUeMX0/s9lPIlzCGnsQvU557SmhiVGaBk=;
+        fh=DM8zi4VcZuyV/7WHIYuaOGfBFSEs4RVn761B6mkU0gA=;
+        b=gVVL9J5gf7dnDrU7vDKK4qOxod3bh4YnyfLwR9LrGxBAjje3qJijtwB2YQQbRpUTU8
+         aUVlkmcGVDvCWBSS+O67G3MofupVnFTYXkcHgLLu2gLt42kmuTNF6JJ6VyHOfwXbkW5E
+         c372ecInvHXvHCXq6ngM6DZs76Id98z0Rs2uy2ZlI8aLABdqu37y1uSun7kCJB4KQIOY
+         rMzciwCtpf2eZVbootiIrJv4W8ooDVvAcY7uUeKI/CpT13+Op5qQRMf+RzXHPEUBndwQ
+         IQnrOUQFYGN/UGnMt7iSQ/2lBdJ40giYHte8zbICkfUXGud642yTXIWP5SngkbIpUk0e
+         sIEA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796975417; x=1797580217; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MurSw15h8tDUeMX0/s9lPIlzCGnsQvU557SmhiVGaBk=;
+        b=z+WAJjNxgGMFrVP5y7PLT35ydrxS+D2hIE7kkvqKwcI0bjV047FRwPpWzHG2ycMi3S
+         68lQddTEifh9rj1WBkgXS+RWkkf0mxQDr2YlscXys+lxsizCcPZ4UgCN64nJtvV2gQhQ
+         /t2vl/B3zAL5avqNubmCmeO+yknd8HX4hsAbKPRBdb8433YkJPPZGtbYtRdvEThRCblv
+         O3m0TIDzCjwaEUJzvqWmlZOnkuueJG61gm8c4jAsZ+CUyxkTmHss8peJdVz6WbQ2j/1T
+         vushn53qhWSRa5HNqOLNH6DuWImFFsDa7OuOf07qM97+W/kAHm1O8u8ZAro4LKJnQFhh
+         WoYA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796975417; x=1797580217;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MurSw15h8tDUeMX0/s9lPIlzCGnsQvU557SmhiVGaBk=;
+        b=vEetx3hCtUkQbqqCf0Kgi4ThBu12YPyUvslTw3yWqmGtffMy7044Md49WuouPzbj3E
+         1uqxeJKFz71+I+v/CB+0MY+r0Qob9aZfBa7rTsSEzN4DinDZauKcBVKyYTJ13ffjBM9X
+         KyOX2I2Htxr9L37JG1YOYZ/t277goWSGm5BUZktf5u3mdlIaHp0/DBfi4GFuubLLTIex
+         V7cT1mPF62CdAUkGAX8EDyrWAnumygde/h2SPUioEpd3ojNDd1jQ1MRQDfVC79W/Ld27
+         CFYQBhatTVFNB68zrnzDS0hfshTLWr5aUL5U6WL2nDFsx/kHse12NTq3pyyh5dAI7WJO
+         2+uw==
+X-Forwarded-Encrypted: i=1; AL+hErFm8aKJR1LFYCwWfwDFHYbmkJiTYyxZxRJrZhjXSWo2V8HYvR58T4phBtjHDtK0mU/NXVdGJXrBx+R+aA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHvLx9Y+OW29so1lUtW3LxwZgJPYF/d0pGcnmtUQrfV+LCHWnAE
+	s1JqoQuFK+emRo5Fd6piaCZbKbPeULonT84RhzwsyzXBoWdxeqwaLPRFLHqtXYfmbr/psOdjQQU
+	KTFFV4xzvwCQ6NvT2SW8L+Sp9JW8ATpw=
+X-Gm-Gg: AZFdTZfqMH00ih6yP6/uUr/6TN0lRNgR9xCoWaL0VnrtTODS236LEc8CVlxtJDOHTHt
+	Nr40poxhYKrW/xJk/7ZPbui3e/lc0FvpSyax0daYRXyI9tWiJrkFR3A2WcXU7o0ffXxEosBBvsD
+	pqQRt/7c8GbUh3K2myPlnql7jOeQ2R/ApNgo5GvYZ5q45yzf2a6m82vWObDhUR5ggbMYTUbPKW0
+	197BrPXCrkwvlG9z6/tGvWrrxipqC2ZpFOlpXj4V9oOlTtrVPZNBO61mfz3tFvFvpb8Q+UUaItV
+	9degVlksjW12w52rlKrLmEq9oshVVtoywh/olV9dIBBFack9YVth8EeUvjIVQJV2gAIbVfRcvFh
+	DxpwpYV1FI3/FgeNIb2qscZRAWTsBfRiCGTkU8wfS9njgJl/OSNRRdCg2MVr9RjcR9SoO3A5oEg
+	jm2XIUYit3cqWjO1MtilJV8jcUWVoeiukvGy79rADaPg4qzL5rUqc=
+X-Received: by 2002:a05:7300:72d1:b0:386:c666:ec45 with SMTP id
+ 5a478bee46e88-389e35ab218mr1719436eec.12.1796975416890; Thu, 10 Dec 2026
+ 23:50:16 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -110,211 +105,771 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|DS4PR12MB9561:EE_
-X-MS-Office365-Filtering-Correlation-Id: aae7c2f1-6f4c-401b-ba2d-08df575a8187
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|7416014|376014|18002099003|22082099003|921020|261026121527099003|10067099003|56012099006|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261028144727099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003|5023799004|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	Hh22nQIWbBcR6UUC3hrbh8r1dJiCGpvb51QgLBDbhBnrWyGjRsvSgmvxak/jv86VZFJsFVVk8KwFzSCxc+wp21xfVL2lS/NJ5Lq0qed3ypQ+AlIZW/FX9lpwylyBKNvg0pQOJZeLbdZpNrzkiUhl+CvDE/m4hZhnRvajOJlJqS3/nPKfmfZFurRI1HgpfibOwnLEXPm83w+ycX4lxi7XSJKvyK0cD5CaGKbaRfIPZbd9128I2TW/80JJtyEeEcfveGkcJioWmdZ3JB4s4FR0VPB8PjSD1my/7b8fMnuNXdcfJf68AS6z5H0RA9RTqpEsoSKY7Rd24ou/mIpbCTOOIpqDn9tpgx0DbQkfHSFrE+ma6F2nJBiHnxUc+lgYrmYJjjOp8NAvJJLbUSnTIP3OzE/lA39bTMJxhzqIC9JN44BpcU7MIoetQz2JUmv1gXQ6k67eEqypzzIeSTAqHdwW4M1EfYnJhLjyeROJRkYavndRrOmzeKps0HQAheOmttxu3HRJ6lIHVcfOwDyjnMali8lYVDBR3+mWXtBD2102jXxp4upWOIdoI504tfbckTPfnAnPahFUKgAxG3Y4g86zJi+gI4H5yHGHf0AeZcZ4m+56TQ58Fl33BuBqHPz+KmeMWu8uznV0QLjA3StuIHG6N2x8hgO4TC8pmIE1Dx9Vn0w86IKis4oo0DNxOpEt5m9WlTPbP93PRNAv6n5/emizDQ==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(7416014)(376014)(18002099003)(22082099003)(921020)(261026121527099003)(10067099003)(56012099006)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(5023799004)(6133799003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RnlFZUlEemlXV2ExUFIwellHMjJZMms5NjAyUEdjSlJwTU1xTy81NHl2Y3lG?=
- =?utf-8?B?NkpwOHJtdEM2Y1kyWWRvVjJFRVIweTlGNFN1SEI0OFZFN1Bpcy9GNmxvUVJM?=
- =?utf-8?B?eXNrTllRYkhySkJmWXBMenBmcGlHU0VBSElNdExaTC9LR0dLMk9ZQVZGdTcr?=
- =?utf-8?B?b2pGa0FNT0tTbCtlZk5KUUtWZWdGaENXNjBDZ2l6Zk9FdDZaVVZoa1RMNTlN?=
- =?utf-8?B?aklNTUo0WTF3anBOY0VMaTlycFF1eWJYbXgyelBDUmwwU2NyTSsrSDZFRDFw?=
- =?utf-8?B?YTExUVFMSTlORVlJOFhIRERtd2laRElGUWVBeWlsZW9HM3NDTjR1U1UrVzFY?=
- =?utf-8?B?THZuYlB5V2ZGME94WVd3V2lueXU1M1VHY3phUDlpZE00dUFkNFJmMGc0bnV5?=
- =?utf-8?B?TlVZUFdGQldTZmRESDhyVUFMV00zRVcxYkN5anZJSEVxdmpKSzNSQk53bGtP?=
- =?utf-8?B?a0doSmJsdXcrRno4YzVmMUU5ekgzK292ZmtreHRKUkQ2S0tUMk8xd1ZYR2V3?=
- =?utf-8?B?Tmw2cXNmSXNqN2syNnBBa3JsOFBaUXNvWFo2QWxWN2RzbnlXRE5nK1FEb3Nz?=
- =?utf-8?B?QmROd2FmVU9JaG5UbGhYM01EM25IMjBDbmY5RmwxZGNaTzRnQmRJcXlpY2Ey?=
- =?utf-8?B?Ym5lK1FWNzdBTE5kSzVIZDRUd2hMcHNvUnVmeTVLdHQzckhmRG5ndmxQajJ6?=
- =?utf-8?B?amJ4RlN5cUkvbE5pUWx5dFBic0l5SXM2SFdRa2h5QTJSMUh1Q0JvQ1pUc1Bq?=
- =?utf-8?B?QlVlRlJYU0xCdEFkb2h3cys3SkpYVTMxUzZtL1VEQWNudGJJczROR0JiVlpS?=
- =?utf-8?B?Q0srOWcvdVNBTXUxaElIVThQZ1QrVGlxb1ZLcklMc3h1dDBwbFE2U01EK3cw?=
- =?utf-8?B?YkQ0WGxEQkhwZ25mZUZxeWRxYWtoclJMc1ZyQlUvZTBTbzBZUnRHdTZNMnh3?=
- =?utf-8?B?ZjZkUlRLMFJWdFFRSjNKQ0pEQWNFWWZ6MU1QNFA1U1QyczJNbGl2R0FjaFZy?=
- =?utf-8?B?M2VOaUFFbFdGYWw0VkxXcE5HZXV1Uk5oeTdBb0R1S3hGOVhIS2dpbks2aFdP?=
- =?utf-8?B?a1d5b2RhZU1yLzdUbmk5ZU91ZWpaWHZ0R3IrOHdyWTNJeCtKOGNIZHJSRzVh?=
- =?utf-8?B?REdHY2IvdWFab3o3SkZybVB2WE03dzhUaThWYWUzTjFrVE80U21zcDRQbytP?=
- =?utf-8?B?VlZ2N0pZUVVzQjFpZzQ3VFdDSGYxcFZJV2tYYkJnd0N4cm9UamlKenRXVXQr?=
- =?utf-8?B?Und3T2pHa1Fha1ZuUU04M1FIRXNIVFZMWUlYTzlVMWszUDJSOGpDa2NEaVB4?=
- =?utf-8?B?NWtQemZCVXA3ZHl3c3FKWGZob0hXNHE2clRhQzFTS085bDByRlpCZDQwaHlN?=
- =?utf-8?B?TkFCQ01lbkk1ajR5WFdST0N0SVhINXU2dzhWVXJOV3dBaWhzbWExNkZoYXVt?=
- =?utf-8?B?OHRlc2w1cWlKY29IZW43ME5oS25mSkVuQlZXQmtXM0t2RHJRbng3Q29yRmsz?=
- =?utf-8?B?bG1BWDRUQ29pU2VjU0E0L1pGaWt2Wm02MDI1MEY2VDVHSmJkalI2ZU4yTW9h?=
- =?utf-8?B?cUQzbTR3NTNvcGVheml6dkpFZEhaOUNFWm9WdDZKOG5nMjBCZnNOZzY1UTRG?=
- =?utf-8?B?L0VHNEZlV0xRTndQbVM3S1B2MDlBRjJrdjdoS0ExMEkyUDB5V0VDYmJuQyts?=
- =?utf-8?B?MUVnY0tRSnoxQWUrNkd1M0Z1Z1VITXZYUHh2QXJlYlpya3Fpdm53NGkxTG1S?=
- =?utf-8?B?WWtHQklIN1JuMXVPaXFYbjJuU3FBcnVTQTdwQXJmZm9xSjJjMlFicjNzM1JE?=
- =?utf-8?B?c01uSmJqM25DNEFpZVJHMy9vR01qdkorMVhDZ0dCS3pzWUx1czh5aTNkNm81?=
- =?utf-8?B?dWdOTVpZU1U2ZjZ4V25WaHdCUWJ2aWdySjNiSVN0Z1hCME1yZ0JUTlppUHYr?=
- =?utf-8?B?SFduczRUR2g3Q1lKWjNiZ0JQNm40ZkVQM0tQSnMvSmV6UlFDbjRFb0RCRWNz?=
- =?utf-8?B?ei9DMHcycVVvdG5WdWRoUTNMTk5WNmowelFYUTUxZWpNM2g4N2Z6aTAwc1B5?=
- =?utf-8?B?eG15ZGVaNXQ2RUVzQXkxNkwvZEtQU0hWVmg0QlFGc0k3eS9IZzlpTE5idVBY?=
- =?utf-8?B?VlpqRkl2TExkRXM2TjVHK1lRUUNWMkdMRm9EdUEzT1U1NDVKUWJSZ2RFSk1z?=
- =?utf-8?B?TEVxZGxqZVlydnNGSDBBdlJ4ajFNZmtoWUZFeUJ5ZWVrS3NxNFlDWkV0TWhX?=
- =?utf-8?B?WGd0TjM4RE1YOWJmR0xGeEVOdXlPSmVVRVVQL1hjMnRTV0RqZ0lmOGI4MVl1?=
- =?utf-8?B?S3M1U0h1R2JJOGFoQittYTNUNGdsMDRCWVpIQ1N3RmJ2NVAwYmo5bzBFV0hG?=
- =?utf-8?Q?2VkuefurBhj5qZ1BOmiLCrKomcQc84KKn2cN1s+xohorL?=
-X-MS-Exchange-AntiSpam-MessageData-1: WAN/mHQPdDR/Gw==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: aae7c2f1-6f4c-401b-ba2d-08df575a8187
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 07:43:54.4060
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZYRnZYyQan24dbtangaJAPRNFIxOYH7walAi/IG2Aerv7ibDawWGFW4D4NXweM3omGLpFAYgTrvjtZxm81w7qg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS4PR12MB9561
+References: <20261208124141.181932-1-clamor95@gmail.com> <20261208124141.181932-13-clamor95@gmail.com>
+ <3VjPGxS3QR-g77Z1Fz7bbQ@nvidia.com>
+In-Reply-To: <3VjPGxS3QR-g77Z1Fz7bbQ@nvidia.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Fri, 11 Dec 2026 09:50:05 +0200
+X-Gm-Features: Aa3M54oQcxaONid84TwrytEmkH_81XIvjN4rJidbXO9wi6RcKfqgMV4tqDxZI8w
+Message-ID: <CAPVz0n19L5xrCVAwobLXanV=0O=PZqr5Zv6BZ9WLRAUa9-SraA@mail.gmail.com>
+Subject: Re: [PATCH v10 12/12] drm/tegra: Add support for 8-bit CPU interface
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
-> Parameterize configuration based on bus flags passed from the bridge or
-> panel. The supported flags now include pixel clock polarity and display
-
-Pixel data polarity. The pixel clock is different.
-
-> enable (DE) polarity. In addition, add bus-flag state checks and
-> fallbacks if the next bridge does not provide any.
->=20
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> ---
->  drivers/gpu/drm/tegra/rgb.c | 49 ++++++++++++++++++++++++++++++++++++-
->  1 file changed, 48 insertions(+), 1 deletion(-)
->=20
-> diff --git a/drivers/gpu/drm/tegra/rgb.c b/drivers/gpu/drm/tegra/rgb.c
-> index d48d498068ac8..c6babfcf640ff 100644
-> --- a/drivers/gpu/drm/tegra/rgb.c
-> +++ b/drivers/gpu/drm/tegra/rgb.c
-> @@ -5,6 +5,7 @@
->   */
-> =20
->  #include <linux/clk.h>
-> +#include <linux/media-bus-format.h>
->  #include <linux/of.h>
-> =20
->  #include <drm/drm_atomic_helper.h>
-> @@ -106,6 +107,7 @@ static void tegra_rgb_encoder_enable(struct drm_encod=
-er *encoder,
->  	struct tegra_output *output =3D encoder_to_output(encoder);
->  	struct tegra_rgb *rgb =3D to_rgb(output);
->  	struct drm_connector_state *conn_state;
-> +	struct drm_bridge_state *bridge_state;
->  	struct drm_crtc_state *crtc_state;
->  	struct drm_connector *connector;
->  	struct drm_display_mode *mode;
-> @@ -117,12 +119,20 @@ static void tegra_rgb_encoder_enable(struct drm_enc=
-oder *encoder,
->  	crtc_state =3D drm_atomic_get_new_crtc_state(state, conn_state->crtc);
->  	mode =3D &crtc_state->adjusted_mode;
-> =20
-> +	/* Get but flags from the bridge state. */
-> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge)=
+=D0=BF=D1=82, 11 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 09:3=
+1 Mikko Perttunen <mperttunen@nvidia.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> On Tuesday, December 8, 2026 9:41=E2=80=AFPM Svyatoslav Ryhel wrote:
+> > The display controller in Tegra20/30 SoCs features an 8-bit SPI interfa=
+ce
+> > that closely resembles the MIPI DBI Type B protocol and is referred to =
+as
+> > '8-bit CPU'. Each display controller provides two such interfaces, whic=
+h
+> > can be used to send MIPI DCS commands to initialize and control the pan=
+el
+> > while image data is transmitted via 16/18/24-line RGB.
+> >
+> > The '8-bit CPU', although being the DC interface, is modeled using a
+> > bridge framework for flexibility and convenience. This implementation d=
+oes
+> > not change the existing codebase besides registering the bus.
+> >
+> > Suggested-by: Mikko Perttunen <mperttunen@nvidia.com> # DC command tran=
+sfer
+> > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > ---
+> >  drivers/gpu/drm/tegra/Kconfig  |   1 +
+> >  drivers/gpu/drm/tegra/Makefile |   1 +
+> >  drivers/gpu/drm/tegra/dbi.c    | 569 +++++++++++++++++++++++++++++++++
+> >  drivers/gpu/drm/tegra/dc.c     |   4 +
+> >  drivers/gpu/drm/tegra/dc.h     |   3 +
+> >  5 files changed, 578 insertions(+)
+> >  create mode 100644 drivers/gpu/drm/tegra/dbi.c
+> >
+> > diff --git a/drivers/gpu/drm/tegra/Kconfig b/drivers/gpu/drm/tegra/Kcon=
+fig
+> > index 8a3b16aac5d68..6f57fd3985edc 100644
+> > --- a/drivers/gpu/drm/tegra/Kconfig
+> > +++ b/drivers/gpu/drm/tegra/Kconfig
+> > @@ -12,6 +12,7 @@ config DRM_TEGRA
+> >       select DRM_BRIDGE_CONNECTOR
+> >       select DRM_DISPLAY_DP_AUX_BUS
+> >       select DRM_KMS_HELPER
+> > +     select DRM_MIPI_DBI
+> >       select DRM_MIPI_DSI
+> >       select DRM_PANEL
+> >       select FB_DMAMEM_HELPERS if DRM_FBDEV_EMULATION
+> > diff --git a/drivers/gpu/drm/tegra/Makefile b/drivers/gpu/drm/tegra/Mak=
+efile
+> > index e399b40d64a1d..ae7fccb3d6421 100644
+> > --- a/drivers/gpu/drm/tegra/Makefile
+> > +++ b/drivers/gpu/drm/tegra/Makefile
+> > @@ -18,6 +18,7 @@ tegra-drm-y :=3D \
+> >       hdmi.o \
+> >       mipi-phy.o \
+> >       dsi.o \
+> > +     dbi.o \
+> >       sor.o \
+> >       dpaux.o \
+> >       gr2d.o \
+> > diff --git a/drivers/gpu/drm/tegra/dbi.c b/drivers/gpu/drm/tegra/dbi.c
+> > new file mode 100644
+> > index 0000000000000..0f13505cdf0d0
+> > --- /dev/null
+> > +++ b/drivers/gpu/drm/tegra/dbi.c
+> > @@ -0,0 +1,569 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * Nvidia Tegra20/30 MIPI-DBI Type B host driver
+> > + *
+> > + * Copyright (C) 2026 Svyatoslav Ryhel <clamor95@gmail.com>
+> > + */
+> > +
+> > +#include <linux/bitfield.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/delay.h>
+> > +#include <linux/device.h>
+> > +#include <linux/err.h>
+> > +#include <linux/iopoll.h>
+> > +#include <linux/kernel.h>
+> > +#include <linux/media-bus-format.h>
+> > +#include <linux/module.h>
+> > +#include <linux/of.h>
+> > +#include <linux/of_platform.h>
+> > +#include <linux/property.h>
+> > +#include <linux/platform_device.h>
+> > +#include <linux/string.h>
+> > +
+> > +#include <drm/drm_atomic_helper.h>
+> > +#include <drm/drm_bridge.h>
+> > +#include <drm/drm_drv.h>
+> > +#include <drm/drm_mipi_dbi.h>
+> > +#include <drm/drm_mipi_dbi_bus.h>
+> > +#include <drm/drm_of.h>
+> > +
+> > +#include <video/mipi_display.h>
+> > +
+> > +#include "dc.h"
+> > +
+> > +enum tegra_dbi_dc_signal {
+> > +     TEGRA_DBI_COMMAND,
+> > +     TEGRA_DBI_DATA
+> > +};
+> > +
+> > +#define TEGRA_DBI_DATA_PINS_MAX                      8
+> > +#define TEGRA_DBI_DEFAULT_BUS_WIDTH          24
+> > +
+> > +static const u32 tegra_dbi_pin_regs[] =3D {
+> > +     DC_COM_PIN_OUTPUT_ENABLE(0),
+> > +     DC_COM_PIN_OUTPUT_ENABLE(1),
+> > +     DC_COM_PIN_OUTPUT_ENABLE(2),
+> > +     DC_COM_PIN_OUTPUT_ENABLE(3),
+> > +     DC_COM_PIN_OUTPUT_POLARITY(0),
+> > +     DC_COM_PIN_OUTPUT_POLARITY(1),
+> > +     DC_COM_PIN_OUTPUT_POLARITY(2),
+> > +     DC_COM_PIN_OUTPUT_POLARITY(3),
+> > +     DC_COM_PIN_OUTPUT_DATA(0),
+> > +     DC_COM_PIN_OUTPUT_DATA(1),
+> > +     DC_COM_PIN_OUTPUT_DATA(2),
+> > +     DC_COM_PIN_OUTPUT_DATA(3),
+> > +     DC_COM_PIN_OUTPUT_SELECT(0),
+> > +     DC_COM_PIN_OUTPUT_SELECT(1),
+> > +     DC_COM_PIN_OUTPUT_SELECT(2),
+> > +     DC_COM_PIN_OUTPUT_SELECT(3),
+> > +     DC_COM_PIN_OUTPUT_SELECT(4),
+> > +     DC_COM_PIN_OUTPUT_SELECT(5),
+> > +     DC_COM_PIN_OUTPUT_SELECT(6),
+> > +};
+> > +
+> > +struct tegra_dbi_priv {
+> > +     struct device *dev;
+> > +     struct tegra_dc *dc;
+> > +     struct device_node *dbi_np;
+> > +
+> > +     struct mipi_dbi dbi;
+> > +     struct mipi_dbi_host dbi_host;
+> > +
+> > +     struct drm_bridge bridge;
+> > +     struct drm_bridge *next_bridge;
+> > +
+> > +     const struct tegra_dbi_interface *interface;
+> > +     u32 com_pin_backup[ARRAY_SIZE(tegra_dbi_pin_regs)];
+> > +
+> > +     u32 base_color_size;
+> > +     u32 disp_data_alignment;
+> > +     bool active;
+> > +};
+> > +
+> > +struct tegra_dbi_interface {
+> > +     u32 dc_pin;
+> > +     u32 rw_pin;
+> > +     u32 cs_pin;
+> > +     u32 data_pins[TEGRA_DBI_DATA_PINS_MAX];
+> > +};
+> > +
+> > +static inline struct tegra_dbi_priv *mipi_dbi_to_tegra_dbi(struct mipi=
+_dbi *dbi)
+> > +{
+> > +     return container_of(dbi, struct tegra_dbi_priv, dbi);
+> > +}
+> > +
+> > +static inline struct tegra_dbi_priv *dbi_host_to_tegra_dbi(struct mipi=
+_dbi_host *host)
+> > +{
+> > +     return container_of(host, struct tegra_dbi_priv, dbi_host);
+> > +}
+> > +
+> > +static inline struct tegra_dbi_priv *bridge_to_tegra_dbi(struct drm_br=
+idge *bridge)
+> > +{
+> > +     return container_of(bridge, struct tegra_dbi_priv, bridge);
+> > +}
+> > +
+> > +static void tegra_dbi_pin_configure(struct tegra_dc *dc, u32 pin)
+> > +{
+> > +     u32 reg_idx, value;
+> > +
+> > +     reg_idx =3D PIN_REGISTER_INDEX(pin);
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
+> > +     value &=3D ~PIN_VALUE_BIT(pin);
+> > +     tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_ENABLE(reg_idx));
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_POLARITY(reg_idx))=
 ;
-> +	if (bridge_state)
-> +		bus_flags =3D bridge_state->input_bus_cfg.flags;
-> +	else
-> +		bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-> +			    DRM_BUS_FLAG_DE_HIGH;
-> +
->  	tegra_dc_write_regs(rgb->dc, rgb_enable, ARRAY_SIZE(rgb_enable));
-> =20
->  	value =3D DE_SELECT_ACTIVE | DE_CONTROL_NORMAL;
->  	tegra_dc_writel(rgb->dc, value, DC_DISP_DATA_ENABLE_OPTIONS);
-> =20
-> -	/* configure H- and V-sync signal polarities */
-> +	/* configure H- and V-sync and pixel clock signal polarities */
+> > +     value &=3D ~PIN_VALUE_BIT(pin);
+> > +     tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_POLARITY(reg_idx));
+> > +
+> > +     reg_idx =3D PIN_SELECT_REGISTER_INDEX(pin);
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+> > +     value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(pin));
+> > +     value |=3D PIN_OUTPUT_SELECT_OUT(PIN_SELECT_SHIFT(pin));
+> > +     tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+> > +}
+> > +
+> > +static void tegra_dbi_pin_set(struct tegra_dc *dc, u32 pin, bool value=
+)
+> > +{
+> > +     u32 val =3D PIN_UNMASK_BIT(pin);
+> > +     u32 pin_reg =3D PIN_REGISTER_INDEX(pin);
+> > +
+> > +     if (value)
+> > +             val |=3D PIN_VALUE_BIT(pin);
+> > +
+> > +     tegra_dc_writel(dc, val, DC_COM_PIN_OUTPUT_DATA(pin_reg));
+> > +}
+> > +
+> > +static void tegra_dbi_write(struct tegra_dbi_priv *priv,
+> > +                         enum tegra_dbi_dc_signal signal, u8 value)
+> > +{
+> > +     struct tegra_dc *dc =3D priv->dc;
+> > +     const struct tegra_dbi_interface *interface =3D priv->interface;
+> > +
+> > +     tegra_dbi_pin_set(dc, interface->dc_pin, signal);
+> > +
+> > +     tegra_dbi_pin_set(dc, interface->cs_pin, 0);
+> > +     tegra_dbi_pin_set(dc, interface->rw_pin, 0);
+> > +
+> > +     for (int i =3D 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
+> > +             tegra_dbi_pin_set(dc, interface->data_pins[i], field_get(=
+BIT(i), value));
+> > +
+> > +     tegra_dbi_pin_set(dc, interface->cs_pin, 1);
+> > +     tegra_dbi_pin_set(dc, interface->rw_pin, 1);
+> > +}
+> > +
+> > +static int tegra_dbi_dbi_command(struct mipi_dbi *dbi, u8 *cmd, u8 *pa=
+ram, size_t num)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D mipi_dbi_to_tegra_dbi(dbi);
+> > +     u8 command =3D *cmd;
+> > +
+> > +     /* Blocks all commands when interface is not active */
+> > +     if (!priv->active)
+> > +             return -ENODEV;
+> > +
+> > +     tegra_dbi_write(priv, TEGRA_DBI_COMMAND, command);
+> > +
+> > +     for (int i =3D 0; i < num; i++)
+> > +             tegra_dbi_write(priv, TEGRA_DBI_DATA, param[i]);
+> > +
+> > +     return 0;
+> > +}
+> > +
+> > +static int tegra_dbi_host_attach(struct mipi_dbi_host *host, struct mi=
+pi_dbi_device *dbidev)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D dbi_host_to_tegra_dbi(host);
+> > +     struct drm_bridge *bridge;
+> > +     struct device_node *ep;
+> > +     u32 bus_width =3D TEGRA_DBI_DEFAULT_BUS_WIDTH;
+> > +
+> > +     bridge =3D of_drm_get_bridge_by_endpoint(priv->bridge.of_node, 1,=
+ -1);
+> > +     if (IS_ERR(bridge))
+> > +             return PTR_ERR(bridge);
+> > +
+> > +     bridge->type =3D DRM_MODE_CONNECTOR_DPI;
+> > +     priv->next_bridge =3D bridge;
+> > +
+> > +     /* get input ep (port0/endpoint0) */
+> > +     ep =3D of_graph_get_endpoint_by_regs(priv->bridge.of_node, 0, 0);
+> > +     if (ep) {
+> > +             of_property_read_u32(ep, "bus-width", &bus_width);
+> > +             of_node_put(ep);
+> > +     }
+>
+> Both panel drivers already report MEDIA_BUS_FMT_RGB888_1X24. We can
+> derive BASE_COLOR_SIZE_* from that in rgb.c. We can add
+> '.atomic_get_input_bus_fmts =3D
+> drm_atomic_helper_bridge_propagate_bus_fmt' in dbi.c to have the bus
+> format propagate.
+>
 
-Same here, if it's referring to the PIXDATA_SAMPLE_* programming.
+I am not sure that using MEDIA_BUS_FMT_* is the right way. "bus-width"
+exists for a reason and it does not seem to be deprecated (unless I am
+missing smth) and fits here in more generic way since any format with
+1x24 will fit but width 24.
 
-With that fixed
+> > +
+> > +     switch (bus_width) {
+> > +     case 16:
+> > +             priv->base_color_size =3D BASE_COLOR_SIZE_565;
+> > +             priv->disp_data_alignment =3D DISP_ALIGNMENT_MSB;
+> > +             break;
+> > +     case 18:
+> > +             priv->base_color_size =3D BASE_COLOR_SIZE_666;
+> > +             priv->disp_data_alignment =3D DISP_ALIGNMENT_MSB;
+> > +             break;
+> > +     case 24:
+> > +             priv->base_color_size =3D BASE_COLOR_SIZE_888;
+> > +             priv->disp_data_alignment =3D DISP_ALIGNMENT_LSB;
+> > +             break;
+>
+> Regarding disp_data_alignment.. let's not pretend we're determining it
+> correctly if we aren't. AIUI both DBI panels use _LSB. Just hardcode the
+> value as _LSB with a comment describing why.
+>
 
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Agreed.
 
->  	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(1));
-> =20
->  	if (mode->flags & DRM_MODE_FLAG_NHSYNC)
-> @@ -135,8 +145,23 @@ static void tegra_rgb_encoder_enable(struct drm_enco=
-der *encoder,
->  	else
->  		value &=3D ~LVS_OUTPUT_POLARITY_LOW;
-> =20
-> +	if (bus_flags & DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE)
-> +		value |=3D PIN_VALUE_BIT(PIN_LSC0);
-> +	else
-> +		value &=3D ~PIN_VALUE_BIT(PIN_LSC0);
-> +
->  	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(1));
-> =20
-> +	/* configure DE signal polarities */
-> +	value =3D tegra_dc_readl(rgb->dc, DC_COM_PIN_OUTPUT_POLARITY(3));
-> +
-> +	if (bus_flags & DRM_BUS_FLAG_DE_LOW)
-> +		value |=3D PIN_VALUE_BIT(PIN_LSPI);
-> +	else
-> +		value &=3D ~PIN_VALUE_BIT(PIN_LSPI);
-> +
-> +	tegra_dc_writel(rgb->dc, value, DC_COM_PIN_OUTPUT_POLARITY(3));
-> +
->  	/* XXX: parameterize? */
->  	value =3D DISP_DATA_FORMAT_DF1P1C | DISP_ALIGNMENT_MSB |
->  		DISP_ORDER_RED_BLUE;
-> @@ -163,10 +188,13 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *=
-encoder,
->  			       struct drm_connector_state *conn_state)
->  {
->  	struct tegra_output *output =3D encoder_to_output(encoder);
-> +	struct drm_atomic_commit *state =3D conn_state->state;
->  	struct tegra_dc *dc =3D to_tegra_dc(conn_state->crtc);
->  	unsigned long pclk =3D crtc_state->mode.clock * 1000;
->  	struct tegra_rgb *rgb =3D to_rgb(output);
-> +	struct drm_bridge_state *bridge_state;
->  	unsigned int div;
-> +	u32 bus_flags;
->  	int err;
-> =20
->  	/*
-> @@ -204,6 +232,25 @@ tegra_rgb_encoder_atomic_check(struct drm_encoder *e=
-ncoder,
->  		return err;
->  	}
-> =20
-> +	bridge_state =3D drm_atomic_get_new_bridge_state(state, output->bridge)=
+> > +     default:
+> > +             WARN(1, "%u bus width not supported\n", bus_width);
+> > +             return -EINVAL;
+> > +     }
+> > +
+> > +     return 0;
+> > +}
+> > +
+> > +static void tegra_dbi_host_detach(struct mipi_dbi_host *host, struct m=
+ipi_dbi_device *dbidev)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D dbi_host_to_tegra_dbi(host);
+> > +
+> > +     drm_bridge_clear_and_put(&priv->next_bridge);
+> > +}
+> > +
+> > +static const struct mipi_dbi_host_ops tegra_dbi_host_ops =3D {
+> > +     .attach =3D tegra_dbi_host_attach,
+> > +     .detach =3D tegra_dbi_host_detach,
+> > +};
+> > +
+> > +static int tegra_dbi_stop_dc(struct tegra_dbi_priv *priv)
+> > +{
+> > +     struct tegra_dc *dc =3D priv->dc;
+> > +     void __iomem *disp_cmd =3D dc->regs + (DC_CMD_DISPLAY_COMMAND << =
+2);
+> > +     u32 value;
+> > +     int ret;
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+> > +     value &=3D ~DISP_CTRL_MODE_MASK;
+> > +     tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+> > +
+> > +     /* Disable all options except cursor if enabled */
+> > +     value =3D tegra_dc_readl(dc, DC_DISP_DISP_WIN_OPTIONS);
+> > +     value &=3D CURSOR_ENABLE;
+> > +     tegra_dc_writel(dc, value, DC_DISP_DISP_WIN_OPTIONS);
+> > +
+> > +     tegra_dc_commit(dc);
+> > +
+> > +     /* Ensure the DC is fully idle before reconfiguring pins */
+> > +     tegra_dc_writel(dc, READ_MUX, DC_CMD_STATE_ACCESS);
+> > +
+> > +     ret =3D readl_relaxed_poll_timeout(disp_cmd, value,
+> > +                                      !(value & DISP_CTRL_MODE_MASK), =
+1000,
+> > +                                      100000);
+>
+> Please add tegra_dc_stop and tegra_dc_wait_idle to dc.h, then this code
+> can call those functions rather than open-coding the same logic.
+>
+
+Noted
+
+> > +
+> > +     tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
+> > +     if (ret) {
+> > +             dev_err(priv->dev, "timeout waiting for DC to become idle=
+\n");
+> > +             return ret;
+> > +     }
+> > +
+> > +     return 0;
+> > +}
+> > +
+> > +static void tegra_dbi_init_interface(struct tegra_dbi_priv *priv)
+> > +{
+> > +     const struct tegra_dbi_interface *interface =3D priv->interface;
+> > +     struct tegra_dc *dc =3D priv->dc;
+> > +
+> > +     tegra_dbi_pin_configure(dc, interface->dc_pin);
+> > +     tegra_dbi_pin_configure(dc, interface->rw_pin);
+> > +     tegra_dbi_pin_configure(dc, interface->cs_pin);
+> > +
+> > +     for (int i =3D 0; i < TEGRA_DBI_DATA_PINS_MAX; i++)
+> > +             tegra_dbi_pin_configure(dc, interface->data_pins[i]);
+> > +}
+> > +
+> > +static void tegra_dbi_atomic_enable(struct drm_bridge *bridge,
+> > +                                 struct drm_atomic_commit *state)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
+> > +     struct drm_bridge *next_bridge =3D priv->next_bridge;
+> > +     struct tegra_dc *dc =3D priv->dc;
+> > +     u32 value, reg_idx;
+> > +     int ret;
+> > +
+> > +     ret =3D tegra_dbi_stop_dc(priv);
+> > +     if (ret)
+> > +             return;
+> > +
+> > +     tegra_dc_writel(dc, V_PULSE1_ENABLE, DC_DISP_DISP_SIGNAL_OPTIONS0=
+);
+> > +     tegra_dc_writel(dc, PULSE_POLARITY_LOW, DC_DISP_V_PULSE1_CONTROL)=
 ;
-> +
-> +	bus_flags =3D bridge_state->input_bus_cfg.flags;
-> +	if (!bus_flags)
-> +		/* Set safe default bus flags if bridge does not specify any */
-> +		bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-> +			    DRM_BUS_FLAG_DE_HIGH;
-> +
-> +	/* Default to DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE if nothing is set */
-> +	if (!(bus_flags & (DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
-> +			   DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE)))
-> +		bus_flags |=3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
-> +
-> +	/* Default to DRM_BUS_FLAG_DE_HIGH if nothing is set */
-> +	if (!(bus_flags & (DRM_BUS_FLAG_DE_HIGH | DRM_BUS_FLAG_DE_LOW)))
-> +		bus_flags |=3D DRM_BUS_FLAG_DE_HIGH;
-> +
-> +	bridge_state->input_bus_cfg.flags =3D bus_flags;
-> +
->  	return err;
->  }
-> =20
-> --=20
-> 2.53.0
->=20
->=20
+> > +
+> > +     tegra_dc_writel(dc, PULSE_END(1), DC_DISP_V_PULSE1_POSITION_A);
+> > +     tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_B);
+> > +     tegra_dc_writel(dc, 0, DC_DISP_V_PULSE1_POSITION_C);
+> > +
+> > +     value =3D 1 << FRAME_INIT_SEQ_CYCLES_SHIFT |
+> > +             DC_SIGNAL_VPULSE1 << INIT_SEQ_DC_SIGNAL_SHIFT |
+> > +             INIT_SEQUENCE_MODE_PLCD | SEND_INIT_SEQUENCE;
+> > +     tegra_dc_writel(dc, value, DC_DISP_INIT_SEQ_CONTROL);
+> > +
+> > +     /* Init cycle 1: WRITE_MEMORY_START, set LCD_PCLK and COMMAND */
+> > +     tegra_dc_writel(dc, MIPI_DCS_WRITE_MEMORY_START, DC_DISP_SPI_INIT=
+_SEQ_DATA_A);
+> > +     tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_B);
+> > +     tegra_dc_writel(dc, 0x0, DC_DISP_SPI_INIT_SEQ_DATA_C);
+> > +     tegra_dc_writel(dc, BIT(12) | BIT(14), DC_DISP_SPI_INIT_SEQ_DATA_=
+D);
+> > +
+> > +     /*
+> > +      * Set the LDC pin to V Pulse 1. The secondary interface may requ=
+ire
+> > +      * LVP0 to be set to function 6 (V Pulse 1), but this is not conf=
+irmed.
+> > +      * TODO: parameterize this if needed.
+> > +      */
+> > +     reg_idx =3D PIN_SELECT_REGISTER_INDEX(PIN_LDC);
+> > +     value =3D tegra_dc_readl(dc, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+> > +     value &=3D ~PIN_OUTPUT_SELECT_MASK(PIN_SELECT_SHIFT(PIN_LDC));
+> > +     value |=3D PIN_OUTPUT_SELECT_F4(PIN_SELECT_SHIFT(PIN_LDC));
+> > +     tegra_dc_writel(dc, value, DC_COM_PIN_OUTPUT_SELECT(reg_idx));
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_DISP_DISP_INTERFACE_CONTROL);
+> > +     value &=3D ~BIT(8);
+> > +     value |=3D priv->disp_data_alignment;
+> > +     tegra_dc_writel(dc, value, DC_DISP_DISP_INTERFACE_CONTROL);
+> > +
+> > +     value =3D SC1_H_QUALIFIER(SC_H_QUALIFIER_NONE) |
+> > +             SC0_V_QUALIFIER(SC_V_QUALIFIER_VACTIVE) |
+> > +             SC0_H_QUALIFIER(SC_H_QUALIFIER_HACTIVE);
+> > +     tegra_dc_writel(dc, value, DC_DISP_SHIFT_CLOCK_OPTIONS);
+> > +
+>
+> > +     value =3D tegra_dc_readl(dc, DC_DISP_DISP_COLOR_CONTROL);
+> > +     value &=3D ~BASE_COLOR_SIZE_MASK;
+> > +     value |=3D priv->base_color_size;
+> > +     tegra_dc_writel(dc, value, DC_DISP_DISP_COLOR_CONTROL);
+>
+> This looks like it's generic RGB configuration? It should be in rgb.c if
+> it's not specific to DBI.
+>
 
+It may by and it may not be, hence I have placed configuration here to
+be sure that I do not cause regressions to rgb. I would insist this to
+be here for now, but I can add a comment if you like. Smth like "TODO:
+this may be a part of RGB, if needed move it there"
 
-
-
+> > +
+> > +     /*
+> > +      * Backup registers before unshadowing since actual register valu=
+es
+> > +      * may differ and their state backed up now is the correct one.
+> > +      */
+> > +     for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> > +             priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_=
+pin_regs[i]);
+> > +
+> > +     /* Unshadow to set up command and data pins */
+> > +     tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
+> > +
+> > +     tegra_dbi_init_interface(priv);
+> > +     priv->active =3D true;
+> > +
+> > +     /*
+> > +      * DBI requires that the next bridge be enabled here in order to
+> > +      * send DCS commands, since the interface pins will subsequently =
+be
+> > +      * reconfigured for video data.
+> > +      *
+> > +      * Using the prepare_prev_first flag in the panel will not work,
+> > +      * because the DBI bridge requires the panel to be enabled before=
+hand
+> > +      * for proper configuration.
+> > +      */
+> > +     if (next_bridge && next_bridge->funcs && next_bridge->funcs->atom=
+ic_enable)
+> > +             next_bridge->funcs->atomic_enable(next_bridge, state);
+> > +
+> > +     tegra_dbi_pin_set(dc, priv->interface->cs_pin, 0);
+> > +
+> > +     priv->active =3D false;
+> > +
+> > +     tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
+> > +
+> > +     for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> > +             tegra_dc_writel(dc, priv->com_pin_backup[i],
+> > +                             tegra_dbi_pin_regs[i]);
+> > +
+> > +     tegra_dc_commit(dc);
+> > +
+> > +     value =3D tegra_dc_readl(dc, DC_CMD_DISPLAY_COMMAND);
+> > +     value &=3D ~DISP_CTRL_MODE_MASK;
+> > +     value |=3D DISP_CTRL_MODE_C_DISPLAY;
+> > +     tegra_dc_writel(dc, value, DC_CMD_DISPLAY_COMMAND);
+> > +}
+> > +
+> > +static void tegra_dbi_atomic_disable(struct drm_bridge *bridge,
+> > +                                  struct drm_atomic_commit *state)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
+> > +     struct drm_bridge *next_bridge =3D priv->next_bridge;
+> > +     struct tegra_dc *dc =3D priv->dc;
+> > +     int ret;
+> > +
+> > +     for (int i =3D 0; i < ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> > +             priv->com_pin_backup[i] =3D tegra_dc_readl(dc, tegra_dbi_=
+pin_regs[i]);
+> > +
+> > +     ret =3D tegra_dbi_stop_dc(priv);
+> > +     if (ret)
+> > +             return;
+> > +
+> > +     tegra_dc_writel(dc, WRITE_MUX | READ_MUX, DC_CMD_STATE_ACCESS);
+> > +
+> > +     tegra_dbi_init_interface(priv);
+> > +     priv->active =3D true;
+> > +
+> > +     /*
+> > +      * DBI requires that the next bridge be disabled here in order to
+> > +      * send DCS commands, since the interface pins will subsequently =
+be
+> > +      * reconfigured for video data and tegra_rgb_encoder_disable() wi=
+ll
+> > +      * be called before drm_panel_unprepare() runs in post_disable.
+> > +      */
+> > +     if (next_bridge && next_bridge->funcs && next_bridge->funcs->atom=
+ic_disable)
+> > +             next_bridge->funcs->atomic_disable(next_bridge, state);
+> > +
+> > +     priv->active =3D false;
+> > +
+> > +     tegra_dc_writel(dc, 0, DC_CMD_STATE_ACCESS);
+> > +
+> > +     for (int i =3D 0; i <  ARRAY_SIZE(tegra_dbi_pin_regs); i++)
+> > +             tegra_dc_writel(dc, priv->com_pin_backup[i],
+> > +                             tegra_dbi_pin_regs[i]);
+> > +
+> > +     tegra_dc_commit(dc);
+> > +}
+> > +
+> > +static int tegra_dbi_atomic_check(struct drm_bridge *bridge,
+> > +                               struct drm_bridge_state *bridge_state,
+> > +                               struct drm_crtc_state *crtc_state,
+> > +                               struct drm_connector_state *conn_state)
+> > +{
+> > +     struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_=
+mode;
+> > +
+> > +     /* Set safe default bus flags if panel does not specify them */
+> > +     if (!bridge_state->input_bus_cfg.flags)
+> > +             bridge_state->input_bus_cfg.flags =3D bridge->timings->in=
+put_bus_flags;
+> > +
+> > +     /* Default to positive sync */
+> > +     if (!(adjusted_mode->flags &
+> > +           (DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_NHSYNC)))
+> > +             adjusted_mode->flags |=3D DRM_MODE_FLAG_PHSYNC;
+> > +
+> > +     if (!(adjusted_mode->flags &
+> > +           (DRM_MODE_FLAG_PVSYNC | DRM_MODE_FLAG_NVSYNC)))
+> > +             adjusted_mode->flags |=3D DRM_MODE_FLAG_PVSYNC;
+> > +
+> > +     return 0;
+> > +}
+> > +
+> > +static int tegra_dbi_attach(struct drm_bridge *bridge,
+> > +                         struct drm_encoder *encoder,
+> > +                         enum drm_bridge_attach_flags flags)
+> > +{
+> > +     struct tegra_dbi_priv *priv =3D bridge_to_tegra_dbi(bridge);
+> > +
+> > +     if (!priv->next_bridge)
+> > +             return -EPROBE_DEFER;
+> > +
+> > +     return drm_bridge_attach(bridge->encoder, priv->next_bridge, brid=
+ge,
+> > +                              flags);
+> > +}
+> > +
+> > +static enum drm_mode_status tegra_dbi_mode_valid(struct drm_bridge *br=
+idge,
+> > +                                              const struct drm_display=
+_info *info,
+> > +                                              const struct drm_display=
+_mode *mode)
+> > +{
+> > +     if (mode->hdisplay > 800)
+> > +             return MODE_H_ILLEGAL;
+> > +
+> > +     if (mode->vdisplay > 800)
+> > +             return MODE_V_ILLEGAL;
+> > +
+> > +     return MODE_OK;
+> > +}
+> > +
+> > +static const struct drm_bridge_funcs tegra_dbi_funcs =3D {
+> > +     .attach =3D tegra_dbi_attach,
+> > +     .mode_valid =3D tegra_dbi_mode_valid,
+> > +
+> > +     .atomic_enable =3D tegra_dbi_atomic_enable,
+> > +     .atomic_disable =3D tegra_dbi_atomic_disable,
+> > +     .atomic_check =3D tegra_dbi_atomic_check,
+> > +
+> > +     .atomic_create_state =3D drm_atomic_helper_bridge_create_state,
+> > +     .atomic_duplicate_state =3D drm_atomic_helper_bridge_duplicate_st=
+ate,
+> > +     .atomic_destroy_state =3D drm_atomic_helper_bridge_destroy_state,
+> > +};
+> > +
+> > +static const struct tegra_dbi_interface tegra_dbi_idx[] =3D {
+> > +     /* Nvidia Primary 8-bit CPU interface configuration */
+> > +     {
+> > +             .dc_pin =3D PIN_LDC,
+> > +             .rw_pin =3D PIN_LSC0,
+> > +             .cs_pin =3D PIN_LCSN,
+> > +             .data_pins =3D {
+> > +                     PIN_LD0, PIN_LD1, PIN_LD2, PIN_LD3,
+> > +                     PIN_LD4, PIN_LD5, PIN_LD6, PIN_LD7,
+> > +             },
+> > +     },
+> > +     /* Nvidia Secondary 8-bit CPU interface configuration */
+> > +     {
+> > +             .dc_pin =3D PIN_LVP0,
+> > +             .rw_pin =3D PIN_LSC1,
+> > +             .cs_pin =3D PIN_LM0,
+> > +             .data_pins =3D {
+> > +                     PIN_LHP1, PIN_LM1, PIN_LDI, PIN_LPP,
+> > +                     PIN_LPW0, PIN_LPW2, PIN_LVP1, PIN_LHP0,
+> > +             },
+> > +     },
+> > +};
+> > +
+> > +static const struct drm_bridge_timings default_tegra_dbi_timings =3D {
+> > +     .input_bus_flags =3D DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE |
+> > +                        DRM_BUS_FLAG_SYNC_SAMPLE_NEGEDGE |
+> > +                        DRM_BUS_FLAG_DE_HIGH,
+> > +};
+> > +
+> > +static void tegra_dbi_node_put(void *dbi_np)
+> > +{
+> > +     of_node_put(dbi_np);
+> > +}
+> > +
+> > +int tegra_dc_dbi_probe(struct tegra_dc *dc)
+> > +{
+> > +     struct device *dev =3D dc->dev;
+> > +     struct device_node *dbi_np __free(device_node) =3D
+> > +             of_get_available_child_by_name(dev_of_node(dev), "dbi");
+> > +     struct mipi_dbi_device *dbidev;
+> > +     struct tegra_dbi_priv *priv;
+> > +     struct device_node *np;
+> > +     u32 interface =3D 0;
+> > +     int ret;
+> > +
+> > +     /* Missing node means that DBI is not used, continue DC probe */
+> > +     if (!dbi_np)
+> > +             return 0;
+> > +
+> > +     of_property_read_u32(dbi_np, "nvidia,interface", &interface);
+> > +     if (interface !=3D 0 && interface !=3D 1)
+> > +             return dev_err_probe(dev, -EINVAL, "Wrong interface value=
+: %d\n", interface);
+> > +
+> > +     priv =3D devm_drm_bridge_alloc(dev, struct tegra_dbi_priv, bridge=
+,
+> > +                                  &tegra_dbi_funcs);
+> > +     if (IS_ERR(priv))
+> > +             return PTR_ERR(priv);
+> > +
+> > +     priv->dc =3D dc;
+> > +     priv->dev =3D dev;
+> > +     priv->interface =3D &tegra_dbi_idx[interface];
+> > +     priv->dbi_np =3D of_node_get(dbi_np);
+> > +
+> > +     ret =3D devm_add_action_or_reset(dev, tegra_dbi_node_put, priv->d=
+bi_np);
+> > +     if (ret)
+> > +             return ret;
+> > +
+> > +     /* Initialize MIPI DBI interface */
+> > +     mutex_init(&priv->dbi.cmdlock);
+> > +     priv->dbi.command =3D tegra_dbi_dbi_command;
+> > +
+> > +     priv->dbi_host.dev =3D dev;
+> > +     priv->dbi_host.dbi =3D &priv->dbi;
+> > +     priv->dbi_host.ops =3D &tegra_dbi_host_ops;
+> > +
+> > +     priv->bridge.of_node =3D priv->dbi_np;
+> > +     priv->bridge.timings =3D &default_tegra_dbi_timings;
+> > +
+> > +     ret =3D devm_drm_bridge_add(dev, &priv->bridge);
+> > +     if (ret)
+> > +             return ret;
+> > +
+> > +     np =3D of_graph_get_remote_node(dbi_np, 1, -1);
+> > +     if (!np)
+> > +             return -EINVAL;
+> > +
+> > +     dbidev =3D devm_mipi_dbi_device_register(dev, &priv->dbi_host, np=
+);
+> > +     of_node_put(np);
+> > +     if (IS_ERR(dbidev))
+> > +             return dev_err_probe(dev, PTR_ERR(dbidev),
+> > +                                  "Failed to register DBI device\n");
+> > +
+> > +     return 0;
+> > +}
+> > diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
+> > index c9df14544ced0..b491aa00bd101 100644
+> > --- a/drivers/gpu/drm/tegra/dc.c
+> > +++ b/drivers/gpu/drm/tegra/dc.c
+> > @@ -3381,6 +3381,10 @@ static int tegra_dc_probe(struct platform_device=
+ *pdev)
+> >               }
+> >       }
+> >
+> > +     err =3D tegra_dc_dbi_probe(dc);
+> > +     if (err)
+> > +             return dev_err_probe(&pdev->dev, err, "failed to probe DB=
+I\n");
+> > +
+> >       err =3D tegra_dc_rgb_probe(dc);
+> >       if (err < 0 && err !=3D -ENODEV)
+> >               return dev_err_probe(&pdev->dev, err,
+> > diff --git a/drivers/gpu/drm/tegra/dc.h b/drivers/gpu/drm/tegra/dc.h
+> > index f6afa48e31b0b..8497ba845b601 100644
+> > --- a/drivers/gpu/drm/tegra/dc.h
+> > +++ b/drivers/gpu/drm/tegra/dc.h
+> > @@ -177,6 +177,9 @@ void tegra_dc_rgb_remove(struct tegra_dc *dc);
+> >  int tegra_dc_rgb_init(struct drm_device *drm, struct tegra_dc *dc);
+> >  int tegra_dc_rgb_exit(struct tegra_dc *dc);
+> >
+> > +/* from dbi.c */
+> > +int tegra_dc_dbi_probe(struct tegra_dc *dc);
+> > +
+> >  #define DC_CMD_GENERAL_INCR_SYNCPT           0x000
+> >  #define DC_CMD_GENERAL_INCR_SYNCPT_CNTRL     0x001
+> >  #define  SYNCPT_CNTRL_NO_STALL   (1 << 8)
+> > --
+> > 2.53.0
+> >
+> >
+>
+>
+>
+>
