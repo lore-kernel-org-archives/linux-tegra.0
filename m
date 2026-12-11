@@ -1,54 +1,160 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797002656;
-	b=dyR+775Io/+jVo+X4i+Cswmh/xmVNx0tSGxdH07v2M5khdIHkaizjEUrn1hz9ZDuIZxH
-	 zcr7i5DjXGf7ylBl6rlw9fFw/VMWIslqAunIAQIdfUW7iIOlaNy9rTGxQJSuDVo5hDK67
-	 UX6zNnwpXkq4bRSrcb3YoXcLUVr7kPyFyhbbonh4V2NutOj2GhwQmv5RlEfv3xgbElJ45
-	 8FY11T6Hw3ZdHK5RdXBqyr8ROmpZPZ50JSzZEPPhApVPBug9z91kMazBeJCTEcubQYOgv
-	 vwOu11YDCL9CHkPV1UN7vH6gJnQ2j2tRofwW2v6P5ku8X677jrbt+q29VK1G8ob5DpQ==
+	t=1797010414;
+	b=Wor9Tly0edPqZSGRv5XasasS5m/tHiRPN4NQINOWMqA+mZmvv30v7ZozncTSdMVLzWl/
+	 yW4Et77rR7rBtkU46UoSlubwDDHf+gGXAC4EyeUmf7Zt+zQXFXgckENq/MXOdYFgU1V2P
+	 8+APYrJnndJSB85TSkdDBebXzyahpSmEi2yr3bMjwuS0ynq0GLVukFVwNnpwzyELX1ckh
+	 C3lXFCPWrOLtbctyeUZ+L2mmRCMjOMBy4OEd/bNKiOY00SD/FmFH9WNYsxrdG69EWHwEM
+	 oOqZt7ULVcA9mS7cobIMNs3Pdi1x+CtqMcZ9PAtkEScUFZkVhw4MYLS/9JqWEh9JhiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797002656;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=OQEAdKXi8D1IukuShTR64YLEMBoV92d90MOuL5l/3Io=;
-	b=WoDgJEVCBxIIOtUdwCjiVBTgbpyxv6uj++Q5PJpTJ6HOwGvIMAISW2CCGzuUirmt1SYy
-	 NQd4PAYdL+rbYJyrpx4C+2+Ne4ZXO9PaM2YecpbGSNGjwaT3vinZcjpPpFmQKu8feh5Sg
-	 A2HELOVi6fo3r7PsF5HIMLNdc8ra4M9mWriEnWCZjIipKiHKo4ibHTHIvZwhviKyr16cG
-	 3YHWYJlwu6SlUupv3Zrgem9GgBtjGCXCE9BBTptZgVLJODwlekh+WGRA+/6SWTB89Up3v
-	 SGhtHGpYOdRLi9C98EdTxWiJf/eiLQ4BazZUH3RzentM7ypDtXeow6xuQllEStm1Z2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797010414;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:In-Reply-To:References:Organization:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
+	b=eDMJnYSa73Y6yN0t+zPLraxWZsCSh4yOBhmlKaOeJq8yYfnJ1uekmm/AFHGtnl2UXOFc
+	 oPBdb6SeHUaOUuAYf8ITkj1rz5o79cq2I69OR6NcdqO1J/7u1DS4uwZ2Rd3VMeE4AUW6k
+	 +pC2AkIurDDMWlMwh6ylcYBbVfXuEs/YQtektKpU5JKOwKbQ+cf14Bt0Y4kk+aay8ox2a
+	 dM4nAHR+5TUDziAtHVisOaJPOlV9JKqKSLl0FojLPfgwp0354yphsEQNB6XWlnkLuWz4g
+	 c2Vt9zJc3foLCPinnefzN+rx3swlFXotHEkP5lYDbYnFT6gn8yZerPG183vUV616fVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UQsvmK1I;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fqMriXwI;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BZpOC3gz;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8704F606A329;
-	Fri, 11 Dec 2026 15:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8704F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7AC606A31A
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 17:33:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7AC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=UQsvmK1I
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709f23570;
-	Fri, 11 Dec 2026 23:24:10 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Cc: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: tegra-vde: init m2m before registering the video device
-Date: Fri, 11 Dec 2026 23:24:08 +0800
-Message-ID: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fqMriXwI;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BZpOC3gz
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBGuHWg3463205
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 17:33:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=; b=fqMriXwILKsn5XBH
+	yL06duT2MKdBPpkSsRXaj1oEqm7rb9sFFNuNWbe1VUS1U9th02s5Z0tOwIDu43M8
+	XXpi4EGXwgJs7P4toobz6i0oODpZGA30fM2xbOQePf3zx7CvqdijvB2th3cGHdbn
+	S2rrEQys7WQlbeOW8VhoiJJyArG0x8SS4ip3WfstvpC5MxNz6iEdH64B9C76uw7t
+	mjX8KWnYcZikOrzHZ8GQ8U3BdbftUsNff6aTEP0QalfK33XvrciXCV6iT3smAUEV
+	IC+becVLrzPY98cIPMiFmH3GdBaB8FpeIQCtKKWo/UUp3rVVHLGIdv/K0tsiL2t7
+	RHO8Iw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jg6fbbmt2-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 17:33:32 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b5d5f0e191so713902c88.0
+        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 09:33:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797010412; x=1797615212; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
+        b=BZpOC3gzqlLOO3lg9ke3IJWrWD4EDShWgPzetVfmidjoL2dNr9roERbN/5/P2oeuCQ
+         B0l+/r4wyXkSbBieENOH+fb4Th4UVfCM/KAOo6hb5vRoYxc0w7E77+P1SyCnNTb62nCl
+         +x4D8y11uoLiuVwnfMUeWqyXoE3QIeYvdos2yWHxN5CIipzDkZGwaP/qFbgyEoSoCCPO
+         dZ36yNuCPgE+A9Ey11TeP3q3mNqWgE/vMldDc+nzC9l2TheDf2oQ96B6+7PGfRrh45qs
+         m5OolBS1HDDWTOl4/PF93t/BIBWod3+gTGoAGbseOEHrhp7BljarYBGIbPOSfBG1iybF
+         0o/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797010412; x=1797615212;
+        h=content-transfer-encoding:content-type:mime-version:organization
+         :references:in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/dcaADzFM0K6kr7IY7xo5KbsbtLP+ldQscpKaETBA5A=;
+        b=nCz1YVteBMMAyVFgyLoNrwC/FMj8tD+NCbQ9EVCCQYj7tTl5xnIUkOz9NXQ0ZeTqPv
+         OZ+lLqRROgq4KblBw9JcPvl3nFrG103uiAMtieotkill+9oxydkcf+SArNHi+bgcPoj7
+         8ivcoewwC919s/eyvmrODd16mBV14WWzgB/jdzV5xzND/+l3c0kpJxLRTUGuCGbZK61+
+         YZ6OTmAS1UyZTj7pZj5zQ3qDxbhK4cq9VAALwGmorTvelXricvVQTsKALXuKyjko09+B
+         st4AsLlEK5bsQ4YEphJuStjWYNXjiuAP6Oskq6W3EAMFjASI/WmKA1MZQVKmZJWGHwqG
+         DDvw==
+X-Forwarded-Encrypted: i=1; AL+hErFI/OgcoEd6XpfONr7AQZeX1Y9WX4yRpV1NrL9UEgELKq7i3tNlydvUEBao5kmldVgNkCz/wDDxb/3gnA==@vger.kernel.org
+X-Gm-Message-State: APuU4Z/wNGic5fNd8YbkTrVy2zy1EQtGwHhSiK/qRRhRBUJjwHs566In
+	ppmlfqE/OzCymAdxOfZg2YXodtle2XrWbhKy0sN1Y4+rUXh+s+bj8QjHpz2r9L91Xc+IO4dvgEw
+	DDpNoQG1WNvfw0CQWKxbmm6u156IUUI9IPHsZmtSpLJQb366GQdr3s1lttUFnYSWEGA==
+X-Gm-Gg: AZFdTZe0KNcfa7uUiJ/L9t4E0ApS+Ywx29URiGB1eEXYijIhopBORykYdrLc+HDqMwl
+	RNT7IHUCLtwj5ODtq+2rmVaVjLo5+3Pn4jdfVhBdM2a4BtzYHVHw2RreKohw7KQg1Wo4Eh6TlrJ
+	Kg2ccFI6bncG8ubDx0EDG4LVKVuC2DIY52dE1YanZtTzTf8dkZQ+ihavHvtqeKUgmBBRGTR50oS
+	GkUG+yt2n6M6th/rUgdCdzhg3oUoXF/IPfZmF+8xkA1Ax8uJxSURT3Vb7LSpvT0NvWXcBwT4teL
+	KukpvNYHRysicBXxTJLY+mIQP/tMynqeZULumK7bHgrp6sgTkxGg3DIMcbZWFDANfS4dohmHNda
+	PvTA7urm5OpzunhLdkMlt+DjNo/GYc0Mauo3gnOPDFO4FtpgJmXrHO0l47csH/meODTUjyseZAQ
+	==
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1b614e010e1mr2737198c88.27.1797010412092;
+        Fri, 11 Dec 2026 09:33:32 -0800 (PST)
+X-Received: by 2002:a05:701b:42c4:20b0:1b3:af3a:e78f with SMTP id a92af1059eb24-1b614e010e1mr2737164c88.27.1797010411565;
+        Fri, 11 Dec 2026 09:33:31 -0800 (PST)
+Received: from localhost ([50.35.35.18])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b618c3c391sm6839356c88.14.2026.12.11.09.33.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 09:33:31 -0800 (PST)
+Date: Fri, 11 Dec 2026 09:33:27 -0800
+From: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>
+Cc: linux-coco@lists.linux.dev, Alex Williamson <alex@shazbot.org>,
+        Alexey
+ Kardashevskiy <aik@amd.com>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Catalin
+ Marinas <catalin.marinas@arm.com>,
+        Jacob Pan
+ <jacob.pan@linux.microsoft.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Joerg
+ Roedel <joro@8bytes.org>,
+        Jonathan Cameron <jic23@kernel.org>,
+        Jonathan
+ Hunter <jonathanh@nvidia.com>,
+        Kevin Tian <kevin.tian@intel.com>, Krishna
+ Reddy <vdumpa@nvidia.com>,
+        Lukas Wunner <lukas@wunner.de>, Nicolin Chen
+ <nicolinc@nvidia.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Samuel Ortiz
+ <sameo@rivosinc.com>,
+        Shameer Kolothum
+ <shameerali.kolothum.thodi@huawei.com>,
+        Steven Price
+ <steven.price@arm.com>,
+        Suravee Suthikulpanit
+ <suravee.suthikulpanit@amd.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Thierry Reding <thierry.reding@kernel.org>,
+        Vasant Hegde
+ <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+        Xu Yilun
+ <yilun.xu@linux.intel.com>,
+        Ashish Kalra <ashish.kalra@amd.com>,
+        Herbert Xu
+ <herbert@gondor.apana.org.au>,
+        Jonathan Cameron
+ <jonathan.cameron@huawei.com>,
+        Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+        iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+        linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+        patches@lists.linux.dev
+Subject: Re: [PATCH v10 10/18] PCI/TSM: Add helpers to prevent disconnect
+ while in use
+Message-ID: <20261211093327.0000346f@oss.qualcomm.com>
+In-Reply-To: <20261125081121.379481-11-aneesh.kumar@kernel.org>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+	<20261125081121.379481-11-aneesh.kumar@kernel.org>
+Organization: Qualcomm
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.51; x86_64-w64-mingw32)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -58,117 +164,89 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa265b4649903a1kunmadcb1d31e3e08
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTEMYVkhJTRoYHUhDGhlLSlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=UQsvmK1IaNs8jLdKSu+wsdsfa057mbJzIuiNnBZJazBaTmagzGlGy4KCHo2Sbci1dAxeJOYsVTpVQiXwZ/0KtHRR0nekmdjkbMVKBSCr482UjkqpiS/5gSPgt7Ainlzu/8JKBOKZKkc2BJrqcdpigzJEj0dPsDWjALsZYjJSpEA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=OQEAdKXi8D1IukuShTR64YLEMBoV92d90MOuL5l/3Io=;
-	h=date:mime-version:subject:message-id:from;
-
-tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
-before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
-new device node in that window.
-
-tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
-NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
-it, so the open succeeds.  When the file is released, tegra_release() ->
-v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
-m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
-
-Move v4l2_m2m_init() before the media/v4l2/video device registration and
-release the m2m device on the error paths that now sit after it.
-
-Trace (v7.3, opening and closing /dev/video0 during the window):
-
- BUG: KASAN: null-ptr-deref in range [0x230-0x237]
- Oops: general protection fault, probably for non-canonical address
- RIP: 0010:kasan_byte_accessible+0x15/0x30
- Call Trace:
-  <TASK>
-  __kasan_check_byte
-  lock_acquire
-  _raw_spin_lock_irqsave
-  v4l2_m2m_cancel_job
-  v4l2_m2m_ctx_release
-  tegra_release
-  v4l2_release
-  __fput
-  __x64_sys_close
-  </TASK>
-
-Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
-Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
-calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
-video_register_device() has returned but v4l2_m2m_init() has not run yet:
-before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
-null-ptr-deref), after it the same sequence completes with no report (3/3).
-Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2OSBTYWx0ZWRfX7aOov6X8+gBQ
+ Aj6MnZU5PoUCV3d7uBlBG7IadL2M9QtRH0HlsU5TELnl1AvxJtOhUAMEzreLsOjXzoaVuRoSMdE
+ SOivGhC06/7PVOZqnrKvKn6U2i/vKtc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2OSBTYWx0ZWRfX25CESdpNP+2k
+ XurNenjj5N+gglhqANr36A78MDkp5dvQl9FdZ1mNPqzO2y6JS9mfz8/uv0x1v6iGuPaR+yDcJTs
+ HH2B2f9lSROjDJb2k29u78QVU+K8FZPVrXL1dPTTcvneI8xGPezx+AptBK1zu5P2HHOYG3dMQFZ
+ GcDsi0mf04iD1Xuexjz7O9i5I/NPTPrCB1BavQFsuuvQ+L91ipWm1QLI8Y1suugqaZ6wYe7x1Wd
+ VwVDYWZJxinwz+S3N8a8Oi8Ve71WrB+kbAevWcAiu6FAsWT3nAXd+4KV0ABIrOtlcg8m42mWVFo
+ NIGbwrtlQ+6a6qkfq+6sSRyIYgiZj12GGhnacQCaNnxMTe7dSniYFTeS3UH5iy7p34g0c9sbx/b
+ 4PagAGZdjl3fRhIggyZE6vK1OuDLs1a1Yyz8PGoP7l76mApzhyocwpnLLaVe6KEUojPNNtNyXMr
+ qRw19jU+IRBY6m8aqMw==
+X-Proofpoint-ORIG-GUID: 2ZJmnO0_e48-hONQ2qZw0U1MYsZS9fbt
+X-Proofpoint-GUID: 2ZJmnO0_e48-hONQ2qZw0U1MYsZS9fbt
+X-Authority-Analysis: v=2.4 cv=BvoIUoX5 c=1 sm=1 tr=0 ts=6b1c33ec cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ucCbU8Wrat84Z2cCMeoi0g==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=FjBJzdB_s8kSv88HrT0A:9 a=CjuIK1q_8ugA:10 a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_04,2026-12-11_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 adultscore=0
+ malwarescore=0 suspectscore=0 clxscore=1015 priorityscore=1501 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612110069
 
 
-diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-index f2ca1c7ed9ba..f74b356bed5f 100644
---- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-@@ -946,31 +946,34 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 	if (!vde->wq)
- 		return -ENOMEM;
- 
-+	vde->m2m = v4l2_m2m_init(&tegra_v4l2_m2m_ops);
-+	err = PTR_ERR_OR_ZERO(vde->m2m);
-+	if (err) {
-+		dev_err(dev, "failed to initialize m2m device: %d\n", err);
-+		goto clean_up_media_device;
-+	}
-+
- 	err = media_device_register(&vde->mdev);
- 	if (err) {
- 		dev_err(dev, "failed to register media device: %d\n", err);
-+		v4l2_m2m_release(vde->m2m);
- 		goto clean_up_media_device;
- 	}
- 
- 	err = v4l2_device_register(dev, &vde->v4l2_dev);
- 	if (err) {
- 		dev_err(dev, "failed to register v4l2 device: %d\n", err);
-+		v4l2_m2m_release(vde->m2m);
- 		goto unreg_media_device;
- 	}
- 
- 	err = video_register_device(&vde->vdev, VFL_TYPE_VIDEO, -1);
- 	if (err) {
- 		dev_err(dev, "failed to register video device: %d\n", err);
-+		v4l2_m2m_release(vde->m2m);
- 		goto unreg_v4l2;
- 	}
- 
--	vde->m2m = v4l2_m2m_init(&tegra_v4l2_m2m_ops);
--	err = PTR_ERR_OR_ZERO(vde->m2m);
--	if (err) {
--		dev_err(dev, "failed to initialize m2m device: %d\n", err);
--		goto unreg_video_device;
--	}
--
- 	err = v4l2_m2m_register_media_controller(vde->m2m, &vde->vdev,
- 						 MEDIA_ENT_F_PROC_VIDEO_DECODER);
- 	if (err) {
-@@ -985,7 +988,6 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 
- release_m2m:
- 	v4l2_m2m_release(vde->m2m);
--unreg_video_device:
- 	video_unregister_device(&vde->vdev);
- unreg_v4l2:
- 	v4l2_device_unregister(&vde->v4l2_dev);
--- 
-2.43.0
+> diff --git a/drivers/pci/tsm.c b/drivers/pci/tsm.c
+> index 1423c64dc9c8..73f16a9a78ef 100644
+> --- a/drivers/pci/tsm.c
+> +++ b/drivers/pci/tsm.c
+> @@ -292,6 +292,51 @@ static int remove_fn(struct pci_dev *pdev, void *data)
+>  	return 0;
+>  }
+>  
+> +/**
+> + * pci_tsm_context_get() - Prevent disconnect of a device's PF0 TSM connection
+> + * @pdev: PCI function whose PF0 TSM connection must remain active
+> + * @tsm_dev: TSM that must manage the device's connection
+> + *
+> + * Verify that @pdev is connected to @tsm_dev and increment the DSM user count.
+> + * Each successful call requires a matching pci_tsm_context_put() for @pdev.
+> + * The caller must prevent removal of @pdev until that put, for example by
+> + * keeping the VFIO device open.
+> + *
+> + * Return: 0 on success, or a negative error code on failure.
+> + */
+> +int pci_tsm_context_get(struct pci_dev *pdev, struct tsm_dev *tsm_dev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	guard(rwsem_read)(&pci_tsm_rwsem);
+> +	if (!pdev->tsm || !is_link_tsm(pdev->tsm->tsm_dev))
+> +		return -EOPNOTSUPP;
+> +
+> +	/* The device must be connected to the TSM requested by the caller. */
+> +	if (pdev->tsm->tsm_dev != tsm_dev)
+> +		return -EXDEV;
+> +
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	guard(mutex)(&pf0->lock);
+> +	pf0->dsm_context_users++;
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_get);
+> +
+> +void pci_tsm_context_put(struct pci_dev *pdev)
+> +{
+> +	struct pci_tsm_pf0 *pf0;
+> +
+> +	down_read(&pci_tsm_rwsem);
 
+Trivial: Perhaps use guards in here.  Limited gain but at least
+consistent with the get().
+
+> +	pf0 = to_pci_tsm_pf0(pdev->tsm);
+> +	mutex_lock(&pf0->lock);
+> +	if (!WARN_ON(!pf0->dsm_context_users))
+> +		pf0->dsm_context_users--;
+> +	mutex_unlock(&pf0->lock);
+> +	up_read(&pci_tsm_rwsem);
+> +}
+> +EXPORT_SYMBOL_GPL(pci_tsm_context_put);
