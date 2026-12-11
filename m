@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990782;
-	b=jofEPsXQ4ge8AQKuowpDEAQG1fSs/CJKoesBloYBubdMfgdudJA7plqDSF5GmWbdmBM9
-	 NV0psl9QztnbRxREVSBdjBXghiIV5Uy1ENd12ouMumsqXLO5FLavD/KjVbJx77lz63J8r
-	 e4l8X94LtgsL9ssRrKceZAjNoVKgHgGNlB8ZA8BeL3gLQ79mf9qkpwYromM3G5LzCY9dt
-	 JrJsWF81/cynycd5UskMT08qn7SG2iMDFT4kzH6vTF+iUJqbbOK8ov33vUowv9xNVI3VT
-	 BTul+jeHuH/ENJ0PGEvYwlu2TINmpbZN+2sfdf0b4CutZzaGlaXZstGG8VWWNSw6FBg==
+	t=1796990785;
+	b=KI/oZArdqQV0RColEQTvE/0bhQuAFM34Fk53xwMHX3wWkLDIIuaBJUwQrpLA7BV7Wd7N
+	 sCecfqxCPyXjEABz5cj5yeBa6KeomEO7tlnygGkvOEzmn+tptY0kiv71mA/fDnqEtbjfn
+	 4436AceNeErly/eY3ZYYPs630bTIOwe1CX6FRdvgUoiowSXbnbP92k5sDT6sv6Bde1F/X
+	 xtoP0G4OCKh1Iscp5OQ5ZzmPUvEyMs5+yKFBUFE9at2O2T3aPSssKmGqgsmTpE2YTpe+j
+	 ncM6hKnwZrx9xm9tARnzUXpCavYfN3JQNV2JsX3IH/j/uP+OGRmqCc6NZkEUErE3gug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990782;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990785;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=Bw6HP1OgsTGvHJj91OyxS/6bWtO4DNkCLVqmhsh0izI=;
-	b=2fA4lH/ujOjQvMnhoUM30LrOkulId7g6X1bWs0MUSwEegAU55ET/j8Qav8PAZW5d6bVO
-	 I9ugTs7OIWVmebFMUYN6OtaQJvYj0GH16hmsmScWh+tXp+HL4Boi/ezZRfMiLawwxzNTF
-	 ifg+b/cVWPYwxCApUtzgO/vXo6MHYXsgpXcN8wC1LquvA2wQoSGaXPjP3ycNRdy3I2WQ6
-	 2Zz4p7SG517g3+NI+RAHAo5URmPaBo9h+j6Cr1F3KJG1+4Fb74pycO8h5NLPfnN+IFAJR
-	 RLU80r+3gQZ0lvzxVD0KcssbLPRidmsg9TB2YT03rutMUi8eRr9S7HIBH5Pj5lshF9Q==
+	bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
+	b=iskGplzczM+RI17lj5i2szsB56G7wp479T+S88H93ujNJN07pIKUVIdvYGIbkrexdMAD
+	 brTSEAgco78pkgHzhNm5yWweewpRylQL7wZCiM2C0sDsF9qRWMtzVMsiqREp8hugcI/bG
+	 Bi90BF0+1D/DzWwTvohXdatf69+ZEC1tMDvWYxtCXaQC/CUjUh2R+HFHSxClo42Wqvgu7
+	 DjowbRMIK2SAbrHZFkpx7NkoBxAKPVQWbwkeXEW3dOqjhvc21bf6fX79TFiGyHTdl/E3M
+	 i+KNV+4eSUHZi6g4qQSwc9J3Rtr1XXXS0dMBJ/dHfFlN0oJcNf28r1E/AIX324IrUcg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bw6xjp74;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CT9UHcFf;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABB7E606A32E
-	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 12:06:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABB7E606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A41606A31A
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 12:06:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A41606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Bw6xjp74
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so934913a12.0
-        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 04:06:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CT9UHcFf
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so693840a12.1
+        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 04:06:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990780; x=1797595580; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796990784; x=1797595584; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Bw6HP1OgsTGvHJj91OyxS/6bWtO4DNkCLVqmhsh0izI=;
-        b=Bw6xjp744bQkyTMJwmAC3gxbLtcAeT1jPFrWgElvLx5NBdVfDvzVc7wvv80ddmyZ5H
-         +sW/WbOAUaO+mwgyO7zdUwOg3ZAoQkOAKJGbhfmuixf8WrwgZJQe1JczJ+W3HlCVIdqO
-         OFMRvRng345HKA0+JUpeD5LI84Uu3294QJknpdWeJ2f0MjlpMuJYEEDEY2kniZEw8G0z
-         pxJ0C+D2SBx4rkw/KHIvpSr+Tkm57R+ux6ThPHbAjG86mKC2kk7nx5lvoGp4fEr1ZASL
-         MLtoKwafpASNVBVPKdIDB2So4mbcCY6EHo8Ip6d1XUmEU85vpvBXeiC+dG7A1xtuc1+u
-         mvIw==
+        bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
+        b=CT9UHcFfJuj4KGlFqMzWk6885XrkQmBFEJLlrO6RXmuLzFr7gibJX+VqB7JFGXsNEO
+         JpOX1FDOVC/wj5KV/VAaTQdObwonQ6y3fNVzYuIIuEk2cvAUdkx5mYryGvlPrQ4iyPkd
+         e95EFb4bqA++kBO/NmrSQW9W+agogOU6EIt6It3pl2GO2x8+xMcUIRllytg7BgXolVEu
+         sfGT/NFNcCra6CuFxAk6PFacut26ZZ6/CLt0Gs6444FwTzJHl4zYGhnoqTbF82I3AEZD
+         oGjRlIHCl68a+F63cwdHh2RZglJ9R439mGtKn9Hx8v02ND3a7TAYg8IYrt7iQC8kBFDu
+         wkhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990780; x=1797595580;
+        d=1e100.net; s=20260707; t=1796990784; x=1797595584;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Bw6HP1OgsTGvHJj91OyxS/6bWtO4DNkCLVqmhsh0izI=;
-        b=w7jR6HgwjdMUdHUd+FD0W6wGOeARXyq2SeVOJzQZ/bTKN2bS1DRelc2ni2h57lmrPr
-         JOrDfz7AaAdks3epiYYciw1GSYp9QNd4eJEH8R/bPW0I7R4Dur4zLCPHVN+XrIIP6Rqc
-         5RqwQRy8MNOYYI2zeyylGWnbNYKrP71XenoHwWfe5YXi7pjHiOZDewGua9Qd5qbRuXVZ
-         cRZ8aNDLtqR8lvGfaAIywXHnVKMp+6w/bZ84sQd/som4FnQmw7Graqdf2oIYvx/jH0O/
-         85AInLHZ/S9GuGFLvbaCTjJW3uWr6bsT1KkqrcyNb9nGRFwi4ffCfmu2tL1rr1eXizJd
-         5jbw==
-X-Forwarded-Encrypted: i=1; AL+hErGlye/ULAp8+KcxmAw62BoHq46RCCUKHxW8KxI6trVYurTzANJ1oCa6IWtiYqTFhgpXcuPFhtpcOCDA0g==@vger.kernel.org
-X-Gm-Message-State: AB4q+uF54Hyahsb/lCw9hVwPHRLFVQSrCz6o6uTofAWvY7MD+QeWhkXC
-	WHmZwazruZ5Bd+8NDglMhckDi5xSQG3J1ope41/BX4fb2ZU6KvnWBKj/
-X-Gm-Gg: AZFdTZdi6nXNjh8AonxrCUUg6aBhAvrhQCGUfB76eEoMVlFqKFP5b2rUZTjwtQKCEsI
-	jzhi+If2Z/u8A8pyWkBAu0j+ULGAKkptw5IJZvUP8tF++4OonEG37pwNJK7j6vreYTIFafeEM10
-	JLL2bLVWImZ2iQUiXWnUZJPV+jNaIlSj2zKgu4pqgkPgT1Pu4q/v7+ppIBlh+mY75rspaYv8KmI
-	G9py5OSAMTxXfVO58qXWMBJt8moTX27QFBs54HIamXUEW+RR5r1nGS2gUBL9AiLtD7ABZwb6m0p
-	gNlc4jtPs0E9LcipWrSgKIjpYDHMp4i+Su+k/otKT8NupTRX1leWg/M7ogeLMA+GwW3lcEijKkm
-	U/qGp0d7MpvPvXnt8uPxCFrrZIyE8rFAT7Eh7nNCE1XSqepcun6Sjrt5TRIcPugZpl11zmxykiP
-	3qjcseWilM98Btom2i1RZcSokS82XySMX9Fqtq9Nl15Nh7UDfX0lcvgWhh2DqHSseT5hYWGiaWe
-	XHstxH/vuVF6GW2XzN2mlUEk346cwwSfkTTSbHE71Waw6FNmZ61MCZW9aueYI4RjLRkRbIpbt0U
-	jo+fV8okebnCkBS+momiv2dafVY4aa45Rdsn8zp8L7wbg+fx1dFDaQpoBUBjjL8PeCkjI9LEGBf
-	+7rnUdM73Hw==
-X-Received: by 2002:a05:6402:849:b0:6bb:6df:1fc1 with SMTP id 4fb4d7f45d1cf-6c16d74d41fmr1418016a12.24.1796990779799;
-        Fri, 11 Dec 2026 04:06:19 -0800 (PST)
+        bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
+        b=PM3SMcGExSQhEgU11hUVXhTcR+ArgUSY3RqT8ay9Iiv0v+p/R7jugnVAVohI8GYslP
+         fdrjLqi9wVlm4WIRs40NpEg9At0kRxuXoN0RK+oe1XemakxrUHtixzuul8dGcVPn4JnE
+         ol5XNTVEGXNum/HCbgyoxwypibxUI7A+Od/S3+Iy25YssiGZtg8vvoWrnXPACsB0QOWa
+         LnN8YDLfJ5yk6lWDa23xUFULX3VPl38frDx5xXuymsxKlSjd2jC9+MvbqraEZ2z2I/AN
+         1M1suAkv9kPyMIwTfhUrn8TYU6ueRdz3MbKq52m6IDMX6vcvyiaMYoMwN9MxW9wkcb/F
+         p1Zw==
+X-Forwarded-Encrypted: i=1; AL+hErEaGINVf0sMePHjmK9JZiR7r6uS/2CFaugEwhN5L5augi+yWJcwdmBxQQ4WlP2lDvjpRlDLcW3s+iQa9w==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4xpFJXI+668+wGQBuGUuydaul/lcvoyc7X1qc+UJ9N04jOR/n
+	/13SrV8X5bjUe5xvCUm8/1o6mp3C7KaEORUrI87lfsDrvUCXeGB48NTe
+X-Gm-Gg: AZFdTZepOG/GxwFAVpMVd50e1vQIbMQPOMYqdztVr2cxtXg2PCv+bk+euv2AcqlqHUV
+	6FW98qpUwsaySFnBcEtsL/RlH3+gdkLWvYZQwjS2o0NDrV2tKDWy0KnCgcRGzLd0JyeDIM+t2z8
+	ujrNYVoTfdF11FjdMPOHLUYhsNZ2NV3ENtPLKf5Kcsyz2f2/DZ+t6OwHqECRcwCr62k+fDJ3h2l
+	+jaySul9CfVG2xMI+8G/JRHpFxrkIzqTGUXk9SEh65g0raTjGf+XfOCWPjzX2SJ7vr5uDzpfWpv
+	n9JA4MjfrMdvuqL6d1WsHVc5QJT9bck0vLz46gkdMJNum+T7Gg2WmuXF5CR5POiZesZrKkTtYZO
+	RL2Jz14vf1QniCbZ6bYRec/UhWqgOppBEI1Pp2atvUAmKCHRygX27e6kRI8RqP1WjrrDzunG7Gz
+	POXwqA8J+iYZMQ+s+srJs18OU84uCMXNQ1VR8Qbdd5bhrCt1AbUN6CmlyIXLVfWWiPqAobRk+yh
+	GfhhY9mI8qwVK3HDbc6pYCOvZ88H/ec4AjjZFGR9tDowai0iNsGj9eEXLW00mIObedu2ZEWyxRM
+	0AN83LkkA+AX/8J+PQfkfNsa248B9898yhCIbJMwB5emqmzgJJsJF2uRSfscWGm4qHM9FOD4Ygw
+	wObKLAGEsGw==
+X-Received: by 2002:a05:6402:cd8d:20b0:6c0:88bd:86a3 with SMTP id 4fb4d7f45d1cf-6c16d74bdf6mr1137587a12.38.1796990783635;
+        Fri, 11 Dec 2026 04:06:23 -0800 (PST)
 Received: from xeon ([188.163.112.48])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9d3sm634140a12.15.2026.12.11.04.06.18
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9d3sm634140a12.15.2026.12.11.04.06.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:06:19 -0800 (PST)
+        Fri, 11 Dec 2026 04:06:22 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -92,9 +92,9 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org,
 	linux-staging@lists.linux.dev,
 	linux-tegra@vger.kernel.org
-Subject: [PATCH v1 1/2] staging: media: tegra-video: vi: Run channel_queue_setup() when *nplanes is non-zero
-Date: Fri, 11 Dec 2026 14:05:47 +0200
-Message-ID: <20261211120548.152463-2-clamor95@gmail.com>
+Subject: [PATCH v1 2/2] staging: media: tegra-video: vi: Reject HFLIP/VFLIP changes while queue is busy
+Date: Fri, 11 Dec 2026 14:05:48 +0200
+Message-ID: <20261211120548.152463-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261211120548.152463-1-clamor95@gmail.com>
 References: <20261211120548.152463-1-clamor95@gmail.com>
@@ -109,45 +109,44 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In tegra_channel_queue_setup(), when *nplanes is non-zero (such as during
-VIDIOC_CREATE_BUFS), the function validates sizes[0] against
-chan->format.sizeimage and returns early before invoking
-chan->vi->ops->channel_queue_setup(chan).
+In vi_s_ctrl(), V4L2_CID_HFLIP and V4L2_CID_VFLIP update chan->hflip and
+chan->vflip unconditionally without checking whether the vb2 queue is
+already busy.
 
-Skipping channel_queue_setup() leaves SoC-specific queue state such as
-start_offset and chroma plane offsets uninitialized or stale for newly
-added buffers.
+On Tegra20 and Tegra30, buffer start offsets and U/V plane offsets are
+derived from the active flip configuration during queue setup. If
+userspace allocates buffers with flipping disabled (start_offset = 0) and
+subsequently enables horizontal or vertical flip before starting
+streaming, the VI/CSI hardware programs reverse DMA scan direction while
+buffer DMA addresses still point to the base offset, causing the VI engine
+to write backward outside the allocated buffer.
 
-Call chan->vi->ops->channel_queue_setup(chan) on the *nplanes != 0 path
-once buffer size validation succeeds.
+Return -EBUSY from vi_s_ctrl() when V4L2_CID_HFLIP or V4L2_CID_VFLIP is
+modified while vb2_is_busy(&chan->queue) is true.
 
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/staging/media/tegra-video/vi.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/staging/media/tegra-video/vi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/drivers/staging/media/tegra-video/vi.c b/drivers/staging/media/tegra-video/vi.c
-index fa6114f4b9c8b..12b61ef5b071c 100644
+index 12b61ef5b071c..125be87deb7ba 100644
 --- a/drivers/staging/media/tegra-video/vi.c
 +++ b/drivers/staging/media/tegra-video/vi.c
-@@ -112,8 +112,15 @@ static int tegra_channel_queue_setup(struct vb2_queue *vq,
- {
- 	struct tegra_vi_channel *chan = vb2_get_drv_priv(vq);
- 
--	if (*nplanes)
--		return sizes[0] < chan->format.sizeimage ? -EINVAL : 0;
-+	if (*nplanes) {
-+		if (sizes[0] < chan->format.sizeimage)
-+			return -EINVAL;
-+
-+		if (chan->vi->ops->channel_queue_setup)
-+			chan->vi->ops->channel_queue_setup(chan);
-+
-+		return 0;
-+	}
- 
- 	*nplanes = 1;
- 	sizes[0] = chan->format.sizeimage;
+@@ -916,9 +916,13 @@ static int vi_s_ctrl(struct v4l2_ctrl *ctrl)
+ 		chan->syncpt_timeout_retry = ctrl->val;
+ 		break;
+ 	case V4L2_CID_HFLIP:
++		if (vb2_is_busy(&chan->queue))
++			return -EBUSY;
+ 		chan->hflip = ctrl->val;
+ 		break;
+ 	case V4L2_CID_VFLIP:
++		if (vb2_is_busy(&chan->queue))
++			return -EBUSY;
+ 		chan->vflip = ctrl->val;
+ 		break;
+ 	default:
 -- 
 2.53.0
 
