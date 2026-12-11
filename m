@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796990785;
-	b=KI/oZArdqQV0RColEQTvE/0bhQuAFM34Fk53xwMHX3wWkLDIIuaBJUwQrpLA7BV7Wd7N
-	 sCecfqxCPyXjEABz5cj5yeBa6KeomEO7tlnygGkvOEzmn+tptY0kiv71mA/fDnqEtbjfn
-	 4436AceNeErly/eY3ZYYPs630bTIOwe1CX6FRdvgUoiowSXbnbP92k5sDT6sv6Bde1F/X
-	 xtoP0G4OCKh1Iscp5OQ5ZzmPUvEyMs5+yKFBUFE9at2O2T3aPSssKmGqgsmTpE2YTpe+j
-	 ncM6hKnwZrx9xm9tARnzUXpCavYfN3JQNV2JsX3IH/j/uP+OGRmqCc6NZkEUErE3gug==
+	t=1796991554;
+	b=jpPHNBldCPH6XBHSkDl/iA7KeAz7lfD1X4WXSmVidfZ7NTQPrsrTErP9FvlI10XbAdUx
+	 y/L+PE8LmsoKaZxaV4q8xsU3c6RYEVf9Y1Mgj9xfvn4KhLGCL2vWke0Q1/97tduuPn143
+	 9rvs6bMM/EZjb/Qs0ktA3MgHvEb65eFYAxHZVcgeO0Y3b1c1yrbPJ6KEtVfE0sm9ZvzW2
+	 thSa8V0CrJwQQp73GL39ARTb7kPQlYkOncsHGWqC7E17NfCNed6ncz709c94JGFjptLNE
+	 P0pVULDqOthMDmxMGeSA6hYAhT/3f6re2IB1zMwuT3Q0GnfJ3PDdcwmRVYtaU00XiMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990785;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
-	b=iskGplzczM+RI17lj5i2szsB56G7wp479T+S88H93ujNJN07pIKUVIdvYGIbkrexdMAD
-	 brTSEAgco78pkgHzhNm5yWweewpRylQL7wZCiM2C0sDsF9qRWMtzVMsiqREp8hugcI/bG
-	 Bi90BF0+1D/DzWwTvohXdatf69+ZEC1tMDvWYxtCXaQC/CUjUh2R+HFHSxClo42Wqvgu7
-	 DjowbRMIK2SAbrHZFkpx7NkoBxAKPVQWbwkeXEW3dOqjhvc21bf6fX79TFiGyHTdl/E3M
-	 i+KNV+4eSUHZi6g4qQSwc9J3Rtr1XXXS0dMBJ/dHfFlN0oJcNf28r1E/AIX324IrUcg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796991554;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=IAUsG1GQxTvXWQzTjW47OvpqqMQh7gbWI0017WABBGE=;
+	b=MwMZpbVLdK2ROe52QG0dR7Z43wXbzYAaLPM0YdXMVBwxt1xNV4JTAOQqte2MefmaCN22
+	 C7BNYtIkXhswlhoUPAWvn5wzFej2G49Y0TYFe16FcgK+PZd/WYsKrFeTVFjQqzJqeju0i
+	 qrWkF4aov15CcFI2b4Ai3qr1AlSIzbCIj8cyfzLThrqDUTXUoj2b6S3yTDKw4aVt2PlLn
+	 dw43mhcvsq/rTmv4YKyRE4xTqV5sndJsHgTvcKlGAIF/7/OfF/tLLJjlbtSgalEIwOaN3
+	 iBV/ZtbvpDg+D9GOqgZQoZCsctoi0mDn3Bc/uqU/5upxkF1abwnlbIIB2HUKrEvVz0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CT9UHcFf;
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=goNcMoBt;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80A41606A31A
-	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 12:06:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80A41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBD46606A31D;
+	Fri, 11 Dec 2026 12:19:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBD46606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CT9UHcFf
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bb06dc1fd5so693840a12.1
-        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 04:06:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796990784; x=1797595584; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
-        b=CT9UHcFfJuj4KGlFqMzWk6885XrkQmBFEJLlrO6RXmuLzFr7gibJX+VqB7JFGXsNEO
-         JpOX1FDOVC/wj5KV/VAaTQdObwonQ6y3fNVzYuIIuEk2cvAUdkx5mYryGvlPrQ4iyPkd
-         e95EFb4bqA++kBO/NmrSQW9W+agogOU6EIt6It3pl2GO2x8+xMcUIRllytg7BgXolVEu
-         sfGT/NFNcCra6CuFxAk6PFacut26ZZ6/CLt0Gs6444FwTzJHl4zYGhnoqTbF82I3AEZD
-         oGjRlIHCl68a+F63cwdHh2RZglJ9R439mGtKn9Hx8v02ND3a7TAYg8IYrt7iQC8kBFDu
-         wkhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796990784; x=1797595584;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=F6CD2XmiFYQ0YK0BiadRCOkPXsr+s1McUSb/TBbDYbE=;
-        b=PM3SMcGExSQhEgU11hUVXhTcR+ArgUSY3RqT8ay9Iiv0v+p/R7jugnVAVohI8GYslP
-         fdrjLqi9wVlm4WIRs40NpEg9At0kRxuXoN0RK+oe1XemakxrUHtixzuul8dGcVPn4JnE
-         ol5XNTVEGXNum/HCbgyoxwypibxUI7A+Od/S3+Iy25YssiGZtg8vvoWrnXPACsB0QOWa
-         LnN8YDLfJ5yk6lWDa23xUFULX3VPl38frDx5xXuymsxKlSjd2jC9+MvbqraEZ2z2I/AN
-         1M1suAkv9kPyMIwTfhUrn8TYU6ueRdz3MbKq52m6IDMX6vcvyiaMYoMwN9MxW9wkcb/F
-         p1Zw==
-X-Forwarded-Encrypted: i=1; AL+hErEaGINVf0sMePHjmK9JZiR7r6uS/2CFaugEwhN5L5augi+yWJcwdmBxQQ4WlP2lDvjpRlDLcW3s+iQa9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4xpFJXI+668+wGQBuGUuydaul/lcvoyc7X1qc+UJ9N04jOR/n
-	/13SrV8X5bjUe5xvCUm8/1o6mp3C7KaEORUrI87lfsDrvUCXeGB48NTe
-X-Gm-Gg: AZFdTZepOG/GxwFAVpMVd50e1vQIbMQPOMYqdztVr2cxtXg2PCv+bk+euv2AcqlqHUV
-	6FW98qpUwsaySFnBcEtsL/RlH3+gdkLWvYZQwjS2o0NDrV2tKDWy0KnCgcRGzLd0JyeDIM+t2z8
-	ujrNYVoTfdF11FjdMPOHLUYhsNZ2NV3ENtPLKf5Kcsyz2f2/DZ+t6OwHqECRcwCr62k+fDJ3h2l
-	+jaySul9CfVG2xMI+8G/JRHpFxrkIzqTGUXk9SEh65g0raTjGf+XfOCWPjzX2SJ7vr5uDzpfWpv
-	n9JA4MjfrMdvuqL6d1WsHVc5QJT9bck0vLz46gkdMJNum+T7Gg2WmuXF5CR5POiZesZrKkTtYZO
-	RL2Jz14vf1QniCbZ6bYRec/UhWqgOppBEI1Pp2atvUAmKCHRygX27e6kRI8RqP1WjrrDzunG7Gz
-	POXwqA8J+iYZMQ+s+srJs18OU84uCMXNQ1VR8Qbdd5bhrCt1AbUN6CmlyIXLVfWWiPqAobRk+yh
-	GfhhY9mI8qwVK3HDbc6pYCOvZ88H/ec4AjjZFGR9tDowai0iNsGj9eEXLW00mIObedu2ZEWyxRM
-	0AN83LkkA+AX/8J+PQfkfNsa248B9898yhCIbJMwB5emqmzgJJsJF2uRSfscWGm4qHM9FOD4Ygw
-	wObKLAGEsGw==
-X-Received: by 2002:a05:6402:cd8d:20b0:6c0:88bd:86a3 with SMTP id 4fb4d7f45d1cf-6c16d74bdf6mr1137587a12.38.1796990783635;
-        Fri, 11 Dec 2026 04:06:23 -0800 (PST)
-Received: from xeon ([188.163.112.48])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9d3sm634140a12.15.2026.12.11.04.06.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 04:06:22 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=goNcMoBt
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
+	from:content-type:reply-to; bh=IAUsG1GQxTvXWQzTjW47OvpqqMQh7gbWI0017WABBGE=; 
+	b=goNcMoBtZseWebv56xpKO51T+O72byKADGqsSB9KI6Nve9nTT5xqwE1+3HLDv+6D4C/P5nZtw06
+	hnokTGmUyx3zfD3SVtIgGcmeSV3CuiXxRGcM+/ER/dKK+T0XqD0ZhUGMjWzQaCp9MjrH3VdL4eAzI
+	AdndPEPsRSUPBw9kiTDFe3dEoV6gGfMWb6HUhKQRfbItKpzN2IRimtE5Y42QxtPswRy8WxfR51ZLH
+	kpYdb8ovZdekAXtNlDW9wCr0X/KvNH4csaP4EOiXpHASqDU3l6qPYlshI572MeNepzd/nVSE1VquQ
+	oLAHEhXtEp2V9GrUF6+4kzHhJw2yVWQW9dyg==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
+	id 1xbzag-000000082mJ-1O8u;
+	Fri, 11 Dec 2026 20:19:11 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 11 Dec 2026 20:19:10 +0800
+Date: Fri, 11 Dec 2026 20:19:10 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Akhil R <akhilrajeev@nvidia.com>,
+	"David S. Miller" <davem@davemloft.net>,
 	Thierry Reding <thierry.reding@kernel.org>,
 	Jonathan Hunter <jonathanh@nvidia.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Hao-Qun Huang <alvinhuang0603@gmail.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH v1 2/2] staging: media: tegra-video: vi: Reject HFLIP/VFLIP changes while queue is busy
-Date: Fri, 11 Dec 2026 14:05:48 +0200
-Message-ID: <20261211120548.152463-3-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261211120548.152463-1-clamor95@gmail.com>
-References: <20261211120548.152463-1-clamor95@gmail.com>
+	"open list:CRYPTO API" <linux-crypto@vger.kernel.org>,
+	"open list:TEGRA ARCHITECTURE SUPPORT" <linux-tegra@vger.kernel.org>
+Subject: Re: [PATCH v2] crypto: tegra - Fix dma_free_coherent() size in
+ tegra_sha_do_init()
+Message-ID: <axvqPqbAr25erBan@gondor.apana.org.au>
+References: <20261201130951.77541-2-fourier.thomas@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -107,46 +69,29 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201130951.77541-2-fourier.thomas@gmail.com>
 
-In vi_s_ctrl(), V4L2_CID_HFLIP and V4L2_CID_VFLIP update chan->hflip and
-chan->vflip unconditionally without checking whether the vb2 queue is
-already busy.
+On Tue, Dec 01, 2026 at 02:09:29PM +0100, Thomas Fourier wrote:
+> tegra_sha_do_init() allocates residue.buf with rctx->blk_size bytes, but
+> when allocating intr_res fails it frees the buffer with
+> rctx->residue.size, which has just been set to 0. This could leave the
+> buffer DMA-mapped.
+> 
+> Free the residue buffer with rctx->blk_size.
+> 
+> Signed-off-by: Thomas Fourier <fourier.thomas@gmail.com>
+> Fixes: ff4b7df0b511 ("crypto: tegra - Fix HASH intermediate result handling")
+> ---
+> v1->v2:
+>   - Remove changes to eastwood driver that was erroneously included
+> 
+>  drivers/crypto/tegra/tegra-se-hash.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-On Tegra20 and Tegra30, buffer start offsets and U/V plane offsets are
-derived from the active flip configuration during queue setup. If
-userspace allocates buffers with flipping disabled (start_offset = 0) and
-subsequently enables horizontal or vertical flip before starting
-streaming, the VI/CSI hardware programs reverse DMA scan direction while
-buffer DMA addresses still point to the base offset, causing the VI engine
-to write backward outside the allocated buffer.
-
-Return -EBUSY from vi_s_ctrl() when V4L2_CID_HFLIP or V4L2_CID_VFLIP is
-modified while vb2_is_busy(&chan->queue) is true.
-
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/staging/media/tegra-video/vi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/staging/media/tegra-video/vi.c b/drivers/staging/media/tegra-video/vi.c
-index 12b61ef5b071c..125be87deb7ba 100644
---- a/drivers/staging/media/tegra-video/vi.c
-+++ b/drivers/staging/media/tegra-video/vi.c
-@@ -916,9 +916,13 @@ static int vi_s_ctrl(struct v4l2_ctrl *ctrl)
- 		chan->syncpt_timeout_retry = ctrl->val;
- 		break;
- 	case V4L2_CID_HFLIP:
-+		if (vb2_is_busy(&chan->queue))
-+			return -EBUSY;
- 		chan->hflip = ctrl->val;
- 		break;
- 	case V4L2_CID_VFLIP:
-+		if (vb2_is_busy(&chan->queue))
-+			return -EBUSY;
- 		chan->vflip = ctrl->val;
- 		break;
- 	default:
+Patch applied.  Thanks.
 -- 
-2.53.0
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
