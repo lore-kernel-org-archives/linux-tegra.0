@@ -1,89 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796996889;
-	b=DF33EfxGCV4GUoBobJYC/DlaTa9dct22CAw6koAPLcRhm9zoKZE7lKnj/Z4sj3M9SqpW
-	 sCuyrF2ly+QwqIeI6Btn7GdW8AHhtKqo36y7ibZbBw6+7cv6cf1s9N3nTGXMyI9QeQMqt
-	 RWBRRvj3PwlHnwM9SOaZDmqWvKVbUhoUbffPf9OTY2xmZcRISPwOs/TbAIUR0pUdxA46g
-	 2MijEinzDi6nJ8nM8002n9GcW2GkdG7DP/L2O1tkVmuBCGigcHv+QCvmFiMkqeNsE6dja
-	 bwaqXDeQ7UFP0hU8ZtoAn1bdlCJamQlcj1daDwhixo4Lf2dx9Kly1RRANqdXUz7PVwQ==
+	t=1796997010;
+	b=b8X2LyDT+ICxBFVJAOSJ7IGZg+zu7BqUQsbTy9meeXH0uDVflImsVATHhuTBkdfmOaVp
+	 pw4Xs2bN6lF/IWlnGrXEhryjJyEq6f+4Xq0+LaBd4e+oN4CmTnP8DtYWR5NK7wL0/VKzI
+	 wMI/jPZD0j9XONhQZQgi6tlePh3aO3NcjjLeVPNKuY+qDJUyfIX7bo7ROicvFhLyEf1MW
+	 5zfeUWTfI+BSIQAo7q+ZSyOna6iBa87VnzoCvvlJym7Af3jH74rPvDjQuegwzA9r8ERCA
+	 j9jk85viIe0CQFr8+48NHUFmeFANCaoVXL/W0ZWLkDhkG/F9VfN6m4JDQCz0EHrZBMA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996889;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version;
-	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
-	b=Ukni/CUGCcAhgype+G/+4KferOiwU3wd1vj9cb8vS2OyNU+BXP12awr1aOEPufdjTskG
-	 g2XyeU8g58DlvWEokJTc+URDPdlvnYipztqyURbzAcRDdZTg8BSAXAzWc2D8JkBBVJq9G
-	 41cKusGc3mYEI3an6utrG1+ufDgPhk54VtCbgqNvyDGrrEt2j0ddL5rotppjNnLDRAddo
-	 dnMQpyaX2+fVDXhRLhh67BzlQQ46hxjPiW2+HjZAhpPmslAemlrmv0MdoE8ck/ofTlhay
-	 tgWPqLpZfxigown8PWEVT0q0CIoQDBHHjJpqQE7IOgodCa55sb3f/ZiC4SlBIWGqRhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796997010;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+	b=38ixlo8+2lRnS5EveWIE/8QISKajKD+X4Qf9eJvV+hJQYcVZ5SkYCWqvAhwjJcu+Oeov
+	 bStZTinEVbEQKThlF2qXQRDg8ER978qN0MEzEEOSYvlIIKlOMgZIHSwFgiHYJNXfJv62a
+	 c0764q+A8gwEm+J7U2Fbtghae4K/JkaOrVTp0WCge5qaPoyO9v46Sk5HeHl5Gs7oa1thu
+	 xAyoShXB+h8hRYj3u5TNKzeoZdA7KYrbLloY9bzSNQwnqU77wsGpwesXT4UBdndmvUnmT
+	 k5SxSa11/WMb0HyooSZ/lRkMOEJjQbkqc+K5M4XYTaSAViSUDTmnu5GeGUbVceii9Eg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SZ4o+99J;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q6e87tJx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.15
+Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013015.outbound.protection.outlook.com [40.107.201.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC75606A31A
-	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 13:48:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC75606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50451606A32D;
+	Fri, 11 Dec 2026 13:50:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50451606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SZ4o+99J
-Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
-	(Authenticated sender: pza@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 28C052007E0;
-	Fri, 11 Dec 2026 14:48:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796996886;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
-	b=SZ4o+99JaD/QroR+HJIR9/4/+PNeTIIPwrsm5DTnMPbK8atocd6e+Tn0XITY0Xuxiw7IRm
-	VhPKYevL1lC25MjC5UT1a7xmyILDmgQ3OMba+kEjv2K3MEgIkxFnV17sIQDJCO1vNE08tX
-	e6Cgc6iSlMtuhzfMoae6v9jAaMme8aTAq+gvZ9BsP/jvc8aGLNIy4VTDVKJL65O+eYj/aZ
-	aFYbtDnWXXuZrTqFguDu6gQGSTXpNb7k+64iVboxhJKhLCdePLfjNOEiQCjUV4dPq+dkgr
-	CqOYilVBNmCWZEhFEEoe93XxF9gSw1drUjq0uvy+1B3+gv6c5isPTIWDNyFtyw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796996886;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
-	b=EYetKNbmaYA49q5A8ZmjqhxxXVbxwAUMkBHsouz4j4ZjrxcMGWT/mHiRJdgXfk1614rRNU
-	JCVoqmkFVNm2rizYfBPlhd5sxp/k0+kCeFATxTniu9ueyz9qkyZm2V8FMQEhcLN+l62ZPY
-	PHiSMAtK7BCBimKY1RuARDpa+gpfSS086YMRWVFRJOs6xrnRL7SzW++afIkDvNni15DRYZ
-	lA030fn1ROUu9KfIFi5RXj7jHQqDF01UqO+85I3YKjsKaa3qW9qU6uKc+QlAduh0ni6aCb
-	8XgFx7LTgTs3KP2NFiqrN4k7/SJOuE3J70hC6Ho9v5hSpB8McLVACEj75Ctrlg==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796996886; a=rsa-sha256;
-	cv=none;
-	b=gK0oHbIm8Rvo9ijxZwwKnGwq9omYUDXJhuXbQB92i62fgEb+lzcgtybsPTvrYto3EAm/WG
-	79wIpLgmzT3fQ6HA9EC46naDcYAS8wcp2UksExU6o6TVl9spxRJWZjkX0KVO9cPlUGplWp
-	rZZA9fTJuABJt+XEsoF2kOIUQecPOgfLIx0CZa/D0BWgg5+dlbZqFhrvBP1L4xmtfxpyRJ
-	0hPimPG2l4II9zsLT9UAuQOJQosbZ5L4nTIYLSw4+VsY3aD8DD4tax4aTtC3ZLYbxm7t9I
-	6cDW5BpHR1R1pel9Q2tnc2f5ysxqwq1Vkl4lmW+Br1PmsyEl1IYZYDl8SJBHMw==
-Message-ID: <d788cb9fe829a07410c2e8867aeafe2993dfdfeb.camel@pengutronix.de>
-Subject: Re: [PATCH] reset: tegra-bpmp: Set can_sleep for shared reset
- serialization
-From: Philipp Zabel <p.zabel@pengutronix.de>
-To: Jon Hunter <jonathanh@nvidia.com>, Thierry Reding
-	 <thierry.reding@kernel.org>
-Cc: linux-tegra@vger.kernel.org
-Date: Fri, 11 Dec 2026 14:48:06 +0100
-In-Reply-To: <20261211-tegra-bpmp-v1-1-92951fea044a@nvidia.com>
-References: <20261211-tegra-bpmp-v1-1-92951fea044a@nvidia.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=Q6e87tJx
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NNRYK7dZ4KBl3VeXyf/Ryos3Ksgj70z+DrZA95R4+CVzUC7YdckNUdCAhTpuGoYhZMJT0H0etNto3cMwaoS4FF78EN/clYrKwjSFdLG9K5y5VjkXQq0LcH6fotNKA6YTHbFGFVyhIU3pwCkPOMqyDaU8wC5sxPhIJXUPMNiYDd3WHnSdG80muDz7PUfvYFp08Hqtu7HGCmnJi7KvNqs5OG3uTto1i9cBg+2nh2Z9xFv3rUNmiIFQHeSzkZvkdbPQV2nm4mjbt8XVm0UpIjjRsWa4rdxVgvtPlxnKZ13eVCeMAMxDBb/1DybxuJea5EO4YUuZ6kOua5xkfVB9vu47VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+ b=pIZY7OwItQxVV57+oEXHD+WMW5YK0aMUz+prgT34oAGVtrvBfYtnjZYxfXkrK7Kg0iCIEL244G1QOrgzAB2JgQgfRSQC/DFAWXOqSckypi6EVVxWf7ZNPbLDT7L5uUkrl1hh1TKvhhuJQWMSkbgUjTO0coB97wcDtIr9qiAZ7Lf3+AsaVNeUDAyLnoovhw7k+r6qf8ufymgBVNVCAmRGPNwGsWQ+HJWVON7FPkF1woHGXbT5RJli7RZ1YwvJnbpyKxMhZvVHvqBFV0XEt/27Vn1HZx+c1bayFyRtZoKvukfMvuZbkVARKCYX12g/erPuRd3Ds+oKW1SOBGirr/QUcw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=qMSMkc8PFKe+yBvsRYtyB6qyLXl/u+ReXv1iQsA3ubs=;
+ b=Q6e87tJx48Nynah4kVARXeSjIB4DZndf0+q2YGec4u1LLjvSKcQsKoeNBcPd+WKcgP44q16QT4e3fAn41TlTp/PgIhaHayvhCdfxQwY9M7A2rUqvIHqidld4LnxroDKvcXTF724Ekuf+6duuurKxC1KOzkGhufzaNviPvxxyjF/ifU6mtK5YFlbwhjy+p31tg15yivW64GszYUNVfUuJsdihwAmy8EXOGRRKmig/lgH4DbvncIrxB1E9mouPq4ZwEDBPrs2LB+luyquMrVdYRiKMItImH35VoAxvK6QTV1z7iOhZKi7iBejRpWdUrVaHD7tE10t/VaXqB3l4ZiKuHQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com (2603:10b6:510:22e::11)
+ by PH8PR12MB8607.namprd12.prod.outlook.com (2603:10b6:510:1cf::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.16; Fri, 11 Dec
+ 2026 13:50:06 +0000
+Received: from PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740]) by PH8PR12MB7110.namprd12.prod.outlook.com
+ ([fe80::736a:e1be:ec64:5740%6]) with mapi id 15.21.0688.013; Fri, 11 Dec 2026
+ 13:50:06 +0000
+Message-ID: <b8a388e2-cf41-464c-83ba-9b6dafee1352@nvidia.com>
+Date: Fri, 11 Dec 2026 13:49:58 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/11] usb: Add support for Tegra238 and device support
+ for Tegra264
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Nagarjuna Kristam <nkristam@nvidia.com>, JC Kuo <jckuo@nvidia.com>,
+ Mathias Nyman <mathias.nyman@intel.com>
+Cc: Thierry Reding <thierry.reding@gmail.com>, linux-usb@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org,
+ Thierry Reding <treding@nvidia.com>, Wayne Chang <waynec@nvidia.com>,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+From: Jon Hunter <jonathanh@nvidia.com>
+Content-Language: en-US
+In-Reply-To: <20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: MM0P280CA0078.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:190:8::13) To PH8PR12MB7110.namprd12.prod.outlook.com
+ (2603:10b6:510:22e::11)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -93,18 +106,106 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH8PR12MB7110:EE_|PH8PR12MB8607:EE_
+X-MS-Office365-Filtering-Correlation-Id: fc33c14c-312c-4d1e-f4ac-08df578da98a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|10070799003|1800799024|366016|23010399003|11063799006|56012099006|18002099003|22082099003|10067099003|261021135927099003|261009223027099003;
+X-Microsoft-Antispam-Message-Info:
+	nRWeVsf7AHozy0Ru2lSSEKAzzDT8138O6YZ02No/S+6Bsii4OAX5Og5XOBIQKL2+fqd2i2dHYoNb8G5XJgzQosOQfApXXlGLi3VNVQQzj56TE1SYN6FUhTiv+BkTFyfRNLt7z38sHfH6OJ2pVFc/KMPMVhp7bvHFwcGZjxfRIdSOPCgw9bVj4WOkMTfsWwc5iSxfR23ZjyyGNaHN/3e4RtlTiSeAVlBC2LiY/rcEkm7gnAPRMBlTAInie2jeJi0zuhznftsiVWFCgRwpXo1RKjrRRzUNtxAueI04a9lB4qDgaLQvGkLFWy+TvqZ1jMPM+cBg4xMq4FeUpHjYYIhA1JTTPnRYc6tAqmSROvXXj+HI9OH1pUBuvN6vNimlxbMOVDqgg2tYiS1d/1EKlu+oyvD/S70V7K6iLUiS+M2fr5tl70tJ2UvFVsQ+XBbAoielCr+RBW9jiQvy3gghErrmdz3BUVkH5lbIt3oiTpIn53IcQ3ndOGru0fmbEzuPpJMZ6ASkzQgcJM5YsHF3lA7VMFfaUv/T1sy64oEUJEDktFWwIEtkjDPTeAKzJ969kL5uyGPsYHneg1366V52CN7IrWbCexVUEZ0W/vtf/3CNwgao9IwFyVoBPuqazYBYu0UByhVahh3e9TEoHKCqXLgDzXatrp0a7gsyxa2ztjPlibI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH8PR12MB7110.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(10070799003)(1800799024)(366016)(23010399003)(11063799006)(56012099006)(18002099003)(22082099003)(10067099003)(261021135927099003)(261009223027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?dzVpaDd2WElhRkJyblBWbStIS05GZHF5Ky9odTJTVHpNVTUxWEJoMXl1bFpp?=
+ =?utf-8?B?Tld0cHZPRlF0ZUwvTnU1UVZraXJFV0x0VzhNN1A0WERvWkh2ZUFEY3lCSm5W?=
+ =?utf-8?B?cmhZRkFWVnBrQzNhemNEWnJvVFF0clF2WWYvYnFjWHptWU9sZHR2ZXo5VWxv?=
+ =?utf-8?B?Znc1aHpGVFdUMnRNNDYyZlRNZ0dBRWNMS2FUN2NXcWluWlR4ZlpMS3lZUzFX?=
+ =?utf-8?B?MXpNTGxXL3NqSmxXMGd5UEgyem5rMEd3ZmhjamZhWGdwQytxYU96UHBIUTB6?=
+ =?utf-8?B?SC9QV3hja3JIaWdaeHk0b05adG1FSjRLRWREMFRRY1RsMWY5TzhBN3VubTN2?=
+ =?utf-8?B?MUMvd3pRbC9SYjNvaUlUMUZOQWE5NjFwazhvc0hUdHgyS01OakM5YStsUi9T?=
+ =?utf-8?B?dUtxWGtRMUY2Y3Y0c21ZOCtETzhPaXhCRCtwUW1ZQ3ZMNDZCaUNOSlZ1RFdT?=
+ =?utf-8?B?bDJRUDN4MDYva3krb0RoRHMrU3dPNWttSStRM3prR0draFBZdjlZa3hFZEdJ?=
+ =?utf-8?B?ZXpTVlBTMUlEMGVUUlpqNjA3RUpzTkluUFdZbmkvQnkzY2s2TkpGbHN1dzBk?=
+ =?utf-8?B?T1ovWDlXd05BamNxdFdqdFBOMkVmb1NqM3I2WTdEcFhDSkt3a1ZCQ3hoWkhB?=
+ =?utf-8?B?Wk5zcEpmaFNpY2xkRlFsb281U2FFMWZsbmM4TFV0RVR5RE44cXZNSXlweEoz?=
+ =?utf-8?B?Z0ZvUDh4bXlLU0lDcGNsMFdVNWlyaXh3RDl2b1BOazFidGJyOHNOcTFkVEZJ?=
+ =?utf-8?B?YkpPOGN5a2N5TUxVMTdTVEZGVDdZdjFnY1JuVXc0RjlVY2htSVFiK3FSYTBK?=
+ =?utf-8?B?a1hKOW9sb29WNmhRclJVeFpCUGEySUFFaFFDMjJPUy9hcDF6NCt0WmxxcFky?=
+ =?utf-8?B?dkhEVmhQdTZRVkNVS2NhKzF3c3ppci9kY24rb1FqUVo1NEVPUHpMZWMwSTYz?=
+ =?utf-8?B?blNMUHY5VlF2a3VDK2t3czJOUURsdnNDTFRRTTJ1NnhTSFBSYXVpVW55Wk9k?=
+ =?utf-8?B?QVAvckZRSFlqNVhTanJHd0ZIeXR2QTIzc0lzY1RlNzJHUU5YNTVZL1NEZnlo?=
+ =?utf-8?B?aTYzaXU3M3JFYTMxb3BwRkc3elBmY3E3Wjc3V2Z3dW43VWxpaVE3dFprRzd1?=
+ =?utf-8?B?MkpaTDh2bjNxMjBrdEk3SVNXQllvZUV1Z2pONlhYRFl1M3QwMERDQU5wR05m?=
+ =?utf-8?B?ZXdiaTBKSUMvOGxtaytVc2J3V2hNQ3d6UVo4SFRteU04TGVDN2t5OEJwYitx?=
+ =?utf-8?B?VlE3bGZjRVQwcFRiakZCUk9JWEFtb2tiWk1YcGg5ZTlaakFPT1IxWEQyeTBk?=
+ =?utf-8?B?YkMzMDhTYWs1WkZwQkJvd1ZONHdUYVlIK0RLTFNnSE5aT3ZPbVFYcmhLMXJl?=
+ =?utf-8?B?clVUNXZTSmx5TjN2dVFPWXhFd203R3FiTWxLUUFlU2NzNHF0cmhKVS90QTJy?=
+ =?utf-8?B?Rzg1dzBZeEJhaHhCbzBMY1BzWExDOWRqQVNnM2x5c0VLSVlvcTNBbGo4eWM0?=
+ =?utf-8?B?OWtuZ25WamlYQ0M1RHU2cWpaS2Y1Y1NQRWhySlhFamtTdUdHMDc3MzhKV0xu?=
+ =?utf-8?B?TjhPODV6YVREWVRnYThJVG96OUh5MG1FWGZrTUtQREUxU29UczRRKzN4RzNa?=
+ =?utf-8?B?VVRBbzVoN1BqSFFFVGNpRWZRcFp5Wlo4YkZPMEFzWG1JWk9aeTM3Zkdacmdz?=
+ =?utf-8?B?T0JWdDBvbWRHa2pHcTlUS24xbXdqZ295SGNJcXBsVFZ3WlVCdnJHNFZ1SURH?=
+ =?utf-8?B?UGRHYjg1Qi9jQzRscHhiTHNIaTdpUTB6RXQvL01yUUkxZnZyWmVxclRiNUwy?=
+ =?utf-8?B?SkZYUm5BZ0ZjUHd1eFhOVEI3b3JDMzh5Z1NUY2xYUW9lQlJhNVp4WnVqZUdZ?=
+ =?utf-8?B?WUJuQVovbmExSWpBRUlIbnF6NUkwbTZpRXRQenVrWWlhUkxuYUx2T1ZRbTJv?=
+ =?utf-8?B?ajdabzdYVkU2VC9wemppS2xHeTRJWS9lZUQvRG5VQXo1MmMwbkdMWVVlQXVR?=
+ =?utf-8?B?NzdhdHpDRytycDBZZ21PdXlIcU80Q1JUQ0xmVjJlN08zQnVRKyswSWVMQ294?=
+ =?utf-8?B?QTFPalVtZlZFZi9xVkVIMFNWampxdFZQZGhxeTJnNk1lQ2VyQUFocU92dFNw?=
+ =?utf-8?B?S0kzRnU5eUVHb1Q5elhVZmdhaTkxQWtKWGlFUEQ2NittSFpRVGtSNXo1Y3dk?=
+ =?utf-8?B?UGdhc211cVROSkc1aW85b3pQYUJNRDhnV295V0RZYWE5UlpMQ2lCZU5peWNn?=
+ =?utf-8?B?YTh5UHF6VlBxZjFOczF3Mkk4cjAwYU9pcmtsTHZWME1KancwTmp4UE1kaUlj?=
+ =?utf-8?B?NEphRzU0TUV4SXJQMTlYYmFFdk40bE1DWXppN21zZG43dStQK21NMFBVODU5?=
+ =?utf-8?Q?mTQLqNAqvMW6NgIuv2VIctVxK62u0GNmw45SCVyG7yXCI?=
+X-MS-Exchange-AntiSpam-MessageData-1: xXhsGHXYjGxuaw==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: fc33c14c-312c-4d1e-f4ac-08df578da98a
+X-MS-Exchange-CrossTenant-AuthSource: PH8PR12MB7110.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 13:50:05.8742
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: JwepbiWORTUnjry5fiVEYEn96LJlvYqMz4dbsMiM893LAbMIuB+FZAqdZU81Oxwq7uck7A2kO7Cko6BD05FOug==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB8607
 
-On Fr, 2026-12-11 at 13:37 +0000, Jon Hunter wrote:
-> Commit bd357ffa1145 ("reset: core: Serialize concurrent deassert/reset
-> of shared resets") added a 'can_sleep' flag to indicate if the reset
-> operations for a reset provider can sleep in order to serialize shared
-> reset operations. The Tegra BPMP reset operations can sleep while
-> waiting for IPC completion and therefore, set the 'can_sleep' flag for
-> this provider to serialize shared reset operations.
->=20
+
+On 08/12/2026 13:52, Jon Hunter wrote:
+> Add USB device and host support for the Tegra238 device and add
+> USB device support for the Tegra264 device. USB host support for
+> Tegra264 is already present in the base tree.
+> 
+> The series adds the necessary device-tree binding updates for these
+> devices and adds the SoC data to the USB drivers. For the Tegra264 USB
+> device, the register offsets and default settings differ from previous
+> generations and so the driver has been updated accordingly.
+> 
+> The series also fixes CNT65 register programming and preserves runtime
+> PM state across system suspend in the Tegra XUDC driver, and replaces an
+> unintended comma with a semicolon in the Tegra XHCI driver.
+> 
 > Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 
-regards
-Philipp
+I have reviewed the report from sashiko [0] and posted a fix for shared
+resets here [1]. Technically, this is needed for all shared resets and
+not just those being added in this series. Hence, I have posted this
+independently of this. There is another medium warning from sashiko and
+that one looks like a pre-existing issue in the probe clean-up. We
+should fix that and I have a patch, but I can send that later if
+everyone is OK with this series.
+
+Jon
+
+
+[0]
+https://sashiko.dev/#/patchset/20261208-tegra-usb-v3-0-64bea49895d1@nvidia.com
+[1]
+https://lore.kernel.org/linux-tegra/d788cb9fe829a07410c2e8867aeafe2993dfdfeb.camel@pengutronix.de/T/#t
+
+-- 
+nvpublic
+
