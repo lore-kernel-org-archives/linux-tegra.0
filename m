@@ -1,58 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796987030;
-	b=yfLa1CO2X1YbEp3Ae+YaIPgT+fSBsqtAW6u9Tkr/qrGCPKjIM7ZDoNCE/pMpWDFDRGhp
-	 iqn3wBsyvvxRo/3ioMuRaeo5VaZ7tu1TREiGMx8gPNAh1UDEVRChPVmQSXy6AnmsTRHRj
-	 AQocxYaGBdtQqhuI/mqgn9rUZiMD8pQRHwd72aByAdL97YXDRu7joNjaiNAbJemKUYDNH
-	 Hm+ZDYmrEPKC3LNhf8Kck8YSBN1La4A+qZ1dnp50jNkhyadG9KeS49o6+VQm+2GSvXQol
-	 bdG9dfH87fSrFuPi+zBfajnb86l9AXKyg2N1H99oY0vaxgsWfkj1owAh79q75kqnsgg==
+	t=1796990780;
+	b=rAj2Kvf1KuiDQqiVj4SjBA8dCNo6PrbqBjZeJC1Ki91tcJ1JxZceLl5Gs6iWGRhdfjwO
+	 epQbIqPM1pc5jIKw+1h6ra+eUdsLzp7xZRO7hBYMClrgAEBXEqZcRCMeAA+ZI4hC+vkv3
+	 wD1HgRxXSadMOLq+6j9rdOej230iPVROFgHjlpW6rX6dN7M7xKp0SMsWop7DiqgPRnE/6
+	 w22oJiMQZ+HZ8NKmBu/nHZhppHM3PJt74eOifV6x7cuUsSCuwlwES272TPBXbgYHSmQYO
+	 Nsiwkrjof5udWWYkS3FKPR4O7mhWIkcSD5T/nu42v/kijTeIFnPJqEoKwOWcSFJNyjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796987030;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=;
-	b=ZMuPzD2fWwMcTEymu/U0oEajh+Ps1s9kaS+lVVQp+nO1U9/sMurskgpxz41coKfGUtsk
-	 +3/JZApIoV0ukDn/ZCs3oZAx6pJdwWagdFnCyYCnn2I1DvhPw+kA8FhBiOpVuq7RzE4Nz
-	 ovhNhUjCXyUelyqIWumn+5NTW4QTVERqh9dEL212MmRVvsz/ugd2x5K3Fki3hbOaHsYxX
-	 3+ButepnnbqjmJfB18IeaP04kEGxYeXW7OF/uOLEfGJB2UAXAZGyxETNh3mUUPjxKLH+B
-	 oFGB34LtiFVwnTf14waQN6E0e1ODKsFTM+c+l8fF8AKLMuhGUdRNgDkVNrk0r1TrgKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796990780;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gIQgLhfZoRvYVxuQFJDjYrXvK4z6YcJEghZTjvJ+xrM=;
+	b=B9W5aaFYyzV1A6u/hjRsqkNmlXbQ+Qzkk4RfSQgME4V26pYVUzk+OUyxtEWlIFOnOyea
+	 GZUSRFzVr4l9iSztOQYmJpHQAkY47Pt/MfMTcedCM7kjH+LPsQ6CALKQylDk6JKUOz4/K
+	 BvOeE77ckyOCPwQUckGFJCHK6lM3QQuBTgH4ilaoJ3J2911MGb/q4KqeFF2tVGSC5v4Yo
+	 2DqqhH3VW7Mi9d/7+Z7p7dr3G7Jmrxedgl+cl5mB6PyqbawqlLUsSp43be8EEEkIIQ52c
+	 mn6oDB/PHfTQfFHK6rwcMHOvIGrDZoAwUUywdMbXimaooTKGa/VWxc5os6BPiwU0ARg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CQLlX8lt;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDSTG+m6;
+	arc=none smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87B9606A32D
-	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 11:03:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C87B9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC1BC606A31A
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 12:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC1BC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=CQLlX8lt
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E5B55C2AC79;
-	Fri, 11 Dec 2026 11:04:01 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 00C4160223;
-	Fri, 11 Dec 2026 11:03:47 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1648111ED1046;
-	Fri, 11 Dec 2026 12:03:36 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796987021; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=3X0c9QPFhVxyUIDQYgP/p9HAXzxeZgp6qWnVfpQvvmM=;
-	b=CQLlX8ltedC01k275oNllSb8TMofudnBEWLC8BAk3uUSFGqamCs22dw8FQVKpecdsimK6z
-	4i5SShMGbNtlsdvAgjZjdbRA+Vr0+Gt8gmhkcDv9mtRp+yc/uCrrh1Zl3fpZvqtkRAnFMg
-	Cgg87VRKUCPvVZW4yCQ4u9R0twIOIhm+q/dskRZcEUN/LiIRRUSgr74gw+j9Ssa01qbhRY
-	2XFNxsEckwB/L1zanKUA0cFuCUah/SsBCKfDoMOe2vQWywFYL7IwUKa3Zb6wBOnfrNmV73
-	+/u9onj03t23RBXOkaY3jNwYAL/YSF38cPoJajks1DmZOV/Nu5um2auzRq1WWA==
-Message-ID: <03a1d1e8-374b-4ba1-97e8-29c01f9024c7@bootlin.com>
-Date: Fri, 11 Dec 2026 12:03:36 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LDSTG+m6
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so1150684a12.2
+        for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 04:06:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796990778; x=1797595578; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gIQgLhfZoRvYVxuQFJDjYrXvK4z6YcJEghZTjvJ+xrM=;
+        b=LDSTG+m6SLUa/QhDDMhkxOdsOd6ygwyyExGvURWGyvaBJOQg2jEeYw+clbZ5yGjrz7
+         IBGbNaOGUGNGHTgb6DEDSP4H6+oaMVmFU++3+O6w8roXNrFNUXeMzb1+WD0P6lv5r3hF
+         zLChF3JBupKyghCKtS1DHHheVhF3+QxeeLjhZKpi1VTGbsJbXX/boLrWfUMCp7vJxQYN
+         YUdSG6PmpvrwoVCtSVdu9bVGWnX24BWe2Se4Ygjn7rcsolXaogD5u5qMrvpNQzNOdEKk
+         aIW34H6KI5DMnhOUdSJenInCG5VV9vzcAr9pEum67Y0Q095Szgx/DbAH2HSDcSd8Z9L9
+         QuBQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796990778; x=1797595578;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gIQgLhfZoRvYVxuQFJDjYrXvK4z6YcJEghZTjvJ+xrM=;
+        b=HVFzR6G2qogWcq+ApRKVlJfCtwwStWxAkUuSR3iHUkMfUNaiVCCDrXR11s94Lf2D6m
+         bv2+JOPkWRwTLf1XHf3wqNsCGpRmjohvaoECnu0THjBwceunHExwC7NPTiz7b9Bd509O
+         1nddPFjsd0+pmRputT/6ZeRdI0yz+965jwEoJfRXVNGYgERbOUvvsqHz74Tij8kwMP70
+         goibApR+pBztkp43/+n3IfOXxnywL4VssRVOhZeK0AdjrZLxKECw8opH5w/SN9w6z/6m
+         GKqS77UrwwhCJEN3ixWyHeTD+vYcatYctPwDIY3WeZJEOpNHYyHy9sOhVd/eTfjCG8MF
+         3xfA==
+X-Forwarded-Encrypted: i=1; AL+hErFJ+DRRzTDoyECltWf8ALiPPxxWDKDm74g3GvjTHwYnjrcZRcEXNvQ5gswDdgcK8j2O6YAowe4JrmcNSA==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXvZGJDVYdaPF3B6pFN1+6M7J9fasG1n1XPgMgqV4W8kd8zHwZ
+	dfFeXYk1jF2lPjTEGgdwsc/rQz+grhXv98CAw+yAmxIcp04qYC4aYS16
+X-Gm-Gg: AZFdTZekQj+wb/ZgMp7vuH1Ww2hhlETRW9KkMpPjtXuEytJBMSJAbgijr5aBAMs9OtM
+	eJFxR6Y5q4iC7mEUO/4MSLa/9Xfi6tx7sYOO4DTFaf34lg4WKt1JJQHKJJbZ0LXXg4o1QGgZk2+
+	99hMCNS2mo3HbGLPXXZ5JE+PGJ/sKqpIlWUk95PAXn+2oQBdmItB2B90GMtFwbcMJI/cyDeqUdH
+	QYk0ISofwP4p5sXEG1B0/ZGDtT3beMfiJAfpGDpt3ATuT+SIlGnSAyWKnnZhBsgTpd/JsFrrYp1
+	5IVgYTQK7VFmAMltLN1JV6Tr3QqGP3MbCIparrC0RdjINtvnjMesj+Bp5CvbAZbG+Xv0kEnP08c
+	QpZTHBkpYY7Wxf/GnhrgFVSVENSEEdy38+eFuIZtDvFAO6FjBsQbOrREvogyrTf1tKg98NR7kJD
+	53q6oIOQ5+JQ6ogSADVn85XZAYD+fn+6Ocl9xE7mlerHkBk4XRAXnoEcUQkoRY093qOrkbfOXkH
+	6jbDQpJCLMKjv9Np+LLKIsQOVDgsov1eud2Bqdc2Ch0NbsEs8j2p+4OkMDzV2m85cMKzl/F1ygQ
+	++aV7CpZKbYhWJ/kScn9eoqY0kw+RlLK3aQwL9waHLmgidpJTVkXKqqh3HqgHhpG04WGNBuaSsA
+	rCtAwg0QlQg==
+X-Received: by 2002:aa7:d34b:0:b0:6bb:2049:ca80 with SMTP id 4fb4d7f45d1cf-6c16be0ab11mr1027295a12.25.1796990778178;
+        Fri, 11 Dec 2026 04:06:18 -0800 (PST)
+Received: from xeon ([188.163.112.48])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c16046a9d3sm634140a12.15.2026.12.11.04.06.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 04:06:17 -0800 (PST)
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Svyatoslav Ryhel <clamor95@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Hao-Qun Huang <alvinhuang0603@gmail.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-tegra@vger.kernel.org
+Subject: [PATCH v1 0/2] staging: media: tegra-video: vi: fixes before moving to /media
+Date: Fri, 11 Dec 2026 14:05:46 +0200
+Message-ID: <20261211120548.152463-1-clamor95@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -62,86 +104,21 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
-To: shyckless@gmail.com, edumazet@kernel.org, andrew+netdev@lunn.ch,
- p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org,
- davem@davemloft.net, alexandre.torgue@foss.st.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- james.hilliard1@gmail.com, netdev@vger.kernel.org
-References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Sashiko reported possible preexisting issues in my patchset that
+converts Tegra Video from video-centric to media-centric. This
+patchset fixes them before migration to media subsystem.
 
-On 12/10/26 15:14, Suyuan Wang via B4 Relay wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
-> 
-> tegra_mgbe_resume() enables the MGBE clocks first and then deasserts
-> the MAC reset. If reset_control_deassert() fails, the function returns
-> without disabling the clocks again:
-> 
-> 	err = reset_control_deassert(mgbe->rst_mac);
-> 	if (err < 0)
-> 		return err;
-> 
-> The later error paths in the same function (the TX lane timeout and a
-> failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
-> the clocks stay enabled only on this one path.
-> 
-> Disable the clocks on this error path too.
-> 
-> Found with a static analysis tool and checked by hand.
-> 
-> Fixes: d8ca113724e7 ("net: stmmac: tegra: Add MGBE support")
-> Cc: stable@vger.kernel.org
-> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> The same reset-deassert cleanup is part of a larger change in James
-> Hilliard's stmmac series, which is deferred in net-next:
-> https://lore.kernel.org/all/20260927-submit-stmmac-reset-fixes-v1-v5-13-feec6c14dd06@gmail.com/
-> 
-> This patch sends just this cleanup separately for net.
-> 
-> Compile tested on arm64 (W=1). I don't have the hardware.
+Svyatoslav Ryhel (2):
+  staging: media: tegra-video: vi: Run channel_queue_setup() when
+    *nplanes is non-zero
+  staging: media: tegra-video: vi: Reject HFLIP/VFLIP changes while
+    queue is busy
 
-Thanks for the patch
+ drivers/staging/media/tegra-video/vi.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-This isn't a bug that's been seen, reproduced or reported, this needs
-to go to net-next then.
-
-Thanks,
-
-Maxime
-
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> index f786b6ce4480..102faa960d0c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct device *dev)
->  		return err;
->  
->  	err = reset_control_deassert(mgbe->rst_mac);
-> -	if (err < 0)
-> +	if (err < 0) {
-> +		clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->  		return err;
-> +	}
->  
->  	/* Enable common interrupt at wrapper level */
->  	writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
+-- 
+2.53.0
 
