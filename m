@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796996463;
-	b=HOQQF3Zg6kqDlPqsfjcQ6+u9zOMPIIiJlmR9vQxIDIrXlxdwd29olZzhoAkDGVxJ20/X
-	 G7zmPgDiIxZVlqPhqS9n3WFf1FnP0qpXwoFLclc7lY4ko2bQxobpKYDZMfdfME4cCmHV0
-	 YPu8onVdcuzgMdvmzuDk6/r0K/cj+I0uks8PoSS5Kw+xryNKNMtFq28+pUO6P7CRSvbyH
-	 o5GMyt3dnZGG5hkQAeARxL5nQ80lDUlXXy6wMMfHUDcz3kCotypnFPwV2d5HkMfp54UcK
-	 TyZM2P2wRPntCIroOtpqv5glRkH+lCgoZy1MdKNOxmQrDm8Te7lGxf+K7Mt5TKOOd9w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796996463;
-	h=Received:Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=+aTSJrnCvZxYL9wHOUXWKobZfb4wlbNK4K9bE6N3qU8=;
-	b=xJa+MHwX4kSMjl2qXsT0sOCiA3d3WIRTdRaGPeP+Wof6+cyeGQSYPd14Kobgd6ullPz6
-	 +e/fDoV9qEEXdB9OYaNjllELSrOjri5/Ky6ZHuW6QvO3Dj+Gx6BLhRvQWr8iPEtvBcgT3
-	 o/EOLGz/qnt7Urw8sXNRLg8ZZhbLqLXWNM/Ve1uv7TXu3hguiTQ9kJm7dlH+IoUBqJnBV
-	 WSjwvsVY/7oHZwP4SghsaoRl3veE+1D2+cvdsO+5vAqOYWDNzr9ktMdyejWd29f8erMM3
-	 vN2HyeAC9aTlg8nhwgGbsR0nPtNFs/3YXdPGBjGbig8zrXlx/dUSGAJ8K2ZrUskQbRA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796996889;
+	b=DF33EfxGCV4GUoBobJYC/DlaTa9dct22CAw6koAPLcRhm9zoKZE7lKnj/Z4sj3M9SqpW
+	 sCuyrF2ly+QwqIeI6Btn7GdW8AHhtKqo36y7ibZbBw6+7cv6cf1s9N3nTGXMyI9QeQMqt
+	 RWBRRvj3PwlHnwM9SOaZDmqWvKVbUhoUbffPf9OTY2xmZcRISPwOs/TbAIUR0pUdxA46g
+	 2MijEinzDi6nJ8nM8002n9GcW2GkdG7DP/L2O1tkVmuBCGigcHv+QCvmFiMkqeNsE6dja
+	 bwaqXDeQ7UFP0hU8ZtoAn1bdlCJamQlcj1daDwhixo4Lf2dx9Kly1RRANqdXUz7PVwQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996889;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
+	b=Ukni/CUGCcAhgype+G/+4KferOiwU3wd1vj9cb8vS2OyNU+BXP12awr1aOEPufdjTskG
+	 g2XyeU8g58DlvWEokJTc+URDPdlvnYipztqyURbzAcRDdZTg8BSAXAzWc2D8JkBBVJq9G
+	 41cKusGc3mYEI3an6utrG1+ufDgPhk54VtCbgqNvyDGrrEt2j0ddL5rotppjNnLDRAddo
+	 dnMQpyaX2+fVDXhRLhh67BzlQQ46hxjPiW2+HjZAhpPmslAemlrmv0MdoE8ck/ofTlhay
+	 tgWPqLpZfxigown8PWEVT0q0CIoQDBHHjJpqQE7IOgodCa55sb3f/ZiC4SlBIWGqRhg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SZ4o+99J;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4994A606A6A0;
-	Fri, 11 Dec 2026 13:41:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C31F00A17;
-	Fri, 11 Dec 2026 13:41:02 +0000 (UTC)
-Date: Fri, 11 Dec 2026 14:41:00 +0100
-Message-ID: <165a6432861a1aba5136302d03b16cd2@kernel.org>
-From: Thierry Reding <treding@nvidia.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org, linux@roeck-us.net,
- shuah@kernel.org, patches@kernelci.org, lkft-triage@lists.linaro.org,
- pavel@nabladev.com, jonathanh@nvidia.com, f.fainelli@gmail.com,
- sudipm.mukherjee@gmail.com, rwarsow@gmx.de, conor@kernel.org,
- hargar@microsoft.com, broonie@kernel.org, achill@achill.org,
- sr@sladewatkins.com, linux-tegra@vger.kernel.org
-Subject: Re: [PATCH 7.3 000/509] 7.3.9-rc1 review
-In-Reply-To: <20261210134023.226654407@linuxfoundation.org>
-References: <20261210134023.226654407@linuxfoundation.org>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC75606A31A
+	for <linux-tegra@vger.kernel.org>; Fri, 11 Dec 2026 13:48:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CC75606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=SZ4o+99J
+Received: from [IPv6:2a0a:edc0:0:900:1d::4e] (lupine.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::4e])
+	(Authenticated sender: pza@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 28C052007E0;
+	Fri, 11 Dec 2026 14:48:06 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796996886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
+	b=SZ4o+99JaD/QroR+HJIR9/4/+PNeTIIPwrsm5DTnMPbK8atocd6e+Tn0XITY0Xuxiw7IRm
+	VhPKYevL1lC25MjC5UT1a7xmyILDmgQ3OMba+kEjv2K3MEgIkxFnV17sIQDJCO1vNE08tX
+	e6Cgc6iSlMtuhzfMoae6v9jAaMme8aTAq+gvZ9BsP/jvc8aGLNIy4VTDVKJL65O+eYj/aZ
+	aFYbtDnWXXuZrTqFguDu6gQGSTXpNb7k+64iVboxhJKhLCdePLfjNOEiQCjUV4dPq+dkgr
+	CqOYilVBNmCWZEhFEEoe93XxF9gSw1drUjq0uvy+1B3+gv6c5isPTIWDNyFtyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796996886;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5yfVd3A1Vlfb9+UTsjqUxo9nqhp3OuNEaxPWjyTEtsY=;
+	b=EYetKNbmaYA49q5A8ZmjqhxxXVbxwAUMkBHsouz4j4ZjrxcMGWT/mHiRJdgXfk1614rRNU
+	JCVoqmkFVNm2rizYfBPlhd5sxp/k0+kCeFATxTniu9ueyz9qkyZm2V8FMQEhcLN+l62ZPY
+	PHiSMAtK7BCBimKY1RuARDpa+gpfSS086YMRWVFRJOs6xrnRL7SzW++afIkDvNni15DRYZ
+	lA030fn1ROUu9KfIFi5RXj7jHQqDF01UqO+85I3YKjsKaa3qW9qU6uKc+QlAduh0ni6aCb
+	8XgFx7LTgTs3KP2NFiqrN4k7/SJOuE3J70hC6Ho9v5hSpB8McLVACEj75Ctrlg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=pza@pengutronix.de smtp.mailfrom=p.zabel@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796996886; a=rsa-sha256;
+	cv=none;
+	b=gK0oHbIm8Rvo9ijxZwwKnGwq9omYUDXJhuXbQB92i62fgEb+lzcgtybsPTvrYto3EAm/WG
+	79wIpLgmzT3fQ6HA9EC46naDcYAS8wcp2UksExU6o6TVl9spxRJWZjkX0KVO9cPlUGplWp
+	rZZA9fTJuABJt+XEsoF2kOIUQecPOgfLIx0CZa/D0BWgg5+dlbZqFhrvBP1L4xmtfxpyRJ
+	0hPimPG2l4II9zsLT9UAuQOJQosbZ5L4nTIYLSw4+VsY3aD8DD4tax4aTtC3ZLYbxm7t9I
+	6cDW5BpHR1R1pel9Q2tnc2f5ysxqwq1Vkl4lmW+Br1PmsyEl1IYZYDl8SJBHMw==
+Message-ID: <d788cb9fe829a07410c2e8867aeafe2993dfdfeb.camel@pengutronix.de>
+Subject: Re: [PATCH] reset: tegra-bpmp: Set can_sleep for shared reset
+ serialization
+From: Philipp Zabel <p.zabel@pengutronix.de>
+To: Jon Hunter <jonathanh@nvidia.com>, Thierry Reding
+	 <thierry.reding@kernel.org>
+Cc: linux-tegra@vger.kernel.org
+Date: Fri, 11 Dec 2026 14:48:06 +0100
+In-Reply-To: <20261211-tegra-bpmp-v1-1-92951fea044a@nvidia.com>
+References: <20261211-tegra-bpmp-v1-1-92951fea044a@nvidia.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -52,33 +94,17 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-On Thu, 10 Dec 2026 14:32:27 +0100, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 7.3.9 release.
-> There are 509 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
->
-> Responses should be made by Sat, 12 Dec 2026 13:39:21 +0000.
-> Anything received after that time might be too late.
->
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v7.x/stable-review/patch-7.3.9-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-7.3.y
-> and the diffstat can be found below.
->
-> thanks,
->
-> greg k-h
+On Fr, 2026-12-11 at 13:37 +0000, Jon Hunter wrote:
+> Commit bd357ffa1145 ("reset: core: Serialize concurrent deassert/reset
+> of shared resets") added a 'can_sleep' flag to indicate if the reset
+> operations for a reset provider can sleep in order to serialize shared
+> reset operations. The Tegra BPMP reset operations can sleep while
+> waiting for IPC completion and therefore, set the 'can_sleep' flag for
+> this provider to serialize shared reset operations.
+>=20
+> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 
-Test results for linux-7.3.y (stable-rc, v7.3.8-510-gceff6c9632aed2)
-    11 builds: 11 passed, 0 failed
-    28 boots: 28 passed, 0 failed
-    166 tests: 166 passed, 0 failed
+Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
 
-Linux version: 7.3.9-rc1-gceff6c9632ae
-Boards tested: Jetson TK1, Cardhu, Ventana, Jetson TX1, Jetson Nano,
-    Jetson AGX Xavier, Jetson TX2, Jetson Xavier NX, Jetson TX2 NX,
-    Jetson Orin Nano, Jetson AGX Orin
-
-Tested-by: Thierry Reding <treding@nvidia.com>
+regards
+Philipp
