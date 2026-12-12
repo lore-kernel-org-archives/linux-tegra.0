@@ -1,67 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797027949;
-	b=w9Ong+klv3xFBKvulqMfgGkSwLlDw1m2yzQbMI0+796HS5XKx7dPboPWNgIGoKDREFIF
-	 jrgfREwwzhbjLKJ0JbiZCPdq7jtthqVtrQ58DRKI5qeEpZTTdMjhGQij5vAl64nhlggg0
-	 UTj/Wvs2lpp1cSmXxJME5hXGVTL8KWbt1NIzo/JXz4gwYHxya6LgUojWFdMMdtVn3hQqq
-	 cZwYrjnZGxaLvJ1tI9pO9EI9TuFRyHB7LaHQGnONEROo3GdskYu5qf2kceF5xhvHy6DGG
-	 0Yi7OLefxs/FIw7D+e+CA4xESwDqWqHZUsu6ZY1K3luL0TA72XEEyTjfeOaHTAIPxGg==
+	t=1797041348;
+	b=KEuzTv3l4LDHraJ3+Jga83rBCCdpNSqdLE4B7aJgtOI7/F0RJtmSRcW6iE3Y+3Y7TSkE
+	 5IF25VDWHPJ+ryaIlUhK07YPsdNH2URxs53ga5YcugHbvg0uceVG9xw7IeQD1cMUe6OrN
+	 SqEbQ48988xlmYZKYveBCvFk8gsP84g+gvX9F0XPOmeDdLtbrPUzg/6vNlziFAjKCt4XS
+	 0Mu725vUKsNpzZceyp84iq5vqoL4obHVUKjXMQHe8Z35OJGt+IzMv/Uf+M2bXcKBeAHGo
+	 HOIEoTLKqDR5weT96jeRrsa6d+SKFzzE4g7RXh96lJ3B1L2DXfLgKYJrQsI+z3ZFu9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797027949;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=AFI6DkFxhnVaW1oouiBtrV2cIq0f+6qHhuti21kyl6U=;
-	b=HTv2QzZCXr9YKKE4x5pBq7YGbZBPEZX3m2DbVk/odKinvKGWcMrk5dw0PTWMAaXUJM4K
-	 u2E3snlRvKP6dyG5iXSz+9NhDxJ678QtaAiVTNXnEGXUdvfiuDhgTvdQo+ajY6oAPKyeX
-	 6Cbakco+GotTLUb9YPwsEvZB7RIraFVhI3iHcG5udQqQ3+SzFAGSMIKRnehqch/8C5irE
-	 QHTMgrN/6D2h/iUwSwVTz7WBsBCsqUzcHEl9tjLDgKiFxjpOsxr+DVFOh2aZWBxDejLX6
-	 AY7v990rcFDY2Y6Ke/39sj0bCu8/g0suGm6CvMMtiJo4w28FlbX2/RSQiEOedP7oPuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797041348;
+	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=DJyHHGnmyI1QsgIUqY8YMbQkoUCimx354phr5AkdapI=;
+	b=4Gp0CM88HRqpAy5pWTSjfh95fyoiOR+Ho84Hna/n/UCof9ZUIebPXgyiDEK4a2pSzjJN
+	 HPmdXXvDJweTwq3xiV2nNdzk565Y19APd+2BEVvQtbpSqvzZjzS7Mp4oqi1GP5SWfOhhM
+	 FqBxD7MMExgPt2A3vOJ3/uuKV1cDD/n+nk8S9i9RDKMzmDz7cXuCrKTEOeVLEjs57WwZx
+	 ooR7MKrL2tfuFv9XOAI4RCsO/Ji4KVU7Jpiy8ij7yzkIG+bgfb5eodjGwh99gH4C6Ltmc
+	 2o/OLt2l4mxuM68fOGIrJBoYNxh986U9j2FiWyuMFSKHEYE3dmT2taMwCfDEv6EmwXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvaE4+9N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XsliFtE2;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CB0606A31A;
-	Fri, 11 Dec 2026 22:25:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DF3A606A31A;
+	Sat, 12 Dec 2026 02:09:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1DF3A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvaE4+9N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63C011F01563;
-	Fri, 11 Dec 2026 22:25:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797027949;
-	bh=AFI6DkFxhnVaW1oouiBtrV2cIq0f+6qHhuti21kyl6U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CvaE4+9NLWzWmeMHN96pDu68YwZyTUjf1qQROT2aJ2ALCrGGs6y+mXOsCwklcudWl
-	 Tb5Km/hkodjJ8BFxyWakz5Hc9zi5/xdo31sHWvhQ65efCkG4zfkyVvV20nJJgZCdIO
-	 wi8nqqVnG79L27lyL6XjfkbOh9hYuAHuF+lVTsAWomHH88dv0g1IeihD70tDeq5Tv2
-	 0oS5/ciqhXGz19E8CJVkmwUca4SMKRdZqmbjr8lu3NvIG0u4+wOBfL25c0NpB8ZcaG
-	 1+ThVqcQ/QnbEs9P/g4bLT+8/HC0Va4HyInQd7jplyaT5pqEizIiOAv7U4ZqAVbyYS
-	 OcdAF2wPGiN6Q==
-Date: Fri, 11 Dec 2026 22:25:39 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Srirangan Madhavan <smadhavan@nvidia.com>
-Cc: Alison Schofield <alison.schofield@intel.com>, Bjorn Helgaas
- <bhelgaas@google.com>, Dave Jiang <dave.jiang@intel.com>, Davidlohr Bueso
- <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>, Vishal Verma
- <vishal.l.verma@intel.com>, linux-cxl@vger.kernel.org,
- linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org, Li Ming
- <ming.li@zohomail.com>, Joshua Machauer <machaujo@amazon.de>, Alex
- Williamson <alex.williamson@redhat.com>, vsethi@nvidia.com,
- alwilliamson@nvidia.com, Sai Yashwanth Reddy Kancherla
- <skancherla@nvidia.com>, Vishal Aslot <vaslot@nvidia.com>, Manish Honap
- <mhonap@nvidia.com>, Jiandi An <jan@nvidia.com>, Richard Cheng
- <icheng@nvidia.com>, linux-tegra@vger.kernel.org, Alejandro Lucero Palau
- <alejandro.lucero-palau@amd.com>
-Subject: Re: [PATCH v18 10/19] cxl: Build register block helpers into the
- kernel
-Message-ID: <20261211222539.7d6a3286@jic23-hlaptop>
-In-Reply-To: <20261205041453.3946529-11-smadhavan@nvidia.com>
-References: <20261205041453.3946529-1-smadhavan@nvidia.com>
-	<20261205041453.3946529-11-smadhavan@nvidia.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=XsliFtE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=DJyHHGnmyI1QsgIUqY8YMbQkoUCimx354phr5AkdapI=;
+	b=XsliFtE25/qspAH+nQpMSAZxzjw78947cVVzMHP8gnBMFKA7ME3STSrmyLADjX
+	lN05b1wCWJcooZnVCbF6qb0/VqqzjlwGG2zBwGAmsmMqeJFtSCHJwt6hAPvvFWby
+	wVN7TUPqDpsaCDYqwAXBBpUpfwU0n3BpLmiaJLOe0NtWY=
+Message-ID: <7bf80154-437d-40c6-9460-8aec0988bdad@163.com>
+Date: Sat, 12 Dec 2026 10:08:14 +0800
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -71,16 +51,50 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 1/5] PCI: Use pcie_get_link_speed() in pci.c
+To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: bhelgaas@google.com, mani@kernel.org, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, thierry.reding@kernel.org, ryder.lee@mediatek.com,
+ jonathanh@nvidia.com, robh@kernel.org, linux-pci@vger.kernel.org,
+ LKML <linux-kernel@vger.kernel.org>, linux-mediatek@lists.infradead.org,
+ linux-tegra@vger.kernel.org
+References: <20261112022405.1230200-1-18255117159@163.com>
+ <20261112022405.1230200-2-18255117159@163.com>
+ <0c4e7529-c658-f841-8967-d32252e83dc5@linux.intel.com>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <0c4e7529-c658-f841-8967-d32252e83dc5@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PigvCgDHLECPrBxrmorTLQ--.9668S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUUlkVUUUUU
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC7A8w02scrI-quAAA3G
 
-On Sat,  5 Dec 2026 04:14:44 +0000
-Srirangan Madhavan <smadhavan@nvidia.com> wrote:
 
-> Build register discovery with the built-in HDM helpers so PCI enumeration
-> can use it even when cxl_core is modular. Export the interfaces used by
-> cxl_core.
+
+On 11/12/26 18:25, Ilpo Järvinen wrote:
+> On Thu, 12 Nov 2026, Hans Zhang wrote:
 > 
-> Signed-off-by: Srirangan Madhavan <smadhavan@nvidia.com>
-> Reviewed-by: Richard Cheng <icheng@nvidia.com>
-Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>> Replace the to_pcie_link_speed() wrapper with pcie_get_link_speed() in
+>> pcie_link_bandwidth_mbps() and pcie_bandwidth_available(), and remove
+>> the now-unused wrapper.  pcie_get_link_speed() performs the same lookup
+> 
+> now unused
+> 
+> I suppose Bjorn can take care of that while applying so no need to send
+> another version because of this alone.
+> 
+> Reviewed-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+> 
+
+
+
+Hello Bjorn,
+
+May I ask gently, can this be included in v7.5-rc1?
+
+Best regards,
+Hans
+
