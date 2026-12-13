@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190296;
-	b=O81gliyR2L5+xZs0pzgrpgx3T1hDSG0U1m20Fy9vp4V9ZhQpPznIvZxUS0txF5/17SVY
-	 6Uik1PRSkBOHmQ8xgECMbZMcKK0Fm+i0O7aBw7QwH1U7BWMDAti++PljKzoJmIDbhkMs+
-	 GEZj9Fa17T5mxgXIsr99C/SzonNgSn3s02DoQ+eniVBtv39PhtlKJO1B5ttEehWGMbDC/
-	 UDcDPFqXCzwU+WH5y2PKvXGkTlSeEALDuQmiZ522DX/AQBcDsbCLCeA21ZaATmbDjG175
-	 f+45D9EQuqxouOFdJ0tBMHrx5UKwTSFcASWM6JEoCLHZDTBuI4I+/qzwN8BC37iBZQg==
+	t=1797190298;
+	b=gHY7VuqOw1MVfCpSEq6Vv/QEq3QYRm40L96dkidts4m83YEHw+SBtRJqIpTbqdlU4tKF
+	 I+uOL1tWSbk/Shg3gb1yEej/UHiBzOkQ1BJcGTX91HFr9my6q+7woyjFzfrSkDWCkQRuD
+	 Cdnodc2N32rJzMgcc7j5azgWxgZb9Kme+jqCpriGWVhnxtjCnMWYzBn3CdKuSPDoPbmWk
+	 mtEkcKta0d1pshm+vjG6NBZc+ZUfYs3Wd2XEdepUDwfNL0XQXAu5azH1IHDXdOpamhZ1r
+	 ePjiY2bplc/Inq2ON8bePoUIj7uJ7SuUoZSgu+/VUoV/5amOk+0RC0BMpZvHhoNVFsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190296;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=EfFXhKyoHznzCwj/s+Z7m845civkydnP9R/zsnkjE8c=;
-	b=yUlKIz/89Hk8mIJcefg6x6hMmGgL06kaWUvpW2GLx69iacSIRfM/PCLDO+fsOvt0l0f0
-	 XeUM4R07kiqOmDkRRuegkrkArcmJ2zPs7zYE8MYlHxJUWLx83/hG16KUak/dKQGmNHd/Z
-	 JmlwxA00fEx42/C9L7P+uzpcKj7OhF0M986wrTlkxodqlriOiadeFTaSnnF63XmTyiZjl
-	 m8JTLbBX49BjLPMpcWAZiXAQZDhwCX560+04XTeBkuqtOes/nBjJ5dCJPQuil0BKxrEhg
-	 V3flusGrwVeSXCpNVOLSgLhG666guVQtDmYys/YqkaGc5GYFCyeJDMH3+VmDNaIdddw==
+	bh=yqogdrfwaHhI7FdAAWCP7Qa9S/vMNdLt2CmGLSJxUxg=;
+	b=QxF3yrZgaXvtD0T6okcfdQ6s7LcFVfvE2jlZ7KSQJcNM/HQVoaEg6TocowYtAvlyddlk
+	 CQRWE7fTjpCqN+hGAqG1u23UwhOVA8b6UR7/GEmt2pn8K9a6fNMZlMuKaQ3YkNtkNgjhD
+	 kmbF5sTOBA4NMbakapJO7Fan49tBf+625eXBM+l13O+R3b3xRAosZRjOxodtWA46s2QFR
+	 4Nsj94IjJWDgNnQY9iawpdZYOEy2ZRNbTd2gUtK/IqHJWeW97mKEbGInGWpvwOAuzUZDg
+	 5H81bvaED9GNpdT5IMh1w+1Bjfux4+NlbqN6wtudYrX9s/bjzCjc7SdnJX37srSysNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BXyoEHLA;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJ1+Dwlf;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD3E9606A31D
-	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 19:31:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD3E9606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6669606A329
+	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 19:31:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6669606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BXyoEHLA
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd81927addso1985565e9.2
-        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 11:31:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJ1+Dwlf
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so31218775e9.1
+        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 11:31:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797190294; x=1797795094; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797190296; x=1797795096; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EfFXhKyoHznzCwj/s+Z7m845civkydnP9R/zsnkjE8c=;
-        b=BXyoEHLAJJbgTtRqmODX0FTrHmdttq2S4AkGGWxI5l3MUcYPVMYc6RHyMUvduDpm8l
-         LeAgShzyigUQLuMcqJc2hcGIFm+huUg3spUWc4muQX5IigJSDJIq6Buj5sdEF5CQiki7
-         oKx12WTJQzNGK0gYAjQQPYwlQ08o3qN2AkGAMhQ4lweuaT/kvmxiaJgs1dL/WqSPrFrX
-         kwmFSSNSsbajd/OGXorVxL+nQCLofrUuNpFg40117rJ3pBthWDIN1N5CJO8FL2U/Lqw+
-         7XuLxDBg+0LS4iiJW0g9hBc/u9ViuoGvqkgm5Gy5/XQ6swe3oEf02HCln8bWelz+LDQP
-         mcwg==
+        bh=yqogdrfwaHhI7FdAAWCP7Qa9S/vMNdLt2CmGLSJxUxg=;
+        b=tJ1+Dwlf2J3BnVTfru/jOszTiApwRCWTVeDAXM6/6+Oh/kLv0nwM4XrPuBQIB3YU+M
+         NOej+G+HDmwif3EEMdzdveXbODMrSeU3Hw+l71L2Yk6Rs2B4aLmljm7DzDrZhQDmd2Pq
+         WoG2yDj7nGUDM3S6TlGfmbE+QBS1Zzk4vAhuh+xh1QCzGMq9yXepoABOFS1bWAS5Q90R
+         /GluXcAiP4zRvua94L/LP0b006K6R++WY5lWv5RGxm0kkpnrX62cBP0qdY8wpvfuDrSf
+         Ih0Jb0mXEb7ASraXNgdFLUK7h8gVgFFCGVDPMpd0QIDnPAX5fTQQkf/7VSE45CCEtoKw
+         Cvyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190294; x=1797795094;
+        d=1e100.net; s=20260707; t=1797190296; x=1797795096;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EfFXhKyoHznzCwj/s+Z7m845civkydnP9R/zsnkjE8c=;
-        b=zhUjSap/p7it6AjCHg8q1Vl8RQOEFfrpiFPZkTU8xfvHd9i4xz9Mb3P9BaYu2GiPPi
-         julFZV8cEpDtSAeMHSWbtujiXPl0IogjaX1KAl+rk9HoWYyfOMyf9rLMH62jfQe7z9El
-         kX9Woh+h6QiX/0S5UVCLPGTda2fgL9OiTyUubjfTIId3H44v2mnVEZe/XefIBA9wsJZf
-         1fzFsi2XYr1Ts0rvo5Xvhwa0zxtzd8aF8Ca34Dw3ZEl+UwMK/bp9VbcJMKTla8Y/ftzH
-         kGqO1sMbtnD9gXANQohl47yYE7Vm9KEv0tmjmB+0qEY10rX2C/c1ieRkOUdSgcwqrdbl
-         EFyQ==
-X-Forwarded-Encrypted: i=1; AL+hErG3UiR0QMqd2qyPQsEyobz3wi3G2jLM5823/R2ruKm/XeWYiJXAHIkUrv2gTMOsjprxohDFrxzCf+eeIA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+UqycleT0WQjgocvGjd8nBizN/KTLIvxVYsdFgqp14hgHnjjH4
-	FFKzrpMe0MxWZio1nGUJkH1ymVVdRaEB/LbYvvt3pMYgQ6h6QNHwubhK
-X-Gm-Gg: AZFdTZdlnLl/1iyoQbczCnN0t99Bg/cEfWtidhpB7V6zcMrRsaOvL/Lz8kPAt6kEGKf
-	QD3IzmqqnZrtG3KFwxiGY8ScD8GKm6JjWAqpF0RHZ2kpN3pC5Cl0NhrJwBZMf/PklFoJf8ooawD
-	ecPqr/i/v4YIg6GmEibQ8p/hJQ9d/XD6Q+SPWKuZh2CT/MmEMwzkuZOq4G0U4cUKScR5UA9j9H9
-	XJPh82C7JznBil7WCFO3Cpex9eEYCgpbUjUFL6EDUzHIppkB7ujk7HbesXsAUhde+VpkpObKqbc
-	U+1qidhhTZhYWUZpvH2kNKLnPM+s0TQcL48FGEnL9jJR8PrD8cEbWHVWj+hfdI/z6q4JBtr1A5Y
-	0p9mjkCUfW9b1agktz9YbWgtPQ0EsrgT1spursih2tV1gqW1/YznOiFlb+oRZxt1R7vyo3DDaOI
-	XNOJQ0poDO/THtL/K6JWIRuvttjilDm8mBzI8YQESZ2HqlE+5c31yFyJUUeQwmgVRdH5hXxr2kf
-	Lpambrkdm2ryKXHfdJeK9/I16cG6OP+Xv7OwmdHpQACUD7SJPX+40PqACaM6MxtMMW3sx8OpqS+
-	3xcuo6khKlurH36PaFzDq/peOSHZT+hRRO3urLCNLY0cHIesXBgEq6Zg9Ox90meV6sfKmqLFaRZ
-	g/LTO
-X-Received: by 2002:a05:600c:4e15:b0:4bb:6814:738c with SMTP id 5b1f17b1804b1-4bc34d7c2a7mr72637075e9.22.1797190294149;
-        Sun, 13 Dec 2026 11:31:34 -0800 (PST)
+        bh=yqogdrfwaHhI7FdAAWCP7Qa9S/vMNdLt2CmGLSJxUxg=;
+        b=CKUOt0pNIGs215ltXapfEkdf3X49OCxqs1/qeKlzMAzW4/cADBj9+O6CGQgbxl7bDI
+         7xtVrD/JG+apyzE+YIOFfQ6qUdZOrOOVZidrIT3VQf6Bk0/gIu4lRfzYSCvYzaw1EFKd
+         h/Or1GXStr26MUSRLFrjfSKf5nKgwD8xznXB3NwOd6EtZULeYcH0yNltBIY5QobYb0S8
+         p3fmkGqI7zTcbOGyvjr8Rn4WFsany8Wpd/rLclqMjLS5SXqwYhF6drzwNya+Jfn+e7sp
+         IkBJuNKWa2NcaP8Y4TNMriKZQ67T26nxHb8q7uYrVIx1bJHpyasCj5v4AavgUofE3jcg
+         kF0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHtA1vfn126zJIM7lXj9mthgV62JaWNtWcH93cBQehPH3I6HyFGqahIdW0rtONjjJ9yxWvRIx81k0WR8Q==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fSMdPnV0SrC2Cz9YL2J86bu1PQqU795d72Ag2nABPA24nYcXh
+	oULLIDv+5REk2qKsd4RbbSfSML9ead3cZVqbbXyIn/HMb8EM0rEOl000
+X-Gm-Gg: AZFdTZdU6ySnxQ3yPiAzJCPYrLMtmAgqn8JvF8pStCeVlm7uNcMb9ET25ZtyjkfIEWn
+	yNhHZq4xnDITTLYw8gtRr4aSdcmxAELpcVP1JXcTd9bmsAmFB1S90JQG5QfvB4bV33zc81c8YTr
+	aZHhSqnBhMIfWUy50fOFXJw7DDFToOGTfrVBBWT77FDZVM+b+DHXSSX8UReHCNMZl4mT3PUx4Do
+	YlChCkqxWTLgo7aVDbQP8gKJVe9U8q9ihy3IvK5xEJ+zwWMaeiMmuy9MjPFs+wVWy0KbAuMSZRq
+	bi278e54jStdmgtLZy96OAWMf9duKse8BJGO5L97BRruF7f5bf6BShfqT5Sk4TDo89xDldeLhJr
+	j2VXnH+JrBshpTr83xax1AmgP+LmviIKC2fkeJ+r4s/q7+vazhH+UOereca0AsUm3QV7GOaIbIa
+	e/ujgBDOHOY2xJjx54WAF0g7S1W7bSOjnIzylSdqx790lx4++r2oy5K0dj50Kc8Z0kZpodEjko/
+	4sD+nLYKwdwKHPp49NkQA3D+Rxxud7HyHdVE7uHR0Bz8N7Are1mWn2dlCea9ypBpg1qnq4fyRnx
+	6m7jERMbzlKehGCn5ze3inPiAlN+K6N1yeUO2wkl66y+2oIM6LrBEfz/RKdUvztKeIdINbV/qFo
+	qzcPz
+X-Received: by 2002:a05:600c:e554:b0:4bd:8348:62c0 with SMTP id 5b1f17b1804b1-4bd83486547mr5490425e9.25.1797190296119;
+        Sun, 13 Dec 2026 11:31:36 -0800 (PST)
 Received: from localhost.localdomain (DSL212-235-35-45.bb.netvision.net.il. [212.235.35.45])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aef2adsm133560905e9.4.2026.12.13.11.31.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aef2adsm133560905e9.4.2026.12.13.11.31.34
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:31:33 -0800 (PST)
+        Sun, 13 Dec 2026 11:31:35 -0800 (PST)
 From: Eli Gavril <eli.gavril@gmail.com>
 To: Dipen Patel <dipenp@nvidia.com>,
 	Linus Walleij <linusw@kernel.org>,
@@ -96,9 +96,9 @@ Cc: Kent Gibson <warthog618@gmail.com>,
 	linux-doc@vger.kernel.org,
 	linux-api@vger.kernel.org,
 	Eli Gavril <eli.gavril@gmail.com>
-Subject: [PATCH v2 2/4] hte: add CLOCK_REALTIME-correlated timestamp to hte_ts_data
-Date: Sun, 13 Dec 2026 21:31:25 +0200
-Message-ID: <20261213193127.2934478-3-eli.gavril@gmail.com>
+Subject: [PATCH v2 3/4] hte: tegra194: correlate captured timestamps to CLOCK_REALTIME
+Date: Sun, 13 Dec 2026 21:31:26 +0200
+Message-ID: <20261213193127.2934478-4-eli.gavril@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213193127.2934478-1-eli.gavril@gmail.com>
 References: <20261213193127.2934478-1-eli.gavril@gmail.com>
@@ -113,95 +113,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-HTE providers report timestamps only in their own counter's time, not in
+The GTE timestamps edges in system counter time only, not in
 CLOCK_REALTIME.
 
-Add a realtime_ns member to struct hte_ts_data for the timestamp
-correlated to CLOCK_REALTIME. A consumer requests it with the new
-HTE_TS_REALTIME line flag, and the request fails with -EOPNOTSUPP unless
-the provider lists the flag in the new supported_flags member of struct
-hte_chip.
+For lines that request HTE_TS_REALTIME, take a CLOCK_REALTIME snapshot
+in the GTE interrupt and subtract the time since the edge to fill in
+realtime_ns.
+
+This needs the arch_sys_counter clocksource, which reads the same
+counter as the GTE. Without it the request fails with -EOPNOTSUPP, and
+an open request gets realtime_ns 0 while another clocksource is in use.
+Only the GPIO GTE supports the flag.
 
 Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
 ---
- drivers/hte/hte.c   |  5 +++++
- include/linux/hte.h | 12 ++++++++++++
- 2 files changed, 17 insertions(+)
+ Documentation/driver-api/hte/tegra-hte.rst |  7 ++++++
+ drivers/hte/hte-tegra194.c                 | 28 ++++++++++++++++++++--
+ 2 files changed, 33 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/hte/hte.c b/drivers/hte/hte.c
-index 0a11feaa7b8d..90918f9cdd71 100644
---- a/drivers/hte/hte.c
-+++ b/drivers/hte/hte.c
-@@ -377,6 +377,11 @@ static int __hte_req_ts(struct hte_ts_desc *desc, hte_ts_cb_t cb,
- 		goto unlock;
+diff --git a/Documentation/driver-api/hte/tegra-hte.rst b/Documentation/driver-api/hte/tegra-hte.rst
+index 85e654772782..9b9afb1fd9f2 100644
+--- a/Documentation/driver-api/hte/tegra-hte.rst
++++ b/Documentation/driver-api/hte/tegra-hte.rst
+@@ -31,6 +31,13 @@ For userspace consumers, GPIO_V2_LINE_FLAG_EVENT_CLOCK_HTE flag must be
+ specified during IOCTL calls. Refer to ``tools/gpio/gpio-event-mon.c``, which
+ returns the timestamp in nanoseconds.
+ 
++A consumer can also request HTE_TS_REALTIME to get each timestamp converted
++to CLOCK_REALTIME in hte_ts_data.realtime_ns. The conversion requires the
++current kernel clocksource to be arch_sys_counter, because it counts the same
++TSC that the GTE uses for its timestamps. If another clocksource is in use,
++the request fails with -EOPNOTSUPP. If the clocksource changes after the
++request, realtime_ns is 0.
++
+ LIC (Legacy Interrupt Controller) IRQ GTE
+ -----------------------------------------
+ 
+diff --git a/drivers/hte/hte-tegra194.c b/drivers/hte/hte-tegra194.c
+index a2d17590400f..8a6b917fb7e1 100644
+--- a/drivers/hte/hte-tegra194.c
++++ b/drivers/hte/hte-tegra194.c
+@@ -14,6 +14,7 @@
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/hte.h>
++#include <linux/timekeeping.h>
+ #include <linux/uaccess.h>
+ #include <linux/gpio/driver.h>
+ #include <linux/gpio/consumer.h>
+@@ -653,6 +654,13 @@ static int tegra_hte_disable(struct hte_chip *chip, u32 line_id)
+ 	return tegra_hte_en_dis_common(chip, line_id, false);
+ }
+ 
++/* Usable only while the clocksource is the counter the GTE timestamps with. */
++static bool tegra_hte_snapshot(struct system_time_snapshot *snap)
++{
++	ktime_get_snapshot_id(CLOCK_REALTIME, snap);
++	return snap->valid && snap->cs_id == CSID_ARM_ARCH_COUNTER;
++}
++
+ static int tegra_hte_request(struct hte_chip *chip, struct hte_ts_desc *desc,
+ 			     u32 line_id)
+ {
+@@ -667,11 +675,17 @@ static int tegra_hte_request(struct hte_chip *chip, struct hte_ts_desc *desc,
+ 	attr = &desc->attr;
+ 
+ 	if (gs->prov_data->type == HTE_TEGRA_TYPE_GPIO) {
++		struct system_time_snapshot snap;
++
+ 		if (!attr->line_data)
+ 			return -EINVAL;
+ 
++		if ((attr->flags & HTE_TS_REALTIME) && !tegra_hte_snapshot(&snap))
++			return -EOPNOTSUPP;
++
++		/* the GPIO driver takes only edge flags */
+ 		ret = gpiod_enable_hw_timestamp_ns(attr->line_data,
+-						   attr->flags);
++						   attr->flags & HTE_EDGE_FLAGS);
+ 		if (ret)
+ 			return ret;
+ 
+@@ -705,7 +719,8 @@ static int tegra_hte_release(struct hte_chip *chip, struct hte_ts_desc *desc,
+ 	if (gs->prov_data->type == HTE_TEGRA_TYPE_GPIO) {
+ 		/* capture has stopped: forget the line even if this fails */
+ 		gpiod_disable_hw_timestamp_ns(attr->line_data,
+-					      gs->line_data[line_id].flags);
++					      gs->line_data[line_id].flags &
++					      HTE_EDGE_FLAGS);
+ 		gs->line_data[line_id].data = NULL;
+ 		gs->line_data[line_id].flags = 0;
  	}
- 
-+	if (desc->attr.flags & ~(HTE_EDGE_FLAGS | gdev->chip->supported_flags)) {
-+		ret = -EOPNOTSUPP;
-+		goto unlock;
-+	}
-+
- 	ei->cb = cb;
- 	ei->tcb = tcb;
- 	if (tcb)
-diff --git a/include/linux/hte.h b/include/linux/hte.h
-index 1fcc293fb054..b2c396b9cb4c 100644
---- a/include/linux/hte.h
-+++ b/include/linux/hte.h
-@@ -16,14 +16,20 @@ struct of_phandle_args;
-  * for example during request irq call.
-  * @HTE_RISING_EDGE_TS: Rising edge.
-  * @HTE_FALLING_EDGE_TS: Falling edge.
-+ * @HTE_TS_REALTIME: Fill in &hte_ts_data.realtime_ns. The request fails with
-+ * -EOPNOTSUPP if the provider does not set it in &hte_chip.supported_flags.
-  *
-  */
- enum hte_flag {
- 	HTE_EDGE_NO_SETUP = 1U << 0,
- 	HTE_RISING_EDGE_TS = 1U << 1,
- 	HTE_FALLING_EDGE_TS = 1U << 2,
-+	HTE_TS_REALTIME = 1U << 3,
- };
- 
-+#define HTE_EDGE_FLAGS \
-+	(HTE_EDGE_NO_SETUP | HTE_RISING_EDGE_TS | HTE_FALLING_EDGE_TS)
-+
- /**
-  * enum hte_return - HTE subsystem return values used during callback.
-  *
-@@ -42,12 +48,16 @@ enum hte_return {
-  *
-  * @tsc: Timestamp value.
-  * @seq: Sequence counter of the timestamps.
-+ * @realtime_ns: Valid only if the consumer requested HTE_TS_REALTIME: the
-+ * event time in CLOCK_REALTIME nanoseconds, or 0 if the provider could not
-+ * correlate this event.
-  * @raw_level: Level of the line at the timestamp if provider supports it,
-  * -1 otherwise.
-  */
- struct hte_ts_data {
+@@ -745,6 +760,7 @@ static void tegra_hte_read_fifo(struct tegra_hte_soc *gs)
+ 	u32 tsh, tsl, src, pv, cv, acv, slice, bit_index, line_id;
  	u64 tsc;
- 	u64 seq;
-+	u64 realtime_ns;
- 	int raw_level;
- };
+ 	u8 tsc_ns_shift;
++	struct system_time_snapshot snap;
+ 	struct hte_ts_data el;
  
-@@ -157,6 +167,7 @@ struct hte_ops {
-  * @xlate_plat: Same as above but for the consumers with no DT node.
-  * @match_from_linedata: Match HTE device using the line_data.
-  * @of_hte_n_cells: Number of cells used to form the HTE specifier.
-+ * @supported_flags: The non-edge flags that the provider supports.
-  * @gdev: HTE subsystem abstract device, internal to the HTE subsystem.
-  * @data: chip specific private data.
-  */
-@@ -173,6 +184,7 @@ struct hte_chip {
- 	bool (*match_from_linedata)(const struct hte_chip *chip,
- 				    const struct hte_ts_desc *hdesc);
- 	u8 of_hte_n_cells;
-+	unsigned long supported_flags;
+ 	tsc_ns_shift = __builtin_ctz(gs->prov_data->tsc_clkrate_ns);
+@@ -771,6 +787,12 @@ static void tegra_hte_read_fifo(struct tegra_hte_soc *gs)
+ 				continue;
+ 			el.tsc = tsc << tsc_ns_shift;
+ 			el.raw_level = tegra_hte_get_level(gs, line_id);
++			el.realtime_ns = 0;
++			if (gs->line_data &&
++			    (gs->line_data[line_id].flags & HTE_TS_REALTIME) &&
++			    tegra_hte_snapshot(&snap))
++				el.realtime_ns = ktime_to_ns(snap.systime) -
++					((snap.cycles << tsc_ns_shift) - el.tsc);
+ 			hte_push_ts_ns(gs->chip, line_id, &el);
+ 		}
+ 		tegra_hte_writel(gs, HTE_TECMD, HTE_TECMD_CMD_POP);
+@@ -899,6 +921,8 @@ static int tegra_hte_probe(struct platform_device *pdev)
+ 		if (!hte_dev->line_data)
+ 			return -ENOMEM;
  
- 	struct hte_device *gdev;
- 	void *data;
++		gc->supported_flags = HTE_TS_REALTIME;
++
+ 		gc->match_from_linedata = tegra_hte_match_from_linedata;
+ 
+ 		if (of_device_is_compatible(dev->of_node,
 -- 
 2.43.0
 
