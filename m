@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797190162;
-	b=KBE+BeZFtO346PBPWSFXGIb/jUoD+UFFpU0TZXQ6nxitiR6uPCL4GbxqJsLe0ASfHh3g
-	 K3wXn8NxTQULktjf3V2tdJhSOxFEnn1U/+2ZjGtJSjMOmHEUWWTVg2vQwMh+yIlcquIo+
-	 qdNZ3qCXWzrkybMRXO9YgUNCe0LcascS5xBP6zv48IOzrvSZnHpsjNcJE+Hs7MkLup7f7
-	 pWG5b8WDeltllxEk58IdZ2aBZQT9Pd9MiG/kOBuXNvgZqyeKfhgzpG1oakrsev8khyGNQ
-	 KlPNnfVnKPsYiex2QoseV8psPYNIgNFP8m6x8Ms1jDgV5MmgHueaeq5kb0+3IyCsQ3w==
+	t=1797190163;
+	b=bT/FlVUZzs5m81jrB8LNJFIL8Yvo+9cD3kluXipNPqIbKVSnIUyD2XW3+/0tV5J3rqbf
+	 nh8E1YoC0rIGeliAB9dlbd89AyVbo0frOZc04bJwsC6UMOf0vjvW22m1ng41cGln4cqtN
+	 hQGp8bxphZtKVyHMKeCJck3udNhRqgT2dPmfuFXflpHAdN9X+OzMG8vHoyx3RC7K7hyNm
+	 hyMoz7kAcZPqBQE+8OIZJvmdCo+xLtsgNGCfisPQyOekUOzm7zMM5VPGwDzhtz7trycOt
+	 etJ+r6qFH8JTut3MBqBRZTzf9P+q+AiSnnSWs5eNnWRaKv2p2Jfu/s3kW5icFQ3AeyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797190162;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797190163;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=ixodGB5KRJa3C+NQmc7+u0YZeraAOObYlNXMiJcemk8=;
-	b=FpJsl2KGZGkw+uQI8fZ3nWh3iNQ5SgNmkf7UgYdWNBem4fD02v0c5MmWxapHIdWhADA0
-	 xKxaXMN6HaV6CYjDsP3811U6ayvwlasO+BA66hQwl6V0efpH0sOppsYg3yvM6ghtX/CGG
-	 Lf7Ob9tzjZPLmvFi7T2EsMvLr2+P8ibfTsoJpTOM6KEABceKjrYw1P6LHJpgmbG6TL/QY
-	 JhZuGu9d3WAkPMdcoXCdIek+8o9HUR0a7KBVobRtz+JpbWBPH6xkNJfUn82gDP/zFu8zc
-	 qgpFFSyEpHdp3JFeh6q/sSPMZr95zjB1EFYCXqvanaIVE1LUNmOaevi/MpP1gsXLyPg==
+	bh=lbVASZAWACG7tc58QBWWr9X0hOFP3SRMiKvz5q6PuBg=;
+	b=5ZQw4co4yRWm/GY88ArdWpJKZjfNItiWAO2NwiraodkYtjCQcj+wPxnzY0anthGMfAJW
+	 lwZz58CkzNv7ox8Dh4iLgQHf6Vsk9i26DB8WB1Dvsqcn1Lyj9uRBEZM8ottw0MaCbSbFG
+	 xWKecQCGxcSd4TKi8IZzTAdn7nlijF0ZBKoM7VmdY1Rn/OrMUD/wfcMLDFOSnFHIvXmwm
+	 sCRFUkfrJbIREYq6PVPW69LQ1NomZwAblYMuRAGAyfnNb4siEw0Lzz0hD0pFajXsIWTm5
+	 ShIW8QGY2o3qX6CzTnOaJ+mgfwHQ5u/+hmhLN+b4bdDrq4H7ASvJQ1jdsveavQzOwYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BASQIUhK;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oTy0SrbP;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 191E0606A32C
-	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 19:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 191E0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A971606A329
+	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 19:29:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A971606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BASQIUhK
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1810340f8f.3
-        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 11:29:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oTy0SrbP
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc28257948so23587845e9.3
+        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 11:29:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797190160; x=1797794960; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797190162; x=1797794962; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ixodGB5KRJa3C+NQmc7+u0YZeraAOObYlNXMiJcemk8=;
-        b=BASQIUhKjeI2tg6d+QWGk9Kywx4IvwdxmWS6L/SC2AZ5HbB2vIcSNiwkeII4TzUgCl
-         6Kz7CBq4gsoEulecBpxWJp5DAAJ472Trw+lAxkirSJ+zK9ot/zhQGJHOjqzcEq1PkfA2
-         lZMxcMjHl8OwVLhyNSiaOGFi01z3iY9+K7u/+XgTGa1kOFd8kOME2U8tn9uwkfvHm73P
-         pZmgYacoaUYEQgNNd2BjwKCRQwsWjAG4iA9FrgQqG/gTtu/8Pbruusr89dD6OTwDM6Qf
-         0RroZ3ud75BZNrYg6ehHFfezR/tutaFB5GQv9UI6P5P98D1ZpIitVBzUfCSA52kYgvkB
-         xk9w==
+        bh=lbVASZAWACG7tc58QBWWr9X0hOFP3SRMiKvz5q6PuBg=;
+        b=oTy0SrbPuYEXbsW6BzKiHxEmn36jmC4HliWyPKQ4cp88sKjF8PAwi/51rLov6y4uWP
+         LlD5nWAQ/8xM7tM7lZyrN4kIT3jCE5VKXOtI7blaVQSCAobC+f6DqlI3EhK/Q7ogvd9C
+         nYG3NXe3c963+R3p770x56hfqv2SDe/21XIBMDe1eW2N3qswjHS2DOB9VRFDjX2oBmHL
+         LdFdmWwxIOk+HHy3ja3tMSY0bVWE9vmI6sGL6YdZBXCIpg/fZ/Z19sycTs5MVvfIc9VQ
+         uSlHUQzeiLUNR3WWO0yntbFLvxvS95SNeC+g3ID/I8u7SLxtH78B5UKoDzZzcd05RSCA
+         RgZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797190160; x=1797794960;
+        d=1e100.net; s=20260707; t=1797190162; x=1797794962;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ixodGB5KRJa3C+NQmc7+u0YZeraAOObYlNXMiJcemk8=;
-        b=ZdLJv0r+Daz7EpwfHm5fEb65RQn07tuRlgoGUvhzXRdCKHGLsTDsLILTi9Wga3orho
-         Je2DITZb5SmKgx9K2X5GrNln7xabDwmq5jqtmDzft16+2ePR+9bqrm4pRUEWvUa/uIKn
-         aW6PeeltdPplkp4anXP9h+aoU/oE/EWVlkHhKWvQjUbF6y31eEWwtMWyfuf3PlhdHN8F
-         7Y30xyME1sgdmZQbERraR7qsP70qkk+h/FF6PII3E6mcBrkyrYumwqLkGDcNfCBrLNyQ
-         UAweblyVVLANi079xtKEozxCN7p/ieQPXfnlfXdU0SvcjC5UacCGr/SW2p7VFdeaSwyg
-         jjaQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6Tt5sQy8vXTv7V0GWdyK+ocoWXho8DrfEL1YKEJrFhkUD4SPx8x10nfjVeEfRGTpX0OjeH3ezKMU8mA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFzdwdkdJaKYgdco2k+qRgw6JO/EogVo+qx0oaT7UU9nOXFHo2D
-	gFkumt/mAMDurpFFEfl0Is6mIaNz/aRRg48y9NdFxGQEMnxLRmiAb5Mx
-X-Gm-Gg: AZFdTZfdcONeS2e8fHdnJdzFyNqY5ldh/IozMxpfOmy+KGweFWUW1JK3URw/0XYRk6h
-	ky8woS0XTzTEd6qMii4twzmE/3ZNIiRL00dw5PmRAYOvE+3mJXLbImMA5fk3257b44S/Oj0MWyn
-	9O8FlXIu081wqMrZ+RdjRRbZlmfvSOcQOciPZs6XJ4divQXlFgyU1m/7sF1S83d2jIwU6igLT6W
-	ntMD/R2neP0xpWxjOSvIMp+hTQZyW5ia9A9DJK8+9/6q/BjnvEfiiP3xQ+IL7tj16h+uEDw9oAJ
-	8X5GOIQWTbMRJPvQaZNDHfTUWsiF2YqqRRypW1NJoJyWLJQ1VsSJno9Pb2vah6dU1FjrQSCfagu
-	HUF8NhCyHEOfa1t6pVsrmR0HCQ1m05tjUA/vozLLyDxKNshukR31mB2o6WbXqW8Z65IIc54URaG
-	3aGhrHWYDyOw/rSWwOK6UuBEi60/I5nNvxICJifK2RHIB0YRWsQrDP0bgg8/i30LIbfcoB6lfG9
-	9bnLDIzK5w6eRFAAVKSnLR8eSj+bYbV7LEK4q1HAklQyaKaClol0SY0qDvMk+w4JCKRCPlQSyNs
-	rzGfszHcy7Iv2w3uLOMkA+KhhRrmmNwp4OesWB1Qe1H+RxILdg+9IH5Lf4uzTQV1jWIKsOTlNex
-	niAgq
-X-Received: by 2002:a05:6000:4513:b0:4a6:a5f0:be41 with SMTP id ffacd0b85a97d-4e55af82ff9mr3807667f8f.54.1797190160404;
-        Sun, 13 Dec 2026 11:29:20 -0800 (PST)
+        bh=lbVASZAWACG7tc58QBWWr9X0hOFP3SRMiKvz5q6PuBg=;
+        b=XRMTyVcmYagmwce12bGecgR8Dxw2hL8oWAehYIY5TRY1oZiELPuZ7/39dpHhp0EXJK
+         FlAvtVrq2hrPJ37XuFnXBXsSpmj33LAaifckFUyxGfcgQb1fl8l+pMqHUVjl412zkGg9
+         lJ2aqZTTCpLX9uD9PRK8Mk3tHLGATFhHSuUQakgp5ihJS9BCHP1O03xrFC310ZBnpWFI
+         zmKhVM8YpJYO1XpYhrXOgHvmmbUu5PcwnmblM+hIC+crk+BdJZiAeORsLB1CKmq0+Uey
+         rCcNJlpsIHWHNtHQBTIWTJcpOyqaD6jJXQsnVXSTZ1VF4kz0l3pBWZilg/ncNw9p5DIU
+         2EaQ==
+X-Forwarded-Encrypted: i=1; AL+hErH9Dvm2cTV2cWX09//dVDHT0sEy/Su4JZZvWs9jxg+bgbd/dHhoQkJOW40Klfp3fafSsfFR0XSXwIDCWw==@vger.kernel.org
+X-Gm-Message-State: APuU4Z+VRxzGRY/7ovL6GRvKmdoyjOnONHFddCTGV1hNKTQ57qSJZxU4
+	OtpV61IlwPwBrA8I2jP/TySH4tW97D5kri1WfBaWpDHSCMJPlqeaIKC8
+X-Gm-Gg: AZFdTZeeFsPAsmhHU9Ftk3D3RI/YXxuacnO6p5jLV9B/inVussQs28YN7CRuxR8zZbe
+	w2PMTMpP0eOHfbf+l2IbrWCFDMfQyeM/BkkrbGuFIpbojaeLTE3Fb+HJ7eh+TO+PhGfOvZ1MFJq
+	C74xCxr+PPktnOKUjKPfKCLaxvisowaxGG5Gy/rQqKFCLnBCjsHV4wiMplSJnz0CR622BNPTLDP
+	TOjMNb1iNw6+NIFicFGNCfifdqZ7PWrB1Y9gQkJBV1SE2F8L1eJcKUp1aZz9p4NjqGC/2FrVlx/
+	sjl6utsES44T6QvDaXtyEmwVBpJ2TvGt4ikI+d4J1bExt8SaLybuNNuEDaYtsJ6DXCf/KcJpnV1
+	Y220U9TcIXgQtaCbuvAl3rfHD+eXslDMiSMJCd8z6cgZPGqn1pFwkQXrt2bocAs0mptMNAf1FvQ
+	HV+j3gcmC8Mr81iQ1wjGhuW+nOnf4OhoxOr6vSKOZzWp0PL9+tio+abKTFgSfbE2FJjgwd0j/sv
+	DrEy+fJKE/84loNLHFPtJt0UvAY0pPwTG+JK9LtjuaMWL+GMHFCIsPgAlzj+fDZJgJNnVtfyt/a
+	3iIMnLGu4vWXA2PUg9JjoJJs9EFgRg3UUwgzGE7fgbjBXEOUtrKuSxhQikLKgzTS7a1O32M/nYY
+	Q3YvG
+X-Received: by 2002:a05:600c:4f16:b0:4bc:1b81:ef5d with SMTP id 5b1f17b1804b1-4bc35079073mr93440225e9.31.1797190161982;
+        Sun, 13 Dec 2026 11:29:21 -0800 (PST)
 Received: from localhost.localdomain (DSL212-235-35-45.bb.netvision.net.il. [212.235.35.45])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d82f1a9sm4998180f8f.59.2026.12.13.11.29.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d82f1a9sm4998180f8f.59.2026.12.13.11.29.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 11:29:20 -0800 (PST)
+        Sun, 13 Dec 2026 11:29:21 -0800 (PST)
 From: Eli Gavril <eli.gavril@gmail.com>
 To: Dipen Patel <dipenp@nvidia.com>,
 	Linus Walleij <linusw@kernel.org>,
@@ -93,9 +93,9 @@ Cc: Thierry Reding <thierry.reding@kernel.org>,
 	linux-gpio@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	Eli Gavril <eli.gavril@gmail.com>
-Subject: [PATCH 4/6] gpiolib: cdev: keep HTE edge event seqnos across reconfiguration
-Date: Sun, 13 Dec 2026 21:29:08 +0200
-Message-ID: <20261213192910.2934104-5-eli.gavril@gmail.com>
+Subject: [PATCH 5/6] gpio: tegra186: clear the trigger bits before enabling timestamping
+Date: Sun, 13 Dec 2026 21:29:09 +0200
+Message-ID: <20261213192910.2934104-6-eli.gavril@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261213192910.2934104-1-eli.gavril@gmail.com>
 References: <20261213192910.2934104-1-eli.gavril@gmail.com>
@@ -110,92 +110,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Reconfiguring the edge detection of a line that uses HTE timestamps
-silently drops events: if the line's seqno is N, up to N - 1 events
-are lost and seqno N can be repeated.
+tegra186_gpio_en_hw_ts() adds its trigger type and level bits to the
+line's configuration without clearing the ones already there. Freeing
+an interrupt masks it but leaves its trigger bits in place. If the line
+earlier had an interrupt on both edges, for example, later requests for
+rising-edge timestamps also get falling edges.
 
-HTE numbers the timestamps of each request from 1, and process_hw_ts()
-drops events numbered below the line's seqno. Reconfiguring the edge
-detection requests HTE again, which restarts the numbering at 1.
+Clear them first, as tegra186_irq_set_type() does. A request that
+selects neither edge leaves the trigger bits untouched, since they
+may belong to an interrupt on the line.
 
-Continue the numbering from the line's seqno instead.
-
-On Tegra this also delivers the spurious timestamps that "hte: stop
-delivering timestamps before releasing a line" and "hte: tegra194: drop
-timestamps captured before a GPIO line is enabled" remove, so those
-patches must be applied first.
-
-Fixes: 2068339a6c35 ("gpiolib: cdev: Add hardware timestamp clock type")
+Fixes: 10e4afd6cc4b ("gpio: tegra186: Add HTE support")
 Signed-off-by: Eli Gavril <eli.gavril@gmail.com>
 ---
- drivers/gpio/gpiolib-cdev.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ drivers/gpio/gpio-tegra186.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/gpio/gpiolib-cdev.c b/drivers/gpio/gpiolib-cdev.c
-index efaa6244241d..74be03cc3f01 100644
---- a/drivers/gpio/gpiolib-cdev.c
-+++ b/drivers/gpio/gpiolib-cdev.c
-@@ -416,6 +416,7 @@ static int linehandle_create(struct gpio_device *gdev, void __user *ip)
-  * @raw_level: the line level at the time of event
-  * @total_discard_seq: the running counter of the discarded events
-  * @last_seqno: the last sequence number before debounce period expires
-+ * @hte_seqno_base: @line_seqno when HTE was last requested for the line
-  */
- struct line {
- 	struct gpio_desc *desc;
-@@ -481,6 +482,11 @@ struct line {
- 	 * last sequence number before debounce period expires.
- 	 */
- 	u32 last_seqno;
-+	/*
-+	 * HTE numbers the timestamps of each request from 1; adding their
-+	 * numbers to this keeps line_seqno increasing across reconfigurations.
-+	 */
-+	u32 hte_seqno_base;
- #endif /* CONFIG_HTE */
- };
+diff --git a/drivers/gpio/gpio-tegra186.c b/drivers/gpio/gpio-tegra186.c
+index 6ee18b150b5c..1c005bd738ac 100644
+--- a/drivers/gpio/gpio-tegra186.c
++++ b/drivers/gpio/gpio-tegra186.c
+@@ -345,6 +345,11 @@ static int tegra186_gpio_en_hw_ts(struct gpio_chip *gc, u32 offset,
+ 		return -EINVAL;
  
-@@ -675,26 +681,28 @@ static enum hte_return process_hw_ts(struct hte_ts_data *ts, void *p)
- 	struct line *line;
- 	struct linereq *lr;
- 	int diff_seqno = 0;
-+	u64 seqno;
+ 	value = readl(base + TEGRA186_GPIO_ENABLE_CONFIG);
++	/* neither edge: the trigger bits may belong to an IRQ on the line */
++	if (flags & (HTE_RISING_EDGE_TS | HTE_FALLING_EDGE_TS)) {
++		value &= ~TEGRA186_GPIO_ENABLE_CONFIG_TRIGGER_TYPE_MASK;
++		value &= ~TEGRA186_GPIO_ENABLE_CONFIG_TRIGGER_LEVEL;
++	}
+ 	value |= TEGRA186_GPIO_ENABLE_CONFIG_TIMESTAMP_FUNC;
  
- 	if (!ts || !p)
- 		return HTE_CB_HANDLED;
- 
- 	line = p;
-+	seqno = line->hte_seqno_base + ts->seq;
- 	line->timestamp_ns = ts->tsc;
- 	line->raw_level = ts->raw_level;
- 	lr = line->req;
- 
- 	if (READ_ONCE(line->sw_debounced)) {
- 		line->total_discard_seq++;
--		line->last_seqno = ts->seq;
-+		line->last_seqno = seqno;
- 		mod_delayed_work(system_percpu_wq, &line->work,
- 		  usecs_to_jiffies(READ_ONCE(line->desc->debounce_period_us)));
- 	} else {
--		if (unlikely(ts->seq < line->line_seqno))
-+		if (unlikely(seqno < line->line_seqno))
- 			return HTE_CB_HANDLED;
- 
--		diff_seqno = ts->seq - line->line_seqno;
--		line->line_seqno = ts->seq;
-+		diff_seqno = seqno - line->line_seqno;
-+		line->line_seqno = seqno;
- 		if (lr->num_lines != 1)
- 			line->req_seqno = atomic_add_return(diff_seqno,
- 							    &lr->seqno);
-@@ -721,6 +729,7 @@ static int hte_edge_setup(struct line *line, u64 eflags)
- 				 HTE_FALLING_EDGE_TS;
- 
- 	line->total_discard_seq = 0;
-+	line->hte_seqno_base = line->line_seqno;
- 
- 	hte_init_line_attr(hdesc, desc_to_gpio(line->desc), flags, NULL,
- 			   line->desc);
+ 	if (flags == HTE_BOTH_EDGES) {
 -- 
 2.43.0
 
