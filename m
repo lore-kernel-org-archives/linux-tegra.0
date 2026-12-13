@@ -1,89 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797078813;
-	b=xPiqA8j3l0U5B2L5ADqf7fBeMSzBO+AHKRLfZ0DYpjlR+MIRfa+w0hzlgKLj62Fj6Qn8
-	 UgiKdXvlCZG0flBYDclNQJ1TXaymC8eKiZf8QeQ7AY6XmThoZmvEpdad++KD2rw8LW/da
-	 IThiQvPTnPXNcnAJ5mXYEZub3/oS5ELo6cbNk8WOy8mvz8wkydhJmjbwIvEakLZbBMAy1
-	 rBR7Jrei/VTmLKzpXjjvJP1DeWu68m2sOWi6KYqI9NiQIXXgnDGl4dUHFCgMU14+2VV9Q
-	 2F3jx3ipE/l0AbxcllLEuFXxp0PeAqDbqPPWdHihtmGuT8gX8q1xOZwARgrqujcyYYg==
+	t=1797176658;
+	b=nt+8Hey2/Eo6IOrk89W5ikm+wXzZkdEh38riWqB14dfXe4/PAQejSG00htS6mYwZ7GMd
+	 CsTVCcxk+OibjjEjaVSwesm2Ty2lJ77cBs5P4CBUC4SXwOhdYsTmzHMFv44OSqHQoEzsL
+	 RCRfNJFdSHQeE4WwcHknIoP69zwjOGDfA3WFWh40Gtjk/bwlI+0RdIBMaUrdgtbPsEgET
+	 74K6bQQ8yE9/AzS0y26CGjQUUNRbrGfVReLQn0K+VIyRxxzo6AlZnMMOmSK2y9mX+lxcu
+	 wsC0++7ykp5JvxWWgHB5MGQEyOa1O2adhYZKuJqKxxX9fO3NZwJLLFBWS32g9NmwbPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797078813;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797176658;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Subject:From:To:Cc:Date:Message-ID;
-	bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
-	b=t+t89MA41R3Wu8qJ1htsOfDLeFRR9AWm82lYTwxa2WtvmblM8jU0+za5vXR8BegvSdxx
-	 1zO1DYs+l2Vq3sbVRmLMj3g2u4wiSZj8blVwlwy9O5O8O7fffw02QQ273Jdc43ucaq/KC
-	 1Y3//Qo7xYWc5vR1hM0m+9hG1hCtYKnk3hE7IuOF2EJEXQa144idb2xTWRmPSAh18rizj
-	 Nf/vNuDBCgXDKydU67OBJowhfYVjm9xwfwjl/bzACIWCvRdxA3ZIIb6sQmEdaQB5SrXLy
-	 2jlmyQ9OiKE7jI6j0X6VQMLodbVybNJpiz85z5i1I5nSM2LsJCSO+KbFS3GfQh3pauA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+	b=h/53IwhKlr4iM9YLjouAavfEP0N5fR8RbfHRbJoL4jt2m+VIJZvX+WKU+OSOmviQhdup
+	 afsX2ybkp3VF/aS1ZRAdcWeCO3IYVK/px7UKvDxpJ2Yu9hSZmcM3MNtoweFJZP7Ynz7gy
+	 kBHdThuFnXz9EiIVCQ8fal9L32Zj5PWq+voOa8NeiYY6zGPEjgWmGhZ6JvmtNzi5RB275
+	 lL/izw6tFmnOLuRI4lfS1sOkIZefUx8pu+PnixRuzaKB0RHTfnolm2sw7phFOGZtmBLQJ
+	 4uU0ZCItDYlIECLoln+hJSP0DjK4K2koOpXtdKPPABVMHOKCXJlN1ongGuLok/TDi2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZQel8YW;
-	arc=none smtp.remote-ip=209.85.216.44
-Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtl0Tzju;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 038E0606A32C
-	for <linux-tegra@vger.kernel.org>; Sat, 12 Dec 2026 12:33:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 038E0606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EAB1606A329
+	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 15:44:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EAB1606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DZQel8YW
-Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b501791bb5so795252a91.1
-        for <linux-tegra@vger.kernel.org>; Sat, 12 Dec 2026 04:33:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jtl0Tzju
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8e8253e8cc1so1489003b3a.1
+        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 07:44:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797078812; x=1797683612; darn=vger.kernel.org;
-        h=message-id:date:cc:to:from:subject:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
-        b=DZQel8YWgrOmpFJqzgRPip++a4faw172sC+05aE/z5RRHvdhXZUUFOzSDEkauFi5Wd
-         pZ1LHQ1wEj1C3PV1xr8qo8LjZzD6k1vRcPv+qek5hETLzib+JN0SI3aAp0lFBEq0X1b6
-         X+mq93zOd8hp6pBvXiHOi9JLvxZka7z5CXJtElzU7sQwCbfsiNFks7/akgsJ9OTJ3uQD
-         ioe+JXyfZHTrdv+lrtErLXRwMbw8lnNt7WATq6Y9VLUB3DRIVQ6GhmREU4Djlp5t6sGW
-         gKwkjyQp2TgQyKoLTnn+Mfatiq6pJPVOjpf5/6jWlTNYvKVJcIxHR8zSVurshCgEXpNM
-         goAw==
+        d=gmail.com; s=20260707; t=1797176658; x=1797781458; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+        b=jtl0Tzjuskcz1NPP54dbOt9nmZakxRNEy5bH3IMTkJwv6hWHa7TbBxLu439iNiVVNr
+         a5ABASgIeICBzbMUGSryxbaVbbtLzN32iHoZKy2vKM/ByCIaHEwhhAynGukjlGB/q7WU
+         xTlqU3gYTJfOv3EGvozPb89g699Og+askQ7uCGNeuDGiBQ9LreTg1rwruwT+ITtN5bjh
+         PODa7ctFu+wcXcV1IkGV8KePILuYKT51rfKcLJJi4274xg+AsloQcYbHx+fyuRx0qNse
+         OwkUz9WDZ44a/ykYeyJuHLcDCro8RNeJBiA9H0ANU/leyjKYMnRzDL3WVYv747bQSUrR
+         7b/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797078812; x=1797683612;
-        h=message-id:date:cc:to:from:subject:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nDYk2g7oWzgyw9fp1vlA4w59WZ0PHj7jXNSgVikRbx0=;
-        b=n6YvZi2MAnSUw6EdTdHDIbEetH1ZtcVrP28z3Gc1JnxJTP7xg4LmPdbBRJhWgOimAr
-         zp+lw0LUY1N2mcAArISgKRq7WB9JEUKx31xJlC8K2jmzH+J4ubza7yCg6jjqjoXcOeol
-         RP7jviAxQtU/kHdMLN7e/VpbMa1MXvrGQD7Z6h9UemXt7Dlj0wabOA48K0jzIsPMoJcN
-         Nn8K+Qp554C3ljROErGNLIy5Y7MyK3p87og7dGJoq85FgE5i7kG1y4RBkJypnB/AozWn
-         cac3bhW7QCRu+yZ2xQjh5owiIXeZZsDTwUtFxQy+TJoyxRrtgb3ADRIWcF6V9ObJVwOS
-         xwtA==
-X-Forwarded-Encrypted: i=1; AL+hErFPtLG9qWFl2kVGRk1tw1WOzUGqXGuAwLB0B0EOEArp1jPxg12krC6Ql0pjE8G6FPOYO/WwYPMgyZeg9w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQL2Zoz7KjSpxlrYUSHYmPm0MU2oXn8HU8ntvew3qF2z/y/0WP
-	4NvVrLkOiEI2XBNTUf2f+Bmeh5oafGmAWE4MKr+GbUbXRGHVkxz5a16Q
-X-Gm-Gg: AZFdTZc+hROKN5nbNqe5cyqqS/4AibkjfH4VM1cjfunGfbOjo8wMo0kpn2QzuBert4W
-	nyyjnZuv5qq9J0+aIucuc39TfI8J84t10X14TDwBTgREy88jut93wg03zqpuz9tnVJa3oSdXeol
-	RpfmNmT1NDb3Xw0TpaPh/ugzOqD4nRtRX8xyYdvQ8g7u7HYYYG8XMjJSwa5rIT83h0yz3im+3Z/
-	zNFr+QE/dZOQWrA7tx3LdQa3YbE+R/HmeAYFGhZx6ZV8uhTlxBKA4PY3tKvICoKwiKRL0YB/aFu
-	llrQ04G5+btV8dlLq+XTQvu2s/bMCKZpxfKqo07/1vGstM4+2ApMuZVTwDhElkGeqXCINZEWdD4
-	KR76cOiBb/WtYUE9rdtqtkiHLP4adzHVoUTNsk+NbDGxVynz1fsFZYyT6t9G70pjfBKG6J5AU40
-	U2Mc1R1ayXXCEzPz1aen/3UQxYNP63YXvTnVMGICG8bpe1baJMKOqkKp/KMJXe7h1WyjrM+a2nm
-	WAYJLIA+q/EfCLNO6rX9mcldGleZWJfTmf/0CiU74K97xzuE/Ok1UH3wMH26GzCsa+f0MWoVvI4
-	TTNEpTOPqW/wdJrp1c44NWCrXLBFycOLWuBYQYh/lg==
-X-Received: by 2002:a17:90b:3b85:b0:3b1:4018:bfdd with SMTP id 98e67ed59e1d1-3b8e0402566mr1072096a91.7.1797078812303;
-        Sat, 12 Dec 2026 04:33:32 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:4ff:2f0:3b85::1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bedf0949sm8309032a91.2.2026.12.12.04.33.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 04:33:31 -0800 (PST)
-Subject: [PATCH] drm/tegra: Reject non-linear modifiers on the cursor plane
-From: Alex Guo <alexguo1023@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
- Mikko Perttunen <mperttunen@nvidia.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Jonathan Hunter <jonathanh@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Sat, 12 Dec 2026 12:33:27 +0000
-Message-ID: <179707880738.2590764.1361936389918171249@gmail.com>
+        d=1e100.net; s=20260707; t=1797176658; x=1797781458;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=SneuVcp+s9MOJ6RATfH7LN9e5jHlwjubCQe3c9VDTtY=;
+        b=dv8DVJEfvyAY8+VR6Rv2HwwgblZJoGPon476A9ewaI7q1cUpyL5Y0RMhyVTnGsLHlM
+         kPAiULx0RE+Xoz551DVAIVdPH7fUtlaGKehhRO/UUItGCh9iEs1lNPxJLIPriMGHtZb6
+         TIbiBjgvoCxaZcITGJsApsFxOmsvab6MxuwE5E/3xeHBDYBzCCjpv3tG4pq7zz3miBlv
+         DCV7rs3azUjKZaSPqB2TjwwDg+/3sU7Jp4HLO5iSbo/Jc7uqg3wOeIOkLbwB5JSWWctr
+         s2w/+kWoBYCQrNkFmltNPDkITj/IGyP7+s44ZvrtJkdoxOSZAkHpCmtMQlFz5LmljXl4
+         q3Ow==
+X-Forwarded-Encrypted: i=1; AL+hErHwR9VUgWGdqa/ILWXnt+F2GNQRMLE9T+T3zsRxwvbujn8ljFj3oLHVZUJebonIG7I0BH4H+dhoOUnB6Q==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHEZrcDmjev84glSNzw03p5XF8edUHLC+uviSH/iOX9eU+ziFor
+	kBj8EeE2rfxt8DuL+1fZbx9N/AAZzlodpvzW8LP6wIfls+wGidKWkowk
+X-Gm-Gg: AZFdTZdjD+Pcrt9FxkSVO04IQdKz2+ULqTuSf0qGSYKUWxatpsA2LaDAiGMZ8vQTy9w
+	i1y4niQMkmWgE8CJbzcWpuXaGtsyhLh09WyDa8KiIjV9PY5WbvMkx0RczGQqkmu4i0lDf3DOKdu
+	NPUwuMWH0Jhofs7UzL32lXjsHMxq/ZzqWLfXpBgM3Q+/ZHRwBY9vtnpyqMbgnhMKMAWArOba0GO
+	nd1HYtizokLqar/z/ROlkgSqyaP4YrlLLXwCM87DQ9j3sSIozDUYEp672kf9tnTtI/xwSZ+0YRu
+	pFF0aDxKMjK9pff+fQRoVnsqmi7MjuTpGvJdGQ6znrEmS8Z4XeQS+aXFfkdSmWk7Wf7YlCPk9tV
+	eg9YopVuHJ3oN9bIVq3FCveliO1kAk1/hW9aRuVWcCuosR8OhOJqxf3Y2ONWCeFNhwuHOVvND9q
+	BWihv2tw0AG/Hp/0fCrMPzMMyiY9hxVfXM0T6VrwrVvd0AYm7a4bXCfwBqowmutJNWJ4Kkf3zRA
+	jl+uIass9D2hTNblSDynttNvwOGTT3MVKyUpB8In1TVEVpuQpE5aaGjNTAffdv6eulArScqVj5G
+	n5dwLzNmrXtdSWaJrcuXu/2gIvhxpquCC0iSB1us5f2fN5pitkUyAO1WGtdMMnClG9ngep/Z7S+
+	74Z/d8yqeccfHrWuoze4TLndwAN05+lGr7z1Xrfy6XWe3yyyjZpucoOneRhp8QkiWkR3WTCSMNk
+	Yzh8rJyJmiHpJ6WaxOwmEntySq5a68C9+NlFFcRsa6FB6tGfYj89L19GQcTNbpYZhjOtQ=
+X-Received: by 2002:a05:6a00:278d:b0:8c0:7517:b9de with SMTP id d2e1a72fcca58-8e9ea7c256fmr2265943b3a.32.1797176657628;
+        Sun, 13 Dec 2026 07:44:17 -0800 (PST)
+Received: from localhost.localdomain ([2601:600:9200:2059:95c2:7243:fa9d:4cfd])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea422ff604sm1603126b3a.6.2026.12.13.07.44.16
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 13 Dec 2026 07:44:16 -0800 (PST)
+From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+To: Prashant Gaikwad <pgaikwad@nvidia.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-clk@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Subject: [PATCH 0/2] clk: tegra114: fix PLL_A initialization for audio
+Date: Sun, 13 Dec 2026 07:44:12 -0800
+Message-ID: <20261213154414.98684-1-sidchintamaneni@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -92,54 +102,32 @@ List-Subscribe: <mailto:linux-tegra+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-tegra_plane_format_mod_supported() is shared by all Tegra planes. For a
-single-plane format it returns true for any non-linear NVIDIA modifier
-(subject to the sector layout check). The cursor plane, however, is
-registered with only linear modifiers and has no code to handle tiling:
-tegra_cursor_atomic_check() does not look at the layout and
-__tegra_cursor_atomic_update() has no surface-kind programming.
+This series fixes two issues preventing PLL_A from locking during
+Tegra114 clock initialization on systems where firmware does not
+pre-configure the audio clock tree (such as the Microsoft Surface 2).
 
-drm_plane_has_format() uses only this callback, so a framebuffer with a
-block-linear modifier can be attached to the cursor plane. The cursor
-unit then fetches it as linear and the cursor image is garbled.
+Patch 1 adds the missing 564.48 MHz and 552.96 MHz entries (with 9.6 MHz
+reference input) to Tegra114's pll_a_freq_table so clk_set_rate() can
+satisfy the 564480000 Hz target already requested by init_table.
 
-Return false for any non-linear modifier on a cursor plane.
+Patch 2 programs and enables pll_p_out1 at 9.6 MHz in init_table before
+configuring PLL_A so PLL_A does not depend on bootloader state for its
+reference clock.
 
-Fixes: e90124cb46bd ("drm/tegra: plane: Support format modifiers")
-Signed-off-by: Alex Guo <alexguo1023@gmail.com>
----
+Both patches were tested together on a Microsoft Surface 2 (Tegra114),
+where PLL_A now locks at 564.48 MHz and the WM8962 sound card probes.
 
-    Evidence that the bug can trigger:
-      DRM_IOCTL_MODE_ATOMIC / SETPLANE / cursor ioctl -> drm_atomic_plane_check() ->
-      drm_plane_has_format() (drm_plane.c:926) -> tegra_plane_format_mod_supported()
-      (drivers/gpu/drm/tegra/plane.c:103) returns true for tiled modifiers on the
-      cursor plane (cursor advertises only linear_modifiers, dc.c:1205-1208/1250) ->
-      __tegra_cursor_atomic_update() (dc.c:1005-1052) programs it without tiling.
-    
-    Similar fixes: window planes handle tiling via tegra_fb_get_tiling() in
-    tegra_plane_atomic_check() (dc.c:759-767, hub.c:447-461); only the cursor path
-    has no layout handling. Commit 28c2490458ca (rockchip vop2) shows the same
-    pattern of enforcing per-plane limits in format_mod_supported.
+Siddharth Chintamaneni (2):
+  clk: tegra114: add 564.48 MHz and 552.96 MHz PLL_A table entries
+  clk: tegra114: set pll_p_out1 to 9.6 MHz before PLL_A
 
- drivers/gpu/drm/tegra/plane.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/clk/tegra/clk-tegra114.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/gpu/drm/tegra/plane.c b/drivers/gpu/drm/tegra/plane.c
-index 2148b0c59815..454d6a4d484b 100644
---- a/drivers/gpu/drm/tegra/plane.c
-+++ b/drivers/gpu/drm/tegra/plane.c
-@@ -109,6 +109,10 @@ static bool tegra_plane_format_mod_supported(struct drm_plane *plane,
- 	if (modifier == DRM_FORMAT_MOD_LINEAR)
- 		return true;
- 
-+	/* the cursor plane can only fetch linear buffers */
-+	if (plane->type == DRM_PLANE_TYPE_CURSOR)
-+		return false;
-+
- 	/* check for the sector layout bit */
- 	if (fourcc_mod_is_vendor(modifier, NVIDIA)) {
- 		if (modifier & DRM_FORMAT_MOD_NVIDIA_SECTOR_LAYOUT) {
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.43.0
-
+2.50.1 (Apple Git-155)
