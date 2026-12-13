@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797176885;
-	b=xQ5DrMIHaRAOAAoTBiUaJYlDfKFa0mm6SlKRQ33QsAiD5yiwJPZ6keumriayXHZa3fLc
-	 ac+YbIZNg0GVrteu7cP6X+3ecVvUi5c3cNnJkJ0PF6w0e6xcWVPrHoNkCTnFB93oKy4P1
-	 8KzpdLW+/q1lOEOFzpdD0IwWAuOUtCxh84aLcBWIyyHSxLuMH5+3n2Kj+RA0Bh5uYiqCb
-	 DwtJp11PzsaIuMJB5ukv2RHtNWNdpzdbM/FGuXOQIHGXkYILyUHNHHGWk6YWUi7vsdg68
-	 xJ3Zu68Mp+lyuZfmPDVr+XjfY+ypNFzAPJjnnZ7CACAGdd2Sxnstf0/7CCO091boKzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797176885;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797177822;
+	b=j8TKUfKunGez6ygvOsfKxgPYWUAM9J/Bgq+AS3hNOfQFNK83C9MZ27v8d9cfeRtEz5Aj
+	 QP0J8in53SmGO2pZ8/yxS6cnnaEjoW9jdwLRTOjpEJAQpU5/cYjhiT+L/vC/Ui0Jn94tf
+	 NW+c5QiShwZkr+0BP2VeyYIQr3abie/IrSskIUl72jhm/Rzk5ksuIGWVZ0RLKwAbZ3F0w
+	 u+/oGVXRKoIQVODSKU7h7qUu2r+ioAXvp7lUEjXq5qwHxT9dWb/aNFktw3NG9vlYMj+CN
+	 qEsF+vKwgIctwxqMMSEvtIZ1zLwnx7/ZxpCUee9/LL6jkY0m2W2RIZtm87mDAJNlpiQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797177822;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-	b=lXlT8PH8tv7bdtoieprNa35Uxu0velb1aNcBDgy0Fw+AZND8BkIE+IMgFy52KvgzRnlO
-	 XWId5/c1ueMP9Zxq7OPipkwd5uFKXf2Q0vjTDiFrMP86/cLQthWABOFdVIkViERE8OYCR
-	 OdzGdhxCnIEFbD9iieFguQXWciwMxulgYyJ/lY/Z6CyR2uetLXhyFcDq8n0UtCfsX4bvA
-	 mNpnMI6j8J9P14GG6kMEOM+NddbLwFFysPebh3gDODkgLk8tR3wgsRc94VM/7IUf8CgX7
-	 tS4/60yTz4vEIfF86PNuGbW1PFjIIh9kt8NQTK8oCwcuAa/EcDRNQ6Pvdi+SUfRVU2A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
+	b=JbsxsNL808Jo4su4bHNzlGwcFey554oPDnbaOYwBuxQA8H6iKfD1pUmQgykwPecBq1jD
+	 F3fbFGRHv/YE63HgGbEnjyOeo+UYRM3vmvoX3Gk/vbJWBJtjnS9rNuyhHBakRS7J9XR/E
+	 we1TFibhK720OnCv4cwnfp2gQcO7zE45h4MV4akmMnIKOn2kpasvwJQec3vdmgEhNxOuB
+	 TExAmMKA+VenNWeMC3WPE5hxPeJR5c43nLFSYDLiWxP26bnyAjjW1Z7J0BnCuLPO73ULz
+	 n+Hd2S3Ukn2inEECXMWKcKtBQTGnhhfRr+6998TBLUDSfEox99Leb27j+dZJDvxQcaw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbEJejtp;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT1N3fm0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CA29606A31D
-	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 15:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CA29606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3979A606A338
+	for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 16:03:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3979A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dbEJejtp
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b83df6b9baso1087997a91.3
-        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 07:48:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jT1N3fm0
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-3874cf36e63so3871734eec.0
+        for <linux-tegra@vger.kernel.org>; Sun, 13 Dec 2026 08:03:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797177821; cv=none;
+        d=google.com; s=arc-20260327;
+        b=sK6WeYJrMFLWXxuNjtmxdfoPwp7NU7UwKFJ1Xo/0md2Fli3NQ3xJlhmHIRElHC459M
+         KEJ46HVdN8zPpw8P8zYCsmBLONmFH1osOVfU67+izMwCjt5US/MWuxQ7lrWLhxEW/OeI
+         m88mXnw1EDRLtKAqmFkBQQwydfZ7k7kZSzAjud1Z35YPqtnmQ7btObm3AwbnSf+96dOc
+         6auD/fet5AI3AsCR74N4XYC75X6cTuZl7XoUT3II0ifwz/TIbGpJ2tkCjPuiWt3bOmtS
+         TnWup5JUk/5mq+rsvKfdfYUJfL6YwB1ovUQrBaaYfVTuCubgXVSLdVKohDXzbwuWhw5F
+         tNpw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
+        fh=37zJMtJrFF4ba+WBz+bH5q+u5qGRHnE0c/Lxqns8/Gs=;
+        b=JzdzWPqptjvytNi3RdsddhDNq2HLaRXm98PXxDrGepLw//Xbnaw3GfKEaBlIe+G55B
+         wr+S/Cazye1HKdlAFzdJjKYiN/afYp/a2DY0a8XWCGgJ4N8E9V/eOn0PXC27WCGjojTJ
+         nzNkaipO0VkPml6WaxkLSk/H1T8Zgo/4qZ36QyLSCIvsuSxMTZy3ztqHIjS5tquYsASy
+         JVT15GblXGlVrWhkOKKhu4TINprEpxGXswoXwWVhyLnTEdx8lLDdYFCoJ9p3O8P/O1Vq
+         IL8xQuQzrYssi7QCWxn6asqideBPKrijrdB8HDK9AQ+EZrIcZ7xvoY7fYK2oCvh5uyFU
+         ttZg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797176885; x=1797781685; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-        b=dbEJejtpONmBe2q69KMFveGBrdrKDsLd1klAkAsdS74o0LpemdfQzRU29Ev1IislId
-         9U0daESgEMMc5NHLx7csQtHS+AQXy7jlJf1PX+NTmO4TdIH/vggqQvdrH5ybTQ9xq08v
-         E64mCyiifRrjw3a2OxWoletz0EsrW4y0mSTG0+XNAKxgCCkrrVPWSi6Z4G/xCCzUda56
-         +oGK0j7rbVCt8fkV1qroZug4sWYZ+gct4qd56IZ69bBkfvbj3LxTllx1A0nsCGihNjBC
-         yZKtDcs2ImiUYbLlXOwerCtzpLYskjRupVUOnfoEafsoWpddnQSDzAUmw+6c9YKoqTjM
-         F9yQ==
+        d=gmail.com; s=20260707; t=1797177821; x=1797782621; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
+        b=jT1N3fm0IVSYHcjsrJF3GUN3s64FN7uytBXKkeb1OVyl4BQrcdISEjDHcQE3wmXIe0
+         bJsnRbg6BUMp+Zg+LI/nUqcVdUCf3I2vZyXfMMbL2GnAP7tCAiBuewlC8KC9v1oxC+kB
+         5oUFdKtNSy2+wjSMXYEqrRZijkL7J6o1cp80PDm2MekBsisFzoZDrVlVtF1+TD6ThQ7h
+         pB8M8mEVF2eqZt5PdzLIZat9wkUrAW7Hs9l4qhZq623ULhNy0PXRBaF1OPhcDf/haG7C
+         9U3kpyMoBf5DXWNgsdXX5KzJAcNDdHgBEQkYMlgQ0/mulMDUOSQzH41ZjRCQf9X5+b8c
+         AGTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797176885; x=1797781685;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=KJxgNdeI1rYW6ZZHoZVHO5ZUm8yvP8wM4boyuRKxUvs=;
-        b=Q1OhtgW1icwKEvrwzKcpsevF7K4gSrg3jHWeJdDY46Zf48vvj1QE8zKPMmcXLgZPDF
-         ocXbAPzOPNx9VraceQcFZMPsJk8dEskPYaTjRsfwDVYTi948dwbYcD4RLd1kwepOhYgi
-         GFqgzsjSf7YdkDdVSSBktlbRLjyTLq8xIyXfDSVay69yhzbJDPPg1CFqYdSp8esyvuoJ
-         ca1rExAsAUMXYUQiRP3lT7RWukGQ8uK1ih90EcxaK7nHrsEjSKkwYQWnhCEhO1LHuYMe
-         gSxVfzf7l52MydM17yGAm1NFithQoinM/kbaU/n8kRn+zoHjlxfHWchgTRk6RV1u08GY
-         e0+Q==
-X-Forwarded-Encrypted: i=1; AL+hErG1FDm68TGNrwqIwXVjBWzT9n+gH9mavcD+k8ewLJDjCRWfWW60JDSW2llxc/hAsiwOLk7o3KNhs6g6cg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFX31bJCe1FsZf0417H68zCLxB6+lp5/EBqyPYCCul3CNdrUibG
-	nV70aNyrKXJQZeIdMCj+oVQmpF0F4MLaRkcYRyNnh9dWSXsJ5c+4WdQ6
-X-Gm-Gg: AZFdTZctuB6AptFDHRG97/GjG4YFcGnddlQFCrYJw0nhr5cWoHZYqrKuw4UD+eQOyZf
-	gTThATVwXrLbv6uVWkQCwDMxmpiwbn67jY2SB7QmDhJJJi0/pTpbOarMCVEDlCLeXdCXDyW2cu9
-	+n3mjDLkQBQSeDQwzt02TmL8VF/RbO7vC+WFN5QLysyYsJ5zdxPJBfbw086SaiyGvduFln5aDEf
-	79Sc7b4UdPakJKrNI/R3ECUp/CWyWZnbDgocJLZB1mj45mFWkZ3pih0gjxsIPw+nFqxlP4xnF7N
-	RYlxjBFlSS+RegwJycvoagcg4GzeQNZj16Sc1TgzonI6GCn86V3pgXENPHgg98ow05cfzs3ev/7
-	Ra8sQ6IBkXcaA6OV9LSBTe6wrnK2ekTvlLIg3xT7PV24fEle3YGPktWXU8o3PZVXTKW+YQHBFmt
-	mVJxStLU768c84A5cR9uXu454LNk9SP8PoXaRkhDzsUVOMB8BPHN6z2DNJXl9jLZDQCUxr9KWGx
-	EPc9jGQxi8iEClqVQil2IozckrldoDt/ZlZk4KtnpN+3SENV9LHDIPVES4urH3IlDWRIq4AxUv9
-	+los9LSgbgDK0i3tJGPrqfJ9s/+z00fpv8P5hNxNyBjokQ2PRf+3ktHxSd8sgbio3UTV21RsqP/
-	NRfRowb0ZtabLdgkBx8y/SmDG2scI7rKj9tMPd1OTDjmvFKKr9dJ8gv8myCwaOhrPhKX/7eK8Kw
-	eJazSRIj539Mw2RLkxDLbbZLfSCfaY61RQBFsrIqw8Al3YUpR1so7K2yGQ8qlwu8TQ+ZOc
-X-Received: by 2002:a17:90b:3e85:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b8ea024a3fmr2925969a91.67.1797176884734;
-        Sun, 13 Dec 2026 07:48:04 -0800 (PST)
-Received: from localhost.localdomain ([2601:600:9200:2059:885a:5268:156d:4d83])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bf0024c1sm12273558a91.3.2026.12.13.07.48.03
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 13 Dec 2026 07:48:04 -0800 (PST)
-From: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>,
-	Mikko Perttunen <mperttunen@nvidia.com>,
-	linux-tegra@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Siddharth Chintamaneni <sidchintamaneni@gmail.com>
-Subject: [PATCH] ARM: tegra: tegra114: add missing nvidia,sample-rate to the DFLL node
-Date: Sun, 13 Dec 2026 07:48:02 -0800
-Message-ID: <20261213154802.5990-1-sidchintamaneni@gmail.com>
-X-Mailer: git-send-email 2.50.1
+        d=1e100.net; s=20260707; t=1797177821; x=1797782621;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WS3aS4f4OrnMC+07Z0KAt3S3NVboiJ0QsyGRFki8YwU=;
+        b=CPkYbw3LPMtvNp5AW+DP6eTGTMVs9mAVVEC60rqjAEbnUnSbf99QWP+zOY3tvBNFgV
+         Ss2mlrAfraMvDOkf+kz8tBkvVsElvhYaR6E2PiUEUtVcIXj7V57fdojGez+ZT+WLp3t0
+         NKWRHGHs6IYMkebpp1oz1KcXu3GvnjhJMl6idxZjurXZezZN1uNHkJyxwSdViImb1YCE
+         EvOwHx326/003RH46NFmuv1byPehSZUA/jkQzO9jmIuuVImiy4cE8eGMVIxV005RqWen
+         JW++IM9IfCFxF3ouHw1XDj7pDHcphdGzQWAkryIbyGmp1kg2v31Xy4hDoT6EsAs6gyTM
+         eibQ==
+X-Forwarded-Encrypted: i=1; AL+hErHlIIyiCjs0ax091sYYoks25yMkaO6xL8Zcwr1hA5TmZjT3ACOU5sdC/yV/WA6konmIzEjQhIL/5s0jeg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2NbokavZL9bWrwq2MTDe8GC0+W2057afKCQx0lw0r+BGhy6ML
+	5KIFLEhIHqvhVWVHgRtiqkq+Y6URCJUSbTZwzU5cUJq5wNTXrlCYZ024PN29tKTlwZmbXN0msvd
+	Nv7g9mNi20ICdHvKiZywY65WQ7+zM1oI+1H8Z
+X-Gm-Gg: AZFdTZdVDQgxxSgMzLzjxsodpKPunn9AT67Wb2JEaHxBbqZUQpjNf3UZOShWKt6rLWF
+	4xBrk2OPjEGLgBQt5nihW1sdZH7bCmH1+/LGnNvDdfpwINqrGW7g5EFNEiuz+18ejaEE1RgD39l
+	4xESrCk1k2qijO1mCmmHL5y54+n4Smj+gABI4pfwjCew8iP9BsUuKEq/pWjgkj49G1GgwC1MQaS
+	X+QSZjnGafywdDs73CJgxq4WzI6xVLnfpTj/Vc+vZymA8IQROLUDxIiAtRFGy0UTTlewgB65JZw
+	nABv5gqRGQ1r9LNyTL0LDqvmdwwBgJXxFHdUzEdqlOmVd2rMhqc604nphDkKfI6Q2ltVEwS3wd8
+	ws/ldmePiVeKWEkfCOyHOMM4L6B5jibo/SeHi5NXnazXR9MOI6dK9BlaZsHIvF4pOsoEyat6QBb
+	baAgVme89uW7LQVnFG61+1dTqAgS2BYw==
+X-Received: by 2002:a05:7300:5b83:b0:386:fbc1:95ca with SMTP id
+ 5a478bee46e88-389fc97a7c4mr4790697eec.33.1797177821212; Sun, 13 Dec 2026
+ 08:03:41 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -104,41 +105,64 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261213154802.5990-1-sidchintamaneni@gmail.com>
+In-Reply-To: <20261213154802.5990-1-sidchintamaneni@gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sun, 13 Dec 2026 18:03:30 +0200
+X-Gm-Features: Aa3M54qNbxZ1ucP6yvXfG6Uo8QcdcEUzBW8ZW6O-IqYb5aung1P-QOeBKp7a2zA
+Message-ID: <CAPVz0n0XiheJJ8w2xP2h10rFCrCW-0P1xFeebT5Rkky++CFk=w@mail.gmail.com>
+Subject: Re: [PATCH] ARM: tegra: tegra114: add missing nvidia,sample-rate to
+ the DFLL node
+To: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Mikko Perttunen <mperttunen@nvidia.com>, linux-tegra@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The nvidia,tegra124-dfll binding requires nvidia,sample-rate, and the
-clk-dfll driver fails probe with -EINVAL in dfll_fetch_common_params()
-if it is missing. The Tegra114 DFLL node in tegra114.dtsi omits this
-property, so any Tegra114 board DT that enables the DFLL without
-providing its own nvidia,sample-rate fails to probe it and gets no
-DFLL-backed CPU DVFS.
+=D0=BD=D0=B4, 13 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 17:4=
+8 Siddharth Chintamaneni
+<sidchintamaneni@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> The nvidia,tegra124-dfll binding requires nvidia,sample-rate, and the
+> clk-dfll driver fails probe with -EINVAL in dfll_fetch_common_params()
+> if it is missing. The Tegra114 DFLL node in tegra114.dtsi omits this
+> property, so any Tegra114 board DT that enables the DFLL without
+> providing its own nvidia,sample-rate fails to probe it and gets no
+> DFLL-backed CPU DVFS.
+>
+> Add nvidia,sample-rate =3D <12500> to tegra114.dtsi, matching
+> tegra124.dtsi. Existing boards that already specify a board-specific
+> value (such as tegra114-asus-tf701t.dts) continue to override it.
+>
+> Tested on a Microsoft Surface 2 (Tegra114) with the DFLL enabled in the
+> board DT: clk-dfll probes, cpufreq-dt registers 17 OPPs, and the CPUs
+> scale up to 1.9125 GHz.
+>
+> Fixes: 93ff9ffaf343 ("ARM: tegra: Add DFLL clock support for Tegra114")
+> Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
+> ---
+>  arch/arm/boot/dts/nvidia/tegra114.dtsi | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/arch/arm/boot/dts/nvidia/tegra114.dtsi b/arch/arm/boot/dts/n=
+vidia/tegra114.dtsi
+> index a5958f3a965b2..74c35fa3a4187 100644
+> --- a/arch/arm/boot/dts/nvidia/tegra114.dtsi
+> +++ b/arch/arm/boot/dts/nvidia/tegra114.dtsi
+> @@ -987,6 +987,7 @@ dfll: clock@70110000 {
+>                 reset-names =3D "dvco";
+>                 #clock-cells =3D <0>;
+>                 clock-output-names =3D "dfllCPU_out";
+> +               nvidia,sample-rate =3D <12500>;
+>                 nvidia,droop-ctrl =3D <0x00000f00>;
+>                 nvidia,force-mode =3D <1>;
+>                 nvidia,cf =3D <10>;
+> --
+> 2.50.1 (Apple Git-155)
+>
 
-Add nvidia,sample-rate = <12500> to tegra114.dtsi, matching
-tegra124.dtsi. Existing boards that already specify a board-specific
-value (such as tegra114-asus-tf701t.dts) continue to override it.
-
-Tested on a Microsoft Surface 2 (Tegra114) with the DFLL enabled in the
-board DT: clk-dfll probes, cpufreq-dt registers 17 OPPs, and the CPUs
-scale up to 1.9125 GHz.
-
-Fixes: 93ff9ffaf343 ("ARM: tegra: Add DFLL clock support for Tegra114")
-Signed-off-by: Siddharth Chintamaneni <sidchintamaneni@gmail.com>
----
- arch/arm/boot/dts/nvidia/tegra114.dtsi | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/arch/arm/boot/dts/nvidia/tegra114.dtsi b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-index a5958f3a965b2..74c35fa3a4187 100644
---- a/arch/arm/boot/dts/nvidia/tegra114.dtsi
-+++ b/arch/arm/boot/dts/nvidia/tegra114.dtsi
-@@ -987,6 +987,7 @@ dfll: clock@70110000 {
- 		reset-names = "dvco";
- 		#clock-cells = <0>;
- 		clock-output-names = "dfllCPU_out";
-+		nvidia,sample-rate = <12500>;
- 		nvidia,droop-ctrl = <0x00000f00>;
- 		nvidia,force-mode = <1>;
- 		nvidia,cf = <10>;
--- 
-2.50.1 (Apple Git-155)
-
+NAK, nvidia,sample-rate was now added deliberately since 12500 rate
+may damage other Tegra114 devices if they do not overwrite it. See
+here https://lore.kernel.org/lkml/12734451.O9o76ZdvQC@senjougahara/
