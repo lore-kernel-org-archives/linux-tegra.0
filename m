@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239285;
-	b=bAxVguzs/iODJdCR47g95OIf0WcKU/TiniSMfFswSyPFI/7MHDjnD4GYR7LD8UhikGXK
-	 emN0agIy/s7m0HZtSriFFI10UKMAd2cdpcdR72cwKsgAUWzjr+GvetFVT0mYGnmy9UtBl
-	 clode2ieDc8niN97u7Wmd6FiDU10ewHVx/GIGh2wA0ShZRrZmUx/a005V4zuECD8N6gri
-	 E7zBo+X5II6OYLmKpX9h+ANq+Wi0otO9ZR0cYVT5TymOqh2+S0HS+fNO0sRoQDdlD3joK
-	 zHEFg6PW9m+DPFhj5mii/iqS46v3hyMdQj0bfRh0G6YTZt4S2l/QEApV6I+tNsqoUyw==
+	t=1797239286;
+	b=W7Bx5ivAK1jS70eP3JxuAeB+XcztPVHGIsjJHIFkUrDA3UAFNMi59iCp3cppv4shxB/C
+	 C+H0rlrHrXBIs1d3Zk6jy9XgWWX1LvfPn0ffmZcBxGkjMZgkh0DOcuajODtIk2pAuoz65
+	 yTZU1tHl9EkRHjjGH7dfrOeCiOAhrrtaYVo2+A9kpgS5HVGUrEdJc4aAPO7iUElDDRGyw
+	 ZgHjvrZGf7mirpT9MK5pgdRVw1dc7A9AtzXCCq3js/1kWqS7NCRhtsNrVwxFNmJo/lfnN
+	 gqxR1r/rhihz+XaF/cb1tBgHP0i2TVotLvWC9qxPYx5TIBKGsKJCjQnyF45qOErUt/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239285;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
-	b=3yxGuJ8Wt+Vso6NfLI4yL45M//EYSq1rZm444Zk1E6V+dsWnU+0pBe6Mww32lOxIjeza
-	 G6yCN5c4PQOk2rBlNeNjY4uln6Gwv9yFmTBiIxPLdUQ3rlIUbJrHe0PzQp0bRa8Dj3/zo
-	 CytyihNZd3NrNZvKm+mA6MtiJ4e+7Od75hup4Qfd3v8T4siTKDFWQ4tYBoKiG4I4nUNTb
-	 73EFs/j33Tc5TeSOp+Fc0/1pV+MoJt75p+l/RxTlq+UG2ACSKWRXtR6tqyDwhMWPT8da4
-	 eKYvFNCTlDcMQt8p8WXUyvttZ6/PMm5CXc1tny/UvLnpHe9RZgvYv0wbLMKsVRvfefA==
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
+	b=0a4UzN3C19JenA1w+9Gc4H3xJTP7yFRmwUMMzECRgU1otuB/WMCs0Nkbo/TqHmk2ovpr
+	 UB6yRCMVkHiHdcMijxwEyOWJgccp31auenAXi6P5xIVnAwpzswU5Dg4CW1UyyUDhj4V6x
+	 ZOFxu4vB++rLFN99+a4pqBm5tc5VzQzWbG7fg3m7qTq+XIKFllzkQDyUsKrKZlVwtMWYi
+	 ihupXwszW+w5wzYpOna8BZ0epAYshYSz/aqsX+uInaJLiRDpkK6ZZwZqoeX0X/Z5BqcLT
+	 uX5idkVW6024d1Dz9scRQFWzqj6zqIgLmCz9Azj995eb1c9pa0jiKTJ4YzBwcjNJlkw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247976074058;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E40A560A3821;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dDXwhuan
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9DF1F01824;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=If9u01DJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250281F02813;
 	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239285;
-	bh=HoJdHnYD+voRfVZ41mN6tlhtibp36Legz23mi37vSM0=;
+	bh=mCBhiyjy33YYTREn0w29yw9v39+4tHC5kzVNpVTHxDA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dDXwhuan1kNcDChzbJMIaJ3TCin8cC1VBsB2AOnxs1s8jYwpdRiCYS5tSgu0i4Gb/
-	 97PDAdQ1BKzvgSlVU7M0GxcGKlJxw7sJSqC42Wl3keEfoR0CpkvTzLD6mEcPWC9Jws
-	 alGotfmNg7pvTzatFTGhnv+5qdEDUeaYRdzXlyt67DozW/dczNVWUGt8AxS6bszmIN
-	 HWqewnTxSfMAnO5H6478VBidVH1r5uZXcC6OBYDGRgumSX3OtBqT4i7wCbFXRo3HGN
-	 wB/0bTI5My+OYK/PDqIcWb/duIFOiBJUHmopgXIL33GJnfBIjE2CB6T0nn8ri4T0d3
-	 a9lZixAnxaCuQ==
-Date: Mon, 14 Dec 2026 10:08:02 +0100
+	b=If9u01DJOycXgGz5a62ZU1QbQr2pLvO3ba3M3P4gnx0jPlZ0yNyiP3/M+X0P4zNnV
+	 WxC1fOo3gYxy1UszT2I8wOHgSZpOwMmhX694dcvxvtpTPECFiAqbtLSCo5/TWrvtWM
+	 OqjpGbvAHHdDaWnE7PuaOUQFF+lfqKoCHrzJk5Le4OjggyENHagdtffDy1SbuGoELv
+	 ddOMxrSrjOUgRJBjDGVd+n7FG0J/VbearEGN15aa7xO4H/zEfd6RiPBTI/In1WkSjY
+	 lrADBQPzYk8Dw9pYThlrK3IgtVLBHR1UAlhe9OZdU1PJjXlh1CLTjJbRDKX/sJ7FXD
+	 UNtIlr7TwPmbg==
+Date: Mon, 14 Dec 2026 10:08:03 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Dmitry Osipenko <digetx@gmail.com>, stable@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, Thierry Reding <thierry.reding@kernel.org>, 
-	linux-media@vger.kernel.org, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Jonathan Hunter <jonathanh@nvidia.com>
-Subject: Re: [PATCH] media: tegra-vde: init completion before requesting IRQ
-Message-ID: <20261214-lavender-beagle-of-fury-c8f2cc@quoll>
-References: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, linux-tegra@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, Dmitry Osipenko <digetx@gmail.com>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+	Thierry Reding <thierry.reding@kernel.org>
+Subject: Re: [PATCH] media: tegra-vde: init m2m before registering the video
+ device
+Message-ID: <20261214-kind-bonobo-from-ganymede-9ec170@quoll>
+References: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -60,65 +61,54 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192648.2249975-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:26:47 +0800, Yuanfu Xie wrote:
-> tegra_vde_probe() calls devm_request_irq() for the sync-token interrupt
-> at drivers/media/platform/nvidia/tegra-vde/vde.c:307 and only calls
-> init_completion(&vde->decode_completion) at :337, with the OPP table and
-> the IRAM pool allocation in between.  vde comes from devm_kzalloc_obj(),
-> so until :337 decode_completion is all zero: done is 0, and wait.lock
-> and wait.task_list are uninitialized.
+On Fri, 11 Dec 2026 23:24:08 +0800, Yuanfu Xie wrote:
+> tegra_vde_v4l2_init() publishes /dev/videoN with video_register_device()
+> before vde->m2m is initialized by v4l2_m2m_init().  A user can open the
+> new device node in that window.
 > 
-> devm_request_irq() passes flags 0, so __setup_irq() auto-enables the
-> line before returning, and tegra_vde_isr() can run on another CPU in
-> that window.  The handler's only guard is completion_done(); it returns
-> false while done is 0, so the handler proceeds to complete(), which
-> takes the zeroed wait.lock and calls swake_up_locked().  On a zeroed
-> swait_queue_head list_empty() is false and list_first_entry() yields
-> NULL - offsetof(struct swait_queue, task_list), so the handler reads and
-> dereferences a near-NULL address.  The offset is 8 on the x86_64 test
-> guest and 4 on the 32-bit Tegra SoCs:
+> tegra_open() calls v4l2_m2m_ctx_init(ctx->vde->m2m, ...) with m2m_dev ==
+> NULL; v4l2_m2m_ctx_init() only stores the pointer and does not dereference
+> it, so the open succeeds.  When the file is released, tegra_release() ->
+> v4l2_m2m_ctx_release() -> v4l2_m2m_cancel_job() takes
+> m2m_ctx->m2m_dev->job_spinlock, dereferencing the NULL pointer.
 > 
->  INFO: trying to register non-static key.
->  BUG: KASAN: out-of-bounds in complete+0x5f/0xe0
->  Read of size 8 at addr fffffffffffffff8 by task kworker/1:0/27
+> Move v4l2_m2m_init() before the media/v4l2/video device registration and
+> release the m2m device on the error paths that now sit after it.
+> 
+> Trace (v7.3, opening and closing /dev/video0 during the window):
+> 
+>  BUG: KASAN: null-ptr-deref in range [0x230-0x237]
+>  Oops: general protection fault, probably for non-canonical address
+>  RIP: 0010:kasan_byte_accessible+0x15/0x30
 >  Call Trace:
 >   <TASK>
->   complete+0x5f/0xe0
->   tegra_vde_isr+0x77/0x90 [tegra_vde]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_simple_irq+0xdf/0x100
+>   __kasan_check_byte
+>   lock_acquire
+>   _raw_spin_lock_irqsave
+>   v4l2_m2m_cancel_job
+>   v4l2_m2m_ctx_release
+>   tegra_release
+>   v4l2_release
+>   __fput
+>   __x64_sys_close
 >   </TASK>
 > 
-> Move init_completion() to just before the interrupt is requested.  It
-> only touches vde, which is already allocated, and the statements in
-> between do not touch decode_completion, so the completion is fully
-> initialized whenever the handler can run.  It acquires no resource, so
-> no failure path needs to undo it.
-> 
-> Fixes: cd6c56feb591 ("media: staging: media: Introduce NVIDIA Tegra video decoder driver")
+> Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/media/platform/nvidia/tegra-vde/vde.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+>  drivers/media/platform/nvidia/tegra-vde/v4l2.c | 18 ++++++++++--------
+>  1 file changed, 10 insertions(+), 8 deletions(-)
+> Tested on Linux v7.3 (KASAN+LOCKDEP debug build) with a kick module that
+> calls the unmodified tegra_vde_v4l2_init() and opens/closes /dev/video0 while
+> video_register_device() has returned but v4l2_m2m_init() has not run yet:
+> before this change the close crashes in v4l2_m2m_cancel_job() (KASAN
+> null-ptr-deref), after it the same sequence completes with no report (3/3).
+> Builds with zero new warnings (default and W=1); checkpatch --strict is clean.
 > 
-> Tested in a QEMU guest on a 7.4-rc6 kernel with KASAN and lockdep, with
-> the tegra-vde module built out of tree from the unmodified 7.4-rc6
-> sources.  A kprobe test module held probe() for 1.5 s right after
-> request_threaded_irq(), and a second module raised the sync-token
-> interrupt from another CPU inside that window.  With the unmodified
-> module the run reported the trace above in 3/3 runs; with this patch
-> applied the same test produced no report in 1/1 run.  The natural width
-> of the OPP/IRAM interval was not measured.  The module builds at W=1
-> with no new warnings, and checkpatch --strict reports nothing except
-> the missing signature.  The order and the surrounding code are the same
-> on master b3b75d4f18c4, where this patch applies.
-> 
-> A reproducer is available privately on request.
 > 
 
 You sent multiple independent patches, to multiple independent
