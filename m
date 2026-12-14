@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797219788;
-	b=EcOhPRxFXIJGUVaLb5lqQ7SKmDfvDDtSCr2FocJPsde/M/HC86M99h4GfsOd+JseTuLp
-	 4TJPQIbxWxKxDu0oBlhM3DTdfLdWEtZWxThgoQqUfO405+y9hYMCkqF9JCPBwiPoR1d+R
-	 FkhDF0bOsM2SHov6WUG4c7RLI9oxKfLQd6btbyhzyOIKIouS/bTZ60afuCIudU2aA2+k1
-	 sUlq0nrDXfV1dq3yQs62IPuGzA3c9LrtWEdfMzM5ChugCfAU7vCSPQ65mDc5Jaks8pSD8
-	 Uk0zCjJQnnUf/dL5IGYnugzDDV74IRIBU5n317HL8MEFeXQHtQ519FJXL3ot2nIwdNQ==
+	t=1797226718;
+	b=RkdoIR7tdDOLt3It8rrBH+9aJ96Id8Ia00fqQtfpl4RcaoRjCJOGQtAGQaY4pHqz9yj5
+	 pHYnIx65keykCP7jYyMlP2Mds/2g491mLS/P48dJUJIYIZFQZr3RhtpZS7UURjTnCmADS
+	 lPHV+1lsODA526hcO8Mi+9ZyCrC6HqQPPHZyCcG3DJxFmLTVRTE+FUPPV3vgindMXA3y+
+	 vVqf2XwxppUFM5hvqyytdTEkEeJtfTAGeEJ1clIeNElWJ7kLb5oJL3tqLPShSI713RCk1
+	 bZ6JYIhVwg5UIZoZh6fIeFv/3n2YL6GarI8Q8uBN1vZUH6Zynx9HYbIdTj0Al0/LpfQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797219788;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797226718;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
 	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
@@ -24,58 +24,58 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=;
-	b=1X6yxpuFVVT4CF63I7Eu+78iEFIz+zKMVEWKb1rTZVI1Vq/GMHiOwQo3eMOKnUHJ83xT
-	 dLdSQDyU9wmOAhPgr+7Lbyc+g52JUEI0i0ZkQt5IT/rEdoJDBEHriYSZXKbMCMctcERZb
-	 CPX0B7LaO4wFLRRPntKHAgmy/kNPU/ZNzTtARm5ylP0CLqUt4CImCCdGbQ783lH4BgD9K
-	 1K1DESHp3cMCUP+GjtR2+7bT+hxcNkc9lPI0hJUzW1pQU6AzE9M/g+rUSUmVPhPDS5Eqy
-	 +/fZN+YeaOeXDrcyRNwDnWunm4BKqLVMfC9wNueAFTV2u+cEog4dxrr5eQ9MB/qRKvg==
+	bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=;
+	b=AyeEmZmB9uAG5xU5PZgTNF6Z9l3QukjrPNW7MbbpUijSbI3yXBSkXO/fvIs42I18KrMe
+	 blQeekoN+W1vtAs0gkviIRbYiif6VOesh+jQETx6IjUq6yTxelzUoHucp5Ty7NSY9YcnS
+	 rh9cx1h5s0wg01D/SNODk32upLuBnP7Lt9TgnXOkDbcnmhWwB0EP4VXGnJbdKJQ7GKcGY
+	 38Z4QtBEyaQ832gUtockp7aYZdg+IqKEveID6xs5glGSP4ntWuOjDv/uvRgi92JYxMOcX
+	 SKWy+eHW9eE52KQQZfTo6/TRInGDSqsP6TBF+ERcZFo5v5Mc5D/kt1iyxA1z/M6waBQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M33yHJip;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.46
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011046.outbound.protection.outlook.com [40.93.194.46])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bhHfWFQz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.42
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012042.outbound.protection.outlook.com [40.107.209.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AF6F606A31D;
-	Mon, 14 Dec 2026 03:43:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AF6F606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB0C606A31D;
+	Mon, 14 Dec 2026 05:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB0C606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=M33yHJip
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=bhHfWFQz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j3M2ubzKsyZZA78VfoHa1a+VQVpV6fdL7FNMDBxT//K+DPTqdIPrD2FIOHz5yplRIFTTrdosnFV0p7Fk+G6pIxya/k+96jg603SKi2wz+lp+jQEfPYAdyWmGYKa7fQn+XKBUrdDjmAdOxAmeMGremNrE1vPSYAI4GiaImUWfTfNR4unWh8aS+SBgT+SsCvqjoGNQQ45E58IuxxlG+VvJVQLO0kJLWYxBpEJ9XfaCCUnJ2uWF8s9Z/QWgh0A4oiQK0lHCa5P7Km51ijwFe9QvylnEDlUoIaLqcrTkmnYiCa1sAfXtDvhT34jFfVrdpsMHamVcWLu9O7Yxp7zbX+uQGA==
+ b=UC8LCh8SL9kcyJgNJggTqrglAPPFrbRvUU9QEbYOBIKYP6T+MpHtbRx1itTlvsAbJ3DqLKTdL1yOIDn03UsBER70lo/pOQN9hfLsa5QmHG16RiftiO6lj2Whmuh4Qfrb1xq0XQWpUd2dWBuWIa7yS1LZMbJn5BvOKWjGQB+rU2EFbJgvZJ57kl/uumQKkgqEUqcKon1zy7b9mfTe7NTE8XNn5tf1SDDBabdHEp+SRHK/lbR6a1jc6FdohSx8EJhBEOmAIaA4I7hhnHUMRLMTCTxQlO2Boi13zvx74Wkght6r2gK1FqwhkqcNCJG5v/4wpC+zZwLs9IRpvQMgie5XhQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=;
- b=vVyjrrpsdZ8xHuM0JkgMMMOxWo6W/U70sV0QdGFFa2ey87WASw4vIpO6AF+RDwnNLx2pcgBoJH3zk9ClXPFOzcNvIOehohleLFMrT/HBo1vUMkywNHTEa2p3ITtgHRLeCtL4lJpRVO2ZnpWMzDeaVNFODNek6Ie2X+Wp4cI+lK1hEVic+RCg8HCG77Q7V8EtJro+Z/11iga+KfSCMA3e2JiVARUXKvi9cln/teWqoayAHMhCRcGblNn1U2CTC+ebXvlHH7SWNDhvvoFA8n1xqk+roWRM+26eBesBk0PnjBAH1QzwuRYrlqWYBbpOaWRpfgCFyYfaTIrX1qwkUI6Zxw==
+ bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=;
+ b=ibg94Gu/tw9WMHTdQ9RcLZ2GNsiAzn6dDLp0dSGSP9+28VfKO9NT0PCX4ek8V8AYz9EVZTwaF5F6e5sFOHtZPRoG/VoBrTchru0aucreWp0Zk+P8tR8x6Lpj24O4bAqIu1jHjRKteYOkCYLfsxYSREOyNo3qU0uHohQNp8fq+ifAeYH2lCDnLa+NASfVkzA8BYJ1mIE4WJKTTAEHKLhfCigY78bSM9C6nzVNtOWavtwa5Qf4PAvPAHGLDr4ZoCLEH42e5nK6Hl2CuyEaTSkNH4b5PCoR0oRonswXKvP39Kh/Ordpx/CRVlE2Jn0mz5xUin/aWd1cZfC+BTqAzA0Asw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
  header.d=amd.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hBH15FMeL25dWCme0n0xXBzkloC3/WyFdIZslT4ypXs=;
- b=M33yHJipTzNrx9LpsSeLWnz8saBPyqUQFrftmji7ugog1bchBHs/R+yHQ6pcjMxbu8AJtab+Wi36BMH7auHakrAyYTfUFh17Zlfl3GhlCKlMPBpJIJCd8HhD9NCGbqrlgXS9C4RsGzSZkV8RjhLJmO3EfeOj8WZHcsegi4M8uUY=
+ bh=uZCurrXQzTmiEiYJIjYhpXSaQEyIUwXIuav0kutNujg=;
+ b=bhHfWFQzQvpw+w9KYms7fwwOWsxaNUhlswnb+prjTgRPpdgZCGONbFVVBAzYzj//eAun4aYTZgQ6alttqwZ3H4+Uqs7OA5pwMfrQX/MN7Tv4uuCjLpN0CxRH4flAv4cyQ6OhO3MQeWI9ZoNAJCkFea4opb5dO2mSe9lGW2yGY8Y=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=amd.com;
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by CH2PR12MB4200.namprd12.prod.outlook.com
- (2603:10b6:610:ac::16) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Mon, 14 Dec
- 2026 03:43:03 +0000
+ (2603:10b6:806:4db::10) by CH1PPFDAD84AB72.namprd12.prod.outlook.com
+ (2603:10b6:61f:fc00::627) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 05:38:33 +0000
 Received: from SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
  ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 03:43:03 +0000
-Message-ID: <61fc06f0-9c33-4c4b-aa76-007ed0a8a1ba@amd.com>
-Date: Mon, 14 Dec 2026 14:42:50 +1100
+ 05:38:33 +0000
+Message-ID: <d3e6a6b0-1aa1-46a4-bf7e-d46d6e8a3d47@amd.com>
+Date: Mon, 14 Dec 2026 16:38:21 +1100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 05/18] virt: coco: tsm: Register the TSM class before
- device drivers
+Subject: Re: [PATCH v10 06/18] iommufd/device: Associate KVM file pointer with
+ iommufd_device
 To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
  linux-coco@lists.linux.dev
 Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
@@ -98,16 +98,16 @@ Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
  Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
  iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
  linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
+ patches@lists.linux.dev, Jason Gunthorpe <jgg@nvidia.com>
 References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-6-aneesh.kumar@kernel.org>
+ <20261125081121.379481-7-aneesh.kumar@kernel.org>
 From: Alexey Kardashevskiy <aik@amd.com>
 Content-Language: en-US
-In-Reply-To: <20261125081121.379481-6-aneesh.kumar@kernel.org>
+In-Reply-To: <20261125081121.379481-7-aneesh.kumar@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY5P282CA0188.AUSP282.PROD.OUTLOOK.COM
- (2603:10c6:10:249::25) To SA1PR12MB999228.namprd12.prod.outlook.com
+X-ClientProxiedBy: SY8P300CA0013.AUSP300.PROD.OUTLOOK.COM
+ (2603:10c6:10:29d::6) To SA1PR12MB999228.namprd12.prod.outlook.com
  (2603:10b6:806:4db::10)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -119,107 +119,198 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH2PR12MB4200:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0532e7ef-7ad5-40a8-5070-08df59945b86
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|CH1PPFDAD84AB72:EE_
+X-MS-Office365-Filtering-Correlation-Id: 86d11161-65c4-4cc8-50f5-08df59a47ddb
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|4143699003|11063799006|261021121427099003|261021123027099003|261009223027099003|261022075727099003|261022105027099003|18002099003|22082099003|56012099006|261026140227099003|261028144727099003|261102123227099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|7416014|376014|366016|23010399003|11063799006|56012099006|4143699003|3023799007|18002099003|22082099003|261022075727099003|261022105027099003|261026140227099003|261028144727099003|261021135927099003|261021121427099003|261021123027099003|261026121527099003|261102123227099003|261009223027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	L3nqHEK4D6S4XHQgZ6zFXBdtboC2mEHdgqh1+JmGL30aIe5M58a+29fmr0sV5Ct7XNN7VKhX5AHxI/9IgKO8ve0lDM0vqY1TBYBsbMLmk7rJsZ9vaVMEuzgPUDbMXWT4uAJ+63kymuJksp40ADniQ4CmEUMOBiYGkCY+A+gmeC3VIkGEX5WdUUfndf6tpoo9qAdXYage0iv8xU0WmkWS4GDMag6W3uCD3yXVEHAbK3RcEOYBWsVp7QpOfWRTew/I1BqpVak5fF13l0odopqUHwDYoXPL6DXhK6nOyda/05B8uFqVMxxxUYlvqkLb+GS1/iagFfhDjL6FqgdMfyyGhVBwHXAx2GzY9Fu5NITnDLw5mpriDVvoCs0mW3qoxmx/Pk3yy0d7nru7+2TsGZnknVqkbBGL3xJaUOmQdnVme6CIu6hvkX/geYOa9bL0ZQ//yKZjOk7YMwxszRHr1ojxEi59m2e62kuU82sVLVMcvUfULH+BdM9zlWSJD2ONm94gijyNDijcPW6ueVjMjZCrA3ZPBB74pfPtNDJv3Bz51mp6m5YPjIeIt6q7EGlkqkXHXM2YJjJGjMpji1G5mY306F3MvS/b6J/LwDfgdvGubZ2em/hKBJb6GcBEctN8svaT
+	sPfkCCEZ3YBd3N5r61PJR7NYbfmcD20uycDI50buLlYFJVQVL+rmCwVskO3jLLpE2N9zRVZjM0mGls8JvMOG7OB//ZpH96zbEq9bhhgX1Cad0jHwS8dpE+3Zs9r5NiY1lX08bMlKwgVIzs0BqekueM1tTqqzflcyH8CbK6D8l+LEiJMPUTXoUg7/0lW6Clfi8jU2QYZYDWR4z21bwBxZKtCJwAQMY4q62W7Se1EvuL/UShk0rNPbZshiBM8ZZC92jstuh47Y/zJHDRpUtZu/AOB70ra8ccevrAZAycXwgHn2CC4PKs3HRc0fsEaPvvWFXv8MfKT9xsCS+LWgH/sZ/8eLWQBE8WmVKWC9QzGdX5AGnCtP82RXGlJd/RZyy1DFA/yjkhZL+GX/U26gBEdFy0NfaUKPgerFmjML+3H4j9EZdzJiy3HtVbbxNBaJBntg6BJNszwJArJ2oF9+kly/6E3zUXXaAq3L6XlEf9r4PNcBREXcqBQ6xvcYvmw1Uy7GNCSB+z5Hq1AVSI/3IfkLpU4hGv0VKzryqj83FxKeJJwrF3Ay0dfu8JJX9PwnZYaNCo7NK4VDMVMcPOpje/4e8f09eofpmqJQcVSn11I3uShr021JESqNU03aqGg7IObED0nF/HtnXTww7tpPx3ubQgkd8esOYHONg/V5xTcSeeA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(4143699003)(11063799006)(261021121427099003)(261021123027099003)(261009223027099003)(261022075727099003)(261022105027099003)(18002099003)(22082099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261022105027099003)(261026140227099003)(261028144727099003)(261021135927099003)(261021121427099003)(261021123027099003)(261026121527099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?UzFmOWhZVU5kUTRVNEpUcGxIMWEwQ2h3TjJKY2JUVFN5bUc4L0Uya0Y3VGZy?=
- =?utf-8?B?Ty9DTnlVK0VjN2JwNWtRWWhRaGFxOFQzUmdjNkcvaVI5U2hQbER6YlRqOXNP?=
- =?utf-8?B?Z2hkSkx5dC9IWldlOEVORFdTMU54UERvWjQxN1pZL3IxSGdzdlBsd2ErUndM?=
- =?utf-8?B?c1hFczY4WVUydVdLVmNGaE1sQzBnZkswd3JkeGdYelpaeDJod3FVTTFCWVAw?=
- =?utf-8?B?UGtObDJWaW9sWk5aZS9zeTJRTkhIaDdJbEJPY05HLzlBRFJ1Sjg1TlVpaWdT?=
- =?utf-8?B?UDZBWlN4aHhDUkd4SzZ0U1NrMFpRMytEQXNuK0ZjV0J2aVRtcjAybE94OVNs?=
- =?utf-8?B?Rk16MGVMS0FnQkprdis0Q2NaVG8yTkpCNU9TeFFOUngwNlQwZyt0QzhGT0xl?=
- =?utf-8?B?ZG9nOTdOa3NDdnBHRXhGK2VsMUhPN2xaN25GRXMrQ2s2cUE3eGZqd3pFODdi?=
- =?utf-8?B?OUc4a3h6aXpNT05tNE9DcEprNzZXZDhNdVR0bHA1OGxiZHJlZkpEaDBKTzBE?=
- =?utf-8?B?eTdTUkhlSG9BZDdyWEJzOWZrc1FWTFNoQUN5eHNtaXlvWmg1ZEoxZFdaa25V?=
- =?utf-8?B?NGt5S3RCSCtKYXhoR1YrNVhreHJtdm9uL25KazM4SDMrT3RmYXRZTVJSeXBK?=
- =?utf-8?B?eXB3dUNlU1pGdTY4TG5rODVYdlJ5VHpjbTBXNlMyajNUdkpCbWZCc1Q1di9I?=
- =?utf-8?B?SllwekY2a0FaNGJoYjQrRjdRY2VaZlZ0WkFDTk1RSE50c3AwNGxCL3ZZSnNF?=
- =?utf-8?B?NVRhTkNxVkpDNHJNMGtOTGgwRitTeUQ4cGVNVUxpM0M1SEgvSUNqdjBFblpG?=
- =?utf-8?B?RFRUeStuaXFDVDFQdE1KZ3ZHV1BveUcyZ1JNRXZ5QzAwTmJJaGNkeUxyVE53?=
- =?utf-8?B?WU11djgrZmFOa0hZakY5YTk0ZmtNZ28yTHp4RDJJbVB3dTRGcHBjb3ZyOEpD?=
- =?utf-8?B?NzFKYkg5dWZ2dDFYUnZDaUNyUFVGR2g0ZE02aktFaDMwcm1yV25DbGZGYkhI?=
- =?utf-8?B?RzkyTjMvcVFqMlZxVW56SFJrQlZIT1VEcU40c0tHSWRQR0UweUtwQ2hSNnl3?=
- =?utf-8?B?Ui9KUkt6U2laK202ZlR5Mm56WW1ZcE9WdVZIUmVwTFZrRS9xL24veklpanNT?=
- =?utf-8?B?L1dEZDBhbFYxODlRODhjaTU5NVI5RWVMaU5mMm8zU2YwTnJicjlBbTZ6blh1?=
- =?utf-8?B?Z2hvQjVDUDNubFo2bUZTeVY5OTlzU29vOFU5TW5lbFZUazhMT0p6bnl3U2dw?=
- =?utf-8?B?cTMzYTA4VUVQekNjSC9oOEVWc00rVE9BWEw2Y2Q2T2xUN21XS2VPaS84Q0xP?=
- =?utf-8?B?WFVubzNEUmtUd1dXT0xLSGhTMmFkNGx3K0U2VVpVQ3lTaU85ZHdBQlowL2Jt?=
- =?utf-8?B?N0FlelJkckdrYjB2Q1I1OW9xU3Z2TE41UHZhWjdxWUpEVFh1Z01vVnhtcmFL?=
- =?utf-8?B?TUNjeTlCZ01obElVbm9xbnFpa1ROdGs1M3dxbUFoeGh3RTNsVk1qVEhra004?=
- =?utf-8?B?ZU5WaGRqcFZ1TUF3WUhjM1JlNC9aRFpZd2tDTThEY3hFUndFcmRSMjJ3K010?=
- =?utf-8?B?NFpMejd0TjhpbUtuN1VqN1lOWSsrQjBNcDIzVTZqdjlER2RTQ2RxU21pR3gw?=
- =?utf-8?B?TnNRS0NkclNNTXFId1lDZmtIdU4venU0QkJGckE3bnR2TnA3Um5xZjV5Ykky?=
- =?utf-8?B?WUk5bDJwRUdUMXhPWFRzK3NjQnhRK1Z1RG8wbzVJeVN2eWh4b1AzV3YrSmVo?=
- =?utf-8?B?RTROT1FIYk9DS0lDVHFkZklhbk5QQjNZdDRVOW55WXlTY2JJSVByRjNOaEZR?=
- =?utf-8?B?cmVlZzR4M2VQN0ZRU2c5Tnc5RS9xVTYva2w1TU1DampSZkFhZXQzRm1XVXp0?=
- =?utf-8?B?WFdEUDQ0ZE4wVmVZNEpxQXRKU3pEYU9jd29HZUJIQkZHZmxQdEJFQnRyZzh2?=
- =?utf-8?B?bERwTkJsMHVJcGUyVk40Q3Q3SXc5MUQ1OHVsQXRYY01rVUhMY2xqSmgxQXNS?=
- =?utf-8?B?OTFBK3FYSy9GWkl1RDVrWWw0OUVFTURXMVBjeUEvZzhMT0IxSDVaamswQ08w?=
- =?utf-8?B?NzhRN1hxaElKQnlwQ2FvS0FpampqNWNPbXE1S2J1bXBoVTBDYzRvb3J2QUpo?=
- =?utf-8?B?ZzlHVVpYRDBSZXpTbDduejRldkZnRmRLSG1TNXY2Z2NBeU5QMFhuMVQ3aTAz?=
- =?utf-8?B?SWpERjJLUjJDWHRKbmh2S3NVaDM5dEV2THBydVRqalBXWFphZmFDNWVQY0c5?=
- =?utf-8?B?OWF4SmNIQVFxY0gzbXlHNlY3QmNISy8vT3dGODRsUFhDbHhRWm8vUzRHSFNy?=
- =?utf-8?Q?U96F3EOQCWOOIMCH/e?=
+	=?utf-8?B?UDlkZEYwenA3VEtYTFh1ZjBYc2RsMm5TREJadTZob1FJVWNWd1ppcCt4S001?=
+ =?utf-8?B?cXdOczNJYmJncGNkU3YvdjZGNDdHejlsSjJkRG1QaGdibXFHb2tUa25GUXVW?=
+ =?utf-8?B?UkJOcG5PTHp2L2hleHBBY3dKVXZqYzhKTmljTTlFeTVMVmFZK0p5dFpnQVU2?=
+ =?utf-8?B?cXRRQ0Qrc0xOb0pMdk5TdlRQbVNjNlZtZjFZTERTcUVyczM4OERQbGpydEQw?=
+ =?utf-8?B?WnhiY0ZwZEpoT2UxblJrR3lFT2RNUVkyNTBBd1hDNzk0bk9tRnlqb1lUSDlH?=
+ =?utf-8?B?dnVPU1RSQVVUSFlqbVdiWE5UMGRkbVpaV0FmVzlsTDl5MTc0Qms0QmhzSnlK?=
+ =?utf-8?B?cVNlSDVhaVJzcUlmemljR0ZvK3RjcUNOSVN4MHQwZ1A1czBjZzNRVnBzWG83?=
+ =?utf-8?B?RFpBT1ZTdXZ6RUF0L1RMTnJTUlZ1YnNEampBS1l0SWdyR0RCbTRYWDR0Q25w?=
+ =?utf-8?B?cmQxVnlMeis5N0N5QTZvdC8zRUFqd0lQdkdsR3ZHVjkwWEhBU3ZiRGdpVnNr?=
+ =?utf-8?B?bURuRmxIZHV5S0ppcDVIY3ZTeUhLSUxlV2s0ejlFVExFck5yVi9Hb1Y5TXFR?=
+ =?utf-8?B?dCtqMndqTDBobWFmYUdVVkppR2FIRGpNQVpuNkYwaEFFd2F0enJJVGJlNmsx?=
+ =?utf-8?B?bVdPWG1rZysyaERPcGVtNGMzWGxoeTNoZ21aNVZYZW5hZVdrTXdDNUNjaWl1?=
+ =?utf-8?B?OG90WlluV1dObzBybFNZaGN3eG93REFwNE9PQnBVTkVOQ21xc0NLWS95M3RX?=
+ =?utf-8?B?eC9CUWRJdzhBVUFBUUlGNnMrSDg3SzJpbW5hWTR6SWM4Z0szYzY5Q3NwT3da?=
+ =?utf-8?B?VUdRQUZGenhQMndkNXlidmpEQmNDV01xeVZyL0cxUzRDeGJIaDhEVjVvd1BF?=
+ =?utf-8?B?YVRJbWE5dkoyUHloTlcyamQ0MTNUYXhoaEl0WkFjemo4dUQyU3BhRHVYQkVt?=
+ =?utf-8?B?UzdLSUJxQXlSYXNaMmtvM1lnNVVvMit6Y1hZRkt6d0lmVnRuMmd1WmE1V0t4?=
+ =?utf-8?B?MzlabTg0cGdZOUFZbzdScnlzZDMxU1o1SklEaGJMUDFUd1lXVDI0N21qWUlK?=
+ =?utf-8?B?Yzh1ajdqMGQ0c1A3UksxUFFlZVdkajBFb2IxU3N1RjRmYUw4VTFFemJVa0NQ?=
+ =?utf-8?B?WUdFZk5zLzh4Z2dDLzNCQ0l4cnlKUk51QnJwcG05YUN4WXJVazU0cUpiV3VN?=
+ =?utf-8?B?VDYvYkxZZGtBTW5qK3VsaEhabEZmY3dNS0w2amRzamllSVRiSzM0RW9iRWxp?=
+ =?utf-8?B?RnhnUUFZSHp2UWhnTjAxNi8wbTlBZ1pOQTdoaEFKa08vQXRIcG5ITVN0K1lw?=
+ =?utf-8?B?RHBUS09vYXd0UVpJaXgvT0EwNmtuQmRsTSt5OFgzWUZab3VRbml0dm53NmE0?=
+ =?utf-8?B?cVNSeUFWLzBtdVFvbytjYlFnT3MvUjVuZDFPTjlYdzBiYTMxZTZnSDYvcTZ4?=
+ =?utf-8?B?aitBZG5BZFRpbVF6NnpGRlhEK2w1dGxSU3VhaXQ5TFBiZ1FFbGIzNGgvcnJt?=
+ =?utf-8?B?K21Ta0tEOXk4U1FrcnpMbWJPWUNnMndRbVc0TWplQU1oNnBZbXg3NnpOVXFY?=
+ =?utf-8?B?ZWJWZHNtay9wd0Z4ekVpa0tPRlRTYmZzeXZCb0sxdjhOVW1ZcUVwZHZxczdi?=
+ =?utf-8?B?VEJyUk5sL1pkNVI2REFBUUNRRHRRNGdDdFZWWU50Rlp0eTdOcDlQN2V3eG1h?=
+ =?utf-8?B?SG9YQlpQWWMvc0Zrc2dRbzFoVlljcndyUmN3M211NnBpMGZBZnhRUFhWVHhB?=
+ =?utf-8?B?Z1A5VnEzNk41Wis4S2NzVkhvMlIzOEhOaEQ2b2RXTVZiN2JpdlRwOHhuckdw?=
+ =?utf-8?B?amY0K2ltT2pOL1ZvVVEyZDNaZ2RIa21Ebnl4SjJWcXBNU0tjS2JHWmI5eXk0?=
+ =?utf-8?B?UmRHTDRQK2hQU1dTbWNPQVJuWXlrR2tuRE90OG5TSGxDYTk2bmZmaTJHQmNG?=
+ =?utf-8?B?Qm9ic0hxNEVIYkxTeTFUN3A3SWU1YWpOK1g1cmRnelpoWFE5dnN4NUlySyts?=
+ =?utf-8?B?L0NRbnZma3ZFaUd5N2pnRk40OWtFb1hBZW1rUVRZWlRJaVZBamJHOXY4MEpJ?=
+ =?utf-8?B?cURXTXRXUDlmYVZ0bVpYNzE1MXJMeGdqZEo5cU9lb25UTm9KZjd3WlB4NURH?=
+ =?utf-8?B?VDVBU3hxbkFrWHhWYktHcEFUK2crSXpaVms2REpTc00wUWJPQkVSWmswU3VQ?=
+ =?utf-8?B?RGxqTUY2YTJaUHNySDhlUk1DcmdWVVVvbHA2VTNHQnFManpHcWxma0kvRHE5?=
+ =?utf-8?B?SVR2cGZCeHFzNUZVZnNIWXQ0RCtzUnU5b3ZzcFVuRmR1Znl6aU9ITGlsbU5I?=
+ =?utf-8?B?MkhXempCczJ3ajd1eTIvdWRRZDBJcmxqWEtQS09xVHZwaGxJMUR1UT09?=
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0532e7ef-7ad5-40a8-5070-08df59945b86
+X-MS-Exchange-CrossTenant-Network-Message-Id: 86d11161-65c4-4cc8-50f5-08df59a47ddb
 X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:43:03.7873
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 05:38:33.3669
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: t2k+DFkpebflz2MXOdnswWdXgLB7n3dw2OuxXveUDZtNoy2zEt0hdwFDuWFqD9v7eTM2cOkyHEzz17ezgMSmRg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4200
+X-MS-Exchange-CrossTenant-UserPrincipalName: H3gQK6ha97OEnq6nsPWX+XJke/vWs5ShdrmSu84uMVYqq6vBspIMJDcuwQkvTqWg8N3tOYFVLVJwVbh3bULUew==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH1PPFDAD84AB72
 
 On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Register the built-in TSM class with subsys_initcall() so it exists
-> before a platform TSM driver probes, independently of object link order.
-> CONFIG_TSM is boolean; remove the unused module exit path.
+> From: Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>
 > 
+> TSM vDevice support needs access to the KVM associated with a VFIO device
+> after the device has been bound to iommufd.
+> 
+> Extend iommufd_device_bind() to accept the device's KVM file and store it
+> in the iommufd_device. The KVM file reference is owned by VFIO and is
+> already held for the duration of the device open path.
+> 
+> Reviewed-by: Kevin Tian <kevin.tian@intel.com>
+> Reviewed-by: Jason Gunthorpe <jgg@nvidia.com>
+> Signed-off-by: Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>
+> [nicolinc: fix build error in iommufd_test_mock_domain()]
+> Signed-off-by: Nicolin Chen <nicolinc@nvidia.com>
+> [aneesh.kumar: Switch to use kvm_file]
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Kevin Tian <kevin.tian@intel.com>
+> Cc: Joerg Roedel <joro@8bytes.org>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Alex Williamson <alex@shazbot.org>
+> Cc: iommu@lists.linux.dev
 > Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/device.c          | 7 ++++++-
+>   drivers/iommu/iommufd/iommufd_private.h | 2 ++
+>   drivers/iommu/iommufd/selftest.c        | 2 +-
+>   drivers/vfio/iommufd.c                  | 3 ++-
+>   include/linux/iommufd.h                 | 4 +++-
+>   5 files changed, 14 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/iommu/iommufd/device.c b/drivers/iommu/iommufd/device.c
+> index 1b0bdf57ac8a..935f42616a65 100644
+> --- a/drivers/iommu/iommufd/device.c
+> +++ b/drivers/iommu/iommufd/device.c
+> @@ -295,6 +295,7 @@ static int iommufd_bind_noiommu(struct iommufd_device *idev)
+>    * iommufd_device_bind - Bind a physical device to an iommu fd
+>    * @ictx: iommufd file descriptor
+>    * @dev: Pointer to a physical device struct
+> + * @kvm_file: VM file if device belongs to a KVM VM
+>    * @id: Output ID number to return to userspace for this device
+>    *
+>    * A successful bind establishes an ownership over the device and returns
+> @@ -308,7 +309,9 @@ static int iommufd_bind_noiommu(struct iommufd_device *idev)
+>    * The caller must undo this with iommufd_device_unbind()
+>    */
+>   struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+> -					   struct device *dev, u32 *id)
+> +					   struct device *dev,
+> +					   struct file *kvm_file,
+> +					   u32 *id)
+>   {
+>   	struct iommufd_device *idev;
+>   	int rc;
+> @@ -319,6 +322,8 @@ struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+>   
+>   	idev->ictx = ictx;
+>   	idev->dev = dev;
+> +	/* VFIO holds the file reference while the device is open. */
 
 
-May be add a note about why it is not a module as it's been discussed before:
-https://lore.kernel.org/r/976a20b1-9e40-4cff-ba70-5c58c98a340d@amd.com
+This seems to be tue but annoying - here whether kvm_file!=NULL or not depends entirely on the userspace (QEMU) which must call KVM_DEV_VFIO_FILE_ADD and VFIO_DEVICE_BIND_IOMMUFD and if it does not... things will keep working until something requires KVM in IOMMUFD and fails in rather weird way. Or it is totally okay?
 
-otherwise
+Anyway, for the patch itself
 
+Tested-by: Alexey Kardashevskiy <aik@amd.com>
 Reviewed-by: Alexey Kardashevskiy <aik@amd.com>
 
-> ---
->   drivers/virt/coco/tsm-core.c | 8 +-------
->   1 file changed, 1 insertion(+), 7 deletions(-)
-> 
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index 2fa746d078b3..bf09bb4546de 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -115,13 +115,7 @@ static int __init tsm_init(void)
->   {
->   	return class_register(&tsm_class);
->   }
-> -module_init(tsm_init)
-> -
-> -static void __exit tsm_exit(void)
-> -{
-> -	class_unregister(&tsm_class);
-> -}
-> -module_exit(tsm_exit)
-> +subsys_initcall(tsm_init)
+
+> +	idev->kvm_file = kvm_file;
 >   
->   MODULE_LICENSE("GPL");
->   MODULE_DESCRIPTION("TEE Security Manager Class Device");
+>   	if (!iommufd_device_is_noiommu(idev))
+>   		rc = iommufd_bind_iommu(idev);
+> diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+> index eb2e85b27e42..25236caf554a 100644
+> --- a/drivers/iommu/iommufd/iommufd_private.h
+> +++ b/drivers/iommu/iommufd/iommufd_private.h
+> @@ -509,6 +509,8 @@ struct iommufd_device {
+>   	struct list_head group_item;
+>   	/* always the physical device */
+>   	struct device *dev;
+> +	/* VM file if available */
+> +	struct file *kvm_file;
+>   	bool enforce_cache_coherency;
+>   	struct iommufd_vdevice *vdev;
+>   	bool destroying;
+> diff --git a/drivers/iommu/iommufd/selftest.c b/drivers/iommu/iommufd/selftest.c
+> index 25387969ab75..b17cca7096b6 100644
+> --- a/drivers/iommu/iommufd/selftest.c
+> +++ b/drivers/iommu/iommufd/selftest.c
+> @@ -1071,7 +1071,7 @@ static int iommufd_test_mock_domain(struct iommufd_ucmd *ucmd,
+>   		goto out_sobj;
+>   	}
+>   
+> -	idev = iommufd_device_bind(ucmd->ictx, &sobj->idev.mock_dev->dev,
+> +	idev = iommufd_device_bind(ucmd->ictx, &sobj->idev.mock_dev->dev, NULL,
+>   				   &idev_id);
+>   	if (IS_ERR(idev)) {
+>   		rc = PTR_ERR(idev);
+> diff --git a/drivers/vfio/iommufd.c b/drivers/vfio/iommufd.c
+> index e9893d34d07b..3beb1b1bae36 100644
+> --- a/drivers/vfio/iommufd.c
+> +++ b/drivers/vfio/iommufd.c
+> @@ -123,7 +123,8 @@ int vfio_iommufd_physical_bind(struct vfio_device *vdev,
+>   {
+>   	struct iommufd_device *idev;
+>   
+> -	idev = iommufd_device_bind(ictx, vdev->dev, out_device_id);
+> +	idev = iommufd_device_bind(ictx, vdev->dev, vdev->kvm,
+> +				   out_device_id);
+>   	if (IS_ERR(idev))
+>   		return PTR_ERR(idev);
+>   	vdev->iommufd_device = idev;
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index 3087f5b2def8..b03ce0187454 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -59,7 +59,9 @@ struct iommufd_object {
+>   };
+>   
+>   struct iommufd_device *iommufd_device_bind(struct iommufd_ctx *ictx,
+> -					   struct device *dev, u32 *id);
+> +					   struct device *dev,
+> +					   struct file *kvm_file,
+> +					   u32 *id);
+>   void iommufd_device_unbind(struct iommufd_device *idev);
+>   
+>   int iommufd_device_attach(struct iommufd_device *idev, ioasid_t pasid,
 
 -- 
 Alexey
