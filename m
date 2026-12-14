@@ -1,101 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797276256;
-	b=ttuBP9opXEA0krA8BIqUTDZ+c+/ZoGcq4f49zHvecxHjoTSUwdIwLWUno0gipwBiimer
-	 mC+ljmeXvWsSfoeVbfsL5cWsFzk5jrM5b2PY+xVA/4AXKFHTLmnweV8B+ggjfuJy+abgf
-	 zWyq9DU/p1tUwZF02NF8i2o4JIxmAGY5i1a3aXHb8PvnF4y+1dZmuTsqpJQLCyaC4Srxx
-	 54SHXI97R4sayVhoCSeZ6YzCnVMhfgbadKYicBPpPyH+r3+/GRs+25SxE1mK2j1t8t4I6
-	 nkUH7/TQ7c3ydlA8ubx2L2jyiQnlLdq7j3Q+hL6zLisLDqvp+00wPVMu9SkxzgHcnHg==
+	t=1797291661;
+	b=QvCqjtUHHSy+O6isJBRQg4HMiUi5Ul0FGLOVEoRiAy0MvttBkxZBvrTupPsq4d0h6SVu
+	 Xwqz/PDMCEJazliDmUkVtJxmANTbZ/xI7Emxufv2xjNvsUtfBU/Bz9feScBnG72wwq7ul
+	 twnHmtBDey93sflwhJhe52SnUko2pGGnOKXgK/paLcD/NrtTwWg4ireeAYmttYajxf4e5
+	 EVef4ougwlnMvNqcQF+D4LadzHl5IaRUVH3G9CmzihBjqukQLj0VF9B6q+jUprOUF99QI
+	 uy/XIuQW/B/ZzV5YVCxymAZvgu/1ED+X38e224nQ9gh3loELEtCzanr5x1Au7TJWGzw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276256;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-	b=Q6YjWkAVZTWhQafEXnLmw8F1/rvl/ki0eW0D3dpYfa2dLGKe+0TDG6HGrrkYYxD2pF24
-	 Pq99JCq5dytf8UYDY12yUhJtPmGQbVnGZIMwcHtocjsZHwInZ6VCGgVujCorxYPPQLvUt
-	 Qp37XbSO2mfog5fCteq/DS4uhDFS5Whzf1b/IpKUWMpZn7Cq3vz3JnjHkDSK5V+YbMH82
-	 icFPrn8UKEKGgweTZbR4s0r81VdSqkeCYk52PsH06PyzIW4owUZJepZlpwTK0sTdTca3h
-	 O+UGIGy3NdpmqOclxsxh5PcmucdyD2jDxTzX8AMRK4oKCaHOoITck9k1yg+ZibCIwmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797291661;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+	b=UQ4Cat+XZKzbMdBR6fo6PFLmXALapRbhba+Erw3IPdWWvcabGt7YPLNjAxPrKYP7qVda
+	 ERa6fUozDDCHNDJHkDsmN1Ez86oUOHeUjzSOsXqaSTifnr12mhJCuMSJxjvNc2H7mxR20
+	 f9xKlDUaM0jNOUsiyUTEtd8+Pr5+FsEkDfth07XXcY6emMOcU+GEvxlzzigFOmhJdHHUr
+	 NWk3mlmNFUxY6dj2GxqCHSkMGqux16y3oWO1OuqEaJE+mHxGR8f4Cw8Ow5up6eTAEzBW6
+	 1jVmSIJ4IjxayWndofpMYeYqSd2FkBbP9e51DlmzNaXZiu9gjkesargZwbY2dzXDWJQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AS1WUmnx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bhr+uYs1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.34
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012034.outbound.protection.outlook.com [40.107.209.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45C3606A31D
-	for <linux-tegra@vger.kernel.org>; Mon, 14 Dec 2026 19:24:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D45C3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72ECB606A31D;
+	Mon, 14 Dec 2026 23:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72ECB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AS1WUmnx
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a42b34e930so2776859f8f.2
-        for <linux-tegra@vger.kernel.org>; Mon, 14 Dec 2026 11:24:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797276254; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bTG7m39MKH1lKuh/73cUHugwkkx5bJVV/XYgL+PORFHW5uJeSGJN0Sw4/JRlRHnXi2
-         oNGmps/jfY2ss9vvcChl5D9nMuDmUiqixclj3kjVDvxjl7C2ZnVFlmxRHFTnRIfJtF0z
-         iK1oVBAOfu9Yb6PgP/n5y4BipLvfdpUrImghzqBJz4J9Bt70xlX/k+xZWxFLfLNtqST/
-         9RQXBexMgkxSoGcUUPwiLqatApb196B6FF3zaEryy7aNFI5HUNuqUFz2pmOqm413XtUH
-         BnscOXkZpZQYUag5C/pmAZogzUx1PBjcT6laXdv+/75ueixJaxi1V5JJWKonhxlBWJVZ
-         AyvA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        fh=ihneI/EuVQ62oU4pm4rU3FqXLxpjsBfQ4eYeWnzlfzw=;
-        b=NC3hidsw9IVSlqqzY0/N5cpmoImS4I+tsQlozOcxZcDElRPS7i6h39hZHUmNpqULvz
-         YZr2iTfYQqEsdMTDr6Efm2SeGGuN0gObuzyO802x7ripCs+gHER0XjyEgT/t4o41oIJJ
-         sDRm+E+gLbRz7GRtbgKmG7dl/9n4qpwpaYJnSjzilTw544V7ZpMLcTxHhmVt6Wxozxyr
-         Yl+bo+dH21sRMLGSxOCW1GEVC6QVTBN8ZB22BuZlqN8q325jk+AWrG/hp2uI0zMIRSqc
-         zNQBQxUd1SI4pZXYPL+zmSnJAACUbP4fS83aQGvJmTGw0d0oFOdfOC+75KL8yDa1FXqY
-         kLpg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797276254; x=1797881054; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        b=AS1WUmnx3mVdYuHlzW9Vz8u8r5kmGuq2DuaF5SAvtHc7fBr76TNKPTjsn3teDGB2o8
-         nkSCoqn19l1NrY5mQCzGqSYLihffrRtEK9OhjXxZ5vNP/FMjHpR4K1KY85ZAXhRr82eo
-         7HuGb8G/pVgTCX4sZtPRlQB1OUpWBrxlIQg0CiZd4ne9qa+nIb+1mUhxCgCG1r5Uz9wH
-         UKUETdq8STdqFbSbzxwoQ3ZY3TmV1k500mL1HNSeJqW95VRA2SvPZCxup6gZdal9geog
-         sgkABuEdn55sU58wsTpojNEg3m98wiq9AZd35IjZ2yFiqzc2kheNq8ZTaaPAmfum2opZ
-         Kcrg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797276254; x=1797881054;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=erxgSyKpSmY2FS165deWrvExkMaWDjK+wTY9/ZBaOjk=;
-        b=ksHBfNumyDfbLgErNfazV8Eov2yT7G3bqUihKIdBJqSSSTm0gct4hsz0PgQrxmczKS
-         UwXarUG33iaTjpXMqu5p/vtE5WWs4CyqBotDTVeBNEZa/y2Lm6fMWj8MwhKD/GlRd3Lf
-         aC4LTcjs/A+96p8qWpyycj80eWErSp816CkCQhOwhTrJc+RXLBLeh30YRuouyZby8Gjr
-         deoOkIgkHVP0NdQjo4NIb3nGncNcCAHJ7GMf3znzyliPktllPmVnKcbkK48CO52ZnFjy
-         2h4ju8s3q3d5kikJBULfO78WnketrHEc3AV9o2lqINy0J5GhRvldXec88oTR0f189H8R
-         q7Sw==
-X-Forwarded-Encrypted: i=1; AL+hErGv11KaqGLbTeDnoWQB2Ly9yDh5ZYlp92kJ1SCvbfYJIMySJcnL+YQHerBjIbzORyrrsgBPIVYT701BQw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFw8ZA0uBYzy2nGrc5rAWk9CPGKj4AbYRUoYt+x4Fputm5xPosn
-	uhm/cN3IDcNTd50tPAuD8ouMmID3i5Rq8RkE5MikOPPPRlChC2jkYzU7kceuX4Z0j2sJG/W31gc
-	LGIgh+YdoLV0HNT8WeZW1sShci2n6mJ0=
-X-Gm-Gg: AZFdTZfHUqGjhaZ08s2mOnSyKXVUiU0RcPzF2b9rA1dddV4sE+6xbaClpJW69JUI9iV
-	8hJr9LfpVzh9HwYVFv2JOBzR9nijnK5jYcKKQbmjw0pj0DwEM4yThUZC67gJDd58rMi6FnlKuYf
-	pT+Uk2Law0QOxQwcdMDThFUhtcQWRpHN/H54WHb/S+v+hMbV5M6010+OlbQ4+34G8kojTVx8sTb
-	8Msm90LYC9HGuzgZzGLuOhLar2hOSJ2QwXzPiBvXMEEkrXUY4bZPKqTnY9GEhUlpH8wIYM83mCZ
-	NDHxN69Cj/Ved1lSMX5s41IuTneQ9aTM5hQmy3fo+s7qGeXS8YgeXBDma/sycYCTmXeAGiq6fex
-	PF1kU5krBZ/5Qn1hzQISBjiB3SSbRHBlhjoSoblMGDiLIB8S/U0M3YVxGfogd3Tv7Bo2XpJHyd7
-	0GZ2Pm0Ox1X3f/Nag=
-X-Received: by 2002:a05:6000:299c:20b0:4aa:f8a3:3cf6 with SMTP id
- ffacd0b85a97d-4e4e6010926mr10676377f8f.30.1797276253966; Mon, 14 Dec 2026
- 11:24:13 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Bhr+uYs1
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=NDc4m1dgbWWMg1z0d42xXxvpU9zxkOrIupBSwKQE86yZ2SdiM06O/noa2+JAEYTDpFmhz2CPVBLakO/yev/LV3Yhu6uYxaaOqmF43ON825JbISzmBYFEUHaahxh1qkLnOMR2EsX51Gh9JcB3iuEHAfR4M2pnZP8q1I4eXtvqdYQaCuqG0+3GmDAPsF9jdfA3G91uGxcSJgI4tZFycmtjZxtXkv8MQQPrNePUlTy9uyB3bUZ10LTDaLXrJtxZbgmfQJLr4OOnBH+Zs8Mf1GOwHiCTHgNBCC0Mm5Qpz8tQksDTs2i8p+VRrloZRm7Fb0DDTcvdPnTPFbaBd/7oJPNtLw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+ b=UXIS+BkgCWOYD8x4W0JgwvQRCo7WOURzsLsJNq2ViUP05+G9H5iphwYhs3hohrNqh6/q5COlAI3wAm/ykXoDn67pxMzEl0kDHcaNxmlAnqrCXzirFCmgjIVeXTEFYytVCCAR1srrDlB3PcB4HbVORQF8wKDfRiWy5a+Q+JQl+2uuiHxe1DtK1SG7WvAC1xFquu61J2OIMMtCBjzTqn9aOKTm/fQY6cYKQfKTtkX3nhOPJBWaPbUwGUwoKbQwLUOSL0cMBX2zMXBeKBcFhrBN35mspKBU/yoxgqNwFniuqqRkeprhwouq0ZQODDZYevI1g7Fhh8kWPjd/qYe4/nM+6g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7S6AgSwHVL57d6GrQ1WQGxnfx45zHCszJ8XHRlnhSKM=;
+ b=Bhr+uYs1Nm4IIe1Xw3eJTdY9Q904VIyQ6HFACK6Qi4QLdTxml5vu2bO+cz7Tqri5odnBSQEU8ZBmLZbJ1PDL4PmZR5KH61LcX/ZA1ROlN9iV8v1V5Oozx0cf8QNSqx4uRbgU/VdZYHSqg+bOw0rFIODNkysCXDZYl1AXb2R9wug=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10) by FT1PR12MB100801.namprd12.prod.outlook.com
+ (2603:10b6:170:35::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Mon, 14 Dec
+ 2026 23:40:57 +0000
+Received: from SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
+ ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
+ 23:40:57 +0000
+Message-ID: <d5170aac-868f-4a72-bec3-d68c7e8dbe2b@amd.com>
+Date: Tue, 15 Dec 2026 10:40:46 +1100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v10 08/18] iommufd: Add a vDEVICE operation ioctl
+ framework
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+ linux-coco@lists.linux.dev
+Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
+ Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
+ Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
+ Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
+ Samuel Ortiz <sameo@rivosinc.com>,
+ Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
+ Steven Price <steven.price@arm.com>,
+ Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Thierry Reding <thierry.reding@kernel.org>,
+ Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
+ Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
+ Herbert Xu <herbert@gondor.apana.org.au>,
+ Jonathan Cameron <jonathan.cameron@huawei.com>,
+ Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
+ iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
+ patches@lists.linux.dev, Lu Baolu <baolu.lu@linux.intel.com>
+References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
+ <20261125081121.379481-9-aneesh.kumar@kernel.org>
+From: Alexey Kardashevskiy <aik@amd.com>
+Content-Language: en-US
+In-Reply-To: <20261125081121.379481-9-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SY5P282CA0175.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:249::26) To SA1PR12MB999228.namprd12.prod.outlook.com
+ (2603:10b6:806:4db::10)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,158 +118,205 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210-dwmac-tegra-v1-1-59cafddab58b@gmail.com> <179725897422.3136.14641696732595368036@kernel.org>
-In-Reply-To: <179725897422.3136.14641696732595368036@kernel.org>
-From: Wong Steve <shyckless@gmail.com>
-Date: Tue, 15 Dec 2026 03:24:01 +0800
-X-Gm-Features: Aa3M54pCBRuyRZZ0MNdV8lzUzNz82jN-YUH-EtatlXZzHbcS_lIHk2_lOaoJTIY
-Message-ID: <CA+X8SdjBrYJECsOYyEyEu6xU09UYHyjNQTxjqbb=JCKZijxvKw@mail.gmail.com>
-Subject: Re: [PATCH net] net: stmmac: dwmac-tegra: Disable clocks if reset
- deassert fails in resume
-To: netdev-bot+sashiko@kernel.org
-Cc: maxime.chevallier@bootlin.com, edumazet@kernel.org, andrew+netdev@lunn.ch, 
-	p.zabel@pengutronix.de, pabeni@redhat.com, mcoquelin.stm32@gmail.com, 
-	kuba@kernel.org, jonathanh@nvidia.com, thierry.reding@kernel.org, 
-	davem@davemloft.net, alexandre.torgue@foss.st.com, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-tegra@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
-	james.hilliard1@gmail.com, netdev@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|FT1PR12MB100801:EE_
+X-MS-Office365-Filtering-Correlation-Id: 90b4e2d3-e375-410e-6c2f-08df5a3bb36b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|23010399003|1800799024|366016|56012099006|4143699003|11063799006|6133799003|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261022113327099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|261022075727099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	nNpMQdmCV2v8NDIpFz6jI22tfzcwpHfZ/jhFxT46YhAVk+23PAlS+C/vMvhxoePJ8vgkbjIBdqMeXSVBFTZ7js8sDoWK5Cug7NXoBZGjKXUvjs5T42k0z5I9GvqCqXimPSu8s9P7M4B3zD7rS+LVQC1zQ9zgqSqjjLh5HEjCV7c9Ecqy8RtWVOeWXtrWqpD/7nCLcI+iRVcS08DbqBdg4lBf+QvALSFe67IuYy6EdROpNUol1GP+/mK4+IxqW+RAbqjYAHU0Z9vaF2XGlTjAy/g5ITtRnuD7IqnNIQD0AW5NsE2fXh7fkB5yFHbBoiQiYdoev9FYcK39jnFGzwNlR1wObXDr1xByWB7xS9y9TjgOSVop+oDwQQp8PaEkqXaMWKoJVsiaeCyct/nmzm9PUvLjJXL8tF1TuLUo5oF3HQG/3kW2gVtR/dqIUEUki/OtSaAIxUoyrGSnYzAOWXoGDQCl+7MEj1VPxi4fk5wsORPLBKrPLkCHyqBrxyaUPPciNIlzFCt2L+PBDyUEB+q8EFNVHX4gLNEV6r9mveIj8d8WNwk3S5/iK0b9hrG5zamyO2AAmgtW9IAFqfZGklFpvcVaruqvwyk1yRj1kEv1vhhG8a8wS4ShJ2laQ676yX1m1LyIHAb+I4uhiEggxt1JsAWjFOEohpNrVIUeOIIwINA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(6133799003)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022113327099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?Z0pmSGpoSnI3WExYb0JlczVxUmtmSlh0aFVWTFBCL0Q4OFY3YXlIWkhjOVRL?=
+ =?utf-8?B?YVYrWnhhWVBxMldqbEhINlhxejUyWjlmUXpkSlpxOGxUak9zLzJES0Iwa3cw?=
+ =?utf-8?B?RFpwOHVON3ZCTTMrTVA2ZElUMGczRUVNSjlmMlJ1YWNiUHJBUEMxLzFXU1o0?=
+ =?utf-8?B?Sklnd0VYV1U5QkFFS0VFazRhbnlhVHJvcHlKK0dsL29UY2ZuVllnME5RbEFH?=
+ =?utf-8?B?S0pJb1RhcVlWL21ITEZQTm1LRTVYeDl0VUU5bmI1NmFyd3VtaXIveHRNRUVn?=
+ =?utf-8?B?d28yZGJSdHVFTW16THN4TURGTlNMY0hwK2dRSzZwMERxekpBUEhncGFtc2p1?=
+ =?utf-8?B?eGoveXhHTVo5dHo1bXVnWkZlV2VjZTlGUDM2V0gwc0srY0hBMXUrNFd3d3Jr?=
+ =?utf-8?B?dWF3Z2l1TTk4NDgwTlQrbUdoM1hyVlYxYUxrbTU4aUNDdlZZLzBvWGQ3Szgw?=
+ =?utf-8?B?S2FQZmRlU2hHZ0NLOUxWejViRE80ek4yOXNWVytVZ1RCMTUwcmlzcU1NN0hz?=
+ =?utf-8?B?R1pIMFpYNDU0Qld4ZWxlMEZkU0c5Mit1UzJBOVk1a0NLWlY0cVJJakZvSzVj?=
+ =?utf-8?B?aTZKY200QkFjYmFXN2lWWjE3WUFWYmdOUXNVQkxkSE55UU5RVjg1QmhRSzZ5?=
+ =?utf-8?B?b2JveVVLRVZCbVNVRXltcUVnb0w5aTFUczV1VkZRYVcwcktWNFpPdGpTRTE3?=
+ =?utf-8?B?TUFvNTg5RkdaMFluWGkwVFo2czJxeERsMEhlRllsQUpyMTRTUG91Q0FKT0Ny?=
+ =?utf-8?B?VXdLbXNQN2JkaWd2a1hKV0ZWWnZKRkc5cVlRMFVrTi9aNzBId1dJdWc5QVpz?=
+ =?utf-8?B?N2lpeFZaSlN5RWgyU2NKWXdtOGFnWm1vRU56K2dUNjR3MnNBcXdQSEhkUWpL?=
+ =?utf-8?B?YW5SUFVVcFdUQVNiV2JnTHphZUZ3d09WU3FWNGdUdWc1U3BNUE0yNjFKcE9h?=
+ =?utf-8?B?aEZmWVpvOVcyWkxGYlo1S1phNFhxOHVrYjBIR3RsWldMNG9hR0FmRVpSOXU2?=
+ =?utf-8?B?NnBDRGp1OHphalBvV1AzTmFENDNkT0ExRVYwTldnVVlYTnEzQi9iOFJLL3ZU?=
+ =?utf-8?B?RW1oRXVSbkdET3JsWm9wRHFRQkZmdlJJRy8wczZ4Yi83bmF1SGVLcFR5QVFD?=
+ =?utf-8?B?eGU0TEQzUVYvaVNDVGJtS2NNNHMrd1N0VktUU2NGMXhtME43VW81YnNPcHlZ?=
+ =?utf-8?B?ZzY0SEFyb0JNT2hwczRINGpQcnBZYkFtT29YSXJBdTdwc0p4bHJYNUtyRnBq?=
+ =?utf-8?B?aU85UXl5dDRvbEFHRlBMdmFtbXI3cjAxcFBtUEF0WWxpMVVLU1BFSVdxcy9U?=
+ =?utf-8?B?TlJWcmJ0K3Jobk5naXlJZHFvWThmLzNxVzl1dkhIVENwSDc5SmFBSHFycUU2?=
+ =?utf-8?B?a3VhdzJoUTVGT1Yxc3ZBUFlmSG5GdUVSdlg4TG5BcEZVdGlIY2piZmRBcjZV?=
+ =?utf-8?B?aGxRMlJCL2NMZkVDY3BIeUg5T1lOcVA1RFUrTVEvd2xkYnVNemRYWjV5YXFV?=
+ =?utf-8?B?V1JXUEthSXpjWXArNHZlWVNuRWVMdTY1aUE5RUFkOGFLaU9wK1dUWVk4Uy9V?=
+ =?utf-8?B?alA4a0wwNFFqam9ZSmp2RmwrN212enY1VnZCV3FvTGdsTGwzNi9vSThXMnM4?=
+ =?utf-8?B?bzQwZjVYQndObFpyWi9HdmtjVlp3M2JabHVFZUFwT081OUlMWkEyVm5CZVAy?=
+ =?utf-8?B?VGI5NlpsM3BQR290Nnk1TTBlSzI3RTZyMjVycGxSQWFSbGw5NmRVU1VKV1o2?=
+ =?utf-8?B?YmJvSEpsQ1Y4VGFSS1E4TE5SYXBJT1JyalV5L2kxbFp4aGhwb2RvQzFqVkQ5?=
+ =?utf-8?B?bFlOc0tmRXhpN1MrUFJZWnBpV2puQ0IvSHl2ajd0VWMvR21oRXR6RlFXYTFP?=
+ =?utf-8?B?T1JyOU5BSkhOR29FUGhDMlkyOW0yaW0wb2JuZVRLWW9SK0JSV0JpUjRKZGZa?=
+ =?utf-8?B?VThZTGpXenR4eUFQS292QkxsbEN4SDhOWHJxTlpOcHgrR29qZWwyQ2tXV1pa?=
+ =?utf-8?B?NkJ5RWdnT2VSdkxuWXZpT2lvdVhHNFlyOEJ4dytEb0ltV25wdEZ0a0hGY0N2?=
+ =?utf-8?B?ekprZ0RXbTRrc2lCd0J3VW1pa0JyK2IvOGVuMjFMbDhHMitveENCeDBSbGhW?=
+ =?utf-8?B?K3g1Y2VidzBkblk5OGlLeWxiZm0rTVlwc2drbm9yTlVsUytCZTJZckQ2azZ3?=
+ =?utf-8?B?cnNzZm1RTnlMdDVIdWR6YW1TbDJobitJanBBcjYxb2lyQVRITlY2TTY5d0tH?=
+ =?utf-8?B?bERpd2ZZb3MrVWs2d1M1cmdpL1g4WTV0akhqYXlmcWVtMTZXUytKcjR6L2xo?=
+ =?utf-8?B?Y0ZYTVpIRFhWZzNNZnNOb0l0WTk5K2VMc1FicUVXOEhDbEQzdXhRdz09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 90b4e2d3-e375-410e-6c2f-08df5a3bb36b
+X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 23:40:57.0855
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: LMbMeZrDndSLtKWF5JPlpscRrR9k1zfA/hWNDphJW241CIJJVztlwjZ99l9AlON52G1lE1hrBoNsQYTwQa78Rw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB100801
 
- Hi,
+On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
+> Add IOMMU_VDEVICE_OP to execute operations on a vDEVICE using separate
+> request and response buffers. Each operation defines its request and
+> response formats, with response capacity checked before changing device
+> state.
+> 
+> Look up the vDEVICE and check its supported_ops mask before dispatching
+> an operation. Reject out-of-range operation numbers before testing the
+> corresponding bit. Backends set the mask during vdevice_init().
+> 
+> This patch defines no operations. The default dispatch returns
+> -EOPNOTSUPP; later patches can add operations independently.
+> 
+> Cc: Jason Gunthorpe <jgg@ziepe.ca>
+> Cc: Kevin Tian <kevin.tian@intel.com>
+> Cc: Joerg Roedel <joro@8bytes.org>
+> Cc: Will Deacon <will@kernel.org>
+> Cc: Robin Murphy <robin.murphy@arm.com>
+> Cc: Alexey Kardashevskiy <aik@amd.com>
+> Cc: Lukas Wunner <lukas@wunner.de>
+> Cc: iommu@lists.linux.dev
+> Reviewed-by: Lu Baolu <baolu.lu@linux.intel.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   drivers/iommu/iommufd/iommufd_private.h |  1 +
+>   drivers/iommu/iommufd/main.c            |  3 ++
+>   drivers/iommu/iommufd/viommu.c          | 37 +++++++++++++++++++++++++
+>   include/linux/iommufd.h                 |  3 ++
+>   include/linux/tsm.h                     |  1 +
+>   include/uapi/linux/iommufd.h            | 33 ++++++++++++++++++++++
+>   6 files changed, 78 insertions(+)
+> 
+> diff --git a/drivers/iommu/iommufd/iommufd_private.h b/drivers/iommu/iommufd/iommufd_private.h
+> index 25236caf554a..b9a804adb594 100644
+> --- a/drivers/iommu/iommufd/iommufd_private.h
+> +++ b/drivers/iommu/iommufd/iommufd_private.h
+> @@ -730,6 +730,7 @@ void iommufd_vdevice_destroy(struct iommufd_object *obj);
+>   void iommufd_vdevice_abort(struct iommufd_object *obj);
+>   int iommufd_hw_queue_alloc_ioctl(struct iommufd_ucmd *ucmd);
+>   void iommufd_hw_queue_destroy(struct iommufd_object *obj);
+> +int iommufd_vdevice_op_ioctl(struct iommufd_ucmd *ucmd);
+>   
+>   #ifdef CONFIG_IOMMUFD_TEST
+>   int iommufd_test(struct iommufd_ucmd *ucmd);
+> diff --git a/drivers/iommu/iommufd/main.c b/drivers/iommu/iommufd/main.c
+> index 9a921b153162..44ac819b3f4e 100644
+> --- a/drivers/iommu/iommufd/main.c
+> +++ b/drivers/iommu/iommufd/main.c
+> @@ -450,6 +450,7 @@ union ucmd_buffer {
+>   	struct iommu_ioas_unmap unmap;
+>   	struct iommu_option option;
+>   	struct iommu_vdevice_alloc vdev;
+> +	struct iommu_vdevice_op vdevice_op;
+>   	struct iommu_veventq_alloc veventq;
+>   	struct iommu_vfio_ioas vfio_ioas;
+>   	struct iommu_viommu_alloc viommu;
+> @@ -510,6 +511,8 @@ static const struct iommufd_ioctl_op iommufd_ioctl_ops[] = {
+>   	IOCTL_OP(IOMMU_OPTION, iommufd_option, struct iommu_option, val64),
+>   	IOCTL_OP(IOMMU_VDEVICE_ALLOC, iommufd_vdevice_alloc_ioctl,
+>   		 struct iommu_vdevice_alloc, virt_id),
+> +	IOCTL_OP(IOMMU_VDEVICE_OP, iommufd_vdevice_op_ioctl,
+> +		 struct iommu_vdevice_op, resp_uptr),
+>   	IOCTL_OP(IOMMU_VEVENTQ_ALLOC, iommufd_veventq_alloc,
+>   		 struct iommu_veventq_alloc, out_veventq_fd),
+>   	IOCTL_OP(IOMMU_VFIO_IOAS, iommufd_vfio_ioas, struct iommu_vfio_ioas,
+> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
+> index 0dbd382eeb98..a3a22b0e7c37 100644
+> --- a/drivers/iommu/iommufd/viommu.c
+> +++ b/drivers/iommu/iommufd/viommu.c
+> @@ -1,7 +1,11 @@
+>   // SPDX-License-Identifier: GPL-2.0-only
+>   /* Copyright (c) 2024, NVIDIA CORPORATION & AFFILIATES
+>    */
+> +#include <linux/bits.h>
+>   #include <linux/file.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/tsm.h>
+> +
+>   #include "iommufd_private.h"
+>   
+>   void iommufd_viommu_destroy(struct iommufd_object *obj)
+> @@ -121,6 +125,39 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
+>   	return rc;
+>   }
+>   
+> +int iommufd_vdevice_op_ioctl(struct iommufd_ucmd *ucmd)
+> +{
+> +	struct iommu_vdevice_op *cmd = ucmd->cmd;
+> +	struct iommufd_object *obj;
+> +	struct iommufd_vdevice *vdev;
+> +	int ret;
+> +
+> +	if (cmd->__reserved)
+> +		return -EOPNOTSUPP;
+> +
+> +	obj = iommufd_get_object(ucmd->ictx, cmd->vdevice_id,
+> +				 IOMMUFD_OBJ_VDEVICE);
+> +	if (IS_ERR(obj))
+> +		return PTR_ERR(obj);
+> +
+> +	vdev = container_of(obj, struct iommufd_vdevice, obj);
+> +
+> +	if (cmd->op >= BITS_PER_TYPE(vdev->supported_ops) ||
+> +	    !(vdev->supported_ops & BIT_ULL(cmd->op))) {
+> +		ret = -EOPNOTSUPP;
+> +		goto out_put_object;
+> +	}
+> +
+> +	switch (cmd->op) {
+> +	default:
+> +		ret = -EOPNOTSUPP;
+> +	}
+> +
+> +out_put_object:
+> +	iommufd_put_object(ucmd->ictx, obj);
+> +	return ret;
+> +}
+> +
+>   void iommufd_vdevice_abort(struct iommufd_object *obj)
+>   {
+>   	struct iommufd_vdevice *vdev =
+> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
+> index c15d80f611b9..d1fd7888fc91 100644
+> --- a/include/linux/iommufd.h
+> +++ b/include/linux/iommufd.h
+> @@ -125,6 +125,9 @@ struct iommufd_vdevice {
+>   	 */
+>   	u64 virt_id;
+>   
+> +	/* Supported vDEVICE operations; set by vdevice_init(). */
+> +	u64 supported_ops;
 
-  Please do not apply this patch.
 
-  Sashiko pointed out a problem on v1 that also applies to v2. When the
-  system resume callback fails, the device is still treated as resumed,
-  so the next tegra_mgbe_suspend() or tegra_mgbe_remove() disables the
-  clocks again. Without this patch, the clock counts stay balanced on
-  this path.
+(Not) having hooks in iommufd_vdevice_ops seems like a more obvious way of advertising support for particular features, why this bitmap?
 
-  Sorry for the noise.
+-- 
+Alexey
 
-
-  Best regards,
-  Suyuan
-
-<netdev-bot+sashiko@kernel.org> =E4=BA=8E2026=E5=B9=B412=E6=9C=8814=E6=97=
-=A5=E5=91=A8=E4=B8=80 22:36=E5=86=99=E9=81=93=EF=BC=9A
->
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The patch adds clk_bulk_disable_unprepare() to the
->   reset_control_deassert() failure path of tegra_mgbe_resume()=E2=80=A6
->
-> --
->
-> net: stmmac: dwmac-tegra: Disable clocks if reset deassert fails in resum=
-e
->
-> This patch adds a clk_bulk_disable_unprepare() call to the error path in
-> tegra_mgbe_resume() that runs when reset_control_deassert() fails. It
-> follows the cleanup already done on the TX lane timeout and
-> stmmac_resume() failure paths.
->
-> > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c b/driver=
-s/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > index f786b6ce4480a..102faa960d0ca 100644
-> > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-tegra.c
-> > @@ -79,8 +79,10 @@ static int __maybe_unused tegra_mgbe_resume(struct d=
-evice *dev)
-> >               return err;
-> >
-> >       err =3D reset_control_deassert(mgbe->rst_mac);
-> > -     if (err < 0)
-> > +     if (err < 0) {
-> > +             clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->c=
-lks);
->
-> [Severity: Medium]
-> Can this cause the MGBE clocks to be disabled twice?
->
-> If the resume callback fails, device_resume() in drivers/base/power/main.=
-c
-> has already cleared dev->power.is_suspended. It logs the error, and the
-> device stays bound and is treated as resumed. Nothing in the driver
-> records that the clocks are now off.
->
-> On the next system suspend, tegra_mgbe_suspend() disables the clocks
-> again without checking their state:
->
-> tegra_mgbe_suspend() {
->         err =3D stmmac_suspend(dev);
->         if (err)
->                 return err;
->
->         clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->         ...
-> }
->
-> tegra_mgbe_remove() does the same on unbind:
->
-> tegra_mgbe_remove() {
->         clk_bulk_disable_unprepare(ARRAY_SIZE(mgbe_clks), mgbe->clks);
->
->         stmmac_pltfr_remove(pdev);
-> }
->
-> Before this patch, a failed deassert left the enable and prepare counts
-> at 1. The next suspend or remove() brought them back to 0, so the counts
-> stayed balanced.
->
-> With this patch, the error path already drops the counts to 0. The later
-> suspend or remove() would then hit these warnings in drivers/clk/clk.c
-> for every entry in mgbe_clks:
->
-> clk_core_disable():
->         if (WARN(core->enable_count =3D=3D 0, "%s already disabled\n", co=
-re->name))
->                 return;
->
-> clk_core_unprepare():
->         if (WARN(core->prepare_count =3D=3D 0, "%s already unprepared\n",=
- core->name))
->                 return;
->
-> netif_running() is also still true at that point. So the next
-> tegra_mgbe_suspend()->stmmac_suspend() would access MAC and DMA registers
-> (stmmac_stop_all_dma(), stmmac_mac_set() or stmmac_pmt()) while the clock=
-s
-> are gated.
->
-> The commit message says:
->
->     The later error paths in the same function (the TX lane timeout and a
->     failed stmmac_resume()) already call clk_bulk_disable_unprepare(), so
->     the clocks stay enabled only on this one path.
->
-> Don't those two paths have the same problem with tegra_mgbe_suspend() and
-> tegra_mgbe_remove()? If so, this patch copies that pattern and adds a
-> third path into it.
->
-> Would it make sense to track whether the clocks are enabled? Another
-> option would be for suspend() and remove() to skip the disable after a
-> failed resume.
->
-> >               return err;
-> > +     }
-> >
-> >       /* Enable common interrupt at wrapper level */
-> >       writel(MAC_SBD_INTR, mgbe->regs + MGBE_WRAP_COMMON_INTR_ENABLE);
->
-> --
-> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
-set/20261210-dwmac-tegra-v1-1-59cafddab58b%40gmail.com
