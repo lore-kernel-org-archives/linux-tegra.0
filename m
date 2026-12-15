@@ -1,114 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797323563;
-	b=Bf0k6jXD8spU9/CoHoEZl4c+F21cvHaumKvkq8rJNgrmaOng9lembWgrE0GLNOAgklxg
-	 HK76rEoUiX7eizHQh4BamKl9jr8r8Ua1HsQrzTjsieG3hlJB6APKdNjgWeVv3wO4EOj5R
-	 Uwcn1WaoIL2+SzdBietvXnXA7gouKIpLyt+ZDmRiLKzlyw8sf0FVAL8p3yDyOYsuIld3P
-	 eG1pjpfhJszWcte8z1xbU222d1X6kH+Bd90ps/MCl4jnfEVQSZUzD4iM102z/bWj/9vQG
-	 Y1aw8Lm7j8I97xbjIPK7sntQM2aJKHfR4pPTVbenmlTRNvO0f920fJ9GmewNHrY1jbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323563;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=di48LxfT3sjnFPe0D9LWPH+V3EmNb7dj4CURjCqBW1I=;
-	b=lWV+6Gvx/i2r4A3BonFUvf67mkXiQSuKArhvEYZ+4eanTgrHP4gmjjkloQGQJEXhfHnJ
-	 48UwQEG1MGXLIoXTdRJBF5iEpdbQbu/ZcIa4QE8m9gRIWApQPVsvTwUDCoLSew1nQEMBR
-	 QIVY8qRsU1jnODkgjpOYazVLiVoZ4GO2OsI5/yP1PKfTPI9EbBOzLoN5n1FJbk7U9uyQH
-	 VkvHjEryeFrsXK582qO0jLaMGEwV7z+Hj+bj6ll2JQ9HZ6lJnqlvPTmDCbBQrMzyQLP9R
-	 jKixjg4weMDzM3VPH9d1dSiK3EIc+CCmSpj9AyA7r65XZN4ujpdW0isRTOt0JMIqFDg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wtOGJ3+q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.54
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011054.outbound.protection.outlook.com [40.93.194.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797328583;
+	b=zLGxbEmKoiBO4Bz1GtlspbOXDeaIXvTslQ9FglY0qj9tuFGFIxGHcNifheqM6MnoLpgq
+	 G/2pyXOvR8JOvtPacxMHR2Fe1KElh0eyCdm2WDaCNGrzvlBWtyc2K9Xcry7lAro5iKGgE
+	 ARSye3IxWufbdL0ksHUgFs7ziKMGifd2XL/DH+OnLO0kysmI7XyMRambYLkD/m1vFRAhD
+	 npM1cBM7qzYdt8CTSStl8yz4kYqXJk/0t/LJEg6Tc02QmhPwY/Qmzqxvcd4EaG6LbMLw7
+	 V8HMTVWGe6WUcrtEWRrsljEd1IpM32x5U2lU9gc+Bd3JrzB6ohQotB69m5dgxMWonLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+	b=T17rtXdqHsQSDdb0Xo6eG/1Oex2lKV1lWxlCqiwsVIfR3XsOVvGwOk9j7DIxro1nMwLK
+	 5mw1+lKgXguUFCi6BEHGdtNoMKswiMGsAw/Mp929fiWcVj95B6GuGkv2zFWpD+rtbW3Ar
+	 Y52+O2TzKDAva14aIiTloyk3//1OEQ4E2W2RlkNDnr1k3y54gkCUvG6WaBp9nw+DemBJ3
+	 VXFYiWQDjNMHolAtcvsEhMzlopV/KkKyEjaMMjADx+PtJEL2ys5qqPRhMyhTee8WNN5Ta
+	 2F/B/PJyVXfUtp1f6I+b3AIIIyi9kMCvndVggEMUAX1Zxq2d3y2AfzF/XH4kPfzXeLw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YI61R8bd;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E63FC606A31D;
-	Tue, 15 Dec 2026 08:32:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E63FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC4A4606A324
+	for <linux-tegra@vger.kernel.org>; Tue, 15 Dec 2026 09:56:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC4A4606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wtOGJ3+q
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sZq8DNMMpLoBmtM18zHoM2fZgv9qE3eI3hZNueet9heNoRfIPtVY9qy5G2ngaI45/9g9s3MMpHqBNwqxYHbs9q6LroG2DNIKrLY0MFUYDgEG0Ppo600DXBFGDrhc6Pf9Bi2gce5U1V8BDGCanDdEjS9OkcE9WmfkIML9Er1BRxcmXrxbJ7NrjOqF+nm4RgaXCDKsKwnDxaOu/on3J0Z94e/IgScHk8hyf4fI5ImOluyH0BNMq/enFQVHzjxwrr5aHvQafSLR/d8/p2Kgb4/LpQD3Jhe7bI7khesaDd4T1FQAlMEz0PRi0L6alov+wHL+UdGD1/af6ZHEqf6uTb9bGQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=di48LxfT3sjnFPe0D9LWPH+V3EmNb7dj4CURjCqBW1I=;
- b=ZHBdV7D9YPKmduuKiPGoTUdxU6ciXjMf8HGrgMHEHk6P9yRRMdqEFQRv0FuhgKSwg20LRNhxflPtarWCjq8snQCMw6nPyYFK4lvqFDQsotjKz/QZqJfT3QHXjDYtwaFhaolMD8U7z6yWlVX28CP/PYXMgOUMbhrIUJ1wzXH6jjJ8NJO2DumkC21e4WY/oAIn6W6nLjVGG0Mc9sdQ39qjy4DaPiXXxp9O9zw5b2noZrg+0E7jN7/h5gnSL9d7aDXgtFOUrLKZAky4TazQc5kHvjqYPlWgbFguwyqohYORHPB0W0MBZeJT6Gij6i0JmZzYYEpCaNvXaGWBRxSoILZelw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=di48LxfT3sjnFPe0D9LWPH+V3EmNb7dj4CURjCqBW1I=;
- b=wtOGJ3+qbfJyID1slUWsFqtEOHoAtmTZJB7YryZWSvdGQxsLvWZl7u/6r/69ZcwEA4201KY8faO37pymKl/OZkhu/bLOPcnf0DBnbsmn8ZrBbvtz4CE6ejxJZUyzdigI3oeMjcAiq0AQqw5lKEqc7dd8eeryxPssuOHLLogWJlQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by MW4PR12MB7014.namprd12.prod.outlook.com
- (2603:10b6:303:218::8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 08:32:39 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 08:32:39 +0000
-Message-ID: <8efe1989-05cb-415c-bb19-7303fde4e9ca@amd.com>
-Date: Tue, 15 Dec 2026 19:32:29 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 15/18] iommufd/viommu: Allow PCI TSM backends to
- provide vIOMMU operations
-To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
- linux-coco@lists.linux.dev
-Cc: Alex Williamson <alex@shazbot.org>, Bjorn Helgaas <bhelgaas@google.com>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Jacob Pan <jacob.pan@linux.microsoft.com>, Jason Gunthorpe <jgg@ziepe.ca>,
- Joerg Roedel <joro@8bytes.org>, Jonathan Cameron <jic23@kernel.org>,
- Jonathan Hunter <jonathanh@nvidia.com>, Kevin Tian <kevin.tian@intel.com>,
- Krishna Reddy <vdumpa@nvidia.com>, Lukas Wunner <lukas@wunner.de>,
- Nicolin Chen <nicolinc@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- Samuel Ortiz <sameo@rivosinc.com>,
- Shameer Kolothum <shameerali.kolothum.thodi@huawei.com>,
- Steven Price <steven.price@arm.com>,
- Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>,
- Thierry Reding <thierry.reding@kernel.org>,
- Vasant Hegde <vasant.hegde@amd.com>, Will Deacon <will@kernel.org>,
- Xu Yilun <yilun.xu@linux.intel.com>, Ashish Kalra <ashish.kalra@amd.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- Jonathan Cameron <jonathan.cameron@huawei.com>,
- Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org,
- iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- linux-pci@vger.kernel.org, linux-tegra@vger.kernel.org,
- patches@lists.linux.dev
-References: <20261125081121.379481-1-aneesh.kumar@kernel.org>
- <20261125081121.379481-16-aneesh.kumar@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261125081121.379481-16-aneesh.kumar@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY0PR01CA0007.ausprd01.prod.outlook.com
- (2603:10c6:10:1bb::15) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YI61R8bd
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so4625835e9.0
+        for <linux-tegra@vger.kernel.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797328580; x=1797933380; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=YI61R8bdsyqXoOihqaHgxgzP2yJPpi0Pohn9nEaRNOuw63qRPf3k72HKCPpkf9I08i
+         7V3QBWwzaw/DRdSWD+mDvExuvapwkXkw2WJtvJNvubWMAAHl184EBkfT3ZSzNeXMTuSd
+         c2PRnEgF9ARQ2ZdSs0VaeF93UcxDwBLeG24PycSDhnnqVvr9eVGz5twp5zjxxWaKKiFB
+         1E4w/dESbgdTU035928stKGusufeKYwcVIIwXnuv06vP2RRSuWPet5DPOy6uDM9Zt6e/
+         KuYED3XPc2w840X5B4Tq7u6Uh4RntHYd2ctWxn2NpTgmSKOri7XWVcboLRhIrdaSut9R
+         ZU2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797328580; x=1797933380;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=2lX4P0eg8Vx3PN5mlism1qMDdrZ84nDZ8T66aTuirFqhvlzeL17XjMXPhFrSVAz0Bj
+         qbAJpF261OT/7ZkusB2ZWNRIzKxHi/Pp/9FUAwvFvmw6wGdIJGEKeWagNCgM2+wt/MPU
+         i1n6okAxYG10ZD4hcYeLzro/x088AxGzJPHCcfWtGY9903fUpiLWSKwwdwWmMQCg74La
+         ac065us3nOnERKfaqpXJp/Ico49nyFXFhGzhknmdxMmFdjeJ1eJTy/mmehwQZ56mZMDV
+         dfrmN+XrFpKFaOIuYx5qvTmK7GEsEZPpY1q+LrMAxtFQjbMuDDjPWUNcv5eSdilzUAku
+         IfYQ==
+X-Forwarded-Encrypted: i=1; AL+hErEouh5hlQjL3sdyv9HswlB5PRj4dMwGUeOHy9drM2bwcRKI+Yb1FcoYpJzv7AYgfBb3tiWtHk5V6Gb9XQ==@vger.kernel.org
+X-Gm-Message-State: APuU4Z8mZ5op/c+4llp18K28hjsoMTF2wmXhP/28fWkSniR8cOa2LdB7
+	DpcHjH5oyElbGXfKN1IjHdLK+73u1n07CRFYDt4Fc2iMyqmiq2edYYQvuRUhjxBId3E=
+X-Gm-Gg: AZFdTZf0GRmeJWF0t8PHPoMtcZx79TdNpYH3jYXw+1Ni8CVHg3lxV29fny64HyiWKVe
+	altLsaKlnImCXUTKFYpAaLgSfMit6e3sjeNpBz3tyzFZEFHt3O19FjRoEZz8NYB/E4aIGXDbnma
+	/Bau6keiZt2kybzFTuTuhRBe6ck7YEKGDIij1cADIbGYKpW1fTiu/1ru+VWhnqPyBrd2xfO3L2Q
+	Z3+kLInNMhLtszXGcULXHnvnxiYjTtJfYc5K4obv4XytaUNJkd+RgRDvLaEZGNYUAPliuDxzkuB
+	29hy9CTsRQuvOH1ok9MD+HKj5z6ZcSTFUyU16sJHhLjw3EQbJk96mfRoEuCzwUF3l1CSbeIMGbV
+	eXpngNIqgLyfh9poWs6icuqP3uf881svAaR3vh5jz+sx6KzNjRpacffca6553C45FV1NQ3kfhAl
+	DVn8vb6CV7cLwwjNFBvKChh86osdvM2cGpXkguDZkiSvbyHadPFzp+Hm/6IO78KHgmki6WsS9fo
+	6KwtOEhBxPM3D92BSMKRc2xpCBtuGsMevVUIqvQy0Oh7oyDHVH3D4PbEL7yyzVYBPYwThcqVOvN
+	LAPqXwd6Ljpjh06W4N6YUPb9921D9lE1HYwFg7e0ujvZGlSygwdL8cTFaIwk1uW8kxnHxZYAUIf
+	IGT7Ig3EZxU+FSFqLyQ3RjDEVauV7HpR+G8hrqQ==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188;
+        Tue, 15 Dec 2026 01:56:20 -0800 (PST)
+Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:56:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:56:17 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+	Mario Limonciello <mario.limonciello@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+	"Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>, Wentao Liang <vulab@iscas.ac.cn>, 
+	Zhigang Luo <Zhigang.Luo@amd.com>, Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	Marcus Folkesson <marcus.folkesson@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	David Lechner <david@lechnology.com>, Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
+	Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Dave Airlie <airlied@redhat.com>, 
+	Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+	Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
+	Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
+	Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
+	Dave Stevenson <dave.stevenson@raspberrypi.com>, =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
+	Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
+	Xinwei Kong <kong.kongxinwei@hisilicon.com>, Sasha Finkelstein <k@chaosmail.tech>, 
+	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, asahi@lists.linux.dev, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+	imagination@lists.freedesktop.org, linux-mips@vger.kernel.org, lima@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, virtualization@lists.linux.dev, 
+	spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
+	linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
+References: <cover.1795002467.git.ukleinek@kernel.org>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -118,346 +126,97 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|MW4PR12MB7014:EE_
-X-MS-Office365-Filtering-Correlation-Id: 23caf16d-8a83-4deb-482c-08df5a85faa8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|366016|7416014|1800799024|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261102123227099003|261028144727099003|261021121427099003|261021123027099003|261102130727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	/8GKz/ZLl3LJYJjn3kSr+I1CTdy8UoaQ5paPlpWN3XZ+lvtaJ33zA5Pswb0RKrp+zGQm1MtN7TUkO5Im4cb/aCRTQCymISewpnSDcdVeclKmYRE1HVpCUBBYuoO6575ET3w0dcACoIWyavCyVeSOQJN2frleG8En7RxQo+kTGsXhovbLgbwEyDrqAtjtGlezP45GZ6AnhwuLiTMD61xTVcYhJa0TJJcWOKssy5Ef1UkkHNah/3Jyfw/ukg1yMKK1PbypWb4lKQ/CK/UoQPdXT7VoRyV6dArRyqE616LhRuIvGhaKcjWS/fWD9BvG2D1kMSNOeyDK4bZlkUexcWwvYaKXTrLuMDDW//7b2Yb2HHtgOktriyrDs5+kYSf+EEhyQeLViK2CzQ7EL2TRDddwEzxuz4cy7X+yndSrToejh8dBkZauiNECfX5x0heLGLZmnxQ7Y0J/2KA9UYYpqgIxQW67+FuibpoqIzGzvWa0OMroaGA/TUYsHDJooBtDWK5ZdbZWapvqsVdrk6SlGKyg/i5Bhtn/1AqJHBUOaxMgb8YBB/gQEHhmYE886nDDIhR1iNaaZUu9Dsr8AJxVo4I1Aj7wDgxPCkGvfugZchRG/6U7CUytb08cpnQISoYs28qMY/vk95RQeh72wyfhc324hFTs6tUtddHreEFFUOTCQMw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(366016)(7416014)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261028144727099003)(261021121427099003)(261021123027099003)(261102130727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?K0hNMHZSaTRBZFZwY1hyNEl1RS9CMmU1eXI4RmprRTFaNy9jaE0xdm1ydTJq?=
- =?utf-8?B?YnNYY25tMEhxU0RxbXhCVG83cHNua0QrRkVhQ0Y2em5SZDBXc3VtWlFYT0Nm?=
- =?utf-8?B?VXVpNE9TRzB2MkQ4bGY2NzY4L0t3RHpZdDRHVlRIaElrbjBUeTRVSHB1SFor?=
- =?utf-8?B?c0g4elgyZ0V6QVRTSGJzNDJQMGYrSldkbTA1cDh6MzJ2cFQyL3MyUGNqd1VI?=
- =?utf-8?B?MXltS0FOdEo3Mm55Q0FkUjc0bUVUbWt3L28yVnEyTFdnVkJuNVYrc1IzTUM1?=
- =?utf-8?B?N0FyM1EwMEgxUDF6YkVLQ0owTWxjMUYwM0dBaDZnaGR3ZVVPNGhHcTFzS2hW?=
- =?utf-8?B?cGxXMGFsMVN1S0pJMm5OR3IwTUo1a0pkK3l3Tzhjc253NGp6djRjNm1tcEUz?=
- =?utf-8?B?SXl0aU1PYzVCcUdpU0xCbXh6enFURXZMb3FBWHhVQStXeCtXcHFqeHVsOU9r?=
- =?utf-8?B?OU9YZE82ZHhhQ1BYNjZod0o4akFuRExxT3BZTUpSeWE4ZytZbzNWNW1DT1R6?=
- =?utf-8?B?dzFLMXl2TGRSaWVJdXNkVkZZT1ZpdXQyTmZWdVBEcHl3V2h0bEFDREtWRVEz?=
- =?utf-8?B?WWtmN2hxa3BUUUV0dXlveXdCYm5iWlYzRHZ6Uk5SVXgzUU5raDdFa2lBeVhv?=
- =?utf-8?B?VzVidWJmQVJoY2VCMHA4WFRCY09RbTNlOS83S3A4UDBjTFErT0lZMGVQMW5R?=
- =?utf-8?B?QStxdm5YUTBnd2hDTkJJeERxd0kwSG1ZM2ttWTVzc2JKSEVVOXJ2cWV4dVZl?=
- =?utf-8?B?d3ZhOEhNZE5QaURuWmpLQ0d2dFVSLzZGQWMvbmFPbmx5ZGhpN0hHdGxGK2xt?=
- =?utf-8?B?a3pxVmNhQjFTWXpGMm5hOVVrYllJNXdHUjNVTFhNNnFCY1dKeTQyd1NKOVND?=
- =?utf-8?B?bDBDbWZWODdkOXdGNFFvendyQUtQbFp0dUVZckcrNWdPaUVGeU1VeUhWd05R?=
- =?utf-8?B?czFudWZZeTExNFhuelhpbjM0Wk1QSjMvQllPd1JmVEdzZG5BbjgyVjRaMkZ3?=
- =?utf-8?B?MWtja29EcTFJUHdIbU1aNndlZFlOTEJ2Q3JDbUk1TTNBcytxcTFpMnhHR3Iy?=
- =?utf-8?B?NG9RS3kvc3g0b1hnR0k5RzRqWlJwL25QYit6TGlDQWJjbjR2a1d6MEN1SHZO?=
- =?utf-8?B?NW5OU3RpbFNCamVyNzBWNEFQbTZ3WjBsNXNvOTVHOEZSZGFOOG1PR21NVG9P?=
- =?utf-8?B?MXVmM1BNNERrL3cxazcvc3l4bFFzZ1U5dkxVVGdZVTI0Z2RLVHRPSXZMWE5x?=
- =?utf-8?B?c2RuanZ1bUtOTHJzV2U4bjIxWnQ1RjRCMUYvcTc2VnUzRHZNTDhXb2lLTVIv?=
- =?utf-8?B?VUlLdDBHU3BObTU1clBIUG41MU5mS3pTU2FqdERCRXAvaVNkemgzMER1MVVT?=
- =?utf-8?B?YnVCQU13RWgzRjR5QmpRRXBZVk9EZnA2Y3A1TGVOdHVTQ3o2QWF1a0l2Mm1D?=
- =?utf-8?B?YTRVdTQza2hrdzR4R3BsWUhpTDl4bldGMEZBR1hobmZGemRmd0RtN2xwSkFH?=
- =?utf-8?B?RVVTK1RPTXJvRDBEajVUQkFuU2R1NXJJdm1naG9oNUI1S0l4aENLdi8wSWor?=
- =?utf-8?B?ZTVVYnhQL3B0R3VMOVp6VVVtWVFKN0t6RVh3ZkxYbVhBVkJPVTIzNlpPOENB?=
- =?utf-8?B?cDhnMm5sMFVEUkIyazNnMEJBNXRTREkrVE1aZ0pabWZXSERseDlSaGkrV2V1?=
- =?utf-8?B?NVpWSnNqZDczRzhOL0xUMTdmVlhGT1NxVHhpc0tLckN6UW5ybXMvaTg4dlV1?=
- =?utf-8?B?UC9Kam85dUQrNTNyQVg5aUxVaFpzRTZDUzY5azExUW1rdCtnSzk0M2txMnJC?=
- =?utf-8?B?NUdHekVpSkcrcldPTlRtL2pJQ3RrWjVGamtpdXF2MzZ6cXpOelZ1eEJ4NVlI?=
- =?utf-8?B?ekpya0d0dURlMW9mUWVsSklDcTRtYktWYWRUS2c4Y0dORHJxV29hMUhma2FJ?=
- =?utf-8?B?d3c5V3JaNWNta2dXbEVMV09oanZvRUJPdE1TaE1VVjhDWGV2ZDNlSmFkWnYr?=
- =?utf-8?B?ZytKTFNQcmE3YjY4Y25uVm5qbVBrLzZ4MEVFaVlaSFYvdXVMZWRTclR0ZXZo?=
- =?utf-8?B?SnZkUG0rSlhRYnRmWUlKUWVrckExeExMWnI4cGpVL3I1VGVhTHRNVjh3UW13?=
- =?utf-8?B?bmxkVjFOYTJEQmF2cU5FWE5KSUlMTnJmQXpDRUJYdm9XL2tNZHd5K2lkNmI2?=
- =?utf-8?B?dHB6QVQvd1AzV1ArN1hoQW4vaEVOQUlodzdGZ1AwRTlwbHpPWC84dGVRdzlL?=
- =?utf-8?B?TGVhT1doSnlGTGVsZ2lCS3VMdld1VDN6YmRkWDRyemJvZWJtRG9WbFhVVGpm?=
- =?utf-8?B?U0ozWkFLYXQweU9SVE1EOEtQNXE5WnBMTmtDVVo3ZTdJN1VrZjRQZz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 23caf16d-8a83-4deb-482c-08df5a85faa8
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 08:32:39.3465
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: nqcjB1XHFLCyp8SvEmIPv6hTTLA7EAKS1g8f7eSddVJ9CK4VY6Pj62/4NElt7cOJ4O7f0n+J/r4CuPt62ko4eA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7014
-
-On 25/11/26 19:11, Aneesh Kumar K.V (Arm) wrote:
-> Allow VIOMMU_ALLOC to use the TSM lookup helpers and query its vIOMMU
-> operations before falling back to the physical IOMMU driver.
-> 
-> Add the PCI TSM viommu_get_ops callback and tsm_viommu_get_ops() helper
-> to query operations for a requested vIOMMU type.
-> 
-> Add a TSM backing tag and store iommu_dev and tsm_dev in a union.
-> 
-> Cc: Jason Gunthorpe <jgg@ziepe.ca>
-> Cc: Kevin Tian <kevin.tian@intel.com>
-> Cc: Joerg Roedel <joro@8bytes.org>
-> Cc: Will Deacon <will@kernel.org>
-> Cc: Robin Murphy <robin.murphy@arm.com>
-> Cc: Bjorn Helgaas <bhelgaas@google.com>
-> Cc: Alexey Kardashevskiy <aik@amd.com>
-> Cc: Lukas Wunner <lukas@wunner.de>
-> Cc: Xu Yilun <yilun.xu@linux.intel.com>
-> Cc: iommu@lists.linux.dev
-> Cc: linux-pci@vger.kernel.org
-> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
-> ---
->   drivers/iommu/iommufd/viommu.c | 60 +++++++++++++++++++++++++---------
->   drivers/virt/coco/tsm-core.c   | 11 +++++++
->   include/linux/iommufd.h        |  8 ++++-
->   include/linux/pci-tsm.h        | 11 +++++++
->   include/linux/tsm.h            | 11 +++++++
->   5 files changed, 84 insertions(+), 17 deletions(-)
-> 
-> diff --git a/drivers/iommu/iommufd/viommu.c b/drivers/iommu/iommufd/viommu.c
-> index dab499d24c45..909ef86f39a9 100644
-> --- a/drivers/iommu/iommufd/viommu.c
-> +++ b/drivers/iommu/iommufd/viommu.c
-> @@ -15,6 +15,10 @@ void iommufd_viommu_destroy(struct iommufd_object *obj)
->   
->   	if (viommu->ops && viommu->ops->destroy)
->   		viommu->ops->destroy(viommu);
-> +
-> +	if (viommu->backing == IOMMUFD_VIOMMU_BACKING_TSM)
-> +		tsm_put_device(viommu->tsm_dev);
-> +
->   	refcount_dec(&viommu->hwpt->common.obj.users);
->   	if (viommu->kvm_file)
->   		fput(viommu->kvm_file);
-> @@ -32,7 +36,7 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	struct iommufd_hwpt_paging *hwpt_paging;
->   	struct iommufd_viommu *viommu;
->   	struct iommufd_device *idev;
-> -	struct iommu_device *iommu_dev;
-> +	struct iommu_device *iommu_dev = NULL;
->   	const struct iommufd_viommu_ops *ops;
-
-ops = NULL here
-
->   	size_t viommu_size;
->   	int rc;
-> @@ -44,20 +48,38 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	if (IS_ERR(idev))
->   		return PTR_ERR(idev);
->   
-> -	iommu_dev = iommufd_device_get_iommu_dev(idev);
-> -	if (!iommu_dev) {
-> -		rc = -EOPNOTSUPP;
-> +	struct tsm_dev *tsm_dev __free(tsm_put_device) = tsm_get_device(idev->dev);
-> +	if (IS_ERR(tsm_dev)) {
-> +		rc = PTR_ERR(tsm_dev);
->   		goto out_put_idev;
->   	}
-> -	if (!iommu_dev->ops->get_viommu_ops) {
-> -		rc = -EOPNOTSUPP;
-> +
-> +	if (tsm_dev)
-> +		ops = tsm_viommu_get_ops(tsm_dev, idev->dev, cmd->type);
-> +	else
-> +		ops = NULL;
-> +
-> +	if (IS_ERR(ops)) {
-> +		rc = PTR_ERR(ops);
->   		goto out_put_idev;
->   	}
-> -	ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
-> +
->   	if (!ops) {
-> -		rc = -EOPNOTSUPP;
-> -		goto out_put_idev;
-> +		tsm_put_device(no_free_ptr(tsm_dev));
-
-Here a reference is dropped...
-
-> +
-> +		iommu_dev = iommufd_device_get_iommu_dev(idev);
-> +		if (!iommu_dev || !iommu_dev->ops->get_viommu_ops) {
-> +			rc = -EOPNOTSUPP;
-> +			goto out_put_idev;
-> +		}
-> +
-> +		ops = iommu_dev->ops->get_viommu_ops(idev->dev, cmd->type);
-> +		if (!ops) {
-> +			rc = -EOPNOTSUPP;
-> +			goto out_put_idev;
-> +		}
->   	}
-> +
-
-The new line does not belong to this patch :) imho the entire hunk between tsm_get_device till here is a bit hard to read.
-
->   	/*
->   	 * It is a driver bug to omit the required operations or provide a size
->   	 * smaller than the core vIOMMU structure.
-> @@ -100,13 +122,19 @@ int iommufd_viommu_alloc_ioctl(struct iommufd_ucmd *ucmd)
->   	refcount_inc(&viommu->hwpt->common.obj.users);
->   	INIT_LIST_HEAD(&viommu->veventqs);
->   	init_rwsem(&viommu->veventqs_rwsem);
-> -	/*
-> -	 * It is the most likely case that a physical IOMMU is unpluggable. A
-> -	 * pluggable IOMMU instance (if exists) is responsible for refcounting
-> -	 * on its own.
-> -	 */
-> -	viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
-> -	viommu->iommu_dev = iommu_dev;
-> +
-> +	if (tsm_dev) {
-> +		viommu->backing = IOMMUFD_VIOMMU_BACKING_TSM;
-> +		viommu->tsm_dev = no_free_ptr(tsm_dev);
-
-... and here it is just assigned even though 13/18 says "The vIOMMU keeps the TSM device and module references until it is destroyed".
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
+Content-Disposition: inline
+In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
 
 
-> +	} else {
-> +		/*
-> +		 * It is the most likely case that a physical IOMMU is unpluggable.
-> +		 * A pluggable IOMMU instance (if exists) is responsible for
-> +		 * refcounting on its own.
-> +		 */
-> +		viommu->backing = IOMMUFD_VIOMMU_BACKING_IOMMU;
-> +		viommu->iommu_dev = iommu_dev;
-> +	}
->   
->   	rc = ops->viommu_init(viommu, idev->dev,
->   			      hwpt_paging->common.domain,
-> diff --git a/drivers/virt/coco/tsm-core.c b/drivers/virt/coco/tsm-core.c
-> index 4f735c628ec3..8cb6fdaf8a84 100644
-> --- a/drivers/virt/coco/tsm-core.c
-> +++ b/drivers/virt/coco/tsm-core.c
-> @@ -9,6 +9,17 @@
->   #include <linux/cleanup.h>
->   #include <linux/pci-tsm.h>
->   
-> +/* The caller must hold a tsm_get_device() reference for the entire use. */
-> +const struct iommufd_viommu_ops *tsm_viommu_get_ops(struct tsm_dev *tsm_dev,
-> +		struct device *dev, enum iommu_viommu_type type)
-> +{
-> +	if (!tsm_dev->pci_ops->viommu_get_ops)
-> +		return NULL;
-> +
-> +	return tsm_dev->pci_ops->viommu_get_ops(dev, type);
-> +}
-> +EXPORT_SYMBOL_GPL(tsm_viommu_get_ops);
-> +
->   static void tsm_release(struct device *);
->   static const struct class tsm_class = {
->   	.name		= "tsm",
-> diff --git a/include/linux/iommufd.h b/include/linux/iommufd.h
-> index 192d46b8ccfd..77c1a2944c3b 100644
-> --- a/include/linux/iommufd.h
-> +++ b/include/linux/iommufd.h
-> @@ -23,6 +23,7 @@ struct iommufd_access;
->   struct iommufd_ctx;
->   struct iommufd_device;
->   struct iommufd_viommu_ops;
-> +struct tsm_dev;
->   struct page;
->   
->   enum iommufd_object_type {
-> @@ -100,13 +101,18 @@ void iommufd_ctx_get(struct iommufd_ctx *ictx);
->   
->   enum iommufd_viommu_backing {
->   	IOMMUFD_VIOMMU_BACKING_IOMMU,
-> +	IOMMUFD_VIOMMU_BACKING_TSM,
+--6wmesjc76ke5t6xp
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+MIME-Version: 1.0
 
-Why do we need 2 types btw? I can make things work on AMD with either so the disctinction is not clear. Like, why we do not push everyone to do IOMMUFD_VIOMMU_BACKING_TSM?
+Hello,
 
+On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
+> the motivation for this series is the wish to replace .driver_data in
+> various *_device_id structs by an anonymous union. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for the idea behind that and the added benefit.
+>=20
+> This bases on top of yesterday's next. (Note:
+> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> is also needed for my quest, but this is orthogonal to this series.)
+>=20
+> I didn't split the patches per driver or maintainer team, and I hope I
+> don't need to because that is quite some effort for very little gain.
+> I'm happy to provide a stable branch for the unsplit series if desired.
+> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
+> many changes that were introduced after that point that need adaption
+> here.
+>=20
+> All but the last patch is necessary to progress with the quest pointed
+> out above. If you consider the last patch churn, that's fine for me,
+> just drop it then.
+>=20
+> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
+> trigger mail server limits. Even only keeping maintainers and lists was t=
+oo
+> much.
 
->   };
->   
->   struct iommufd_viommu {
->   	struct iommufd_object obj;
->   	struct iommufd_ctx *ictx;
->   	enum iommufd_viommu_backing backing;
-> -	struct iommu_device *iommu_dev;
-> +	union {
-> +		struct iommu_device *iommu_dev;
-> +		struct tsm_dev *tsm_dev;
-> +	};
+I got mostly positive feedback for this series, only some concerns about
+patch #9 that I don't care about much (the patch, not the concerns) and
+which also isn't needed for my quest described above. What is the
+maintainer opinion here? Should these go in all together? Or should I
+prod the respective submaintainer given that the patches #1 - #8 have no
+interdependencies? Would you prefer a pull-request?
 
-a nit: I find this approach rather confusing compared to no new iommufd_viommu_backing enum and just having 2 pointers, without union, might help with debugging later on. Thanks,
+The series isn't applicable to next-20261214, due to commit
+86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
+The conflict is simple to resolve:
 
-> +
->   	struct iommufd_hwpt_paging *hwpt;
->   	struct file *kvm_file;
->   
-> diff --git a/include/linux/pci-tsm.h b/include/linux/pci-tsm.h
-> index 6e31faa2c36c..44895c585d75 100644
-> --- a/include/linux/pci-tsm.h
-> +++ b/include/linux/pci-tsm.h
-> @@ -3,7 +3,9 @@
->   #define __PCI_TSM_H
->   #include <linux/mutex.h>
->   #include <linux/pci.h>
-> +#include <uapi/linux/iommufd.h>
->   
-> +struct iommufd_viommu_ops;
->   struct module;
->   struct pci_tsm;
->   struct tsm_dev;
-> @@ -16,14 +18,23 @@ struct tsm_dev;
->    * @devsec_ops: Lock, unlock, and interrogate the security state of the
->    *		function via the platform TSM (typically virtual function
->    *		operations).
-> + * @viommu_get_ops: Return operations for a supported TSM-owned vIOMMU type,
-> + *		  or NULL if unsupported
->    * @owner: Module implementing the PCI TSM operations
->    *
-> + * The vIOMMU owner holds a TSM device reference and pins the backend module
-> + * before querying @viommu_get_ops, releasing both after vIOMMU destruction.
-> + * A backend providing this callback must not unregister its TSM while the
-> + * module is pinned.
-> + *
->    * This operations are mutually exclusive either a tsm_dev instance
->    * manages physical link properties or it manages function security
->    * states like TDISP lock/unlock.
->    */
->   struct pci_tsm_ops {
->   	struct module *owner;
-> +	const struct iommufd_viommu_ops *(*viommu_get_ops)(
-> +		struct device *dev, enum iommu_viommu_type type);
->   
->   	/*
->   	 * struct pci_tsm_link_ops - Manage physical link and the TSM/DSM session
-> diff --git a/include/linux/tsm.h b/include/linux/tsm.h
-> index dc03b2e38eaf..a1c805d6342f 100644
-> --- a/include/linux/tsm.h
-> +++ b/include/linux/tsm.h
-> @@ -110,6 +110,8 @@ struct tsm_report_ops {
->   };
->   
->   struct pci_tsm_ops;
-> +struct iommufd_viommu_ops;
-> +
->   struct tsm_dev {
->   	struct device dev;
->   	int id;
-> @@ -128,6 +130,8 @@ struct tsm_dev *find_tsm_dev(int id);
->   #ifdef CONFIG_TSM
->   struct tsm_dev *tsm_get_device(struct device *dev);
->   void tsm_put_device(struct tsm_dev *tsm_dev);
-> +const struct iommufd_viommu_ops *tsm_viommu_get_ops(struct tsm_dev *tsm_dev,
-> +		struct device *dev, enum iommu_viommu_type type);
->   #else
->   static inline struct tsm_dev *tsm_get_device(struct device *dev)
->   {
-> @@ -137,6 +141,13 @@ static inline struct tsm_dev *tsm_get_device(struct device *dev)
->   static inline void tsm_put_device(struct tsm_dev *tsm_dev)
->   {
->   }
-> +
-> +static inline const struct iommufd_viommu_ops *
-> +tsm_viommu_get_ops(struct tsm_dev *tsm_dev, struct device *dev,
-> +		enum iommu_viommu_type type)
-> +{
-> +	return NULL;
-> +}
->   #endif
->   
->   DEFINE_FREE(tsm_put_device, struct tsm_dev *,
+diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index 0854c4cf7ebd,bdbe1fe9c879..000000000000
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
+  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
+},
+  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
+h_a_desc },
+  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
+ +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
+  	{ }
+  };
+  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
 
--- 
-Alexey
+Should I resend?
 
+Best regards
+Uwe
+
+--6wmesjc76ke5t6xp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
+/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
+89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
+n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
+NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
+m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
+Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
+=0HY4
+-----END PGP SIGNATURE-----
+
+--6wmesjc76ke5t6xp--
