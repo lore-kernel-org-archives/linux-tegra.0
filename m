@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413516;
-	b=rKwkMO+jWyz4ubdYeITBtz88puSOq8Kl2BODPvQnO9KWywrN0HoXkZFTtV9klY8owK5s
-	 dL4+91+2vuJ244ljysVvyUhwkMPqcdIO8CPZa4KETk84q95K/xOOoQ21y55aM+BYEJGBQ
-	 REb7hUUgoWGx7JQVAqFnlkxxLGZdW2eqvdLHbgX+D1IRP+Qhq3frTx0n2Iuu0xY6ztOCS
-	 SEc16wR1aRiQ3uLkECTowlgdw7x+koYA1fFor4rC08DxP6ucGvE72SNKE7jhDx+7Wl8fs
-	 sHxCd7Oj94YQaEaY0UoixbsJvjXbuX82twqGp8aC4RE1HI95r6xcH4E1LsvLKedw3rw==
+	t=1797413517;
+	b=fZ+Wpqyi6Sexd+K4cYeNryLF4C9zjVP9PwUT6gJr4xYkOPe7H2WvR1GL5plOd7Xqr5Sd
+	 o+2UzVfBbm0qCyH7qxhYYhEyKEda0lzpIfELnk2K+CgwHMUIzKOG/1Ycm+eyTUayKztTg
+	 DecgEITKWTkJU2OaUQy5J73p+qoS/7NmTjEZqPBri0pnKYB41h8jLqD3CeOI3/qKQGWgr
+	 GWwOAXo7M4XngQ1KU04a/oNcdD3pf/q7U2Qx6dYIQp3qbJBZz9XIi8faVMjS+kBBt+3ct
+	 pmm4S8EeE1tWUqxXv00wlS5ImrZynq/yAtSnU6+7EW7Dn+1z7LWIXkqYITi2Oyjej6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413516;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797413517;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=vHImcLyYXuzGT7B6XS8HKLQ+64q7rx+5JUdPKhhBxpE=;
-	b=EHWJd3Fpu1tkxzu3lUeLGETZVOplrIYEsYmwTse/GM1lxqUi7jmc979nPD7GZ3ltnCyS
-	 CCh2gsLvvx6ALfjvLsMqk4dQt16rX+vQRSeAHxqGDryEN7mpTfhSXqDvbE0zD4oOhbJkj
-	 qxmmWlCcVDA8fE9V9nyZsaRSSaXfMMACsGHPbK4soWY3WdQ7f4yTSuvkLHUjk6z2wViF8
-	 pG+uIfVtkvznE9RAVVEvIk2ovwamPF58heO7e6/EgpOOpeXs9i/vq4GScojeOPqNqtSi9
-	 DEpA1pdtNZHdlESwsJh16Muoi3Anym467KMEVcXNdmBzWcR2hbVcKgLiSb2znrIxM+Q==
+	bh=LcNr3XTcEhRCVgcKp7ICmskC4mQW9/eqfdWzGzvT5B0=;
+	b=kP0c1lv4+faO7LBVPo9syuWK0MfR8Ens4GcnqyYd/Ma4gswLfAe1oE7JuNgsRv2V8O7g
+	 2FNywm4atZPU+wbkFsHPI5nicvgP060biXvLNAHgyP/bcwXZplfo9BbBWuR1qPOQJuLU6
+	 n8xTIGlpppYmNfhhtznjM9xNQU9p+RkyhdGDD5Ip7hD0UR5HFHlzDMbFP8jVTOQhzUarI
+	 InMuCHDtwCJJvCBMAilrec18CQeXu0U2UctEUqMv9ETirjNR/MyK/EZPMeVTT6/BSzh1B
+	 Q0LgYOW5wERXf5aWfP/FsaOAYQQXX/U7HeGAJ8H7WR06GU2aAJunPtzYrxXyUlIViig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s92Ce8Tl;
-	arc=none smtp.remote-ip=209.85.218.54
-Received: from mail-ej1-f54.google.com (mail-ej1-f54.google.com [209.85.218.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9nENHZi;
+	arc=none smtp.remote-ip=209.85.218.41
+Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BDAE606A329
-	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 09:31:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BDAE606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AAC9606A32E
+	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 09:31:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AAC9606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s92Ce8Tl
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c5258ab8cf2so286977566b.1
-        for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 01:31:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9nENHZi
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c55e785b41fso274837766b.2
+        for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 01:31:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797413515; x=1798018315; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797413516; x=1798018316; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vHImcLyYXuzGT7B6XS8HKLQ+64q7rx+5JUdPKhhBxpE=;
-        b=s92Ce8Tl79Z817Zn/pCR3zbk0vO2n1rOAU6N1weey5RAtd0rk7wZ4LkfP4lWmIJ6Ft
-         J/lLlQ5ERiAemNjswtmnz5xHxjZERrcp3eZamf99SKUqiYG7BbI5GuG9+sA1XEkWhdAN
-         tOlMIcVm6+FcyPpMaYF09mFWGnKQ+CLKVM+ZciWW+2e3ra7aN9UwWpzqkyjB8BucK1Lk
-         PP+Fwi9SRi6hGSHPfEYRqHDkD6PsIMb7oP1v/bM6CpliBkesTzrYwLvCzl7xS4v93Mjw
-         0WELpRJrkVs5bufu+0Fs/fhqMz9bu5A1YP7YISFOW9noZ/d1WNypHRdvU2m1mtMUJtx9
-         8BdQ==
+        bh=LcNr3XTcEhRCVgcKp7ICmskC4mQW9/eqfdWzGzvT5B0=;
+        b=W9nENHZi2nRizzUCQo470W9/IBnxS+VjspX5DORu1pCBMBE4PMv46b8ZTjSe3UMcX2
+         0/UQzPG59GmNN3RR5828nyprrTX+L/5EXcm3DeDXOSRwe2EHHXnJsIid3bfBnbfVA7jN
+         jGWZNpe3iSCBDT2yzLUOue9bezZME88aesPGHeJ24h21hp8WPpFywnUEoO3jNicIJj1N
+         cgCUgWt10htzsb3jpKfBj4kA1GMKbq2xsFtP0Zyfa6RmIUofWck5Lk5ONAtncXlZRvzR
+         59B2zJdilJxQYzeEyBhpE6CkSK7A22YYRfPpXIgzs1IlRSnekhzsNjSH/iIWp4att5Cp
+         35vQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413515; x=1798018315;
+        d=1e100.net; s=20260707; t=1797413516; x=1798018316;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vHImcLyYXuzGT7B6XS8HKLQ+64q7rx+5JUdPKhhBxpE=;
-        b=Fp4Sovx9d2Hb9c2TH3BPJdubIf2dIkCWUlnmVjj6fQoLpSi9TWX3fOQNyvGlifDx9m
-         i7pWYFba8QjnG2+Gor4e9snLpV1IUWeXh+9jKbMq5Enr33NgVGIGLdjoONCqyo6RooMB
-         HyZopj0o2o0z6GX38uWQwlAjfJ0n2m32iEuCIRQnmGwnJIlft2PhHrfrbQShgbgLB3PR
-         IjnpZkJCocvUAI3Qux+SJBrflLY7ikjpMCDoGjJ9YyVahRqavM1+bBw5unznrCxNykDP
-         zOZWstlJdlit/t/y4M0KbUso9BULptFeZOou6kD54SQweZDsT/l7XuPBidi/JT8138Wy
-         in9g==
-X-Forwarded-Encrypted: i=1; AL+hErF3w3DHu+0o4RJPHfcqIq0wgTIJ8lsD8pgkH8Enrf+8Xl6Ng+xnbX4IaG5K5GnCCZpXYjb+aX8hrpMG2w==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFygT9XT6620GvdZ/LofJ1Vp3VCzJQmI9A9f/joNnXJc8ZosL5Z
-	sFR6fvJZ+Lv8y/Q8n5NCbtZwMptRmZiTlKP494y+ZTjcEhuykAIlPGEm
-X-Gm-Gg: AZFdTZc0yKzeuN5e/Vhs5XGAwIZ5lne7a+8lvVBC+LahIaKh8gzWGqtVLAq3JlwUabD
-	1bI2GuXMBVzNdNks4TwpKO3i0+s28PhCnZQJ/rDLABPBK5I9CMaFLeLgQxxsuxMVRhowlzRcrgu
-	YNIc5rW0O/9SSDeEA5CuTw7ORKwsnnj7PuBGiOKqwmoH3xZFI+iHpCge15DQ8hn8OMmEaIETNpj
-	RgEeXxJZ/HSKIBeeiLWPcOvYfYSzMMgLbwDnnvIZg2AFagswN4RNdRuP+O6asjaIe2m8d1lryxA
-	0I1nM3aXfZmpz5TkB6EZtODSZvRi3IVi6eGcmdy/7q/ji61OoWma/MUowqcNAvZoA20s9aWDRHQ
-	WXiPLH+KGy/yynH93nJSQoXUKM9upG5fsbci7N6IclVs3dC0+D4PdBZfVT45KwYuDqbZjOy5Wy2
-	+NujsDYXy6kInUY+SdHvWWcePWaru5WZc+2ST871Vz+ygyEWKhDLjvXnORpWBUczdmW79fq9WlN
-	qle1/CyqKNLiI0XXAdrQfRovAJ6lPNzip4ixi+C7j7Ex4H+fv78l+rF4ktbb5aCHCe2I+jo9xHT
-	r05LZ/ARhUxLL14r9FPj5Py999t1EZpAOH5+G1nahXGh68t7URgzb1CX6CUSD68wXobFymOEwle
-	UyQD36H5bEgXrNvVffiU3sIKKZqG1cqw=
-X-Received: by 2002:a17:907:9281:b0:c55:f4e3:8485 with SMTP id a640c23a62f3a-c566e4400f8mr169263966b.24.1797413514299;
-        Wed, 16 Dec 2026 01:31:54 -0800 (PST)
+        bh=LcNr3XTcEhRCVgcKp7ICmskC4mQW9/eqfdWzGzvT5B0=;
+        b=lcQb3DchZPwP68TSMXuoLKFkk7QlljxOXTLB4kaPQYyKgDDrrTVs88cLG3VLRv/xcm
+         4AM9RXTbL579BAqY/8x0A8WqRWxaOrxspolKVjJqidbb8sgtXtY8JCqo/vSwdVJiHiWx
+         KlSKs/cUDHc+GnkGl5miVHlSkNnmOG8mpSjC1I2itG8onyCOUgNxFmHNWNrnaehnA1Fs
+         jSN6jubcz+3QCX8W0RcGHNdOzwLcj51z051D8nZUkA/FMjh3m4aX+c02mYU7DYh525Sa
+         jlWtz8LBJycnUeIgJ9mfNip7wbeUD/kXVtusrL/S3rl3yCkoUKaIiO3Dr4UICXqk7T8H
+         moqw==
+X-Forwarded-Encrypted: i=1; AL+hErEmhfK9IxGydxm9VCleN7QIp0Krt+m+ElIJKL3Yn3sq6Ost5lqxk+tK+42MK6d8n/Ay7OPHgNrSSn5XJg==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEZPlOMJa4aohKqifylNZIWPLp3enMOIsViAt0W6acO5/8w8M1x
+	w2LufbSWS1pv5Qc8oZzhbMVCnt4ezOt/l3j48jblRpqrZyYqnp7MkTbf
+X-Gm-Gg: AZFdTZdNE22qezUq78BAxehOksMBYlZU2pP+YmrtrRLAmJ1W3RQJeYOrzllCsFUZ0Gj
+	OeC5Yn2fx9Gavn9ainBl8Yt5RYxv32v1dFllsP+bnqYmiJchcYiiDL6lTRnYeEmtNlsfhGhIeVU
+	m9vk6y/PjOJXZJs+6R6Yu4NYBBqCPfngmDRmNq5GTRHcXNa3kVFAiq36dXSQllRaK1b+n2HxZLK
+	Rr0R7Dv/OLqEXv/a1fszx/bdxqIb/xS2YgWSPCE2fYwYsVDPP14i8EGTzvjPdvEbglnfXVD/36e
+	Rd5YdS4fD7VmhHBdpqoho1eOWnuY8pXrVNOWkYGDARaFkENzpU5slGoed68GSR7ezDlSUFk+exH
+	3cOco+i5LE3JPbwL19eZjBe/3+H3aEl/Dyw3xPI6befGn4vi6sFCPzZ6FGfwurIAsTc/UcNM59X
+	DAXcgAECQ/YmNB1CqdYpt+IDAd4CyxCjY/fEMpXi9EWT2VCIKq0EcmZUxyg5F6RsBEReaIkXB31
+	wXf/Tj//uA2i4RKVsLgI9uGOFS4oJjrn/Rt3MqmyNKRFKkwQ2n/skLge9Dj7/NtgsKfu60iOO/j
+	vCYeS7vNi8E33SQlvbM7mdZnX3dNf7wt7jBrGPrX7uRiwuVgpHeq82a3dip2Rp5cVN4HN7UGP26
+	ZoO0z5NrsjaLQLbBaHrx6Q4xRGuqUn0o=
+X-Received: by 2002:a17:907:a30c:b0:c48:9228:bdcb with SMTP id a640c23a62f3a-c566e24b5a8mr180382266b.3.1797413515615;
+        Wed, 16 Dec 2026 01:31:55 -0800 (PST)
 Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae31csm63761366b.12.2026.12.16.01.31.53
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae31csm63761366b.12.2026.12.16.01.31.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:31:53 -0800 (PST)
+        Wed, 16 Dec 2026 01:31:55 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -92,9 +92,9 @@ To: Mauro Carvalho Chehab <mchehab@kernel.org>,
 Cc: linux-media@vger.kernel.org,
 	linux-staging@lists.linux.dev,
 	linux-tegra@vger.kernel.org
-Subject: [PATCH v2 1/3] staging: media: tegra-video: vi: Run channel_queue_setup() when *nplanes is non-zero
-Date: Wed, 16 Dec 2026 11:31:31 +0200
-Message-ID: <20261216093133.148097-2-clamor95@gmail.com>
+Subject: [PATCH v2 2/3] staging: media: tegra-video: vi: Setup controls before registering video device
+Date: Wed, 16 Dec 2026 11:31:32 +0200
+Message-ID: <20261216093133.148097-3-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216093133.148097-1-clamor95@gmail.com>
 References: <20261216093133.148097-1-clamor95@gmail.com>
@@ -109,47 +109,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In tegra_channel_queue_setup(), when *nplanes is non-zero (such as during
-VIDIOC_CREATE_BUFS), the function validates sizes[0] against
-chan->format.sizeimage and returns early before invoking
-chan->vi->ops->channel_queue_setup(chan).
+tegra_vi_graph_notify_complete() registers the video device before calling
+tegra_channel_setup_ctrl_handler(), without holding chan->video_lock.
+Once /dev/videoX is exposed, userspace can open it and run VIDIOC_REQBUFS
+under chan->video_lock while v4l2_ctrl_handler_setup() invokes vi_s_ctrl()
+holding only chan->ctrl_handler._lock:
 
-Skipping channel_queue_setup() leaves SoC-specific queue state such as
-start_offset and chroma plane offsets uninitialized or stale for newly
-added buffers.
+  CPU0                                CPU1
+  tegra_vi_graph_notify_complete()
+    video_register_device(...)
+                                    VIDIOC_REQBUFS
+                                      mutex_lock(&chan->video_lock)
+                                      vb2_core_reqbufs()
+                                        q->is_busy = 1;
+                                      mutex_unlock(&chan->video_lock)
+    tegra_channel_setup_ctrl_handler()
+      v4l2_ctrl_handler_setup()
+        mutex_lock(&hdl->_lock)
+        vi_s_ctrl()
+          vb2_is_busy(&chan->queue)  <-- unlocked read, returns -EBUSY
+    goto unregister_video;
 
-Call chan->vi->ops->channel_queue_setup(chan) on the *nplanes != 0 path
-once buffer size validation succeeds.
+This creates a data race on chan->queue.is_busy (and chan->hflip /
+chan->vflip) and makes v4l2_ctrl_handler_setup() return -EBUSY even for
+the initial default values. tegra_vi_graph_notify_complete() then jumps
+to unregister_video, tearing down the video device and failing channel
+initialization.
 
-Fixes: b4e2572267a1 ("staging: media: tegra-video: add hooks for planar YUV and H/V flip")
+Set up channel controls before video_register_device() in both
+tegra_vi_graph_notify_complete() and tegra_v4l2_nodes_setup_tpg(), and
+return directly on control setup failure before the video device is
+registered.
+
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/staging/media/tegra-video/vi.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/staging/media/tegra-video/vi.c | 33 +++++++++-----------------
+ 1 file changed, 11 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/staging/media/tegra-video/vi.c b/drivers/staging/media/tegra-video/vi.c
-index fa6114f4b9c8b..7bf17ed5a91a1 100644
+index 7bf17ed5a91a1..d6dd6830e493f 100644
 --- a/drivers/staging/media/tegra-video/vi.c
 +++ b/drivers/staging/media/tegra-video/vi.c
-@@ -112,8 +112,16 @@ static int tegra_channel_queue_setup(struct vb2_queue *vq,
- {
- 	struct tegra_vi_channel *chan = vb2_get_drv_priv(vq);
+@@ -1388,6 +1388,10 @@ int tegra_v4l2_nodes_setup_tpg(struct tegra_video_device *vid)
+ 			goto cleanup;
+ 		}
  
--	if (*nplanes)
--		return sizes[0] < chan->format.sizeimage ? -EINVAL : 0;
-+	if (*nplanes) {
-+		if (sizes[0] < chan->format.sizeimage)
-+			return -EINVAL;
++		ret = tegra_channel_setup_ctrl_handler(vi_chan);
++		if (ret < 0)
++			goto cleanup;
 +
-+		if (chan->vi->ops->channel_queue_setup &&
-+		    !vb2_is_streaming(vq))
-+			chan->vi->ops->channel_queue_setup(chan);
-+
-+		return 0;
+ 		ret = video_register_device(&vi_chan->video,
+ 					    VFL_TYPE_VIDEO, -1);
+ 		if (ret < 0) {
+@@ -1411,10 +1415,6 @@ int tegra_v4l2_nodes_setup_tpg(struct tegra_video_device *vid)
+ 			goto cleanup;
+ 		}
+ 
+-		ret = tegra_channel_setup_ctrl_handler(vi_chan);
+-		if (ret < 0)
+-			goto cleanup;
+-
+ 		v4l2_set_subdev_hostdata(&csi_chan->subdev, vi_chan);
+ 		vi_tpg_fmts_bitmap_init(vi_chan);
+ 		csi_chan = list_next_entry(csi_chan, list);
+@@ -1585,17 +1585,13 @@ static int tegra_vi_graph_notify_complete(struct v4l2_async_notifier *notifier)
+ 
+ 	dev_dbg(vi->dev, "notify complete, all subdevs registered\n");
+ 
+-	/*
+-	 * Video device node should be created at the end of all the device
+-	 * related initialization/setup.
+-	 * Current video_register_device() does both initialize and register
+-	 * video device in same API.
+-	 *
+-	 * TODO: Update v4l2-dev driver to split initialize and register into
+-	 * separate APIs and then update Tegra video driver to do video device
+-	 * initialize followed by all video device related setup and then
+-	 * register the video device.
+-	 */
++	ret = tegra_channel_setup_ctrl_handler(chan);
++	if (ret < 0) {
++		dev_err(vi->dev,
++			"failed to setup channel controls: %d\n", ret);
++		goto unregister_video;
 +	}
++
+ 	ret = video_register_device(&chan->video, VFL_TYPE_VIDEO, -1);
+ 	if (ret < 0) {
+ 		dev_err(vi->dev,
+@@ -1611,13 +1607,6 @@ static int tegra_vi_graph_notify_complete(struct v4l2_async_notifier *notifier)
+ 			goto unregister_video;
+ 	}
  
- 	*nplanes = 1;
- 	sizes[0] = chan->format.sizeimage;
+-	ret = tegra_channel_setup_ctrl_handler(chan);
+-	if (ret < 0) {
+-		dev_err(vi->dev,
+-			"failed to setup channel controls: %d\n", ret);
+-		goto unregister_video;
+-	}
+-
+ 	ret = vi_fmts_bitmap_init(chan);
+ 	if (ret < 0) {
+ 		dev_err(vi->dev,
 -- 
 2.53.0
 
