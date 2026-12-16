@@ -1,103 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797413519;
-	b=p2GhbijQTFDuHv8lv35yhLnqv2t4kInVSTOV2lqd4Eiw+JsG/q1lNvfxxfjCEHFBHVk9
-	 MB45H+uLhxHKy3NWV/CYwdaVkHeI5AzXIgDa+nIz/T8sgw4h3xE7hGWMv8JlcIO8meML5
-	 hmDJ8NasNfgFj43FL7XpQzYHPfg5nbucD+D7LD/t7DVPkUIGQQbR9Q/eFuN3GdvjuX0Ur
-	 sQ2IHCv+TXgq4jfXz4jnijAw6HvcnxIMQRf36A6LWqM0ntOJrWGS07rmyJfbQZ7lg7997
-	 BrVqV/7NG8eY90iJbv103QtrgWyxkXSYuURDIoNI+QTKXjQwyI314aEv2O8GDClv5wg==
+	t=1797415285;
+	b=DoVfoDylfZVwKJ9AfgqHxD24H+56QxJ4ap1mJZrqJIR9I/FI3sfJAR16uP7hA7tFUd1T
+	 cAtV6IMu0LI27J0Qfcge0rpue4co3CWU+EEQYNf97r1w7VTTybJ5Bl67+l6jC93wawKoK
+	 4Ma0JjcoH+IY8kTC4aT8wBHdtvzGSHtVlqipSWV7upFJVWLQvIvjIAAQ46WNUV/VxXKFa
+	 Luino9xx8SvATGbaYuuKdbbds2lgyV3++GKP8ABZ1AL25auxerfroYtkdNqnMSIK1JLoP
+	 6ZJJ63mOMilgi/QaYteF2JL+CXzD2r3QKQxS498uDp5W0dACPkys5LDaTj1pqq3Zm6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797413519;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=nNb59jGja0SoDPdIQIhbeTD+8uwtJccuwbuxNxP+7GY=;
-	b=z2gbaBn+jvyVkdmrdGgLuxAmGGtavg4+6tDKwcSGN4xKGRf7P2Vs5H/p0TXW90v3NAFM
-	 MfZ6XbqBSg5FlqIz0BtqHxCUyqb0mNIR+CgPQKjoYJG1MjMTUMFsYoZ4KDpqbhGhTLrtK
-	 nebjYqjx5tKrBOY82ASpolHJtF9Yf6qxuvmz0YYv7KSrTPZ6x4t/+kejS7/BEVq5b6eMD
-	 R5Y/VoS6TURffgh7UH56e7pT/4dF5sIMojg6f1YWbXoSWpmFl83YPrQhxXl7TLX74wf2u
-	 TcfVvmgcnaDdwI+DpFo7qs7uT/xkMhjrFJfHAPLYZLkEY94PQ5MqpEAcaIzIh2TQ7dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415285;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+	b=4dQUc2YAHhhOGbg/YDu42CMzB9hnebFf1ty6px6WUWAycW2TA2997yaBo6/iY6G7gsnT
+	 VOF96CfkOcqFo5GE1aVU3M4h8HW880XdsDgE+HMRzbFm2c5kzm/q5twGh4fQptjhbL906
+	 rU1fJtx3mhYJ2T+QI7YG8gqrXGj9jv0HeQ/Ff2XVRfjJasSeG+eZYZQbXhQB+unQ4KRPB
+	 rsRkoAi/iCqM2jZ+oNh6DnjlCfM/fOKGlILMpvItLtAE2C8wEfzL3iVUcYcdiyy4lAjtp
+	 /qTdAe7RZnWxxUTtciNp/UxFX4X0mJJPdlKguwcLUviteKFjlq5Ta6Yl/TfwfgWt4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GT5d1lzO;
-	arc=none smtp.remote-ip=209.85.218.49
-Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA3A1606A329
-	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 09:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA3A1606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1F3606A31F;
+	Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GT5d1lzO
-Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c567aacc198so56176466b.3
-        for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 01:31:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797413517; x=1798018317; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=nNb59jGja0SoDPdIQIhbeTD+8uwtJccuwbuxNxP+7GY=;
-        b=GT5d1lzOMvQyk/Uz2NfSBlQ+GTMtcU3l0UqMUILdE/Cx3fP7bPZAXPJ1E9OjgQlWlb
-         4noQkLmTZbLa2mMuYUEL4v2IJkCfIB/uKu//dqwwDBP08N/TYddG56BKVtzfrR65v0Qw
-         Tda4tAHRt2OjkaGpHf/q6pZ5wCA4K7TrDesazaAuNjBTOPqusY/lWqYjp4sZy44F3rWa
-         oBQ9WmMcOe+6EkCKmhm6i0P5bTtWdGjAd7j+bRzPlQDurQjTieUU9u0U/REjcFpX/n9s
-         Lx2NtgJqiXm/txa0fcM3gK4799u6Tq2hrT1TRFXBiq6KAA3IzR1/HFApWJBBB+Agqory
-         QukA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797413517; x=1798018317;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nNb59jGja0SoDPdIQIhbeTD+8uwtJccuwbuxNxP+7GY=;
-        b=fWxvBb2WiApptNaWXEG8CdZUFDS0S44UeGhUbjrxa6w70QVzrULkwGQJiwgBTMC114
-         J4+noRw2pg+Jm9ZVU4dYXZHqGnDU793AOBbVenNb++wW6Df8h4N75f6qN4BByuUu5UQf
-         Z+OC1Ig4UbnDib0LNhlbc0qQS51ljCGmdI/l6TrzWKdgvF4oJNtHLDvTWftCtkHESgrg
-         Rm2iSOr3FXJVgMUUhwg89P63vTF6ESsPTCbWE8Vv5d4T+jOCjxGU31HEmeLOJlf2cvMc
-         ylY6EnZX0n0NXAdFYlYyOq34FslmhhTZ/KHo9W0uuKOCiKp4NAXmYvjvV7iPGDl99EMt
-         Ay+Q==
-X-Forwarded-Encrypted: i=1; AL+hErEyUsrjOofSMCJXv1+aQefepqCHDRxxZXLKB0i+uT/5s02HOUEzI5XSAa9f+Ps6xYKZNsaPMpG3B4+ZHQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWSL/cpsKx98hK0gkN/cgxLJ1O8hkVPesDAlhAwXbKkgk60LY+
-	bEXx8Ud6ymdy/xCJJVb42rbiFxsS+xhWuh32ZJoTsMLGh/uu4WWmCf0a
-X-Gm-Gg: AZFdTZczry23rFhJwu7XZWZv02eHeJ4pGgo7P6bSbaFgE9OLX1NcdruSxZ5JLV74qFQ
-	5KKSt0bQZqp+l4Usp3lw2LoeBdrAQnpLBN5ZmZ/mCYDaCGgZexPnkl45KDOyy5/IIr/waEq0wu1
-	QDqX+dc9kpvF4HepVzaB5HwYS/JKUxqRAyTSvlVIRnzcH0JZTXq2xB9NOWHB3GkE5GW682Y22DZ
-	NgJ6oWS6PoJp0hq4zTDl3SSgF/lOKc2b5uz7pJatcepvPNwwieDhYPsSuk0P5JKhPChpUWSv5Ju
-	oKYfkb41J/BBeh4IVzbFoxgkl6a/sL5ovS5ibMqOeHccFoDYWkhwHyX7dDm4Dsa+LwRonTYwULp
-	O+ybKqh1VWTUoNvKsKfb7Xg642HryWazE2FLIlj6W5tzRE1tKkuI5kJYsXANOWjvDRmorIsQunm
-	EwNCzZuw+veQrk8gJN4gz6ZueBpZOIuIr8IXL6A0ROxF6SWIJNaJWCSyEIyGSwyNd7U3E01+INi
-	kWyJMAGx6mbazyo4Uv7IIT347Rx6drMaXmlR7TJZUCWTcJwU0+YhUAu2tpPmcRx7nQyZ1Z6OAqO
-	au0ePPphbZheHA/dyj55PCTKhvrtZT08/BQ71nJFaGtXRGAFmcOwsqKkMwrbwU/rqCmtxIVBzmU
-	eWvQzjWFDCTUeaWf86OCYY9CtrNGV9vE=
-X-Received: by 2002:a17:907:86aa:b0:c51:37ec:380f with SMTP id a640c23a62f3a-c566e0417a3mr186881866b.0.1797413516902;
-        Wed, 16 Dec 2026 01:31:56 -0800 (PST)
-Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cae31csm63761366b.12.2026.12.16.01.31.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:31:56 -0800 (PST)
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Hans Verkuil <hverkuil+cisco@kernel.org>,
-	Svyatoslav Ryhel <clamor95@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Hao-Qun Huang <alvinhuang0603@gmail.com>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH v2 3/3] staging: media: tegra-video: vi: Reject HFLIP/VFLIP changes while queue is busy
-Date: Wed, 16 Dec 2026 11:31:33 +0200
-Message-ID: <20261216093133.148097-4-clamor95@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216093133.148097-1-clamor95@gmail.com>
-References: <20261216093133.148097-1-clamor95@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2F11F00936;
+	Wed, 16 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797415285;
+	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SaCS9MVMdD12Eo6YRhRnQnHJ8APQKedYb7uTvsYkls2p1PvculyEMw/6Q2byDmNkl
+	 sVPydHhShK/nH5taKJUFI3fCBxOlsCEGG3d4cyX/dlapxJlbTzo1aVuotLJHRdexBC
+	 vz/bFWhpJh5jYfG+Y1hVXG4rQWoLOSKmEY9XPEF/a7/LUU3e/tdnXDeJ+/Wy60LQo0
+	 x1EgHFyqq/++n4vGNZofOL7w0ZkwMRH/DxcJFEQvseYcKOwWViLp/hLt33mfGT4Q66
+	 076TL5VtLGlHBEKXbzrfJMtQBYtXRropwLs94FxrjWRWGs5gYH/QWY/HxrBKKAyfUa
+	 p0UP0Ha+qo4TQ==
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -107,47 +49,60 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the
+ fuse clock
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
+ <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+Date: Wed, 16 Dec 2026 11:01:22 +0100
+Message-Id: <179741528213.27955.6364819737692268504.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-In vi_s_ctrl(), V4L2_CID_HFLIP and V4L2_CID_VFLIP update chan->hflip and
-chan->vflip unconditionally without checking whether the vb2 queue is
-already busy.
+On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
+> From: Sasha Levin <sashal@kernel.org>
+> 
+> The GM20B on Tegra210 often fails to initialize unless the fuse clock
+> is running while the GPU is powered, and the GPUs on the other Tegra
+> generations are expected to have the same requirement. Tegra194 already
+> describes the fuse clock for its GV11B.
+> 
+> Make the fuse clock required for all of them, and list the exact clocks
+> for each GPU instead of allowing either the reference or the fuse clock
+> as the third one: GM20B takes the fuse clock after its reference clock,
+> the others take it after the GPU and power clocks.
+> 
+> The nouveau driver keeps treating the fuse clock as optional, so device
+> trees that lack it continue to work as before.
+> 
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
+> ---
+>  .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
+>  1 file changed, 42 insertions(+), 12 deletions(-)
 
-On Tegra20 and Tegra30, buffer start offsets and U/V plane offsets are
-derived from the active flip configuration during queue setup. If
-userspace allocates buffers with flipping disabled (start_offset = 0) and
-subsequently enables horizontal or vertical flip before starting
-streaming, the VI/CSI hardware programs reverse DMA scan direction while
-buffer DMA addresses still point to the base offset, causing the VI engine
-to write backward outside the allocated buffer.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Return -EBUSY from vi_s_ctrl() when V4L2_CID_HFLIP or V4L2_CID_VFLIP is
-modified while vb2_is_busy(&chan->queue) is true.
+Best regards,
+Krzysztof
 
-Fixes: eeb036ab9ca9 ("staging: media: tegra-video: add H/V flip controls")
-Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
----
- drivers/staging/media/tegra-video/vi.c | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/drivers/staging/media/tegra-video/vi.c b/drivers/staging/media/tegra-video/vi.c
-index d6dd6830e493f..7e091dd421202 100644
---- a/drivers/staging/media/tegra-video/vi.c
-+++ b/drivers/staging/media/tegra-video/vi.c
-@@ -917,9 +917,13 @@ static int vi_s_ctrl(struct v4l2_ctrl *ctrl)
- 		chan->syncpt_timeout_retry = ctrl->val;
- 		break;
- 	case V4L2_CID_HFLIP:
-+		if (vb2_is_busy(&chan->queue))
-+			return -EBUSY;
- 		chan->hflip = ctrl->val;
- 		break;
- 	case V4L2_CID_VFLIP:
-+		if (vb2_is_busy(&chan->queue))
-+			return -EBUSY;
- 		chan->vflip = ctrl->val;
- 		break;
- 	default:
 -- 
-2.53.0
-
+Krzysztof Kozlowski <krzk@kernel.org>
