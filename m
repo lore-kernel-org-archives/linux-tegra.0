@@ -1,45 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415338;
-	b=GK/LhPHN5UrS6z4AC2T9ffXGLdhtpdq+z1SrBdwUXfWw6crX2qYRpEc25q9nKQ+0xbRM
-	 9wN25ITJV6RZ17kjLoGpo6PedmUUapJB9wNaV9l1t9ZdYPegBrK6cOCD3DCiG03IAwdYM
-	 bIvYYaEXb0I3+lp93ZagpEGH5TD+EDujy/K/w3D+6ibcDc60FwnVd2/txn11+a8lLd+ww
-	 gOoctlZ3PGH/A7NaYO16bh7xv7A2zqP+eHbRhTLa9r0N7fAY8cJz7cnZAPGm5m5KY4jFl
-	 1Ao4HFDBgqP10I3qg2ZW9/gKjd0vpT2rFzfeJB63DX9O4AGGIRp/NWMHAxRrILw0a1A==
+	t=1797415895;
+	b=jFak9iARxYDY01aNgOoWlfhbYnRyQYBLoND/a/1n5zTKq+u3SBvv1KYycs6M+bXFMSRh
+	 x6lHxf7nA29MCpzVP0y35U1Mrq/ZgnoFy1Ee9svd3wcsfdz0E4EC9UsEIyw0TkbxPvsW0
+	 qRoBpvhF+w+lZxtA6qCAhtnbVH5cZBTo6b5vMrmk+/upqX7k3Ake+Brc/lkuYxYmSO7mH
+	 7LUwFKeHFkS5mJOU88QcbUuLbtB/RLSCN0qeMvl1QZZqVQy93O2OQTtxZTSiXZoyGlu4L
+	 vKHZ0Zn7fDQYh8r1Cc+6kx5jzxNBYi0KTZpAaRrlP7RvdyAaaZIDkkUH//6+Pgn46Vw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415338;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
-	b=jzZWYPdZ+W2CvkYZ35K4nyDupZn9pa0ygnRxLISpRbDWv5iyePzYgwK38PBS/3oIw1tk
-	 fOEasCsX8GkbHR78wu5GY4KxKaoRPcIPEI2je7kWUtriIUsfuMISvxxi0BgQFJo+0qTsK
-	 WnguQ4XGq8HyG3tAuP7DlGtAZxqsFDNn6Oj4n4LJyAamMm7VmLPeGyaRWfhMJnxvfU75O
-	 syS+KPcnXIGgxCy/pdQmc7gfVqjedCDc1Uud/CuW1O7UKLRbd0Es+Kfe8n+nrnr8uPEQR
-	 iuaXoWUK1cDptwMHHCl5515Zw625YEwSVD8V4z23pMgdduDmZeQTYqBhtU0qY/xUTJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415895;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
+	b=fR6Aqh2nTRtkg6GW9HGiWOvp6nkKczxQchWKPKGjc+rk0XEq/5UnMfFawKMkqzT5JOSc
+	 qprZtFZDWtlHM27tbqQb+x2P4w1ZEW09kQUEXgC9U/Me6PiGA9eq04oJNJKLhDYPYHQFK
+	 Kqv0/xbgebIeYmhYiGZSTPolbfO+kP4GFJJ1SRJ2DGDPCF5VyklrrF1Kp+QSDsMeDjtmO
+	 lEiGNpohOE3ObQBAQXIz5zJRhsnXHFc3TPEj4nuwbTf+WQjBc33WbbvltRzLNRHIMfGl+
+	 cgofaSK4MVg+bLDaN9M/CWNZzKEgIBbuz2CRVYDXZsLhnLXKCjW2h9GTCMRXFDKSLGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF;
+	arc=none smtp.remote-ip=115.124.30.113
+Received: from out30-113.freemail.mail.aliyun.com (out30-113.freemail.mail.aliyun.com [115.124.30.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759D8606A320;
-	Wed, 16 Dec 2026 10:02:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBCA606A322;
+	Wed, 16 Dec 2026 10:11:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBCA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AL6ajVGi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 503DA1F0156B;
-	Wed, 16 Dec 2026 10:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797415338;
-	bh=n/g5X++Yb8xJ43wzu2jmsVVSHxqQ6OVcEjQ02OUoioQ=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=AL6ajVGiX5q+XLx16fyS1ORaY8hwYNE2RNJJ7eOt2rSO6jsITtWRo9tTa0Cnuk/xY
-	 Nnyp2ECC10+hA2BWoIrmHszf06ChJnTTbcScWwn9zV8KdO1yMiwTPLmzsVFXwhSk7B
-	 +/YxxHg59WY7cCq4YrauLWK5oLzvC7B+hJKrtEPJpcuHnG1ngB+0Wbqdc+PM4/4yi2
-	 mUoyU4wqCNBPgV7RqMfUEVeC0AnkJ88yD+4Q60nQoZbCdoKbuVmD2m8wTO3kh+XIau
-	 qmGe773njXfjYveA9oqNwshKoAiMITpFpsiIBxNai1TFp0phnIhLoNW4zK/qmBRwm1
-	 uBEAM9QAaBVfw==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oqFHJULF
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797415889; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=APhrew8gCym7ngKLJYFucWkLC5ePjRjCIf9VY06Kk04=;
+	b=oqFHJULF9yYiChQYaFmHNGpe0cNO/I7bAFbOMIZwQrnfSYJUd0h+L1MGcDeexeIf+uryKQeJMG3pOhm7Tf3hZTlcLVnjrX8Bcz9wTeetioqrhY1lHSGWSf7i5g+K7qTv4YeyIvNr0L6/4vWPJTKtHX3d07/qqO0G0qc6iBDqByc=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHY-z-G_1797415879;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHY-z-G_1797415879 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 18:11:28 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: bwicaksono@nvidia.com,
+	will@kernel.org,
+	mark.rutland@arm.com
+Cc: ilkka@os.amperecomputing.com,
+	jonathan.cameron@huawei.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [RFC] perf/arm_cspmu: nvidia: Clarify PCIE-V2 BDF filter lifetime
+Date: Wed, 16 Dec 2026 18:11:17 +0800
+Message-ID: <20261216101117.3227408-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20260324012952.1923296-5-bwicaksono@nvidia.com>
+References: <20260324012952.1923296-5-bwicaksono@nvidia.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -49,81 +68,48 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 6/6] drm/nouveau/tegra: Keep the fuse clock enabled
- while the GPU is powered
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
- Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
- Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, 
- Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
- <20261216-nouveau-fuse-clk-v3-6-9985d8d6ced4@nvidia.com>
-Date: Wed, 16 Dec 2026 11:02:14 +0100
-Message-Id: <179741533463.27955.10520770394334168404.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
-> From: Sasha Levin <sashal@kernel.org>
-> 
-> Since the GPU on the Jetson TX1 was enabled in commit d1b725476104
-> ("arm64: tegra: p2180: Explicitly enable GPU"), nouveau often fails to
-> bring up the GM20B. Either BOOT_0 reads back garbage ("unknown chipset
-> (5ffefa47)"), or PRI reads of the GPC PLL time out ("MMIO read of
-> 00000000 FAULT at 137000 [ TIMEOUT ]"), or the first register reads in
-> nvkm_device_ctor() stall until an asynchronous SError. How often depends
-> on the board; one board fails on every boot.
-> 
-> nouveau powers the GPU up with the fuse clock gated: since commit
-> 24a15252ff04 ("soc/tegra: fuse: Add runtime PM support"), the Tegra fuse
-> driver only enables that clock around its own fuse reads. NVIDIA's
-> downstream nvgpu driver enables the fuse clock along with the other GPU
-> clocks whenever the GPU is powered. Do the same: take an optional "fuse"
-> clock and keep it enabled from before the GPU rail is turned on until
-> after it is turned off. The clock is optional so that device trees that
-> lack it keep working as before.
-> 
-> Tested on eight Jetson TX1 devkits, on mainline and on v6.18. Without
-> this patch, the GPU failed to come up in 27 of 109 boots; with it, in 11
-> of 291, none of them with a garbage BOOT_0. On the board that failed on
-> every boot, 38 of 40 boots now succeed. The remaining failures are
-> mostly a register read that stalls until an SError; wherever the console
-> shows when, nouveau had already finished probing. Such stalls also occur
-> without this patch and are a separate problem. The Jetson Nano, which
-> shares the Tegra210 GPU node, still works (24 of 24 boots).
-> 
-> Fixes: d1b725476104 ("arm64: tegra: p2180: Explicitly enable GPU")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+Hi Besar,
 
-IMO, your SoB implies that. We do not review our own commits usually.
+I have a question about the expected lifetime of an inherited BDF filter
+in the PCIE-V2 PMU driver.
 
-> Tested-by: Mikko Perttunen <mperttunen@nvidia.com> # GV11B
-> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
-> ---
->  drivers/gpu/drm/nouveau/include/nvkm/core/tegra.h  |  1 +
->  drivers/gpu/drm/nouveau/nvkm/engine/device/tegra.c | 22 ++++++++++++++++------
->  2 files changed, 17 insertions(+), 6 deletions(-)
+On current mainline, pcie_v2_pmu_event_filter() uses the group leader's
+filter when a sibling has no explicit config1 filter and the leader has
+BDF filtering enabled. Perf promotes each surviving sibling to a
+singleton event when the leader is detached, which sets
+sibling->group_leader to sibling.
 
-Except that:
+The following sequence looks possible from the code:
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+1. Open leader L with src_bdf_en=1 and src_bdf=X, and sibling S in the
+   same group without a source filter.
+2. Start both events. S inherits BDF X from L.
+3. Close L while S remains open and active. perf_group_detach() promotes
+   S and sets S->group_leader to S.
+4. pcie_v2_pmu_event_filter(S) now returns the default root-port filter,
+   although S->attr.config1 has not changed. A later schedule-out/in can
+   program this different filter.
 
-Best regards,
-Krzysztof
+Until that rescheduling, validation can also observe a value different
+from the filter still programmed in hardware.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Is falling back to all root ports intentional when a sibling becomes a
+singleton, or should S retain the BDF it inherited from L?
+
+If retaining the inherited BDF is intended, at which point should its
+value be captured: when S is initialized, or when it is first
+successfully scheduled?
+
+This is based on source inspection and a small state model; I have not
+reproduced the sequence on target hardware.
+
+Qoder, an AI coding assistant, helped inspect the perf group lifetime and
+prepare this question. I reviewed the analysis and the validation limit
+above.
+
+Link: https://lore.kernel.org/all/20260324012952.1923296-5-bwicaksono@nvidia.com
+
+Thanks,
+Jiangtian
