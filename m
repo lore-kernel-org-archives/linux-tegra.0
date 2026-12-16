@@ -1,57 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.31
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430081;
-	b=R6Toye3w5ujs3aL42Mji7qGqJR1bP9G60YDuxURr6CxlEAxxiolA38pJoF45KEkPnBz3
-	 Z5EsanBzEny8VdHow/5WW3AfYo1zIgZ7o/qhBijZyJPcQySqWeXqNQRdeXY0omMhxwnRy
-	 GD/R0fNF2qqIYT0nVXEMl+za0O8Zey1HWyKyWwWYkbkMK8wxUQvLzTZyVbzaZMaiMWjKf
-	 vNqTkWgQQamr+qA8gjoUWuHk78wAXiiPLTSzsuVapy3cyyx2ImWkZi3lns+Z2NvqJE1xp
-	 0evR0Doc30BGqIB1IO40EXyieOjehg0Z0UnkobF4b2oU8Jncrh8HWOnlAoiWNTPdd1g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430081;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=OckhF1jfvreula+Zc1YIi7lFA7xcDohgf1KONercD9E=;
-	b=1bN6en5us6x+NDYqiwNxX9BwEOcoPMc+/wOA23QcdlCtUCupWIjj7M9RQacLDFQlZPkc
-	 6UYnjhidRQ5sZ8GsQmypoZCTp/KO9a4WEjImw4X5SCyoWWIPBHNN1LjhMkswIGm4sKplG
-	 4vfCJIR48zSr6O64Nm6YjEfNjCUXfZaAFdw409cwbWvTXc0d/xlZS5Qnb3yawG1PNM2Jm
-	 Ndg1FW2HCQOGWsH0PcgpZoANw7Mrp+ZXaaS/o5rN9JxmSXMJfjpBLYmYRvoQ+r5f4Bu9L
-	 qrx+8oool6L5gkUbyvoEG3LED8esYahL/01qXvbAe33zA0nEqhd7EkGjQsxUxIHhknw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=PvCrO0Xe;
-	arc=none smtp.remote-ip=109.224.244.31
-Received: from mail-24431.protonmail.ch (mail-24431.protonmail.ch [109.224.244.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797432490;
+	b=bAiyuv4043FNUWckCyrqvOjZY2CknVwnwfpFhOFIEvwidjr7pcTkeSI9UmEtCEVOa3MJ
+	 gRNcaplgCw2Z7uBXhHgCeWugI5/dciaGVqppAcwJq886D7YuOxJkI3zHpzm6T9oIv49VP
+	 D5VbvNJNapJp6rz2JxD5em5+iw43egjGcdUiMiX1gcgNadWYcwPtggs9Q3naom9Wf235K
+	 C6dHJEaAPc0p982NUKpJOZk9EqLNjR2p+ECMynnxluV9qERKve3IzNnabhL55Z6ifqDGa
+	 67gNg6ndJNc3CQ78HrbKbUd6I1aUUmD5DgcKwf3zNVGxj+FUh08sjzrwCP7efayhFkQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432490;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	b=5ZJspMEHpMg8eqGhBQwkP0TapLb3UL6o+tHaWe95DF7dxXXROlU5GHD/fZIaqX0CxrBv
+	 raJhnaOqlrXC4scTFdFhYvJbUmCilfE0su29s9BwKQPLnyoI7DThyEcH3JR+89HH0VqbX
+	 v9n74OTrYxRMk8Q/+sUmlSPH25xYY/tATIJp9VLFHNpHBbso81Jr2VnimDv3m86tZbsND
+	 WYhRqErOiLCG2Ogwvq3Z4RAhk/06WDWGGQjZ0fopOvo+lJKRdsgU9beWg7z4kPfwhuMsU
+	 +QRz+NODVbK1X3zdme3kQl7teWPC/xO6dXnG3Hv0UdBZG0P3g1/sqTpee+8Sce1IA6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9qEgmBf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8731606A320
-	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 14:08:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8731606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A50606A31D
+	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 14:48:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=PvCrO0Xe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797430078; x=1797689278;
-	bh=OckhF1jfvreula+Zc1YIi7lFA7xcDohgf1KONercD9E=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=PvCrO0Xee6CRZcLcp+PRhzkeK3o4Xk/xR0WVn8ASvQLhC/jb0Nle9zyhbkwjM4jvn
-	 d4IaTMVnTob9PloPG6GtchDFtg3xGnbzlMAzab9g9PehVWSuCsKPTv4RPaH5wFqtnU
-	 LA6wSOef2y1PAmwva4xPXzkX7zpg9lxt+XLJ7baO/XCPtUm9RR4thu1cvdwif7udj8
-	 462aHVMrUDKQ/6/H7Hw7CXhguXk6P1KOWjVKsYaCWt1j73yWEu7hC0M3QpCwREK64V
-	 gZGoGU3jnL0LVOgjuryZpDKbnddjOiBwYc+L0VtJH2gUrjyT7WQrzyD7Uz0QYVRA+t
-	 XdD5oRRkHfBTA==
-Date: Wed, 16 Dec 2026 14:07:53 +0000
-To: "Rafael J. Wysocki" <rafael@kernel.org>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Viresh Kumar <viresh.kumar@linaro.org>, Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "linux-pm@vger.kernel.org" <linux-pm@vger.kernel.org>, "linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>, Aaron Kling <webgeek1234@gmail.com>, Sumit Gupta <sumitg@nvidia.com>
-Subject: [PATCH] cpufreq: tegra: Free policy-owned OPP frequency tables
-Message-ID: <gFOvpFb-l8qTvZqmVUkPX6lsRWmY5Lr8g0ioVe3IMK1wP4zIysTd1tCeg-wMdrVLZmHsRHWjj6pBNZ2T1zCBTwiDHP1BEl2tfq-b2-KkemA=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: f6d2eba0b2907d567c8c11cb2e8bdc4e2007e7e0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h9qEgmBf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797432490;
+	b=v5cHdmofTT5leebbu33jPqMDJvhzlFqKLc3m2Nr225hxlp3ryXtvkmxjZJJMXBOZ9oJS
+	 cXK51zH/JQqa7YNXFPnkT3Dn2HITXKX9q0dCprECI9GggfDPc06MjfGoYX9uj6W+hREhH
+	 g9uI4rwdW480U1xAszRcLmpF5+bDWoHUvVrhQApPCe+QbT1jtaV3y9h82MkPtxZw6MmF/
+	 FSKbeSNw9Qm6nbFfYH3JmAckYeCsUQ/R2OfGt0LdzTiMtSuzd+35E65MI28T7bNGFGjTG
+	 QjYULgqo/puqnv6jHvwohYj7WBiqtx+u0fhE4KRPsPYFyhQ9/dA2HAqOlDRM8C5ZUqw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797432490;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	b=yiMH+c6v+V5Dv+ltiuJvB1Iz1kKOFZTq4P7BQQ2eWErnZtxKQXuSN0iJ6UFIr1NdiDeT
+	 ySLHnHTSBHPar+xysA6buSMzFFOU5+UKJkxTdwBH/31Srbmjz2sU7lXbhDhyZ8kgDpLNo
+	 1c8w7tqMR3Okt//RAZhxFb9s1TiwJHiaQrNBk+bPpP4iI8SV1Z+VBimw9Nf8lgyJSq+c4
+	 +ZYSiZISYcB56foEJ8aItSKS8ZbRLf5LYHfbBy/YM2jgVKmqP/OmVsJisOXdmdg3BJPpX
+	 qiWiEG0tCBI0wHX1sWvWRqZk4fYxQGLsdALvxQnGI5a2lnhAj+/5rApeKw8taQL+q6Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2FF711F00936;
+	Wed, 16 Dec 2026 14:48:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797432490;
+	bh=/ytBRGdNCYy6kDAuYgfedAkXPPDjDI3aQaHt7X1DhQ4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=h9qEgmBfeoA6N+LiKTsFmzhdIZp1LEmUmLuoMYjLFFlnL6v+cokjirZRtfpFBcF1N
+	 EpbuJkFIrIgx9Wurnm0aJ0aDfoEIU3fN+RRi/X92h86QrRNlvMKT5Sxa8e0LfUMc+i
+	 bjbeyD2wMs80KAGFzkE62So284t5orMpSDRzv/NMOTvF4H5CyaU+IdtDfO95YCGflh
+	 4ZW5EKWHf5AA24fNtOfUZwe0ItPtUqHyFbeOy+PuphV81ptTA20dyS4sKajz2wNkRz
+	 un0TwchTpz97qBpjZwqT+OyLSzDHQVQFr0CvWhEYseLgKrf58HWm4a5T+DzLyNskVS
+	 3pOi5H5H1GQiQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7B6A15475C;
+	Wed, 16 Dec 2026 14:48:08 +0000 (UTC)
+From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
+Subject: [PATCH v2 00/11] drm/panel: rework orientation handling
+Date: Wed, 16 Dec 2026 16:47:36 +0200
+Message-Id: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -61,222 +83,221 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAIikImsC/02Nyw6CMBBFf4V07ZC2yENX/odhUcsgNdBipxAN4
+ d8tsHExk5zk3nsWRugNErsmC/M4GzLORpCnhOlO2SeCaSIzyWUhpCig8QOMymIPLhZtUCE2oMk
+ bqQSWqsILi93RY2s+++69Ppimxwt12Ma2RGcoOP/dxbPYcocj3p+jnawmmAVwyDHjJVfZuazam
+ yNK35PqtRuGND5Wr+v6A/tjckjNAAAA
+X-Change-ID: 20261216-drm-panel-orientation-d5d2a1e7a8e9
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
+ Kyungmin Park <kyungmin.park@samsung.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
+ Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
+ Yannick Fertre <yannick.fertre@foss.st.com>, 
+ Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
+ Philippe Cornu <philippe.cornu@foss.st.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
+ Javier Martinez Canillas <javierm@redhat.com>, 
+ Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Purism Kernel Team <kernel@puri.sm>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
+ linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>, 
+ Linus Walleij <linusw@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7965;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=5oQOXPKJx4gvGFgEjVNYDDUKdOKXx+HI+rc3Q04GYmw=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIqSgah3zxja9eopxf0oDgYY6YpejBIWP8Lsbw
+ mISGgJhmeGJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayKkoAAKCRCLPIo+Aiko
+ 1YQ6CACKI6aEUwRePu8PW+pUMyMq1wQjx9PPYfWVCuoVqMk+m46wELBqmB4oEyGv8mpFFnrJln3
+ TRVMon96uMsO40XHeuRvLhyHU/pZBHQ2VHJZm39zD9TLSMp8BD1K5gVlHKp/XMfHvtPHM93KXvB
+ OgvLgV5nVtQWj00+cnRvoLNb+rFg2s+tFdYi1Thhnh1em0WOxYI3TokVx+ENztLfzYqKl14Kded
+ KYa8K1OGLNbg/GUyWcZK7d3mTCQP1G39mEv68wfU39YkHIcGDC06mIiYRzaGEzcMFdzcLMEwOu3
+ xbVjhN4oZ70SnBWOIe9ROBPhO84+MnRgq9jUwJBtNqaD3eiS
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Endpoint-Received: by B4 Relay for
+ dmitry.baryshkov@oss.qualcomm.com/default with auth_id=1899
+X-Original-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Reply-To: dmitry.baryshkov@oss.qualcomm.com
 
-Tegra186 and Tegra194 allocate a frequency table for the optional OPP and
-interconnect path. Policy exit leaves it allocated, while the alternative
-BPMP LUT belongs to the platform device.
+The panel orientation comes from the common "rotation" DT property, but
+the panel core leaves it to the drivers: 24 of them parse it with
+identical code and return it from get_orientation(), the rest ignore it.
+Some also set it on the connector from get_modes(), as a stopgap for the
+display drivers which use the panel directly and never set it. That is
+too late: by then the connector is registered and the property can no
+longer be attached properly.
 
-Free only the policy-owned table on exit. Add the missing Tegra186 exit
-hook and release its static OPP table there. Also unwind the OPP table and
-any allocated frequency table when setup fails, and reject a LUT with no
-matching OPP entries.
+Make the display drivers which use a panel directly set the orientation
+when they create the connector, drop the get_modes() workaround, parse
+the property once in the panel core and remove the get_orientation()
+callback. Converting those display drivers to the bridge API would be
+the proper fix, but it is a separate and much bigger project.
 
-An ARM64 QEMU KUnit test called the exit paths with synthetic policies.
-Tegra186 had no exit callback and Tegra194 freed no dynamic table before
-this change. Both now release policy-owned tables without freeing the
-BPMP-owned LUT. Actual Tegra BPMP hardware was not tested.
+These are patches 15-25 of the series letting the panels use the atomic
+state; patches 1-14 of it have been applied.
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
+Behaviour changes worth knowing about:
 
-Fixes: 85976d3774be ("cpufreq: tegra186: add OPP support and set bandwidth"=
-)
-Fixes: f41e1442ac5b ("cpufreq: tegra194: add OPP support and set bandwidth"=
-)
+- All panels honour "rotation" now. Among the in-tree DTs this only
+  changes the Motorola Mapphone panel (panel-dsi-cm, rotation = <90>).
 
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
+- An invalid "rotation" value fails devm_drm_panel_alloc() for every
+  panel, not only for the drivers which parsed the property.
+
+- sun6i_mipi_dsi, sti_dvo and the Tegra DSI get their panel only after
+  the DRM device has been registered. That is a problem of these host
+  drivers, not of the panels: at that point it is too late to attach
+  the orientation property to the connector, whoever does it. The
+  get_modes() workaround in some panel drivers only papered over it,
+  with a warning, and it is gone now. None of the in-tree boards using
+  these hosts has a rotated panel. Boards with rotated DSI panels on
+  sun6i_mipi_dsi are on their way, and Romain Tisserand is reworking the
+  sun6i_mipi_dsi driver to handle the panel orientation [1].
+
+[1] https://lore.kernel.org/r/20261101203406.1360656-1-romain.tisserand@gmail.com
+
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/cpufreq/tegra186-cpufreq.c | 35 ++++++++++++++++++++++++++----
- drivers/cpufreq/tegra194-cpufreq.c | 26 ++++++++++++++++++----
- 2 files changed, 53 insertions(+), 8 deletions(-)
+Changes in v2:
+- Split out patches 15-25 of v1, patches 1-14 were applied
+- Made the error handling consistent in the driver patches (Luca)
+- Link to v1: https://patch.msgid.link/20261026-drm-panel-funcs-v1-0-5e3070a3478f@oss.qualcomm.com
 
-diff --git a/drivers/cpufreq/tegra186-cpufreq.c b/drivers/cpufreq/tegra186-=
-cpufreq.c
-index 549a678cf9634b47ca89747d3aece55fa4eb90a6..ebaa35666141cc82d3e3fda4b98=
-b01aab021edc9 100644
---- a/drivers/cpufreq/tegra186-cpufreq.c
-+++ b/drivers/cpufreq/tegra186-cpufreq.c
-@@ -8,6 +8,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/slab.h>
- #include <linux/units.h>
-=20
- #include <soc/tegra/bpmp.h>
-@@ -122,7 +123,8 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpuf=
-req_policy *policy,
- =09max_opps =3D dev_pm_opp_get_opp_count(cpu_dev);
- =09if (max_opps <=3D 0) {
- =09=09dev_err(cpu_dev, "Failed to add OPPs\n");
--=09=09return max_opps;
-+=09=09ret =3D max_opps ?: -EINVAL;
-+=09=09goto remove_opp;
- =09}
-=20
- =09/* Disable all opps and cross-validate against LUT later */
-@@ -136,8 +138,10 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpu=
-freq_policy *policy,
- =09}
-=20
- =09freq_table =3D kzalloc_objs(*freq_table, (max_opps + 1));
--=09if (!freq_table)
--=09=09return -ENOMEM;
-+=09if (!freq_table) {
-+=09=09ret =3D -ENOMEM;
-+=09=09goto remove_opp;
-+=09}
-=20
- =09/*
- =09 * Cross check the frequencies from BPMP-FW LUT against the OPP's prese=
-nt in DT.
-@@ -151,12 +155,16 @@ static int tegra_cpufreq_init_cpufreq_table(struct cp=
-ufreq_policy *policy,
-=20
- =09=09ret =3D dev_pm_opp_enable(cpu_dev, pos->frequency * HZ_PER_KHZ);
- =09=09if (ret < 0)
--=09=09=09return ret;
-+=09=09=09goto free_table;
-=20
- =09=09freq_table[j].driver_data =3D pos->driver_data;
- =09=09freq_table[j].frequency =3D pos->frequency;
- =09=09j++;
- =09}
-+=09if (!j) {
-+=09=09ret =3D -EINVAL;
-+=09=09goto free_table;
-+=09}
-=20
- =09freq_table[j].driver_data =3D pos->driver_data;
- =09freq_table[j].frequency =3D CPUFREQ_TABLE_END;
-@@ -169,6 +177,12 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpu=
-freq_policy *policy,
- =09tegra_cpufreq_set_bw(policy, freq_table[j - 1].frequency);
-=20
- =09return ret;
-+
-+free_table:
-+=09kfree(freq_table);
-+remove_opp:
-+=09dev_pm_opp_of_remove_table(cpu_dev);
-+=09return ret;
- }
-=20
- static int tegra186_cpufreq_init(struct cpufreq_policy *policy)
-@@ -246,6 +260,18 @@ static unsigned int tegra186_cpufreq_get(unsigned int =
-cpu)
- =09return (cluster->ref_clk_khz * ndiv) / cluster->div;
- }
-=20
-+static void tegra186_cpufreq_exit(struct cpufreq_policy *policy)
-+{
-+=09struct tegra186_cpufreq_data *data =3D cpufreq_get_driver_data();
-+=09unsigned int cluster =3D data->cpus[policy->cpu].bpmp_cluster_id;
-+
-+=09if (policy->freq_table =3D=3D data->clusters[cluster].bpmp_lut)
-+=09=09return;
-+
-+=09kfree(policy->freq_table);
-+=09dev_pm_opp_of_cpumask_remove_table(policy->related_cpus);
-+}
-+
- static struct cpufreq_driver tegra186_cpufreq_driver =3D {
- =09.name =3D "tegra186",
- =09.flags =3D CPUFREQ_HAVE_GOVERNOR_PER_POLICY |
-@@ -254,6 +280,7 @@ static struct cpufreq_driver tegra186_cpufreq_driver =
-=3D {
- =09.verify =3D cpufreq_generic_frequency_table_verify,
- =09.target_index =3D tegra186_cpufreq_set_target,
- =09.init =3D tegra186_cpufreq_init,
-+=09.exit =3D tegra186_cpufreq_exit,
- };
-=20
- static struct cpufreq_frequency_table *tegra_cpufreq_bpmp_read_lut(
-diff --git a/drivers/cpufreq/tegra194-cpufreq.c b/drivers/cpufreq/tegra194-=
-cpufreq.c
-index cf493a03b6e518563d4e7a75fd9f2aab7c7b5c75..8402471e3897b8c6f61fb3f4f2b=
-adfb6cd3caeee 100644
---- a/drivers/cpufreq/tegra194-cpufreq.c
-+++ b/drivers/cpufreq/tegra194-cpufreq.c
-@@ -576,7 +576,8 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpuf=
-req_policy *policy,
- =09=09max_opps =3D dev_pm_opp_get_opp_count(cpu_dev);
- =09=09if (max_opps <=3D 0) {
- =09=09=09dev_err(cpu_dev, "Failed to add OPPs\n");
--=09=09=09return max_opps;
-+=09=09=09ret =3D max_opps ?: -EINVAL;
-+=09=09=09goto remove_opp;
- =09=09}
-=20
- =09=09/* Disable all opps and cross-validate against LUT later */
-@@ -595,8 +596,10 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpu=
-freq_policy *policy,
- =09}
-=20
- =09freq_table =3D kzalloc_objs(*freq_table, (max_opps + 1));
--=09if (!freq_table)
--=09=09return -ENOMEM;
-+=09if (!freq_table) {
-+=09=09ret =3D -ENOMEM;
-+=09=09goto remove_opp;
-+=09}
-=20
- =09/*
- =09 * Cross check the frequencies from BPMP-FW LUT against the OPP's prese=
-nt in DT.
-@@ -611,12 +614,16 @@ static int tegra_cpufreq_init_cpufreq_table(struct cp=
-ufreq_policy *policy,
-=20
- =09=09ret =3D dev_pm_opp_enable(cpu_dev, pos->frequency * KHZ);
- =09=09if (ret < 0)
--=09=09=09return ret;
-+=09=09=09goto free_table;
-=20
- =09=09freq_table[j].driver_data =3D pos->driver_data;
- =09=09freq_table[j].frequency =3D pos->frequency;
- =09=09j++;
- =09}
-+=09if (!j) {
-+=09=09ret =3D -EINVAL;
-+=09=09goto free_table;
-+=09}
-=20
- =09freq_table[j].driver_data =3D pos->driver_data;
- =09freq_table[j].frequency =3D CPUFREQ_TABLE_END;
-@@ -626,6 +633,12 @@ static int tegra_cpufreq_init_cpufreq_table(struct cpu=
-freq_policy *policy,
- =09dev_pm_opp_set_sharing_cpus(cpu_dev, policy->cpus);
-=20
- =09return ret;
-+
-+free_table:
-+=09kfree(freq_table);
-+remove_opp:
-+=09dev_pm_opp_of_remove_table(cpu_dev);
-+=09return ret;
- }
-=20
- static int tegra194_cpufreq_init(struct cpufreq_policy *policy)
-@@ -708,8 +721,13 @@ static int tegra194_cpufreq_offline(struct cpufreq_pol=
-icy *policy)
-=20
- static void tegra194_cpufreq_exit(struct cpufreq_policy *policy)
- {
-+=09struct tegra194_cpufreq_data *data =3D cpufreq_get_driver_data();
-+=09u32 clusterid =3D data->cpu_data[policy->cpu].clusterid;
- =09struct device *cpu_dev =3D get_cpu_device(policy->cpu);
-=20
-+=09if (policy->freq_table !=3D data->bpmp_luts[clusterid])
-+=09=09kfree(policy->freq_table);
-+
- =09dev_pm_opp_remove_all_dynamic(cpu_dev);
- =09dev_pm_opp_of_cpumask_remove_table(policy->related_cpus);
- }
+To: Andrzej Hajda <andrzej.hajda@intel.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Robert Foss <rfoss@kernel.org>
+To: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>
+To: Jonas Karlman <jonas@kwiboo.se>
+To: Jernej Skrabec <jernej.skrabec@gmail.com>
+To: Luca Ceresoli <luca.ceresoli@bootlin.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Inki Dae <inki.dae@samsung.com>
+To: Seung-Woo Kim <sw0312.kim@samsung.com>
+To: Kyungmin Park <kyungmin.park@samsung.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+To: Stefan Agner <stefan@agner.ch>
+To: Alison Wang <alison.wang@nxp.com>
+To: Paul Kocialkowski <paulk@sys-base.io>
+To: Yannick Fertre <yannick.fertre@foss.st.com>
+To: Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>
+To: Philippe Cornu <philippe.cornu@foss.st.com>
+To: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+To: Alexandre Torgue <alexandre.torgue@foss.st.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+To: Samuel Holland <samuel@sholland.org>
+To: Thierry Reding <thierry.reding@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+To: Jonathan Hunter <jonathanh@nvidia.com>
+To: Jessica Zhang <jesszhan0024@gmail.com>
+To: Douglas Anderson <dianders@chromium.org>
+To: Ondrej Jirman <megi@xff.cz>
+To: Javier Martinez Canillas <javierm@redhat.com>
+To: Igor Reznichenko <igor@reznichenko.net>
+To: Michael Walle <mwalle@kernel.org>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Jagan Teki <jagan@edgeble.ai>
+To: Jianhua Lu <lujianhua000@gmail.com>
+To: Guido Günther <agx@sigxcpu.org>
+To: Purism Kernel Team <kernel@puri.sm>
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: linux-sunxi@lists.linux.dev
+Cc: linux-tegra@vger.kernel.org
+Cc: Romain TISSERAND <romain.tisserand@gmail.com>
 
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
+---
+Dmitry Baryshkov (11):
+      drm/bridge: anx6345: set the panel orientation on the connector
+      drm/exynos: dpi: set the panel orientation on the connector
+      drm/fsl-dcu: set the panel orientation on the connector
+      drm/logicvc: set the panel orientation on the connector
+      drm/stm: lvds: set the panel orientation on the connector
+      drm/sun4i: set the panel orientation on the connector
+      drm/tegra: sor: set the panel orientation on the connector
+      drm/panel: drop the orientation workaround from get_modes()
+      drm/panel: read the panel orientation in the core
+      drm/panel: use the orientation from the panel core
+      drm/panel: remove the get_orientation() callback
+
+ drivers/gpu/drm/bridge/analogix/analogix-anx6345.c |  7 ++++++
+ drivers/gpu/drm/drm_connector.c                    |  8 +++----
+ drivers/gpu/drm/drm_panel.c                        |  9 ++++++++
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c            |  7 ++++++
+ drivers/gpu/drm/fsl-dcu/fsl_dcu_drm_rgb.c          |  7 ++++++
+ drivers/gpu/drm/logicvc/logicvc_interface.c        |  7 ++++++
+ drivers/gpu/drm/panel/panel-anbernic-td4310.c      | 14 -----------
+ .../gpu/drm/panel/panel-boe-th101mb31ig002-28a.c   | 25 --------------------
+ drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c     | 22 ------------------
+ drivers/gpu/drm/panel/panel-chipone-icna35xx.c     | 16 -------------
+ drivers/gpu/drm/panel/panel-chipwealth-ch13726a.c  | 16 -------------
+ drivers/gpu/drm/panel/panel-edp.c                  | 22 ------------------
+ drivers/gpu/drm/panel/panel-elida-kd35t133.c       | 16 -------------
+ drivers/gpu/drm/panel/panel-focaltech-ota7290b.c   | 17 --------------
+ drivers/gpu/drm/panel/panel-himax-hx83102.c        | 14 -----------
+ drivers/gpu/drm/panel/panel-himax-hx8394.c         | 16 -------------
+ drivers/gpu/drm/panel/panel-ilitek-ili7836a.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9488.c       | 14 -----------
+ drivers/gpu/drm/panel/panel-ilitek-ili9806e-dsi.c  | 14 -----------
+ drivers/gpu/drm/panel/panel-ilitek-ili9881c.c      | 27 ++--------------------
+ drivers/gpu/drm/panel/panel-ilitek-ili9882t.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-jadard-jd9365da-h3.c   | 13 -----------
+ drivers/gpu/drm/panel/panel-lvds.c                 | 21 -----------------
+ drivers/gpu/drm/panel/panel-novatek-nt36523.c      | 16 -------------
+ drivers/gpu/drm/panel/panel-novatek-nt36850.c      | 15 ------------
+ drivers/gpu/drm/panel/panel-renesas-r63419.c       | 17 --------------
+ drivers/gpu/drm/panel/panel-simple.c               | 21 -----------------
+ drivers/gpu/drm/panel/panel-sitronix-st7701.c      | 20 ----------------
+ drivers/gpu/drm/panel/panel-sitronix-st7703.c      | 14 -----------
+ drivers/gpu/drm/panel/panel-sitronix-st7789v.c     | 20 ----------------
+ drivers/gpu/drm/panel/panel-visionox-vtdr6130.c    | 16 -------------
+ drivers/gpu/drm/stm/lvds.c                         |  6 +++++
+ drivers/gpu/drm/sun4i/sun4i_lvds.c                 |  7 ++++++
+ drivers/gpu/drm/sun4i/sun4i_rgb.c                  |  7 ++++++
+ drivers/gpu/drm/tegra/sor.c                        |  7 ++++++
+ include/drm/drm_panel.h                            | 19 +++++++--------
+ 36 files changed, 80 insertions(+), 449 deletions(-)
+---
+base-commit: e46572d1a0d23f5444252492b6a6e7de6c699edc
+change-id: 20261216-drm-panel-orientation-d5d2a1e7a8e9
+
+Best regards,
+--  
+With best wishes
+Dmitry
 
 
