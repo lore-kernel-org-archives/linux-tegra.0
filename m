@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.65
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.4
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797390706;
-	b=pBjMqvkJVtw9CSmMWg3GFm3erFH2SmV7eI7uuKN1euKD21/zgyIwGTE/P8iD3YmMlZXT
-	 zxzT79I+t9mvDqRjxzQFtO65foLJU03K4xdNMkmqCu7eMSxTB8sSoX1s6rfcm7TZqoHnb
-	 lEeVAiSl+ZlInr9BYp3sCklaHN4/nql87Uz8rtY4GyP1mES+DW7Mblb2ZEAPAxsGzOWMx
-	 A37aGnXdck76HG2EofBQaSxhcAi7vzNPf3YAHkx4Fz2P0/NthWHvw7A6MVlP5giylJ7w/
-	 qim76WvDiyY1HQywPsr51cjXZ7rFoq7qK2sc2mX7g1/NpL0jds6uuabhMKvO2MNDl0Q==
+	t=1797390719;
+	b=niQTXRjdrx5kn+FChAjsMSsROjTrGh+4AmwrLJzELxhyOx53eNzZQCQON4ejLeHAR9yw
+	 vQM+TJ185Xbj1+q4411RcscSdri2v11TGrOXSLMhraqOz9BxIrQnV9uQ1LzWW5kCLUoqI
+	 w99gehMceGXazHNk9kIHpBgIsemILgH967ZiLfLnOncYj/Bt6kcEFaF4+omzrSVfBVDCt
+	 3GW+PKipDMmfHZax3mxN+ziWMhMJfHeGEe2WZDEQut3Wtgddve/XhB9K9pZjKloQQcuMC
+	 yau641MiyzXO1KHOhRurbfCNaBQgLfhS+jxLpsAC2S8b//TLzpm5nudVtBgln5fwl4A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797390706;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797390719;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:X-Mailer:X-ClientProxiedBy:MIME-Version:
@@ -25,61 +25,61 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ZvY4AZYqF14t0wVlnHsNV+EjpEoNiBaddge8XrA3LP8=;
-	b=T23o3q4b/JW4M8SZUyjfqtF79ymbtePih0OQI0yXBKD3kDp+YQmACoutCgMxUGY3w+wa
-	 USGB9oZiKyUEyYs62z6/6HsQGlG4FQh6hhJY1YH7A5fx0j6pR+ynwybH4En30DMgSbHTW
-	 FDbmO+TN/84iS7ishZqnMUpO4bfllDuTZL6rsqYF5c7ZUBX/aeONcU6+2RV5fjXUN9Nio
-	 cmoeVok/luV9abH21YDxy0LT2yaAQ6SFVa+NrDOQpcCWtE+b1znnJNF6JPcyPkYjBfiGU
-	 /HhFhkckMWqQ7zP8QvdiFAtZ2Y/zE2OqQ2zuKiY5Du8Jvd/Au1CGrq2RwjAVyFEae/Q==
+	bh=bYECmp8nWGW6LzkwJ7Nv+Y6D0MoscUfxDxiwx9hQMjM=;
+	b=oYkyNZjBTSkhiLPlYH5D/DIcGdqBFDcTm3wYcKCgq+0nx6pT/OEDhnx5rz2L5uEDoZUH
+	 x9qVDHQBNyzfzSLD2Np/ee3imrDV+3Ec+QKRS02PGs13PWuenswzjw377YXAXjAqypqfN
+	 ZY+GNHmaVGZhTsRj5qwrdzf+zheXqyjDgsCxEN2srEnV1sYmweO4y99z6xmYoaDGCL2S7
+	 BEysQyfayt+Fw2tFZQb05T3ZGfXTi8ZPTqp6R1IM1ZrAMD7wmQvh4K/oQXNVFMon9Cs41
+	 uOrewqcJfn5BIIB7+mXfNW3ND3SM1yC7ra9pZirmZ8TC3XRgCQyd37+UfpVcqQcxCOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZOzaH5y3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.65
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012065.outbound.protection.outlook.com [52.101.48.65])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqAN8s8j;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.4
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012004.outbound.protection.outlook.com [52.101.48.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8AE606A321;
-	Wed, 16 Dec 2026 03:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8AE606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B1DB606A68A;
+	Wed, 16 Dec 2026 03:11:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B1DB606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ZOzaH5y3
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=QqAN8s8j
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZlZxjOiIO1CxuaraAGa5DGeC2YY/GYhDxt4tCuMZbXmZgEcKCmFJxaeghazqAZ90jFGDarpjXd+EU4v55Z0a1OHeXbYtmMoAg3KmsErnf62sBj+MwjHDPBOcZP2PWcOT13+s6X42nmW50fgUXuuYTYBtfCcDChUZZuFZNrum+WOUL0osLfz9oEx/Vg5awtfH98e5bb31RK1xSe414QJ+xygmYsqXfmaFvrJ6gupRFCTOZrFiRNuheLxMFI2rd1rpxLVnW37oUDTmgOYZFfde39vCeoBX4/YHSSggG1lKtTJeZm8PVvAq4Kzu6jnUqXGGD+noXP4/bUPhuY/XzFrUOA==
+ b=IsSME0MkoNOHllg41/3p2ffTlWXmkNMpaB3enQRU6vlNW7u9BgPTkDSgxZRBzHWvkprYuQkE8liEI9xx6xM8SRPOCcU1udwMmlJldQABeiWRZdX3E8fDATWRIc5w/++NKo/bELON0ehG/B2MTnq+FkE7V99nrO3NatQczjTgOvzsYBOgUCLGxIEKFKgrSBBnCeTFhYAlezu47TrTzeU1WHb4SWSSMukzHK5XDGQr+vsWXGtCMtN6uHHDyDDUJYX6M0O0qH85ydHgct/MMAuJqj7sQ3jKOgiqh2X2mLgIOM9iFDycAbz+43jvSlN6bmjNNsQ6ZUke1iEWzDzX0hk9eQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ZvY4AZYqF14t0wVlnHsNV+EjpEoNiBaddge8XrA3LP8=;
- b=UoswLZhLBii4mSUHTdowk1DAWvT7AnvOZPgbPl8yJ6SYmkS47DF9b2Y4YyYnhXrlgpq7k4gcyM639DqbE9IhiRbFNxcfopCzo4yfJO+Oii1GMRguAxVq5hTH8abJgvw2AsxLs4gs1hj0V5mKh3qSdfJx7bAEgjYocFwoPDJMkZx43kkZMrDt441Rvt6jm/rybguRwtm6luW1sRNRMwK0vEQOOWMhVmihe/iaxoaJjrGg+d1YvTj7qXnaCaSw/j6JHWkf78hM7zTGl8hYZi6X43tECVAIfg2HRX6h4B0oK9wizxnlFW2f0wXJvXAEiU1OXyFkIIlPRDVczR+Xzl7cvQ==
+ bh=bYECmp8nWGW6LzkwJ7Nv+Y6D0MoscUfxDxiwx9hQMjM=;
+ b=PunUCBysaKa7oEapEYJD2SXDvtUEX6QY33lr/5CiXN+6IMiSnUFY1Oi6oET2xVSOGkeqS7247LGUEwxI+xf0htLE+b8aBPFdK2V1ViEDFldEUv+G7BAbfmkR084pHZYmDAwvJrzBPbm2lf35SHpk3w3KcdulgI+TYMTJY2vLQr2SKmiu7zcwRnDlBvS1pigzPDpMBWDgRGeoG1jQht7FMsO/F5WugyLAU978UxTMHLawiIWEPeYZS2+VcA4uRVtmEu8vIvIY6fm97P7HqDGFQc/3OavJUpUkCzvW01c8Ih3ssS3YtUu8C0nYT3uBUX3Vf1RAC8jWQlM5pppmUqhqdw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ZvY4AZYqF14t0wVlnHsNV+EjpEoNiBaddge8XrA3LP8=;
- b=ZOzaH5y3RKQ+Od+KnvTLNT26MK6PkweVqwc0MezuTyAHIh9ljCu0E8ZCWivfSN/cVlOMsHM8f4TEvr73RryA/jYTYjub7Haa0nssPxdY2EU5iuBB0/+ZWTTGej/RHZSFh6HhAxIDFbTOn8ERz7X1+V7ZhsUMoUZuJYxuNkvdnh0V/f9Jztc5td1iRHkH2zDNPNh9komlOGgo+7jhzIXtC0elVij/CdocMhS3eh43P3gXXjeg3PxGa3zpaVSyy/g4aB6X1FM1VJ+oUqCSLUm0FU4q1eU1oWzprn9bu0FWp+emGqcWLcJRIy1l5iCqDJqbNYpDas0U/gOVySew1W6SMQ==
+ bh=bYECmp8nWGW6LzkwJ7Nv+Y6D0MoscUfxDxiwx9hQMjM=;
+ b=QqAN8s8jJfU/oM98JbkYU/z6i1SZzQ6x9ye8hHvjRuGaeHCTbPANy+v0ZJRgy1fJW666nryc9pDhhNTii7N3HzdwEhL0btBm9fsPsdXnLALhHX+KaNwp1OfGJ214B0kUw+1wlj2ZTcHoYjLcEb1VzSihoY+46eknklbFRvYy5MUJhSMzdLuCV+YRcYc/a0x6I6JGV3oWbogpnp8z3iIyyO9F2cSbspzTm/uVi36MvnyvGs2TPOiUX91AEFqfw8A5ytYdpEppH8bu/FlGDlN5I9KQpmjwEDYvhlKfdWfsTBIYSIwtXp/irec/sD7Rx1P6h6ssjRB1PnOwx5MIBNYRvg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
  by IA0PR12MB7649.namprd12.prod.outlook.com (2603:10b6:208:437::17) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 03:11:41 +0000
+ 2026 03:11:55 +0000
 Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
  ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 03:11:41 +0000
+ 03:11:55 +0000
 From: Mikko Perttunen <mperttunen@nvidia.com>
-Date: Wed, 16 Dec 2026 12:11:22 +0900
-Subject: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the fuse
- clock
+Date: Wed, 16 Dec 2026 12:11:25 +0900
+Subject: [PATCH v3 4/6] arm64: tegra: Add the fuse clock to the Tegra186
+ GPU
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+Message-Id: <20261216-nouveau-fuse-clk-v3-4-9985d8d6ced4@nvidia.com>
 References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
 In-Reply-To: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
 To: Thierry Reding <thierry.reding@kernel.org>, 
@@ -98,8 +98,8 @@ To: Thierry Reding <thierry.reding@kernel.org>,
  devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
  linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16-dev
-X-ClientProxiedBy: OS3P286CA0077.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:604:201::20) To SJ2PR12MB9161.namprd12.prod.outlook.com
+X-ClientProxiedBy: OS7PR01CA0210.jpnprd01.prod.outlook.com
+ (2603:1096:604:24a::12) To SJ2PR12MB9161.namprd12.prod.outlook.com
  (2603:10b6:a03:566::20)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -112,173 +112,100 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|IA0PR12MB7649:EE_
-X-MS-Office365-Filtering-Correlation-Id: b25a3252-00af-45a3-80e8-08df5b224e93
+X-MS-Office365-Filtering-Correlation-Id: b4af1d17-f20c-4055-0f61-08df5b225685
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|10070799003|23010399003|366016|1800799024|261021121427099003|11063799006|261026121527099003|261022105027099003|261021123027099003|261009223027099003|261026140227099003|921020|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|376014|7416014|10070799003|23010399003|366016|1800799024|261021121427099003|11063799006|261022105027099003|261021123027099003|261009223027099003|261026140227099003|921020|18002099003|22082099003|56012099006|261102123227099003|261028144727099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	tF8kvQtx7IiEVY7ye3Re28rgTh3+GJJLg9qzMo/jkusSA2HlpSJnGxFAcItJDl0YroZ+RNcAmlzfh4dIcrFUWRvv4Z2SqGZ9MykvHPeucr2upusG790iDj/qtrZN58olwCYVCbbYCnnqdNyZ+eJRt/MDR21Gy1BsHHaZoWDAn5kbvSgRqLzF9nXOsT+mFDhDhMuwz8nRIJEFem4CLcMIqYlJaiewCqTM92jLv6ohiJcE15+z4NhCsj1Cbm5itp+eTmZu5IR5/WekOCDqtJl3t7GDjX/GYFzbDiJ6jzU7XtOi+LpgRz9U9GuVTdljKTpXQzxzyVUDwFEkNl5TZG55xLaiB/6XIuVVcogEYYPY0xv2fY1Uoixt3TJJ3jERrHlx5nHO/hayFqZesOHpy4R1irkEAj1lduhGawW7++7qJK1dTfBJnKC1LS9069Qvd35+Nuv0j3ApqRwTOTBOBaBvGRooDIznUulhoavuHU6vf28mUkRdHVeLU87OOT2+/WomFvUGU2Ow2zPWgUAuLtRdVrNS4TfeL912wv1ZlIWRUEPrDkC2R/iX5xysLTpuxbCok6C9atBAityFCPjY4iingQkvo1loMvb34+Ie7ooFbykklDvqC7jUwXUXD8Xx19r4P4/NzohCEOUTbOlxjj4zPIopiE870NqFvxsMcp1wI3KX72DKpwlXqkB1BdIq3l5B8pWnDOZhHfW5zE4zOqWGiw==
+	OAa0rkoyWVUMKeSbhJNlCvsDVes35mJM2qQxTzahl/AwEUFKZyl07jpEj693jR0LHCAQaOLjZ685WGmeJkNCis0VkX1LidFqkIXdNcjgs/sl4/gi1nblj4B0EMrLRBSKSFRF0ZelHQM541fXg+3bSYPCDsKX/Go8NLF2e8QJy5IHDlVlR0MBXt527iiQXk0z6N9XDwjWorO/GT0HLn8zW9qt69x247Hqp7QfSHB+ZkRHPW1e43K9wOFeucdW1eDteTssITluXina5bK3C3nuYO+Iq2KudEDrw9w07hSE8jDxH2B+PuYcq+ZSaBtkhGmElWJ0t2ajUKN3NrvH9hdbxMrbaRU8p40wiuT4IdWIsqfstiDAE2kAESH2w7UsMqDsQ90M5Hv1g/WFrZD23oRSlbGeTpg8i+nBQCqfaTAEXN1kumPW/G4+e1wJHEiKPbMZMGz6eTfKhG9uyxR5uEsGyMOuUGzeD7najbYCawDa+bplmLR6xMVH68R42jq+Xuzr131VPB8pVzmoZQnqfDj2nbg5xvUA+auUCGLaEnXQwMz6UGJTJP0LMyy9dcOqLlj9/D+d3dJRj3OanS8LzKUCRC6qPHBg5sRC3/aCTICGOcDvFF4784/tP9O7ahWA5sH5Tr2FSZE3VQF/2RIqE6EmEs2tbFGU6r8brNlFIdQ0rXGVvD+W0DohUIyZohFsh6iK63+VOSqnz2zqPVosLd/ufA==
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(366016)(1800799024)(261021121427099003)(11063799006)(261026121527099003)(261022105027099003)(261021123027099003)(261009223027099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(10070799003)(23010399003)(366016)(1800799024)(261021121427099003)(11063799006)(261022105027099003)(261021123027099003)(261009223027099003)(261026140227099003)(921020)(18002099003)(22082099003)(56012099006)(261102123227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?amp2NjZJNlc3VVpxTllra1djajI3blZkUllON29GWXArS0pYL1RlYjZKaEln?=
- =?utf-8?B?ajNYRGpmaVBDWHVHcitPMkU3UDcxTmpCK0Y0NEhEMlZkdkNJa2N5RW8vUFFj?=
- =?utf-8?B?Y3llT1dkZmRYM21KLzVRWWtFUjQxZ3I3TDBPSFRlNWlxYjU3MmZXMEJNTDl3?=
- =?utf-8?B?TVNrUCtObjQ4WDQ0Sjl4ZUR0Ti9HM3BEczUwc2YzU1BkVUFKdW12bnlSWDRw?=
- =?utf-8?B?Y0o1bEd1U0VLUUdtekF5cjhDa3d6UXIwSWprdEErSzZTWkZ5eVZBUXBYVEpB?=
- =?utf-8?B?NEhZMTNOeVRKdkFoaDZEN2tFYmwrdnNoK1RwdXdBbjY2eG5tQndFa0lYWjBz?=
- =?utf-8?B?MnZoNS9ZeXZtM3ZsZU05K2w2Z1pJdE5qT0p2SjZ6Vjlqc1JlU1dHY0tCOHEr?=
- =?utf-8?B?SVBoNXcybXV4ZkZFcE1WWko5c2VEd1lobzByMjlnNFI5cENzM2xpWm96SlZv?=
- =?utf-8?B?TkVLcG9BMThtUHpKOEV6OEgvU1Jmdll6RVFSRlI1NXl2ZzQ0Q0ZWcGwxU0Va?=
- =?utf-8?B?OEVFNzQrdjZaZEVzOGVzRFk5Y1NvZUswbytLZkY3MDU3eFF0OWdWK3N2V0Ny?=
- =?utf-8?B?dHRhZkdxL3ZUK2RmY1lhSXpOUVdHYnhMR2h1UTRQOEhpdzZuR1YzTnFDWWJu?=
- =?utf-8?B?eXk3MXBIS3UySGpSamlwRnhSOGZtaXdJRzR1TjladkRmWnNxazI4RzFJaTBv?=
- =?utf-8?B?YUZMaU9yd1BOWVQ4UDkzWTdvQ1ZzUytBV1Y3L0tqbGtBK3pjYVZXWWg2UlJq?=
- =?utf-8?B?VGdKUXhGaEh1MVd1eGpkRTFMWWNjSU5lSlV5RWprRFJsakdqLzlHa21GbGRy?=
- =?utf-8?B?K2NtNjFmdUNVVGIrTGRVRGpldHhTVXhHYytFanJTRG5heEdvSk45bStZWjJZ?=
- =?utf-8?B?cnoxenplREtvSVpGMlk5c1lpK29NV0JjNFVML05Oc2l2dWJ6dUZaSWlGQ1dP?=
- =?utf-8?B?anVHbm9EQ3hSb3JuL0NVVlpoUEwyVnpWb3AxT1U5d1k1WXM3WjE5TngzMFNF?=
- =?utf-8?B?dzhjOEtuQTRtQ2xscCtRSytnUFA1Q0JXU0VXNHN6djl2WC81V25vOEI1YWlX?=
- =?utf-8?B?d2VaMVlad0Q4UVdkRFdmZDVxenZIVmJDU3p6NldsUjFKeFMvNkx1cE5MVjFp?=
- =?utf-8?B?YWZRd3d5Q2dXZEFPQ1ZIRUJoZmQvWWlqODRxZ0UzVDNvZnpKVEptbTZocG5F?=
- =?utf-8?B?NkJTZ1A3RHVzMno0azhZdWpCTGswSjR0UWpKQXIxVHBUSFpQV1JmbHlJZ1l5?=
- =?utf-8?B?Y04xMmFPZ0JKMlFRV0VLQ1hZcDRabUFhOE9FOEtIdVB5VnMwQ0V3ZlNHUTc0?=
- =?utf-8?B?RkxxQVB6VU5NaFhEOGVxdTJJMy9MSHhXTkhLV2VFNXo1SU5vRFlwNEVMbmRw?=
- =?utf-8?B?UTJZVXUrRm1YYXRnUk8zWVZvYmNhc0M0dWc5TTdGUVlQM0ZzWGxOV0VLZk5J?=
- =?utf-8?B?dWErTGk0UUdwTExTVjZydVlvZmdiRXpNQlQreUZISWovTG00L08vNjhXM1Ay?=
- =?utf-8?B?TFMwOHlNazBuWmhyWDBLQmkwS05POGxKZURVZ1dqZ2UwelZ1RVhUcWo5UTZO?=
- =?utf-8?B?WHFjcVljNk5ld3BWd2FQWWwzM0dNRmNxS1YrdURtcTBuYUQ5VDVnZldwSnI3?=
- =?utf-8?B?dmRtRmNPeDRtN0lJbHQrNVkrYm5ibWdGQ3VtS2xpQk1jNUZmbityb0pXdUtr?=
- =?utf-8?B?V1Nzd0dIa3duWFVGZnZxdmUrdXFkVFBIZGtTU3gyZm9GNEZKV1VGYWQ0cFkw?=
- =?utf-8?B?R0c4cjNYYjFlUUdVZk92YVFJZzB4dERVMUpkSm5WSWl0TVdTaVhqT3BaK25h?=
- =?utf-8?B?SW1HSExQMEtNVk9vVEZFNU14MGNXVjFKak5yVTdGWURWdTJtZkhRZ2Vtb3la?=
- =?utf-8?B?WDhaNGlXQ0xlU0tyRzNNTWdrV0wrdzdJWFlZWTc0d21EclhsMzJwSEdCMjhn?=
- =?utf-8?B?MVBlUlB1WlhQU3U4QTNsaWU1WXUvV0hhYkVsZFh4ejdBZnIzQ2UzbUllTDNG?=
- =?utf-8?B?S0liWmhpNWNQaUh2UzgzQ1pvQTJnalRncEF2d2pzRlo2a1czWStVd004Mm9M?=
- =?utf-8?B?WnlFY0ZlcTdROEQzYmZQTEgvTHh3TTFHclRhTGppYlhWcHpwSUhsRDVwYnUv?=
- =?utf-8?B?N0M1aVltQ3hqRFVIckhPbFcwNFJzUUhWLzZjalM3YUhWaHppR01aSkI4N2Rs?=
- =?utf-8?B?b3E5ZGVvUUZWenZRc3dqRGRVYjNaVG5NOXhYOUdKa0MvWG5pR2NLMmxSdjBu?=
- =?utf-8?B?WHQwUDdHYUgrM0x2OEpBY2ZhQTdNK1ZGVWFsU1FSR25qdDB3REFBbGFVaCtU?=
- =?utf-8?B?OFl4ek1xcWRFWXZ0NzVrZTFMNnlUSWlmWTU4OVJ2MklwVEtrUU03Z1ZUZnVD?=
- =?utf-8?Q?tTS8YrqVD/Zr6PYUzhBC+TCR9T1CjrbFiKAPdaFgv2yjp?=
-X-MS-Exchange-AntiSpam-MessageData-1: MNXA7ihd0CKc/Q==
+	=?utf-8?B?NlhFc3cxUG9QdUI2MTZIWGwvWThCak93QWJQa3Rla2d4Y3hqSmxQMTlJQU9n?=
+ =?utf-8?B?WmJjUlJCNngzY0dsMVZBd1UyRkRwVFhqZ09xRjVWemNMOFBLUnBJMkhENHVx?=
+ =?utf-8?B?T3lXK21hMVd3WUh6U0NUTlk0OEhZVVJ5a3ZhdzEvdzlkb1dQMm0vK3BXd0I4?=
+ =?utf-8?B?bXpNUGRaUjRDRUNydERPUEVvaHk0U1pyMFVveEw0RXA1bmcwYzMrQlljd3Vk?=
+ =?utf-8?B?bU1QU0ZQN08yWlVmTUxGcnpOVDVzeXBoT2RkZUpDMDJWby9uQTZYTkwzNjlP?=
+ =?utf-8?B?VGdqZHNlTXo3UjVneDdKa2tQZHRwamZ1Y04vQlBndFl5UUN1R0ZUc0dudjcx?=
+ =?utf-8?B?SFcwTVN4U0NuTUNZV3h3RUpuekRRcVBSVDErQit3UWJBclJob0t5RG55dWhx?=
+ =?utf-8?B?cGRxVHMxMzZoVnFyV3NkU0NYVDRKb09qM1dKbzRhUkdtaHhxbklETDF3OTNs?=
+ =?utf-8?B?ZHpPdzZjYkJVd0VsV0VtVFI3VVVkRkd4M3dRMVBSelhHRmovSXl3Kyt4Wjl0?=
+ =?utf-8?B?MkFRVlFyYnMzLzhNcjhqYXRhYkFETUUwUFlldDkwaDgwV2drTXJGRDc5cmJH?=
+ =?utf-8?B?WTNHcWF3MjJnSXFWdWw1WVRoOHJob1NIaWswRTZNWmhXL2dYREh4SE9CbEpq?=
+ =?utf-8?B?WWNSNTlSYWhOUEVMN1pVSUc1M3dyc3RpZUhYWXZ4S0hDNWtsTVlEKzBMZWdo?=
+ =?utf-8?B?K2RuZWZvSU9tN2V5Y1cySGlFVVBKNjFwbWNuTCtDaU1pR3ZoWHpPZU14UU84?=
+ =?utf-8?B?Q2hLSzBVc25DWUsvaWVNV29CcHRuM2xBS28wb2hQUm4wN3UzV2VsSm9OYzMy?=
+ =?utf-8?B?WlRKRllUYmc3OVdjZjFOR2JrRzU4N2FJYTdDbmlIK215ck1sSnBybnZzSi8r?=
+ =?utf-8?B?ZklJWUNFK0RVWEhQQ0pRL0pyK3I3Nml6VnRadnZYb2l1dHBhdGNYS0xzbUJY?=
+ =?utf-8?B?U0FITW5XM3p2bkxMMVJ3dEpsTSt6OUt6NHJTeTdPSmp5aWpkTnQwOWV3aFV2?=
+ =?utf-8?B?OEIwUXJuZzdtZ1pEUlN1Tjg0d3h6VkpVa1RGUHo4TmpXdmdKVFZYNnN5RnpV?=
+ =?utf-8?B?cnY2ZzNqR1BBcm4rdnFlNmVNUG8xYmpQcGJJdEw2T2FzV3d2VjBOYWVIYW5s?=
+ =?utf-8?B?LzE5djU1VnhzSFZ1dkZ2ZFRnVnQ3MFpZVDNsQ2s5cGsvU1NOTytjclJySi9r?=
+ =?utf-8?B?elVnbTVxMDBScUtHY2pHYkFZdEFpZ2VSSU9vWmMzWWdjdExaR0RLNVFMRFg2?=
+ =?utf-8?B?ckp4MjFBM2poUjVPejBFaTQ5Z2lxVE1sV054OHlDU3VldXhFRHZhUXN0REtO?=
+ =?utf-8?B?Z2tCeUwrV3R2K1hwdHNFbjh2QmZmbG5FOXlYYUtpRC9OSjRzTlAvMlRnNjRu?=
+ =?utf-8?B?MTRMVWJ0ZGtxMkxoWXJnRGZCenNveFVNUjNCK0lsNFhIY0QrdXJHY1BGbk82?=
+ =?utf-8?B?NVVIcnMvak4zaHFoSzhhelhqME1ja25sK0xYWUEzb202WUI3c1pVdnlpT3Bw?=
+ =?utf-8?B?VVM0NHBEVFRlZHhxRU41UzlSbm9FSldFSXJ1THJybVUvTFA2L3RERzVwQklL?=
+ =?utf-8?B?UXNzQVByeTZ2RzliNVpVTitWZC8wREhlUUdpSHRueGExZTJBSE9FMWI0S29W?=
+ =?utf-8?B?cXdQNHpsSWx6U2NpWFd4QVh0WDVQamtHZWtpazQwa1lxMkFkMzJ4MVU3d0JV?=
+ =?utf-8?B?bTh2T1VVRllZV1V6NHFaQzVGVE1wM1Z2YS9LcjZ5d0N3UGhVU1NFbjlVN3Fu?=
+ =?utf-8?B?YmI3U3kvQ1pHYjhlcmZZT3pqNVhYQ05ZdVA3d1o3Y3RnWEFZd3RaMjZPTjJh?=
+ =?utf-8?B?OGZFbWlRTGU5cngxMEp5UjJvVWlkdnV3aDZqaDFPWUt5amZCcFpBbklSeVhp?=
+ =?utf-8?B?N2loSzhSRjZXeEdCZFZCNllGU2xGMHl0ZXd6NkVndmMyQW1pMElMNkxIRytL?=
+ =?utf-8?B?eEdTblVma0NWMTFrbTk0Q2gyQVlEYnY1YlllM3F2TzYwRDNaeEY0WjRXZDhP?=
+ =?utf-8?B?Nmh6d2FWVTlNdDVscVozZmRjZ2lwNVVucTVHYStLcW5xNlRuNklHaU9ZcUhn?=
+ =?utf-8?B?SnpveXlGMVN0bUc4UGFpWmZrM3lEWnhNakNaNjdFUEhVMDZqbVRyV1VlV0tx?=
+ =?utf-8?B?S3lYeHFqUlQ2REhvZGhGQ05hU3JESmFPaU0raU1xOEdzLzRvbGhjVGFYVVV3?=
+ =?utf-8?B?R1I1aHRvaVBPUUhEc2U3enBuWnErUVRwUmZyeXJIOTY1Y1FJTis3RUhmS0NH?=
+ =?utf-8?B?WHhIam55RjVoOWhtMkNFRHNLTGhkbjViRVg1akkzVGw4U0tEUENiMjJ5QjJL?=
+ =?utf-8?B?Qkp5a3Z5NXg4OGRETytxTHQrUEI1TGZTWkRoR3hmejQ4YnRBOG9QVzFOY1k5?=
+ =?utf-8?Q?VjlHqvTK3e0DqG0OOeE/jYsHSa+XDXmxr8uzrNz9enx6a?=
+X-MS-Exchange-AntiSpam-MessageData-1: Yee6uMUVciDSoQ==
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b25a3252-00af-45a3-80e8-08df5b224e93
+X-MS-Exchange-CrossTenant-Network-Message-Id: b4af1d17-f20c-4055-0f61-08df5b225685
 X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:11:41.7571
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:11:55.0615
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M+RUsIehrPaEPisXGR0CEw/uU3KQIYquFjmxwJRgtv7pUeFPGNK95EFLF/ecZ1I+yKbAl3QT21msPjys6ECjpg==
+X-MS-Exchange-CrossTenant-UserPrincipalName: AGOt13MtT4BF0TFTpNDcyd/RcpjxtXz0QJTTTCiXM1R/UlCMrMMSwurQHbhE13N6wNeSDAdfffaKsQrbkIWgqg==
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB7649
 
 From: Sasha Levin <sashal@kernel.org>
 
-The GM20B on Tegra210 often fails to initialize unless the fuse clock
-is running while the GPU is powered, and the GPUs on the other Tegra
-generations are expected to have the same requirement. Tegra194 already
-describes the fuse clock for its GV11B.
-
-Make the fuse clock required for all of them, and list the exact clocks
-for each GPU instead of allowing either the reference or the fuse clock
-as the third one: GM20B takes the fuse clock after its reference clock,
-the others take it after the GPU and power clocks.
-
-The nouveau driver keeps treating the fuse clock as optional, so device
-trees that lack it continue to work as before.
+The GPU needs the fuse clock running while it is powered: Tegra194
+already describes it for its GV11B, and the GM20B on Tegra210 often
+fails to initialize without it, so the GP10B on Tegra186 is expected
+to need it as well. Describe the fuse clock so that the GPU driver
+can keep it enabled.
 
 Signed-off-by: Sasha Levin <sashal@kernel.org>
-Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
 Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 ---
- .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
- 1 file changed, 42 insertions(+), 12 deletions(-)
+ arch/arm64/boot/dts/nvidia/tegra186.dtsi | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/gpu/nvidia,gk20a.yaml b/Documentation/devicetree/bindings/gpu/nvidia,gk20a.yaml
-index 4d856a8b674c..2917ae9b4d57 100644
---- a/Documentation/devicetree/bindings/gpu/nvidia,gk20a.yaml
-+++ b/Documentation/devicetree/bindings/gpu/nvidia,gk20a.yaml
-@@ -39,18 +39,28 @@ properties:
-       Regulator for GPU supply voltage
+diff --git a/arch/arm64/boot/dts/nvidia/tegra186.dtsi b/arch/arm64/boot/dts/nvidia/tegra186.dtsi
+index 3d7ba77141fc..f55dde4de833 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra186.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra186.dtsi
+@@ -1883,8 +1883,9 @@ gpu@17000000 {
+ 		interrupt-names = "stall", "nonstall";
  
-   clocks:
--    minItems: 2
--    items:
--      - description: GPU clock
--      - description: Power clock
--      - description: Reference or fuse clock
-+    oneOf:
-+      - items:
-+          - description: GPU clock
-+          - description: Power clock
-+          - description: Fuse clock
-+      - items:
-+          - description: GPU clock
-+          - description: Power clock
-+          - description: Reference clock
-+          - description: Fuse clock
- 
-   clock-names:
--    minItems: 2
--    items:
--      - const: gpu
--      - const: pwr
--      - enum: [ ref, fuse ]
-+    oneOf:
-+      - items:
-+          - const: gpu
-+          - const: pwr
-+          - const: fuse
-+      - items:
-+          - const: gpu
-+          - const: pwr
-+          - const: ref
-+          - const: fuse
- 
-   resets:
-     maxItems: 1
-@@ -86,6 +96,25 @@ required:
-   - reset-names
- 
- allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: nvidia,gm20b
-+    then:
-+      properties:
-+        clocks:
-+          minItems: 4
-+
-+        clock-names:
-+          minItems: 4
-+    else:
-+      properties:
-+        clocks:
-+          maxItems: 3
-+
-+        clock-names:
-+          maxItems: 3
-   - if:
-       properties:
-         compatible:
-@@ -163,8 +192,9 @@ examples:
-         interrupt-names = "stall", "nonstall";
-         vdd-supply = <&vdd_gpu>;
-         clocks = <&tegra_car TEGRA124_CLK_GPU>,
--                 <&tegra_car TEGRA124_CLK_PLL_P_OUT5>;
--        clock-names = "gpu", "pwr";
-+                 <&tegra_car TEGRA124_CLK_PLL_P_OUT5>,
-+                 <&tegra_car TEGRA124_CLK_FUSE>;
-+        clock-names = "gpu", "pwr", "fuse";
-         resets = <&tegra_car 184>;
-         reset-names = "gpu";
-         iommus = <&mc TEGRA_SWGROUP_GPU>;
+ 		clocks = <&bpmp TEGRA186_CLK_GPCCLK>,
+-			 <&bpmp TEGRA186_CLK_GPU>;
+-		clock-names = "gpu", "pwr";
++			 <&bpmp TEGRA186_CLK_GPU>,
++			 <&bpmp TEGRA186_CLK_FUSE>;
++		clock-names = "gpu", "pwr", "fuse";
+ 		resets = <&bpmp TEGRA186_RESET_GPU>;
+ 		reset-names = "gpu";
+ 		status = "disabled";
 
 -- 
 2.56.1
