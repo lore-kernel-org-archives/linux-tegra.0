@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426383;
-	b=lC06GmB698dV4h74Aievt1CcPixSMU59ObTr2pKUk2q1S1H3VkwSRoZU6+zVcWX4vK8W
-	 Nnb1+sEPAxYaKbEdwptkDjue7mZBdJKV5YPlry6u/aJnnGdSqKq9mYNWDaT9CinQTt9Ow
-	 6+M9uUZYZ8X6S6uvPiYHkDDlGD2NhN/M3TRZALTmkGaGnTRkOFvrG3X66glLa4bDKXJp9
-	 RgVH3ap9FEMY1eu65yhgDCf8BtPPi24oFauj6QLQSK7ru30VZfceLIP/uV/UH0g9nVFRr
-	 UnE4k9S/U7CPiBpN9aXRXl7fNVZ05n7Mz+ivh0ns4al4h7BoDpfzBQMvcjVP/iqLMxQ==
+	t=1797429824;
+	b=MRh/iLPsZdHRXMS8Tt0C6D3roszsx++gZAJDkK2FJsmnUp43ORJVn658126g5g7fUgGZ
+	 xGsWD52VNDVBmM4lVgTW0L/5ywSVvTwnlmH0UllaawRqOMiQL9oUWRj7dw0DsJCje/96l
+	 /WfLy/aSY/Qrx8lrlSY01mzacTRShyRJUWlXqHJv1SntRlBoObtDl73/IbkycGOJP/7f3
+	 ipldiwXT1JH5L8/rDpwbRgkDoMHigPvKeWVRhY/hNn7VY06vkooFmXmKc8ztSWzc6ajD+
+	 RaEdfjYaFiOEwb3reYhUXm7O4npUYNDSPDLD6bcsCLfPkbNdJavtcIrd74u7Siilk0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426383;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
-	b=xEGdHLmaqbZ+Xsoc6HS0fKR52WRTWs93x6bzJU6JqABnv25lkquybCYu41eN9LZ6t1T+
-	 Z31ZvvFcjwsc1A3PdZut3xOJ5RLs4R+Upeqhq+Sf/MHcwxgoIN5dNtHPZH894R63NV4JT
-	 mX5KHUB1hoohGj2rgT9O+blAqMN7IHpsJROU7tx0oY7wXz4TMg3sd/29sICg+fcep1Ldf
-	 JdmNC5d07aS9h1yrPIaBJ6iOz13HsfoFLee1YEH9V9mEztBjTyz1FyZlUqIlJDZaK5quJ
-	 YhD9ffvAovmT7o7eBQuv0y76gFZGa6aowNKiP0P0cdk9YJfc0nPejeSmi7RZMzXT1Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429824;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
+	b=1ibmS3u0gYuCpKopOjn+2ltJnARPo3LkLgqxbKYBMRSEKh5asE+fmD9plEpo8SxbKsKv
+	 TQKnEq/uYGdVoVnT2B6iepFnk7I96Aq2X0V287nJ3NpdWlPLcxJbRWnDXCBGNfaEzHev+
+	 yIsrXEcF+g2yVGW9EOK+m6Y4limzNju1crV0dtQ9vaCPCkFJ6a+CT0GNvMGZY6ZNT3dRN
+	 q8vGVUC/RBP2DHihnPq5cxD15Uik4G2vnMYJms/Dc+GmpiZSEej9yN4n57QLWKelURPuX
+	 JEhViooeJkg4mUAeNd23PbrEsjAL08GS8caP4UXy1ktcdTgihShy1MG8FfikQ0Zk55Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="euW1D/f9";
+	arc=none smtp.remote-ip=109.224.244.29
+Received: from mail-24429.protonmail.ch (mail-24429.protonmail.ch [109.224.244.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD45C606A31D;
-	Wed, 16 Dec 2026 13:06:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A38606A69D
+	for <linux-tegra@vger.kernel.org>; Wed, 16 Dec 2026 14:03:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A38606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mMLqzvL3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6CEF1F00936;
-	Wed, 16 Dec 2026 13:06:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426383;
-	bh=WCwulDLcybD8TGDz6TlEDBKCCkFrGLFW7UMBqGSMhAs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mMLqzvL3aiHXvtpdglyphALv5Nm6+FkAI9ekwRW9aqOMVx+f82VGPOmpvFGn0o9Dd
-	 p4kPaBvL34l72TDwMIqAyZtmtz7vGFAymr0IsJQ+8Mx7aDh/czJCJWAe/3x4n6EqFn
-	 hCCe2Hxy8/CnaIdYFDVEg7S47096FU4XpOfv9jRtRwhRgSPyO/yGhSu8YJaYNffJZA
-	 5xM8na6pcZfUiQ/1UF88drldYagg3ZDleMIX2P70T5aMAa7U3hiJ4gQX5BJ/wZWCQE
-	 +8aMSCUidCrYJSELfPLPLgM7HmczRj6WHaFV7xUHgTr6yobvqyis8en4EgDORpnqiR
-	 16W9sfHetYn/A==
-Date: Wed, 16 Dec 2026 13:06:16 +0000
-From: Will Deacon <will@kernel.org>
-To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Cc: bwicaksono@nvidia.com, mark.rutland@arm.com,
-	ilkka@os.amperecomputing.com, jonathan.cameron@huawei.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org
-Subject: Re: [PATCH] perf: nvidia: Fix C2C OUT_STATUS register offset
-Message-ID: <ayKMyEXokCsWObqI@willie-the-truck>
-References: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
- <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=euW1D/f9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797429811; x=1797689011;
+	bh=UVl1XszX2nf+KiYkxF3FR/4my5Kjc1xZHyMgrM73bZw=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=euW1D/f9mB9icMQD1RnZDcvB6JMrWtfFbk/rSfbHMFgFp+1D74hcLsrJtBtJQ32VV
+	 TsRQUCcA7M/MpvJgrjHucuPWtXjUNwg+n0WCByle6wZybUd6Vd53364JJ6GbOuvNjc
+	 3b25Swo27YrYbed1mTDCbVVGrt4afUTXBN57v+AcKkaYtrvpDzsletY4LVN1kNcpb3
+	 hLzbGrk77KKcufwNTL455x2LVYQVGqlM8d4D6hu0t4zfTT4KkpgZKRSjdjJSPHFLEs
+	 gx5lW5KNZUtsIg9IEzlhjvkEQAwxwvG3EySuyv3P/rMK/fB6U4ecSfM9AmK2yV6gTt
+	 s6sGYWtrea55g==
+Date: Wed, 16 Dec 2026 14:03:25 +0000
+To: Jaroslav Kysela <perex@perex.cz>
+From: Minwoo Choi <binast.c@proton.me>
+Cc: Takashi Iwai <tiwai@suse.com>, Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-tegra@vger.kernel.org" <linux-tegra@vger.kernel.org>, Dmitry Osipenko <digetx@gmail.com>
+Subject: [PATCH] ALSA: hda/tegra: Disable clocks when reset deassertion fails
+Message-ID: <V7R_Z9xtc0-D6w4Wq6qi_UnNev_l9tRD8C0QiDmFDOvVD4CSL9laqDXf8jseUrhMquHI-dkcR8BVbh8LPz6vruoeaVEdIXYgkxiuEuxL1rg=@proton.me>
+Feedback-ID: 240701770:user:proton
+X-Pm-Message-ID: 58bc9463cd5e658cd23fb8e945391a926cc3e79e
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -60,47 +61,46 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 10:26:58AM +0800, Jiangtian Feng wrote:
-> C2C_IN_WR_REQ_CNTR is a 64-bit counter whose low and high halves are at
-> 0x88c and 0x890. The current OUT_STATUS offset aliases the counter high
-> half, so status reads return counter data instead of the output status.
-> 
-> Set C2C_OUT_STATUS to its actual 0x894 offset. Leave the IN_WR_REQ
-> counter layout and 64-bit hi-lo-hi reads unchanged.
-> 
-> Qoder, an AI coding assistant, identified the register overlap and helped
-> prepare and validate the fix. Besar Wicaksono confirmed the register layout
-> and the original offset mistake.
-> 
-> Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
-> 
-> Link: https://lore.kernel.org/MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com/
-> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-> ---
->  drivers/perf/nvidia_t410_c2c_pmu.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
-> index 1fc2adeb7195..8130dac67154 100644
-> --- a/drivers/perf/nvidia_t410_c2c_pmu.c
-> +++ b/drivers/perf/nvidia_t410_c2c_pmu.c
-> @@ -48,7 +48,7 @@
->  #define C2C_IN_RD_REQ_CNTR          0x87c
->  #define C2C_IN_WR_CUM_OUTS_CNTR     0x884
->  #define C2C_IN_WR_REQ_CNTR          0x88c
-> -#define C2C_OUT_STATUS              0x890
-> +#define C2C_OUT_STATUS              0x894
->  #define C2C_OUT_RD_CUM_OUTS_CNTR    0x898
->  #define C2C_OUT_RD_REQ_CNTR         0x8a0
->  #define C2C_OUT_WR_CUM_OUTS_CNTR    0x8a8
+Tegra HDA runtime resume enables the bulk clocks before deasserting reset.
+If reset deassertion fails, resume returns with the clocks still enabled.
 
-b4 can't deal with this being in reply to the series, so I'll apply it
-manually.
+Disable the bulk clocks on that error path before returning the original
+error. A QEMU KUnit test injects reset failure and checks the clock count.
 
-Thanks.
+OpenAI Codex assisted with source analysis, code and commit-message
+drafting, and KUnit test preparation. KUnit was run in QEMU.
 
-Will
+Fixes: 87f0e46e7559 ("ALSA: hda/tegra: Reset hardware")
+
+Signed-off-by: Minwoo Choi <binast.c@proton.me>
+---
+ sound/hda/controllers/tegra.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/sound/hda/controllers/tegra.c b/sound/hda/controllers/tegra.c
+index a765307c08f958058ae2e3178fe92a5a419e583f..78cad9f814503cfaae17e83574f=
+b440355cf8368 100644
+--- a/sound/hda/controllers/tegra.c
++++ b/sound/hda/controllers/tegra.c
+@@ -202,8 +202,10 @@ static int hda_tegra_runtime_resume(struct device *dev=
+)
+ =09=09usleep_range(10, 100);
+=20
+ =09=09rc =3D reset_control_bulk_deassert(hda->nresets, hda->resets);
+-=09=09if (rc)
++=09=09if (rc) {
++=09=09=09clk_bulk_disable_unprepare(hda->nclocks, hda->clocks);
+ =09=09=09return rc;
++=09=09}
+ =09}
+=20
+ =09return 0;
+
+base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
+--=20
+2.54.0 (Apple Git-157)
+
+
