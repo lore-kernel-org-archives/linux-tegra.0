@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797512281;
-	b=h4XSm47XCbj01kUTmhdC7MvOIXS9cE8wZy9VbyYSU+WKaCJUpAx11WbbjwV/mM8MelvQ
-	 UGZNFq0joEj1DdHQO4xY7h2zUgLgJJglOwcKkBjP4Ka6x4MWpDgBfxetzWQe3aO18nL01
-	 +er019AU9qyjxxWXzc9ak0Lj4dOJM0UoKqTkrdKtO3UD5s+1QPf41liINm5xM/+hNxic2
-	 ebRaTQl3Vzd0jTludjz73QubODzyI/2cl96F+dWGiGW2RD1tra0wSVcFIoJ44i6Mp1lPS
-	 BVFfAwNDJo64niZjlBXypJg6dPN1awNW7UdwJePYGu3N9B9Vulpq+DOy11NDLC8Tvow==
+	t=1797512277;
+	b=aiEDBMRz1tUBix7mLe8YTnx0w/mvmg+aSHemF9j2PZqqXeLGa8aC1BaqqemGrdcKIrQj
+	 ztYoNpe620bjWxhCYnHDsMqr9tvxuLeBeqT7rzLn456qjdXaUT41PzxqTSSD/fDLyD6Dd
+	 LEb3uObwqSprIn5kESB2WIHVU9/xDr3/VF3nrM+145CBh6PIGr01DEXbaR+k0RjI+BF0N
+	 LimBdt/Jh0TXTsLZ5J00HXRB9OQrbVIKW+iW/hTBddRn51atES5E4CiW4btSBn9k7ZXoH
+	 wGjAFnooRwhOdPCxPyt1Crv3xfmiuTzTcswYI826d2eSeq2CC7N8b576WRjk3oM3oxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797512281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797512277;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
 	 Received:From:Date:Subject:MIME-Version:Content-Type:
@@ -26,35 +26,35 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JXhaaUQUIAULnepNCjo9pWmYmyNHcaAZB3GKzCFlMMQ=;
-	b=vC5n0bonUDGZNTEjV8yPw+mifpKevrWFVzbfQgvkEpEU7ZI19nN0Qlf/a7hmhcbN1N7v
-	 3aCpEK04l4weFPMszVb78ax/iat6kkPr6XO8LfucAb0q+zX62JeBv5zj7yaIzqCYq3zfH
-	 9cc6cPrD1y+Etn7pvjcBifH0hlKkmiMXpK/bo3DJ5Sd4r8+uMYgV9aeQGVA3UjzbRlr23
-	 gEkKjHFLl3RusE2yjfwRkuQH0Zpa51Jwu4rXd6k4J15vPy4wy0httE3Z+xq4lNqM9KGA+
-	 ZVlOjzXxLVXKPeMYoZWi1r5oam6SJ3csGMHkacZ9m55z4+nDTv252BCjcg4pcQ92rNA==
+	bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+	b=mq5bomNAyY0f6E5qBfUo53FRS/SE+RXyKwYHA3xfS9oPR0wTZNfnAyj5LIFBdYqxj5dG
+	 voxlOTYLTvCRBQvif15xxpdlAhEO8LxXKpHNTnRg5cywj1M574dzVlvBTaOX2a4tTEuZx
+	 hmP1DorvM6pk3Pu8wzQS9gwfHhpVnKmKNAuoaerK0CqiKs8amHn5sPjgxelONC6vunUMT
+	 zVMVAhvhHAFG/diy+lVLAbo6tjXQMQKQhMOl4/NU14LX+sNgDnJT3/N2OF0qQ7S2eO8Lp
+	 6m1zxY2qE4x+jU94fV2qcV7eDx0TTYuW35xGHmGcv9wNIYmvpnDVuuSzK9AY5Obu2Hg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YLzjq55G;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.35
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013035.outbound.protection.outlook.com [40.107.201.35])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AGfMlLK4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.12
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012012.outbound.protection.outlook.com [52.101.48.12])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF1D8606A333;
-	Thu, 17 Dec 2026 12:58:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF1D8606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43AA4606A32C;
+	Thu, 17 Dec 2026 12:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43AA4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=YLzjq55G
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=AGfMlLK4
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EtneN3ekqesdIfP7p40pn5NbCPm9fGqJyzam8opx0+rSjXCaNaF3MQxs6Z6j78zU5XZCVXC6nL2kbghgbPxgAqC73jX0wIiE/64zHFmqKlHlt3FbKJS0Q8HcoQm3gFaKZ3dt3Eha8ztlBsNclTbYX2z0AKv+NNIQ/xD2XjZXF3p0P1d7oEsR/XOHmAltGnenwOE+NE0MwmKjtGteZoVnUWneVh5n4VbYORNXXEPyF1Pw5UPuxVi4ZcN4jH8hGmEXHS4+wkA5rtjIJRAetGvL3uUO15rkfxB/zt6iulyZvE1y0ryehCR2yn6YAkhgL7K/cpbguNWYzVRy0ScW2uhZYQ==
+ b=YGjwyGzTv+X8aWZSoy7wixNRDK9PR52GBihgLF8jBYb+tnTGkJ53yVixOWMxDe7rEbmcrrXQFkbCjFEBCOODjKlm185gerZVMlDxdL7bfghCOlMXo4S020MFsUll9+35BmWqpcvwy5J4jw28kLCQGIQFSrMzUx7TIPSGEFf1tyxy0HBIC/4CE9PajEDoy4NsgNVut8o6EL/TUbrWKpGdEXcsbseiVT9jnz3xNb3HKqYmftHBPk/CgO7HvZMaMjcP3+R0OIU95dU2wcflSEPxx5aAZMf3RGG4LrxUNDGjKcwSgiTEqfmsqphiepm+S6K8FLTxbHExaXTLph59efNMjA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JXhaaUQUIAULnepNCjo9pWmYmyNHcaAZB3GKzCFlMMQ=;
- b=QN8ablHwWLbh0He36yJ/ztK5figxiXji1+6UGLB73JfM1cHsswaU3+nMB+lZV4RWC1luAMq9NnvBzmpuF2f7DSadiXXWnTWMDxMXpkH2LSRj0nxJh6U2HGVmy4f5BjZxrGLKP6aEtgd+DWaaMLiKisi1N0NdtFvVWht1CpQLquzI/WV7/x6XZ4V6D+kVB5qfgfxeoGcCMqYcGn2tS/miL4qInVrYs8SKIzXSlnK/DrVuwbCsR+DjGHoW0kjvKqWbcqWdttM+AZyc1Gb5UEUpBjvcrk8nFZNUha9+Yoc2JubLLxH7r0x9ZQFneYmA31bO/XQs9oNOpriDe1yAIn4s8Q==
+ bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+ b=WM1gu2VKeskZQXB6IANw58QGteSn3QCEyFBM2jJqLoKwZo/rG4cg/9dnaePFNed//mwWwz5txGWTT5tz5NAmDbm+gh532sz9hZHb09Y2PUUgn9p4PpWIdmU0yu5WJTk+1T0C4TSxVI3XYT6NBE3H6UqfDyGf0j6FqAeZJLNiJZrC2XTEYaWlB4oXL0nO3vOD4jlAPQc/7lUwOa/BfF/DOJMpPRy5I3K7KzN8Z9Y1xmOKWfDOg+n0fIodX1mFPwd/Knnvpm+VLs3e94a/bs7l4x5q5ee4GbrUdBFbP3MWs87kiruZ3LBz8VnrngcyT2ht4FUaIc52GfXc61TyGY5xEA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  216.228.117.161) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
  dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
@@ -62,18 +62,18 @@ ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JXhaaUQUIAULnepNCjo9pWmYmyNHcaAZB3GKzCFlMMQ=;
- b=YLzjq55GAs2TCG1Vk/Fe8OllQClXyhjbDWkmsV0X3mU28z+Pz0xPEfsc2FgRNxvwR473F/0mDqPWwj7okR41Sq9HgvHBhyooy4gFtzfIXWEwhbc6otInWuKj3lISMAXYlYOx91QHUGuuRc4O3RVnRdW7EEazwpC1WBerrX/cDhiltSpYI+WaLy5V1i7ia8CFBYJBwHaCb4blB4/eYRMcnzYaBDSJxtHzXA6YX5mz3ZcO4tnjmJ2yAJwwnetbW3i3Axl8X0iV5ERukH4vZwnhh/quGXrN1Laywir/9XgkvH59vl+lSiX2dOEHk6edQdGyAL+P9JA/8NROcruCdFvKCQ==
-Received: from PH5P222CA0004.NAMP222.PROD.OUTLOOK.COM (2603:10b6:510:34b::7)
- by DSAPR12MB024644.namprd12.prod.outlook.com (2603:10b6:8:51b::13) with
+ bh=rwljuCOBDrGupQgjk8XHgwNzU9xAvwYdqJRSZtUaLxw=;
+ b=AGfMlLK4C8/MydBOA2DVtITH6OcAbxHsdEBeb+KlGZawC4xAZjpjgduIgBuCQAN/NCbbZajZxbK6u2ELsrrfRbTgK8r2M1GmGOSdA6QzoiDG7Nhas+eQGxtGXwUGj93dYvJQEOCi3Jr7AY6P8/cvTg/QvRQGBYCvbGbqlSFVJ8ZfAzUmCfywfz2Ciyk52jrFmecM+0TUjWR6maW4AyweSvyGVRAwfQflINDCCXPUVeYb9QsOibaj/G9voCski6ZqhfleiTBu8d1GEjoJbIyMSLoYaYtZxHRINS4/cEbT2NB2v4tEmthe8mbkfSWtsv3oHpttTvDxbqE8PYp9EHv0rQ==
+Received: from MW4PR04CA0085.namprd04.prod.outlook.com (2603:10b6:303:6b::30)
+ by SAVPR12MB999146.namprd12.prod.outlook.com (2603:10b6:806:4e8::14) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 17 Dec
- 2026 12:57:57 +0000
-Received: from MW3PEPF00001658.namprd21.prod.outlook.com
- (2603:10b6:510:34b:cafe::7d) by PH5P222CA0004.outlook.office365.com
- (2603:10b6:510:34b::7) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 17 Dec
+ 2026 12:57:54 +0000
+Received: from MW3PEPF00001652.namprd21.prod.outlook.com
+ (2603:10b6:303:6b:cafe::7f) by MW4PR04CA0085.outlook.office365.com
+ (2603:10b6:303:6b::30) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 17 Dec 2026 12:57:56 +0000
+ 17 Dec 2026 12:57:53 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=nvidia.com;
@@ -81,21 +81,21 @@ Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
  216.228.117.161 as permitted sender) receiver=protection.outlook.com;
  client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
 Received: from mail.nvidia.com (216.228.117.161) by
- MW3PEPF00001658.mail.protection.outlook.com (10.167.249.202) with Microsoft
+ MW3PEPF00001652.mail.protection.outlook.com (10.167.249.196) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 12:57:56 +0000
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 12:57:53 +0000
 Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
  (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 04:57:38 -0800
+ 2026 04:57:35 -0800
 Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
  (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
- 2026 04:57:36 -0800
+ 2026 04:57:33 -0800
 From: Jon Hunter <jonathanh@nvidia.com>
-Date: Thu, 17 Dec 2026 12:56:58 +0000
-Subject: [PATCH 2/3] usb: gadget: tegra-xudc: Quiesce IRQ before
- powergating
+Date: Thu, 17 Dec 2026 12:56:57 +0000
+Subject: [PATCH 1/3] usb: gadget: tegra-xudc: Check current device-mode on
+ suspend
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -107,7 +107,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261217-tegra-usb-v1-2-a6a357e33dd9@nvidia.com>
+Message-ID: <20261217-tegra-usb-v1-1-a6a357e33dd9@nvidia.com>
 References: <20261217-tegra-usb-v1-0-a6a357e33dd9@nvidia.com>
 In-Reply-To: <20261217-tegra-usb-v1-0-a6a357e33dd9@nvidia.com>
 To: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman
@@ -121,121 +121,65 @@ X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
  rnnvmail201.nvidia.com (10.129.68.8)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW3PEPF00001658:EE_|DSAPR12MB024644:EE_
-X-MS-Office365-Filtering-Correlation-Id: 139706a4-e1c8-4c24-e4ef-08df5c3d5f17
+X-MS-TrafficTypeDiagnostic: MW3PEPF00001652:EE_|SAVPR12MB999146:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0a8f371-925e-4456-2846-08df5c3d5d26
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|376014|1800799024|22082099003|18002099003|10067099003|261022105027099003|261021121427099003|261028144727099003|261026140227099003|261026121527099003|261021123027099003|261102123227099003|56012099006|261009223027099003|11063799006;
+	BCL:0;ARA:13230040|82310400026|376014|1800799024|36860700016|23010399003|56012099006|11063799006|261009223027099003|18002099003|22082099003|261026140227099003|261028144727099003|261102123227099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	YKvmr1HHIl6tBb5H+JqBqwOrDvV4z3qwi+lAks370JQ2PAh9j7JECMmmt7qNhHIoHSYw3vXxETFvZUNsFV9MVKOpygapCYIXCYan/8ezDAqPBW/VC2szXwMTTa/rgpVm9OuRVTWoSzpUsDwfdEK4cMYTDE578gohSK6ysaE0a9tGgSd/j0eOqT/rxlLqHlIJjQdr4DKSURfMx3RZWojOAQueK8FfbqooPp1lO/7jy1X0QSKgNYc4HyNu77ZhMk3F1gblbW0UN8+NtnhnH6sOYGBXrrIUooW1qLyPSqZnKDAJKh4yiCuzZy89/nHcbTxnXnLYQ5COrAAmmkqoNZJoMOurcY/qXWwBaJeS5+S86of7pkS7GxglisijzTzqoy8bYuVY7NehiIejD1BvxUAudfKIrRkIH/FcdRNaCESVcrmUyrlPEBvzrKAK8IulBbcpwXSft3xG6KVgCRhUgT+SD/SIvj+RFF+5Bdwi1ybfEXOHMRXsl/L70c/HbruD4dp49gqDFz5IU9J2aYJyyGSmqakeIXzXhq6Wp8zf/zJvrS1CsGOT0VE7KMrb0fj8DLJ5FBXoc1kUiI0stnA432+JcBbvt6yRIl9Yi9p2TB+xxUVT4pBOGlVevODgGzLcnt55/bUe7BWl4h0e+897qGbSUXC1wJOmhqv2hLJjRu5E9EhovRHlnS3Y8Iju6lhlzI08ZbVvny73rjLqRHe98QLf/Q==
+	ItFOmrd3tlpFXt2K6Mtv0lGghWBSAC4CUEU1q8+GprGzbJPCau5hOvwkUiQXC7TclyodsQj8IN7RS6b4hhRKmjY6jEzyVRPrbpOTBGkB+7ifMa8plz19olvZgTq+nQJoXiO/M7ni7A4nNlYdnLvV5qZiJ2d4NC2bQqGuDqMNr/SW7eletggC6i6q5wTGpKsARf9+kRqrHJHNoFPfzz6bu+fbb0dY7npkCaUU9sxYcYq1pCw1noap62pcoWiCQNy69M4PwnsbmrbEwvWsmDUiZrgkJOuMp1mOMT6cTqvm9PRth6kULq2mqBQsvHXk32an8np2qkQp0aJKO7jG66BdY89pjMzLodmNIvGHLlwRV2+5Eom7W+cgS5aUh79XpngR0FvturceClauGeS+320EAvtIMFkhN3+2Lyqs67BcLg+SAMhGPOig0beq/UH5lnvq/uhLjffAWy/J3ohDMOZS8yQBHjEjSW7XM18Hm1PZTafheD/Lh44UlMT4Ojq+vHtEQGTOZOh+CHUvSgckllJ6+0SOQJ3Dus06V/ekKi01hBzO1rtEMIDeyjjVyOdOn4jJl3vsI0Ia4U+Z0z7/gQPfgSBDNMBlAIFVYHNhi6pCA3nAyAeR5dBXktnDcdCAKEt/Da/f4toXqLifPGPB/OAxqmpHSqYex0WT0G/dxiKm3VkhsMu3i6hPyPmL/toV1stX2u5Yt771wNBd9fAeVNxU3Q==
 X-Forefront-Antispam-Report:
-	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(376014)(1800799024)(22082099003)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021123027099003)(261102123227099003)(56012099006)(261009223027099003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(1800799024)(36860700016)(23010399003)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261026140227099003)(261028144727099003)(261102123227099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	JEtIN+eKzzI/09xeLTeRPmKCy/n8ei/3eeJQJvnF7odJ2v5IolAX7/EySDacMdRdk+rSxliTxaym0qzSBYZe+EtAGeMBkhbCJfY+JszgDkIHbgxTbF0bCsQxWGpp9SftCrsJYAtdz9IP+gI3CQhqBX+CKmu8bO5xe0q3KcRYu89FsikRT2Lluk2SSqTXFBPNEksD/UOBG8Obpc8UksjrDPQbDS7DPZa6mdhU1bwjA8J3KOkj3Ed25PO1BmCieF0TC9OuQFV4POgA3m6puE39EGehhnwvdeTJdMS2iC2564240EczLrehdSr9D4xARfavsT4BIdqxKdNOVCTwQXUY+KpUTihhvLoV3VW4J2htg00P3Jyk6lwx2Cs2zUttytWXgz1sekFFBF40ALUD5rjozkpN5pkNyFa/1t85anmP3Z5DUDKPKUtX8O4mSQjuvprE
+	vxStKftyB/28eXHOX2yyGhgF153rZ4xZHvZPD+jBYCh0PvtpsG5A+xAQ3DBNmCiHCMSveTxwjdQR7QHpfqAuLl3pbDYgdZF0XHbj5Gg56KmjOYt32+gwkME9xJpAKaC+11v/v63yQU7ijrWimg2QwZaDnP3a0iYej8ES9BpaJQ+LQYdHI2CJp13Y7UOLvavu3b+ANSKN1zfxY+euBPOiirWwPFgNDPt8o86OlYJHbooRswjnx3QUfEnG2viDYwhuz2mvEd9Cbpn9DKadTOam/SZCi5XpLXe+KmhAmNQiUAM+UloT64SSr4LOcorkbJh503N1XC/VVeJniGPckNUg4lYfbum6PjL7pGV1SbshXsG/UX+ehfAHsAbUtB8pb0rAVxjQ9hFDos4DstA8Y7KUCQLW4+iVb8K1A8obiz/1w6xUO4J9Qw2k+6Rn+3EehDx9
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:57:56.7111
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:57:53.4374
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 139706a4-e1c8-4c24-e4ef-08df5c3d5f17
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0a8f371-925e-4456-2846-08df5c3d5d26
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	MW3PEPF00001658.namprd21.prod.outlook.com
+	MW3PEPF00001652.namprd21.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSAPR12MB024644
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAVPR12MB999146
 
-Masking controller interrupts does not drain a handler that has already
-started. The handler can still access the controller after powergating
-disables its clocks. It can also access the event ring while probe
-failure or remove frees it.
+A role change can race with system suspend:
 
-Request the IRQ disabled and enable it only when the controller and
-event ring are ready. Mask and drain the IRQ before turning off the
-clocks. Disable the IRQ before freeing the buffers on probe failure
-and remove, and let devres release the registration.
+1. The PM core takes a prepare reference while XUDC is runtime-active
+   and device mode holds its own runtime PM reference.
+2. Before the system suspend callback runs, the role worker exits
+   device mode and drops its reference with pm_runtime_put(). XUDC
+   stays runtime-active because the prepare reference is still held.
+3. The suspend callback flushes the worker and sees that XUDC is still
+   runtime-active. It calls tegra_xudc_device_mode_off() again, dropping
+   the prepare reference. This can queue runtime suspend while the
+   system suspend callback is deactivating the controller.
+
+Fix this by only calling tegra_xudc_device_mode_off() if
+current_device_mode is set when suspending.
 
 Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
 Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ drivers/usb/gadget/udc/tegra-xudc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
-index 9d16cccedddd..7506129d8763 100644
+index e24450bf9550..9d16cccedddd 100644
 --- a/drivers/usb/gadget/udc/tegra-xudc.c
 +++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -3938,11 +3938,6 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 	if (xudc->irq < 0)
- 		return xudc->irq;
+@@ -4238,7 +4238,8 @@ static int __maybe_unused tegra_xudc_suspend(struct device *dev)
  
--	err = devm_request_irq(&pdev->dev, xudc->irq, tegra_xudc_irq, 0,
--			       dev_name(&pdev->dev), xudc);
--	if (err < 0)
--		return err;
--
- 	xudc->clks = devm_kzalloc_objs(&pdev->dev, *xudc->clks,
- 				       xudc->soc->num_clks);
- 	if (!xudc->clks)
-@@ -4029,6 +4024,11 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 	INIT_DELAYED_WORK(&xudc->port_reset_war_work,
- 				tegra_xudc_port_reset_war_work);
- 
-+	err = devm_request_irq(&pdev->dev, xudc->irq, tegra_xudc_irq,
-+			       IRQF_NO_AUTOEN, dev_name(&pdev->dev), xudc);
-+	if (err < 0)
-+		goto free_eps;
-+
- 	pm_runtime_enable(&pdev->dev);
- 
- 	xudc->gadget.ops = &tegra_xudc_gadget_ops;
-@@ -4039,7 +4039,7 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 	err = usb_add_gadget_udc(&pdev->dev, &xudc->gadget);
- 	if (err) {
- 		dev_err(&pdev->dev, "failed to add USB gadget: %d\n", err);
--		goto free_eps;
-+		goto disable_runtime_pm;
+ 	if (!pm_runtime_status_suspended(dev)) {
+ 		/* Forcibly disconnect before powergating. */
+-		tegra_xudc_device_mode_off(xudc);
++		if (xudc->current_device_mode)
++			tegra_xudc_device_mode_off(xudc);
+ 		tegra_xudc_deactivate(xudc);
  	}
- 
- 	for (i = 0; i < xudc->soc->num_phys; i++) {
-@@ -4052,8 +4052,10 @@ static int tegra_xudc_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
--free_eps:
-+disable_runtime_pm:
- 	pm_runtime_disable(&pdev->dev);
-+	disable_irq(xudc->irq);
-+free_eps:
- 	tegra_xudc_free_eps(xudc);
- free_event_ring:
- 	tegra_xudc_free_event_ring(xudc);
-@@ -4110,6 +4112,7 @@ static void tegra_xudc_remove(struct platform_device *pdev)
- 	cancel_work_sync(&xudc->usb_role_sw_work);
- 
- 	usb_del_gadget_udc(&xudc->gadget);
-+	disable_irq(xudc->irq);
- 
- 	tegra_xudc_free_eps(xudc);
- 	tegra_xudc_free_event_ring(xudc);
-@@ -4150,6 +4153,8 @@ static int __maybe_unused tegra_xudc_deactivate(struct tegra_xudc *xudc)
- 
- 	spin_unlock_irqrestore(&xudc->lock, flags);
- 
-+	disable_irq(xudc->irq);
-+
- 	val = xudc_readl(xudc, BLCG);
- 	val |= BLCG_COREPLL_PWRDN;
- 	xudc_writel(xudc, val, BLCG);
-@@ -4212,6 +4217,8 @@ static int __maybe_unused tegra_xudc_activate(struct tegra_xudc *xudc)
- 	xudc->powergated = false;
- 	spin_unlock_irqrestore(&xudc->lock, flags);
- 
-+	enable_irq(xudc->irq);
-+
- 	dev_dbg(xudc->dev, "exiting %s\n", __func__);
- 	return 0;
  
 
 -- 
