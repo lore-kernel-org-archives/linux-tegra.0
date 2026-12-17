@@ -1,89 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797496742;
-	b=Mx9yQvMyvTieJLyrtEXH3Bku2ndW6Y50S0i2BfM3MdbnFDVvb8qR+/zB7UF3FxJeuyrn
-	 0lCxfwlemXuwAE/LjMXmHGYCnBUsOKmsZM6GFdM2Qxz88GOk3v6kImxx8CNQbUVEwTlHw
-	 ivxaS7lin1tRxWQtjyZgZEzln9+7AnEV9AjdVfMXJD+9COOR0nHJ8hzCfOA4CAxdx+BZV
-	 9MV5WlzHKDQfMTgpk+jIe5yvcDW+HQm4bRnzsnMmTtNjfh7URt5hzICQnqJe7bYdsWint
-	 9DkrYNVZWEL/LIs9p2I1NMlInCDX3kGOYZQE9XTKjlNyM/tA4sgTjNIHv5qo3ey/xSg==
+	t=1797496743;
+	b=c5C5cBHhOYqBWJ/uzFYal9J+DW6+Y0WJiDbTZoabKDkV6VCFINUSO0h+AREuZBoRxMTu
+	 dpJZOXMmiD49cVRkGTdiNh3V5KnJADIff15Y+L7TYVZmg02o/4CvRiS7y1t/pR46713Bb
+	 Hs6JL25AM9aaa0YKKcBDCdnw3PaExwcLeISDjtXO2aLFLIWGq9L5hUG/8Tw6UVszsknSZ
+	 4VEwReFAKOvF9t7neQJ8yn61B9OpJIUnUBbn09I8XABaFc30Yl+M9o/F1H9a3Y7/igPST
+	 pFB6lUu95uX+cLSkbAOLkKXOp1kigiI0TpQWg7I7tpKjWNNo5S5Q9y76+bo1B0F0sqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797496742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797496743;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
 	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=3TKClrrH95oKF9Xf8agrRqoC3x4HGCD/2+OiJQ3Xvg0=;
-	b=EAsScJMlR8IsBAXb1rWwZRhSh1cd6WpY0fzoPFeq43ZhyKZFjDt1TSErRrs7KCFS/vgX
-	 CDmsSlc+NQHpKBGyhQHL4E3KOFR6NSXGx1sj5p2ZN2O4nbXsMQ8ihSaatHmTg/uZr+3mJ
-	 oLkAj0X15RFhn4Azj80q/qPc62JwNmwvCxUPA03qY7bdcB5AFrOL1EnzAuDmsBIc0DkC/
-	 sJDi3hFt1seBGfbkoTmQKtipytZw73n88oRRtQrtS2DGzcExIcyu0uQrGt1VOAb6sTczO
-	 GWpuZYakFMCItFunIBC3PzysDJ+8I5beLmdyaGLbYll3vLqcbPabyy69ndfCCUBN/VQ==
+	bh=q/SeuF6/kNaTHqR0ZjJ5Ad5yG4zLVcnrplaSgkMMPGQ=;
+	b=pLN2WqwXnmtw1+xcanDqRyBMFSGHvSJZE0Gk37ZanZvD04r7Iryg1mHQ4eT2XCgDrG/t
+	 yRrlhjcTykTO/gafjFeGqZ9wzXU/x7hPtFhEFWqxQUadW2ZQGyz9CmQBtQJAvm/6reUJL
+	 iYql9AYlloblgjy5c5BZhKkml2KBsK08/3dHvdUTN67mVYkifAzuKlOSrQG0wM4PfZ704
+	 0xqUHJEOHnvu0jYXWHh0FYD7MOqT/eNIYa9U/9rtFFyyi7F/RyDQPW87ded+rKX2PgsNA
+	 etEpFv2qIr7NonJejSYo9ivk1sHY9IKOAkLADIisbCTTL8VwXRt2nhwsVkTVfzqilIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G70wxiOO;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bc3u0izY;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896BF606A69A
-	for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 08:38:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 896BF606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 546CB606A6AF
+	for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 08:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 546CB606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G70wxiOO
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-48e47347279so308806f8f.1
-        for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 00:38:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Bc3u0izY
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso4186355e9.0
+        for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 00:38:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797496727; x=1798101527; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797496738; x=1798101538; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3TKClrrH95oKF9Xf8agrRqoC3x4HGCD/2+OiJQ3Xvg0=;
-        b=G70wxiOOTV7gHczOFUeryT6wL2OYTcx/fK41cMD4SXf2YN62vFz7SRwL55NqzoVfrd
-         E4DDmKZ2ffNvBxpDlXSUrBwTf6iRXY8GkX0ywOfRNqkQDlD9NwvajC0+KKlCA9pv1y/K
-         9S94RHMleHF79jluVwM5XvrXUQd5AaZVNSK/bvZETsUwfbUuXWF0tjMNj0RA299IChSj
-         4LNT1ykgWIQe2XJ8HNtJTIG/MgSSMN9SQ7GWy35f2mesAAFIuwuZ8IB84xHjFsHXZ0uD
-         EQWfGS46WmnuOUcDXy25/1KIhvbeRHu/GFehWNG4VEDB/ldPVAa1wmsKkQiEHwX7OV4Y
-         PpTQ==
+        bh=q/SeuF6/kNaTHqR0ZjJ5Ad5yG4zLVcnrplaSgkMMPGQ=;
+        b=Bc3u0izYBksOt3bqH1fAya4kFyTVuHiWFge4c3HnzkQUBlRdvhhaylqQhCt2XNQ+7x
+         nluB3+dnJt69yffdvTfrF+HaP013hrW8KtiL7tnezmXrdmVr3cBmSUcDc23H8nhKdRcr
+         RvkMih8MilzlPNPRcv14M9JMiZZQLMfWK4paIeHAfCu7v2Zlv84LEBIzz91LWeNVJmpm
+         2Hf04hZNm3M68EWDb2iwulTorOpb0Ab1TaiWeBvZCC5l62dukQ05/kN2WrhIOpdONQyT
+         uIMekcUShcoHbFCLR9QMKCMrVwrVjuTV92UPLv9AIo07XSTV20KVTSP1RbR5o0NYgAGN
+         feHw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797496727; x=1798101527;
+        d=1e100.net; s=20260707; t=1797496738; x=1798101538;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3TKClrrH95oKF9Xf8agrRqoC3x4HGCD/2+OiJQ3Xvg0=;
-        b=FnUAuADEQoci0QFKbNcKf+EEAIDYhGHQql413AHt5JEQ9XevamnwwHYslWXZrGk0dq
-         Yfik2lYWoBcahEhGKaUjehtJoVuwCQeTm4QOGljsB/xPBb8068AUF8F2WSd5Ade6biE0
-         nBa8R8yejK+ImYZRKL6zBeoP95DxyyCDADUhHXcPNoX31jSGJgJxmjIuVNSVu9MnWkgR
-         9Jln2v5an22vMjkrJN7H6/Nu988yk5KpU7qbOBNf9Zs0eeUsQds+ycSZjXNl3NuaWUyW
-         vYGMo4lfMjOjxYcnPqpypoWclKmL3Wy3vI0iM2fUOOXp1FL5v7WY5Oh1xJhzmAMy/Wjp
-         05fA==
-X-Forwarded-Encrypted: i=1; AL+hErEaHpgheG94JgZ+lHVSQGqa++/s4dRd/kq5k5FYq7YYw5TjGpxqb6mM33DZzcfxLdlauS7xOQE0HWJS8A==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFyV9XjYr46mKNjmxFc1GM+cyilLk1MIWkV8loS5fdzeeaCnAB4
-	xWpkX36W5cxGl3RDvZazoltjw0Uj27I6lrKlvwQXe07XUz1EeEW6DFS77uB8CTuAa1w=
-X-Gm-Gg: AZFdTZcCtdW0A0U2631NJSajClE224dn6TYd2B1ek/RSvbw5WIXT+Iraf8ycopZmsPY
-	v0hBkjBAnNG1SIGm9gJy7SOGfikAym56RYyD4ehjAnxbi1PcAJSsim5HKO65R+MMnFJK+zKinDD
-	uSigw7wNLjrvX0De3UrvpOSzsUviKQaT0srYfvVJuDTF65dhoUTX/jXkzB2C7h7UXsNFNNrRAQY
-	crKdS0d4BuycH4l+m8Gqq9H7nkeO+p9Ot6uz7BYP78TNz1WynzkAf2aEEO1gGtx+/RX6qTWAdp4
-	L7k/07u1FxnsGQYh6K/G5mOy+DoDS6LEzefCDLhJzd0Prm1QtxavJJ5Bv1mtx0sxB3aMkZRNGre
-	4pmxOxxgXukfTSU+IlsuFhwdAnPWZSaoKYO3ekHESYdEC5RrShahA9t64mv9EYCGGysJNMYGVSp
-	juWs32+k32ns7qownzSJdpTzKWXGw5Wy2gD9jxrUp9vymsHGOP7PEGc7bITV61imdfX0Em5HaaE
-	eEeJVPCTj124dFeTCKlizrkvEURVP8rvUHbqoCjP9uhUlIzs6lzhwO12M/9aFL7eIw+kxCmVQ/d
-	8+EP9C8Pc22i77bVZC3GwXPTYubRapcEqxBmdSJ/H3QNnajSFwk4y+hUly+jF7pj2HFD77UrQnQ
-	tDUtXTJl6ph1LhtjNjSdFCEAlasG+1Q==
-X-Received: by 2002:a5d:5f46:0:b0:4eb:b329:ea72 with SMTP id ffacd0b85a97d-4ec1cfe4c44mr2231731f8f.21.1797496726379;
-        Thu, 17 Dec 2026 00:38:46 -0800 (PST)
+        bh=q/SeuF6/kNaTHqR0ZjJ5Ad5yG4zLVcnrplaSgkMMPGQ=;
+        b=spQ1/YO/NHOsDXcLWAepWP0ZwyIEuhqqUj5d5mUw6OzJHNdnaajJYv4yLu9Aaz47EM
+         VjN0oUoiNCEGTkCwSGUhaYINbwTVxRN29CBJ8HZcYJr5yzzjSz48KwDpiJ9kxhV12SG6
+         WluHY/2Tg0Vhdycd8+OQxwvse93l9uP3Nhfy78YZbLgeWakmGJ9GSTsY0oeaE7X+CvtF
+         MPNJuMi+FAEMZ+F68Bz0PKelcCpU/OqrDChFiBOu/Y+i13s/aMcCmdNVETW3yAAYzj9p
+         cmSqqB5LTsmOSG20vhcg2qD7gM3jmMNuafPbXl4KgZ5XoBSQMZVaRYS/n4jqHKEBOrmO
+         az3g==
+X-Forwarded-Encrypted: i=1; AL+hErFBH6x2r2eznM46hpGXkambN2LpMXYuWuagf4w82rcwWUwRfGGFnqkneAM+DahzjUHzngP7tbzJzLwz/g==@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGJ3xPXZegQDoOP0GETDK7Ml0lYSI949TkJX8phxt948gDW/+2
+	rzoXV435QsvE72O7S3gvaxl4NWOtWweTNPqv+e/W04oM4/Br/9vB04yXhG02UxZxsYI=
+X-Gm-Gg: AZFdTZdb1nebYBEGhLKHd4PIiiIs5jtXgprjiY81PXqfUBGcNZ7s/RbugBR9TS26+MY
+	Pu+Yvp5MnTuOy6WwaSeb1hjrliy4LVEObYfC2HzfMJIlH4ZZ3zppzKDEf1TCc3vkLw5to5JJi+b
+	U0E5TFV2ONyjfFNe04Hb5fUUmPdANvLDLLshP+tsVIHNEjvYLHcv/wsJl75h5yORS7CtZGnozQY
+	r74A0fwYQs10m8wTU17FOSHypVrIJLCCiU/JTjOceSHHOpAaBhjsRhZSHIqSfbW8QmyNm9jzRob
+	4t/mNsZGHLYXGerPI1utTyO8KNRTpLqBalM4p8f/XjJSpypKZRiGOgZxF5Lb8J3AKjgV3BbpFhj
+	pkSK1L5wBtv/cdc2o5r/YtrUz94hps8ALNto3j8tiQg0sU4L+GfD0Xsv/ITNZcBaIQQGd2c2dJ6
+	RQWGkjOV7flqWOep0xVHL7Vg00j+ANyTD/zNzNiggCvfk9BdFR7Y3TRFWtNVvTY4397lXa15hGQ
+	ZyaCF5GueDH9Wis1fxULYEnIdZyciLtpJBd0TzTh5s0wsPxCxBoRNNJkRJZ00ZRxnPCH7jkJvq2
+	irFPaLN6PSXvLlYQ4WCUIX4Rl4Mx4enbP5w4UVb/UCYwkDsuEzgAfG8Q5x5V29wjxUIWGlYj3Y/
+	+I2lR5H2Wo075AsTmhxUZXHl+sAZgIw==
+X-Received: by 2002:a05:600c:4283:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bd9900e4d2mr37124915e9.12.1797496737499;
+        Thu, 17 Dec 2026 00:38:57 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:67fa:886d:f506:99b3? ([2a01:e0a:106d:1080:67fa:886d:f506:99b3])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec1eaea34bsm2655406f8f.21.2026.12.17.00.38.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec9c60c76asm239253f8f.6.2026.12.17.00.38.55
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 00:38:46 -0800 (PST)
-Message-ID: <06fc090f-db11-4ce3-aca2-430a9131bcc4@linaro.org>
-Date: Thu, 17 Dec 2026 09:38:44 +0100
+        Thu, 17 Dec 2026 00:38:57 -0800 (PST)
+Message-ID: <a7540851-bff2-4982-bf7b-203585d65711@linaro.org>
+Date: Thu, 17 Dec 2026 09:38:55 +0100
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -96,8 +96,8 @@ MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 08/11] drm/panel: drop the orientation workaround from
- get_modes()
+Subject: Re: [PATCH v2 09/11] drm/panel: read the panel orientation in the
+ core
 To: dmitry.baryshkov@oss.qualcomm.com, Andrzej Hajda
  <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>,
  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
@@ -132,10 +132,9 @@ To: dmitry.baryshkov@oss.qualcomm.com, Andrzej Hajda
 Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev,
- linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>,
- Linus Walleij <linusw@kernel.org>
+ linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -162,178 +161,97 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261216-drm-panel-orientation-v2-8-10f900a0d5c8@oss.qualcomm.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-9-10f900a0d5c8@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 
 On 12/16/26 15:47, Dmitry Baryshkov via B4 Relay wrote:
 > From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > 
-> Setting the orientation from get_modes() was a stopgap for the display
-> drivers not calling drm_connector_set_orientation_from_panel(). It is
-> also too late: by then the connector is registered and the property can
-> no longer be attached properly.
+> Panel orientation describes how the panel is mounted and comes from the
+> common "rotation" DT property, yet each driver has to parse it and hand
+> it back through get_orientation(). 24 drivers carry an identical copy of
+> that code and the rest silently ignore the property.
 > 
-> drm_bridge_connector and the panel bridge set the orientation on their
-> own, and the drivers using a panel directly do it when creating the
-> connector now. The exceptions are sun6i_mipi_dsi, sti_dvo and the Tegra
-> DSI, which get the panel only after the DRM device has been registered.
-> That is a problem of these host drivers, not of the panels: at that
-> point it is too late to attach the orientation property to the
-> connector, whoever does it. None of the in-tree boards using these hosts
-> has a rotated panel. Boards with rotated DSI panels on sun6i_mipi_dsi
-> are on their way (Miyoo PocketGo S30, Miyoo A30). Romain Tisserand is
-> reworking the sun6i_mipi_dsi driver to handle panel orientation.
+> Parse it once in devm_drm_panel_alloc(). The callback still takes
+> precedence until the drivers are converted. An invalid value fails the
+> allocation, just as it fails probe in those drivers today.
 > 
-> Acked-by: Linus Walleij <linusw@kernel.org>
+> As a side effect all panels honour "rotation" now. Among the in-tree DTs
+> this only changes the Motorola Mapphone panel (panel-dsi-cm,
+> rotation = <90>).
+> 
 > Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 > ---
->   drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c | 6 ------
->   drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c       | 6 ------
->   drivers/gpu/drm/panel/panel-edp.c                    | 6 ------
->   drivers/gpu/drm/panel/panel-ilitek-ili9881c.c        | 6 ------
->   drivers/gpu/drm/panel/panel-lvds.c                   | 6 ------
->   drivers/gpu/drm/panel/panel-simple.c                 | 6 ------
->   drivers/gpu/drm/panel/panel-sitronix-st7701.c        | 6 ------
->   drivers/gpu/drm/panel/panel-sitronix-st7789v.c       | 6 ------
->   8 files changed, 48 deletions(-)
+>   drivers/gpu/drm/drm_connector.c |  5 ++++-
+>   drivers/gpu/drm/drm_panel.c     |  9 +++++++++
+>   include/drm/drm_panel.h         | 10 ++++++++++
+>   3 files changed, 23 insertions(+), 1 deletion(-)
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
-> index c5f18e310b43..4c6813d68e0d 100644
-> --- a/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
-> +++ b/drivers/gpu/drm/panel/panel-boe-th101mb31ig002-28a.c
-> @@ -318,12 +318,6 @@ static int boe_th101mb31ig002_get_modes(struct drm_panel *panel,
->   	const struct drm_display_mode *desc_mode = ctx->desc->modes;
+> diff --git a/drivers/gpu/drm/drm_connector.c b/drivers/gpu/drm/drm_connector.c
+> index da0b16f25ac4..91a0d4ad409f 100644
+> --- a/drivers/gpu/drm/drm_connector.c
+> +++ b/drivers/gpu/drm/drm_connector.c
+> @@ -3392,7 +3392,8 @@ EXPORT_SYMBOL(drm_connector_set_panel_orientation_with_quirk);
+>    * @panel: panel that can provide orientation information.
+>    *
+>    * Drm drivers should call this function before drm_dev_register().
+> - * Orientation is obtained from panel's .get_orientation() callback.
+> + * Orientation is obtained from panel's .get_orientation() callback, falling
+> + * back to &drm_panel.orientation if the panel doesn't implement it.
+>    *
+>    * Returns:
+>    * Zero on success, negative errno on failure.
+> @@ -3405,6 +3406,8 @@ int drm_connector_set_orientation_from_panel(
 >   
->   	connector->display_info.bpc = 8;
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, ctx->orientation);
-> -
->   	return drm_connector_helper_get_modes_fixed(connector, desc_mode);
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
-> index cf9f15fae272..6a16bc21f53d 100644
-> --- a/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
-> +++ b/drivers/gpu/drm/panel/panel-boe-tv101wum-nl6.c
-> @@ -1666,12 +1666,6 @@ static int boe_panel_get_modes(struct drm_panel *panel,
->   	connector->display_info.width_mm = boe->desc->size.width_mm;
->   	connector->display_info.height_mm = boe->desc->size.height_mm;
->   	connector->display_info.bpc = boe->desc->bpc;
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, boe->orientation);
-> -
->   	return 1;
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-edp.c b/drivers/gpu/drm/panel/panel-edp.c
-> index 66bef06f2c5e..cf857b6a31f1 100644
-> --- a/drivers/gpu/drm/panel/panel-edp.c
-> +++ b/drivers/gpu/drm/panel/panel-edp.c
-> @@ -637,12 +637,6 @@ static int panel_edp_get_modes(struct drm_panel *panel,
->   	else if (!num)
->   		dev_warn(p->base.dev, "No display modes\n");
->   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, p->orientation);
-> -
->   	return num;
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> index 0854c4cf7ebd..d026e3a2234e 100644
-> --- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> +++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
-> @@ -2938,12 +2938,6 @@ static int ili9881c_get_modes(struct drm_panel *panel,
+>   	if (panel && panel->funcs && panel->funcs->get_orientation)
+>   		orientation = panel->funcs->get_orientation(panel);
+> +	else if (panel)
+> +		orientation = panel->orientation;
 >   	else
->   		connector->display_info.subpixel_order = SubPixelHorizontalRGB;
+>   		orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
 >   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, ctx->orientation);
-> -
->   	return 1;
+> diff --git a/drivers/gpu/drm/drm_panel.c b/drivers/gpu/drm/drm_panel.c
+> index 26d9378563f5..a858c77ab03d 100644
+> --- a/drivers/gpu/drm/drm_panel.c
+> +++ b/drivers/gpu/drm/drm_panel.c
+> @@ -895,6 +895,15 @@ void *__devm_drm_panel_alloc(struct device *dev, size_t size, size_t offset,
+>   
+>   	drm_panel_init(panel, dev, funcs, connector_type);
+>   
+> +	panel->orientation = DRM_MODE_PANEL_ORIENTATION_UNKNOWN;
+> +	if (dev->of_node) {
+> +		err = drm_of_get_panel_orientation(dev->of_node,
+> +						   &panel->orientation);
+> +		if (err)
+> +			return ERR_PTR(dev_err_probe(dev, err,
+> +						     "failed to get orientation\n"));
+> +	}
+> +
+>   	return container;
 >   }
+>   EXPORT_SYMBOL(__devm_drm_panel_alloc);
+> diff --git a/include/drm/drm_panel.h b/include/drm/drm_panel.h
+> index d9059a9606fc..23170f806ded 100644
+> --- a/include/drm/drm_panel.h
+> +++ b/include/drm/drm_panel.h
+> @@ -236,6 +236,16 @@ struct drm_panel {
+>   	 */
+>   	struct drm_connector connector;
 >   
-> diff --git a/drivers/gpu/drm/panel/panel-lvds.c b/drivers/gpu/drm/panel/panel-lvds.c
-> index 37f7498449ec..92d397b131ba 100644
-> --- a/drivers/gpu/drm/panel/panel-lvds.c
-> +++ b/drivers/gpu/drm/panel/panel-lvds.c
-> @@ -98,12 +98,6 @@ static int panel_lvds_get_modes(struct drm_panel *panel,
->   					 &lvds->bus_format, 1);
->   	connector->display_info.bus_flags = lvds->bus_flags;
->   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, lvds->orientation);
-> -
->   	return 1;
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-> index 4455de340c34..09ecc9e47f0e 100644
-> --- a/drivers/gpu/drm/panel/panel-simple.c
-> +++ b/drivers/gpu/drm/panel/panel-simple.c
-> @@ -390,12 +390,6 @@ static int panel_simple_get_modes(struct drm_panel *panel,
->   	/* add hard-coded panel modes */
->   	num += panel_simple_get_non_edid_modes(p, connector);
->   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, p->orientation);
-> -
->   	return num;
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7701.c b/drivers/gpu/drm/panel/panel-sitronix-st7701.c
-> index 31c56eadda12..651710f6a89f 100644
-> --- a/drivers/gpu/drm/panel/panel-sitronix-st7701.c
-> +++ b/drivers/gpu/drm/panel/panel-sitronix-st7701.c
-> @@ -635,12 +635,6 @@ static int st7701_get_modes(struct drm_panel *panel,
->   	connector->display_info.width_mm = desc_mode->width_mm;
->   	connector->display_info.height_mm = desc_mode->height_mm;
->   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, st7701->orientation);
-> -
->   	return 1;
->   }
->   
-> diff --git a/drivers/gpu/drm/panel/panel-sitronix-st7789v.c b/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
-> index da6ed31d151e..4d28efeafd64 100644
-> --- a/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
-> +++ b/drivers/gpu/drm/panel/panel-sitronix-st7789v.c
-> @@ -361,12 +361,6 @@ static int st7789v_get_modes(struct drm_panel *panel,
->   	drm_display_info_set_bus_formats(&connector->display_info,
->   					 &ctx->info->bus_format, 1);
->   
-> -	/*
-> -	 * TODO: Remove once all drm drivers call
-> -	 * drm_connector_set_orientation_from_panel()
-> -	 */
-> -	drm_connector_set_panel_orientation(connector, ctx->orientation);
-> -
->   	return 1;
->   }
->   
+> +	/**
+> +	 * @orientation:
+> +	 *
+> +	 * Orientation of the panel, used to set the panel orientation property
+> +	 * of the connector. It is read from the "rotation" property of the
+> +	 * panel's device tree node by devm_drm_panel_alloc(). Drivers can
+> +	 * override it before calling drm_panel_add().
+> +	 */
+> +	enum drm_panel_orientation orientation;
+> +
+>   	/**
+>   	 * @list:
+>   	 *
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
