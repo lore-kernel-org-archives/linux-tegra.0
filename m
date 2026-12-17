@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527687;
-	b=tq2l0+b7lcLFsZmJ9NI7PvX9zPgkM8bpZgvJrXL6A6hWrsfxOjDdDPEoV8g/4HujtlFf
-	 bQFmi2xM/U6KgQJffGWMFvAQ8Kz7mr+LbMUXCWxcgK05DcuH4PHQl3SQqPc0csAe6Vo/a
-	 4KbqGt3d7UhuwkzJmGZ44weZyvNPDaVz8y2vSbzHnQTuHU9/5qlFq3JAx1YQ+Xy0cdxBz
-	 jyCcb1E0sAXLKmh1yl7vWZ4zE0iZ3wXEqCdNohR/7tCOPqRbCJ3ZfuU9bjpPRXwe4maLI
-	 GyDri79+Boc7g0FMyhgcufgnvoxCGt9w41w9BbhSA0Ff0UfdBLBI4O4tACeAquSJBPg==
+	t=1797527699;
+	b=FNKxhH0obWBHXu3Ow+x4l6QLmw3753zonFgfTa/yr4sY1+Shhfmw9Wwo+23fYrUbldcR
+	 dkpkywUKv6PXtWdMwXNi/i9xOg1ptgZ3Sv+h3kUjcfrXVad/aGKWfvacooKRy+o3wQ472
+	 N5TM2VRZ1UlftcxxIjnzE7rhu1A2Fgs29JuEELZGofLFI4OYebFpyiyDdL7KBhXpcSyjb
+	 dCT8K082JeDaOUi/eBCkRE7BJiazr5lFFXB5TA3WjY4n7NSz6FQiNw+kXtwmvxDyBb0fs
+	 gTAImJdkbo2LBMDvpDYwfyLmRX3Ccd4lw48i706pcTxU5PRwZPuGDfPvcRk9Nk/CK7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527687;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527699;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
 	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=Bu+s1/tqQ4VLOgk7qvSF3f7caHNoxXsJuJeyIGUI+qE=;
-	b=y2iYTUK+0fQAuYJphcM6NhNvkkwhOZwZu4UI5xTQU0j1JlMwbFWtS4zx604j54GU3PBk
-	 7F+sLu0pm4HRmqWg+dWbgwBBM9gE3t0lUDxz1d2OpVYUvf5UM4nyuVcB9FsYgV7jUf6rh
-	 FFjjN8mykFUBe8CsA/8NmYRJJjXFONPRCMsxwbcJletPB+Q81MhgmTL8X8CjEdmdYBjHG
-	 qHgzSiGDUr9OoetGmSgswoFc2I40BrjkvynUs3QAhzY8Xudp6u5SpH7XiYpGe4OdbWobp
-	 f/zA01vMLYPew3cWLTENISeCokFv9umBrCDVpN9o9N5TpZIefgLSxYEdPb9zOfhSs3Q==
+	bh=Ps/EqljAe3B7+TKE+tRPagP6KR4qp9uZWrDn4GLuZkU=;
+	b=k6VWtXCPU17ZJxK1UPrCsguxUQPaDXNCFQsP+Q47J7YyHSHC3g+B+aLMr5rEtkDO8Zhj
+	 yLOxjh/KHdKeV6w2KMcTQBjXBj/uTVHYyVR7nrw+JZERKRadGnqKgaK2F0OWQ6cm8Fzmd
+	 5cjqqBLWJo9i2S39BZFQLo2wqn1tvTYW5RdGcjKBcXBjcmucEdkCFnheRgoV8x6coUCZD
+	 npGGZCSB9jBOtxkZsQOlW3lstvvaRYBEJkH7nVid1WrqNKIaePcNHeK/X4vX/NFuRR8Z+
+	 671KtB7meeIdaJzXpB57F1vtWutklu0BSoCl+c5JsSoL/cZV2QNIPt98RHRa+L290Zw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="U/DO3C3n";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GYshxPd2;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC5D606A323;
-	Thu, 17 Dec 2026 17:14:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFC5D606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF6E606A6AC
+	for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 17:14:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF6E606A6AC
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U/DO3C3n
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GYshxPd2
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id A16551A1B03;
-	Thu, 17 Dec 2026 17:14:44 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 61014C072B8;
+	Thu, 17 Dec 2026 17:15:14 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 72A0560439;
-	Thu, 17 Dec 2026 17:14:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E9EBC103C1FB3;
-	Thu, 17 Dec 2026 18:14:25 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B9D5F60439;
+	Thu, 17 Dec 2026 17:14:56 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A697F103C1FA4;
+	Thu, 17 Dec 2026 18:14:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527677; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797527693; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=Bu+s1/tqQ4VLOgk7qvSF3f7caHNoxXsJuJeyIGUI+qE=;
-	b=U/DO3C3nzJ6PwSzeQVAQqBsBRKQLoDplkVZoL6Up68l27bV9NNbmFKXc/y4b98icopzrWS
-	z7A8tmvZbq+Nlah1SmpD2Mh8d6QxbNyJkZnavOYMen/X2gjiiiDXpGBn+E+BP8/ws6x5Ky
-	cEOsnIEmODtbetCqFpN+a1rGGous9MyB/xw0wAWHBDMHmZFS4Jqz7xCHfryOCYH5s4sIRP
-	oCDiMHFgvzDna+6WBaIMLS5xKFHFMSCtYB6/MhrPfgRISamcPQpJkod/0cpevUHs32eLC4
-	/hLsfOTTO4kSsMamfxRAPhuXa9+6yTS7Wj6Ii9l/uD3UB0s17v6Yo5padlDjdw==
+	bh=Ps/EqljAe3B7+TKE+tRPagP6KR4qp9uZWrDn4GLuZkU=;
+	b=GYshxPd2UgHYxGY7WFtdEiStBi5Cv0YvuPhsuxpPRpN5XyzDw4g3fV88kVJL9HWgZdgeHy
+	BBm0UK0+SjlPpGxAlz+MZ9vxznm+6xBUrIwgLsdJqatlVNukztYmHPfaz1GzrAzHJGlZMQ
+	VnL5TNkv8RrUgz+mX+fzmcpqvtNaVQfGViLF87bXAkX3CDgqWXilJvjtjuFzeGHuZCYWaT
+	GkvrRmEZb9JxphJ3yc5jCZrKj3T3wapN6ZHeXljaJc7gKOk0Eomn4O1UmtIPvI8Bbu8dp6
+	KgGdgk8Z01dsryXXmMjki4zKh1Xhy/qfLuDiYhjinuE0yFxh1rp+KnNWyKOzDg==
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -61,8 +61,8 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 10/11] drm/panel: use the orientation from the panel
- core
+Subject: Re: [PATCH v2 11/11] drm/panel: remove the get_orientation()
+ callback
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -100,31 +100,20 @@ Cc: Andrzej Hajda <andrzej.hajda@intel.com>,
  linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
  linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
  Romain TISSERAND <romain.tisserand@gmail.com>
-In-Reply-To: <20261216-drm-panel-orientation-v2-10-10f900a0d5c8@oss.qualcomm.com>
+In-Reply-To: <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
 References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-10-10f900a0d5c8@oss.qualcomm.com>
+ <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
 Date: Thu, 17 Dec 2026 18:13:59 +0100
-Message-Id: <179752763941.808129.14590250865894432428.b4-review@b4>
+Message-Id: <179752763942.808129.12832646226771535498.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 
-> The panel core handles the "rotation" property now, so the drivers' own
-> copies are redundant.
->
-> ili9881c keeps overriding the value for the 180 degree rotation, the
-> panel performs that one in the hardware. The -ENODEV exemption in
-> renesas-r63419 was dead code, drm_of_get_panel_orientation() never
-> returns that.
->
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-
-As sashiko reported, there's an include file left to be removed. With that
-done:
+On Wed, 16 Dec 2026 16:47:47 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
+> All implementations were copies of the code that lives in the panel core
+> now, and none is left.
 
 Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-
-Luca
 
 -- 
 Luca Ceresoli, Bootlin
