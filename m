@@ -1,79 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.63
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797562002;
-	b=l8S3vTXMdhrtvXLBS0MdEgEEDsDBSMKlxWAIJ0OHYwJYFbYWHXTepdGD3RFvr4zrD9Ju
-	 Ddy/71yb6ykncRfEvSbU+VPB+EAFPtKuuwXgYZq/Ala2s2cmDwgg7oBASepdT8Ywfaj40
-	 liSAeM3dNOFxEckT0gP2KplKohVatTBGBkQu7n5wqag3IFIlMbKkGUGLMkS95Vq04Uzr1
-	 3m73Z5QNfjjYeCLN5c2dlyI2B0zmocgk7Qtp94NhHYRc4HLaL+I0Cj5OCfL794R7cqqJg
-	 3o9Za3TW5hsn7SDcUcpc4pHfQ8K4xLzXxVkIbjqH8MotdmubFfU4IvtnQj4CphOkLTg==
+	t=1797562080;
+	b=jbQg+Lf1mO0/+TSfrUwPT6KZtddNDqVcZ6rC33tcDgUAsj1p57jifSQJJWZldnD0ojeC
+	 Ry2V5MNMjxvzpwhMZWMco32e+CzLcosSJUd84m+WnFcnROjnpCpDhQiZypjMS4dFAd2Jm
+	 XdU90sZVQtf9+roQ4EL1Lnefik6ivUKFqqo1PVVKaE9JR/+Mk1MXH/2z7Q+DZR36B46tN
+	 8ALMM4itMJoSbF4oGp3lp07HhCXKpv7h4S7pxN/STC37jl4euy4oENzpPZ9HyRcnYPal6
+	 FF4U29QNdrefx8OJtxlM/T4HsQvyKu9HxPXLYxpkZvYbMoIwM6qJZkB5Q6lC8w8ho3Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797562002;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	b=bKG7ruoSI6h3DC+PomvYe6yB+4AdGejV13yvZVNKQrlaZEhawdDjnNoW/wHgOPSFHP+s
-	 f1YxHZcMxAVu265dM93vUS4aBez8hEboFSX1ncUpCFwlcAJH1S3YoLVlA/DUECGylzyxL
-	 euN1UT9axsgKWdaoX92oTmoNvULJWSY0v9bCM4kmP4UexXhVjQnLNUntlbkOADqP57MYA
-	 HHQltl0J9K67WHqWsoIF4axS7jWQcAijBhlp/Na89elvoL7sY7dXBel2cVRy37Esup87C
-	 Ela2UpY2Xs8gWj7fK76lu+9O5eQiqyyQNmvubPzeNcZ/wGuF8v/lxgaX2VEBkWxUArQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797562080;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Xtd3pU87Fo2/woEvuNRMouTpiLAwo2/L3RyvJjmqb/4=;
+	b=G6JQCyKclw/XasSA8JjDcu7+IDu/UgA2/bzfC8En2DAposxM6QX1BOx48J6ohBLyAuem
+	 0oxWDDXu1JdURyHkB8k1XFiPknjGZwRNP7+MaMsvFfVsulYBTYPZCuFK0ToyC6jTuKp7o
+	 zvswicHpWExUgjbLgzlLoaom7zmZf/kQAaizAuG2k9TeAKWbdZ8iXo7lxjOIRiLyEmdTM
+	 iKZWaW9QoOuYUc0eRZcSOa965RfmKmLNTYrNGNYh9MGhq53DEH0rAT/xuN5pZMAMPeVFu
+	 hTed05nD9hYhWlWZt8v1lcGzwTo0Xf24Nw/3E6RURudnarabxPojM2gGvbb1MTn0IOw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH9EC03L;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=outlook.com;
+	spf=pass smtp.mailfrom=outlook.com;
+	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dU1hXKif;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.66.63
+Received: from OS8PR02CU002.outbound.protection.outlook.com (mail-japanwestazolkn19012063.outbound.protection.outlook.com [52.103.66.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203EE606A31D;
-	Fri, 18 Dec 2026 02:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB1B4606A31D
+	for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 02:47:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB1B4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IH9EC03L
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797562001;
-	b=B+0scSCbgfJKjiXFTg0WGX907882nRBhPSgEJI4L419kTFZ3KDKRYNYJJXA+5GX5M/oz
-	 Jf8ygtN6FTXRhbIEYPFj/RWcZ2SxrKMvlx45NQ8lTWX1CjTAgxhV47Zi+2ccXsWBG77cx
-	 /7sMUItRLRlmHjBvAtBN4/XO6Ovvc3Sm9ZpjrGyeXLDsIWsjDmlB2gQJ5+tjrWZ0Xf+rV
-	 IjJ/zFmMQevMbDuiBFsaFFY0v4hNuaa0t8TJqfhtXmoUYBksk+q9KQgNglLKYFYoEJIgk
-	 9nPHYSe+AJscMQTxmZLxrBX/OU/b9MwKJERe8FYCP9kOKkvVzLXizGCn84YK99jQO4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797562001;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	b=xwcrhK61XnhqVOJ+WGkbTMMxgMNyfAZdaQ7R5NJ8I+fyxl8Sor4PoK8HM7+D3CSl3fTa
-	 VLKfTDEEVDxe46c5gR/kE5ylqTYbZtcT+VCMDyvdDp1RMepBXOu3CoDM4KmnO/iqgmHGG
-	 7O+RDH015FBGvHNT3QpkMcTLGC75b3Ppp9GKkEJ2rS+puNQHRZzDTDDBKpxO/zHoumKTd
-	 rDUv9Myb7A5mOLa8yNMThDkvjofdoyeCrW3vyT7tQMcbv+bwb7M0+9toNAwf+7ly75EFl
-	 4oftzodfAjCVwUSpfmPL8mfQP1TvEguWAriFJEK1kvh+tI4Mrba5YreL9aKFKPaJK5g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2047D1F000D9;
-	Fri, 18 Dec 2026 02:46:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562001;
-	bh=4aLrp2fUhFsGRmAZlyIVcmV+UxppuHrNt5MGo57NAYw=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IH9EC03Lw1ARzZYp8yiYsb1fVky8LXuXH3w9L/VqHlU+Nc1bVYNCZuPlDUGxmHAJD
-	 RXlwfokPy4nlI9jBCrq+7DFHnkd/7D849KY2lQcN7PDW2Pu9prWpo2+vkLcY5sb+KU
-	 lmaXFrY/8JmJ8xGd9bOca4MfMV6fOzX29IT2U/jeXZ81/ZqE/xolZs4Xn5tWGZ9+8z
-	 G8nkdoqUGgQ8tNPhFlMBriWvq3IcxRh3+bksqHI86qBbH0Ya7oOltHeyLcBQL6Mb5c
-	 PYOXvjFVIShLf8rjqTvqFupxPCJ3L0Bu42Ck0TRHdBxeps2ZQoBsPQLNPAhpRKNV2T
-	 Lzt246TauZLRw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6E78C422AC;
-	Fri, 18 Dec 2026 02:46:40 +0000 (UTC)
-From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Thu, 17 Dec 2026 18:46:34 -0800
-Subject: [PATCH v2] soc/tegra: pmc: count the Tegra30 LP1 CPU power-good
- time in CLK_M cycles
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=dU1hXKif
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=q+5TDVxZ3PDCVuUY1F3Yef9d8FpNj+f/zfRrDtlBmfv3GICPdQwfG5cjlBmjp7y1RJ6kzuJazqEuZMIB+zitYV8hZfVJKEaQbD08UgxorabX5RZf/YAVtVgnAVJ+BRcQl+OacIsA1TEqQJNODdzDrBAwcVIZmJEvmEmVxlO30icveuYMwzZL3veHI++bJq/CtF/bfcwcrTwr9DjQSZViX/NFsQphobEX7S5w9gg4B33sJ4A8cJPWY1+s4orIYTFh09s/YvANBPZK75xeenUnd88uOEu7R9PT9R9KINiCE1aIeieYZp6bOw5lQIM9svUB1ugoWAF16yVCZ3F/GRW20Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Xtd3pU87Fo2/woEvuNRMouTpiLAwo2/L3RyvJjmqb/4=;
+ b=YaDiYPuRL4qkt5Idq21oD7U54decO87OSuLB+jOcQvZtqVIWtRW29Z4hxIaYV/v+v8kX6L1Dy9PgM7Eoho/1PV7KSwZj8qrZXOxn8iSFgsBWftI//3ud22DItOEhBeb1nGaU0Lu9YA2Xq4f47w4S+CZJS7Cb5cKCwDI4rP1/4fIdfFUro+q9LVHZDcDWvHn/0m2cfzWGaPgMDMKVj6LCNtk47qsiS9yXjeBk/fLFQiVeKLpZt86M+Q/P1fk751ScaoDHghXjxLnb89GEOWC0I97V/n2dKL32AyTpeLqwlOaihJjTpmaaa7lC+npVbCIpfVeMeK/UsFirL6DCeDCIUA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
+ dkim=none; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Xtd3pU87Fo2/woEvuNRMouTpiLAwo2/L3RyvJjmqb/4=;
+ b=dU1hXKifKeuXV0eOU6w+79Ioj6J3FhbAKdsue5/ZJwUUMy4iyUNjftXgAg3XMyFFpF5s2SUmoWd6hU+QCmDeTa8y90xHyROswwvuChJYuqA4i8BO9pzEN8o9goDIYDP+GhF18Rb8IvpfhKp3z6gmqWoRWAzANmyA1E/vTH6dB80m3koi+ZHR75rmt3hEEtTX9mkG/09PGm4Zt08L/m27UmGWAsZnBbOz6HBpa/rO65fAIQvBSjclqtiHs/NlRzCQM0+N8+nn2EyFMi1Sb1Wr79eSbmXWkcwuQt35ChPbf4Ec3VZlwFZs3rS0iYfHrUxr31KEhz87lS3Btm5N4xkwUA==
+Received: from OS8PR04MB8354.apcprd04.prod.outlook.com (2603:1096:604:2aa::10)
+ by SEZPR04MB7999.apcprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 02:47:56 +0000
+Received: from OS8PR04MB8354.apcprd04.prod.outlook.com
+ ([fe80::cbc7:95d2:fbe3:8370]) by OS8PR04MB8354.apcprd04.prod.outlook.com
+ ([fe80::cbc7:95d2:fbe3:8370%5]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 02:47:56 +0000
+From: Ruizhi Liu <rliu0@outlook.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-tegra@vger.kernel.org
+Subject: [PATCH] bus: tegra-aconnect: depopulate child devices on removal
+Date: Thu, 17 Dec 2026 21:47:34 -0500
+Message-ID:
+ <OS8PR04MB835476CEA28B2390E741DCDAEE5C2@OS8PR04MB8354.apcprd04.prod.outlook.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH5P222CA0004.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:610:1ee::8) To OS8PR04MB8354.apcprd04.prod.outlook.com
+ (2603:1096:604:2aa::10)
+X-Microsoft-Original-Message-ID: <20261218024734.23538-1-rliu0@outlook.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -83,219 +91,95 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-tegra-pmc-lp1-cpu-good-time-v2-1-c654a2177d71@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NQQ6CMBBFr0Jm7RhaAxhX3sOwaMsAY4Q2bSEaw
- t1t8QLmr17y8v4GgTxTgFuxgaeVA9s5gTwVYEY1D4TcJQZZyloIKTHS4BW6yeDLCTRuwcHaDiN
- PhFo09bXUparqHlLBeer5fdQf7Y/Dop9kYk5mY+QQrf8c96vI3n9Pq8C0SppGdcm+qLvzNtr5P
- BG0+75/AQs/4mPYAAAA
-X-Change-ID: 20261122-tegra-pmc-lp1-cpu-good-time-b17680b0a56f
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Joseph Lo <josephl@nvidia.com>, 
- Stephen Warren <swarren@nvidia.com>
-Cc: linux-tegra@vger.kernel.org, Svyatoslav Ryhel <clamor95@gmail.com>, 
- linux-kernel@vger.kernel.org, Jerome Berclaz <jerome.berclaz@proton.me>, 
- Thierry Reding <treding@nvidia.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7130;
- i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=U9sBNo8h6H1DaqSL3zbpzTfKst4Jy4T27Ijpc4nPD68=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNkq8/qXVDZ/y94g1caVMeP8jf+dF1amvzZbPlPiTEuV8
- wTDDc6yHaUsDGJcDLJiiiysDYap80+wBRTqzzsEM4eVCWQIAxenAEyEvYPhn+7nlW9XNK+dIfHd
- VmljzscLZg9fqboYcXUY8jbYT4oSP8Twz1zywsTlbJ3frkx+/+5t86++prDQJWt7z68K2b60t5v
- 3ICsA
-X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
- fpr=058031659FC80650712F9EC233BE6DB1ED151072
-X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
- auth_id=1658
-X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
-Reply-To: jerome.berclaz@proton.me
-Content-Transfer-Encoding: 7bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: OS8PR04MB8354:EE_|SEZPR04MB7999:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: d4a59ecc-32bf-4f3f-a610-d7aecd3de2f1
+request-id: dd2d0ffc-7112-4ca6-1be0-08df5cb15170
+X-MS-Office365-Filtering-Correlation-Id: dd2d0ffc-7112-4ca6-1be0-08df5cb15170
+X-Microsoft-Antispam:
+	BCL:0;ARA:14566002|20031999006|19110799012|8060799015|5062599005|5072599009|24071999003|23021999003|25031999004|15080799012|24021099003|260925184616899003|25010399006|4140399003|39105399006|26104999009|3412199025|440099028|40105399003;
+X-Microsoft-Antispam-Message-Info:
+	=?us-ascii?Q?6UEjavUpuahrw/eV4ORJ2YfsOVk7e5g1HTQ4xka5w48tFu62K+navRdIEjZT?=
+ =?us-ascii?Q?/zG5J5mSWXLuDtox+lX8rBTKEYHWjY4+dyv2MLlKuG7uTwMr9DlDfse4BRMh?=
+ =?us-ascii?Q?11Sx/SnLyb0MMkglcz4obz4um5JHoE+9qgvGbGzTY5G7nEpew7Ud/qBEMTBs?=
+ =?us-ascii?Q?oviZdND755azYyaBsds/kNBj8EPRntl7pNBGlZiaHrz4HGqrDsaKG8gFkVug?=
+ =?us-ascii?Q?3Q7LOVOlO9pTkDRJsRme9TFK0sy8MOzF/jh6A3+9OOfbebq4+4I7i15XUea2?=
+ =?us-ascii?Q?l1vbu2mTwFNY7sVETSlUwrA2f0r+8bGNYraJIewev0T+UKbE9RIFfttUMJTX?=
+ =?us-ascii?Q?rjrfOL4JEawG7cNYIiHT6QIQM3WDCwpW4FmsziMIPQyAyjeedQPZhdQYJWsJ?=
+ =?us-ascii?Q?JVruKPk9VRAsQbc+XtPGMufgJf/tYWjBSTKFnTGIC3V9cGT50MKCxP9xBSFV?=
+ =?us-ascii?Q?MoliPtnrdZ+Omsu1nD9VZmWQwXEG3w/sIrWmNyvh3a77zOFXcuyzBxOI3djZ?=
+ =?us-ascii?Q?a/PU+gclPKEYqCqF07d6yjT1lOhpoHUT/ZHrizuGL9vYuC6XhRDu++o98CRc?=
+ =?us-ascii?Q?PvDuRy9eb/SCTrr+I5SwUPt6Naj7LiWZ7XYZSVMmyCKh376DiS8mk/8wVWsc?=
+ =?us-ascii?Q?+NbN1QiQAFZvJLEIDr4koAt/XfWEmJ4U3NKVsg3OMTwXx/AkTLBaVEPUvcWt?=
+ =?us-ascii?Q?y3v0DiwFqWlpCrttSSYRQxb+6svgP2xBqSdYVj8L5cWibx60IUZFcOYkyU1g?=
+ =?us-ascii?Q?JhbFuZl/BGQbRYFsZfTfmW151LhUOhwAtMSEzMjyRp62YydjUyMpG40a8gP8?=
+ =?us-ascii?Q?FllWC74ci6qSyKR9IMl+BT+V44/cOCCRm7cervgvsRHtqVQcl7dBwK6kK+k0?=
+ =?us-ascii?Q?lir1bEkml/k67lygu+87MYGLkXoKKGdvHYV19B08ffccWraXc4lx7XgdCYPe?=
+ =?us-ascii?Q?xuYL3EfoHonBc0cLeQPLnWWBtvrHt/gXa/23kuLdVP5UNCTL2mdBpWdx34Hy?=
+ =?us-ascii?Q?wB0SQvCJT/lKg3m+6wdTfVQpmLAxpbtI9tp1W+UsaKjpu0S7mxlK8GCdbXyJ?=
+ =?us-ascii?Q?i5P7DnTM?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qb7oiV4deDxFgvLdLTHn82BziQjVsvxzjN85MYfYWHl+jxaWZc6jP7cnw67z?=
+ =?us-ascii?Q?9NK2dQ+cs8hORIolvgeeXXAYhRcq32F1Gkkko7RWPDK8GnyHV7Nl0IoFuinl?=
+ =?us-ascii?Q?de+QAAs4aO9XxfYAQfeqEU9M+4lsvOWkbs6X1jHMN8Vme793wn1ftOVFsdrg?=
+ =?us-ascii?Q?I/drcVEKFRQ/RvwRPxi6zGxcSa8FnygXmSFffeZFCG9ojAdgIyBKud2ZBpbj?=
+ =?us-ascii?Q?X+SWXZNmMzoU1FHlr/CkHU301d/yZLG9sYj5J7oXtxGOBh/Ox6p/B8J2sDH5?=
+ =?us-ascii?Q?DS8RaRzG0jS7ZMRxQedPvNQGqQpBtE9qpA71bJwcdMi1jAYh4oomgf1TqfL9?=
+ =?us-ascii?Q?Rn4hNTma2yxldFVCSIdPHlcOxzPZOJAd4KvjLBh/cxp5oDuA70C+PaNvCEPU?=
+ =?us-ascii?Q?n6t4n1bqnXvagMSV0p5jgXJD8tZzwRxefrgQAU25bMQwStOCxfSUoTuJ6CBt?=
+ =?us-ascii?Q?Eky9Xi09RnQlGP1bys3PRMBOpKWD84QntZtHEJW9JmxOxrXSeergeSiRaAWO?=
+ =?us-ascii?Q?Hwsi8RfUUyIMdmB1TUuE/2PfMBMQ+dNotseW2tt+TKBngffats4aXwSPBs7/?=
+ =?us-ascii?Q?jebHhL3VG9UVeq/tAe5sHYbiNmxILaFDIdTQ+hDh0WkuwiJMaS/1HKzv0Emw?=
+ =?us-ascii?Q?oIgiufJltnqwkCp9C1jpA6TE6iqjFhJ/UXZ+ntFQ6XSSLeTleRe5Q2ZiNBMP?=
+ =?us-ascii?Q?BhDk4weItYGTcLfkXV5BDEkWn1EDOUsmRtE1Ljg9z9UWph9uR8Ff6vxtzVA8?=
+ =?us-ascii?Q?qqQn5oLxcHfMg1tHUrvjbnwxZTl8tLeN74NtQyVcm3UtcvHHyYGadQbAlyP1?=
+ =?us-ascii?Q?kMhU7YIjeITDCRwZpnRve8PtOIM+bUiZZnze7P4l5HpXvgM1dXGx6sr91Vvt?=
+ =?us-ascii?Q?LWadM5HvcziPVaeKq6O6NUdnfKBiEBC/ZTX3/lgZZWrJkica72XvVzzq8hkb?=
+ =?us-ascii?Q?P99d8z9k8kQ1+/N/5VCqkfUq1UHE+WYz2UR5l8HxWSnm611sK4zjbHny2Jvs?=
+ =?us-ascii?Q?vxYjBt/cN5Y3THNtGfcdu3OnGQNPg6F/qMRujUQERQJikEeyF9RWSZZ/ogm0?=
+ =?us-ascii?Q?fqw58NTSjaRlGZWE1O6plukhM+K8k7VB0TP0N2wBcIfx+Of8Y1QPNEY5JsCb?=
+ =?us-ascii?Q?b9IyJiAADr9wGiLEH8IxDF8h7JkuKtpSmylBXsBERX+340Y75MVswG0sV9sJ?=
+ =?us-ascii?Q?fMwS3XeLFoEdoS1Qv654hW8qPEvwl8PYXHYRzlRZ231klqZWoy+edIb0/Nf2?=
+ =?us-ascii?Q?c9fNgrOaRs7lIa1IeOa6QIqcEJBqJzUHsDjI+CteugwpUqrgsJ0Ykkj/6vTW?=
+ =?us-ascii?Q?gHP20rhLRqIbM7iRFePt3cg9A/sckNphyeKDAMIQL0Wyj5TV33a0ENa7XH/j?=
+ =?us-ascii?Q?nboOl74=3D?=
+X-OriginatorOrg: outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: dd2d0ffc-7112-4ca6-1be0-08df5cb15170
+X-MS-Exchange-CrossTenant-AuthSource: OS8PR04MB8354.apcprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 02:47:56.2203
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR04MB7999
 
-From: Jerome Berclaz <jerome.berclaz@proton.me>
+tegra_aconnect_probe() populates the ACONNECT child platform devices,
+but tegra_aconnect_remove() only disables runtime PM. Consequently,
+unbinding the driver leaves the AHUB, ADMA and AGIC children registered
+after their parent driver and runtime PM callbacks are gone. Their stale
+OF_POPULATED flags also prevent the children from being recreated when
+the ACONNECT driver is rebound.
 
-On Tegra30, LP1 entry turns the CPU rail off through CPU_PWR_REQ and
-switches the system clock to the 32 kHz clock, with an SCLK burst policy
-that moves SCLK to CLK_M on the wake-up interrupt (see
-tegra30_switch_cpu_to_clk32k()). The PMC counts its timers on its bus
-clock, so by the time it counts the CPU power-good delay on LP1 exit it
-runs from CLK_M, not from 32 kHz.
+Depopulate the children before disabling runtime PM so that the child
+drivers are removed while the parent bus can still be resumed.
 
-tegra_pmc_enter_suspend_mode() converts nvidia,cpu-pwr-good-time with a
-32768 Hz rate for LP1. On the Microsoft Surface RT (Tegra 30, CPU rail on
-the TPS65911 VDDCTRL, assigned to EN1 = CPU_PWR_REQ with a 0 V sleep
-voltage) 2000 us becomes 66 ticks, i.e. a few microseconds at CLK_M
-(12 MHz). CPU0 is released long before the rail has ramped up and never
-runs. A snapshot of the wake path taken while the system was stuck showed
-the RTC interrupt pending and enabled in the LIC, SCLK in the IRQ burst
-state and the flow controller out of the halt state, but the CPU0
-partition still off and the CPU reset handler never reached.
+Fixes: 46a88534afb5 ("bus: Add support for Tegra ACONNECT")
+Signed-off-by: Ruizhi Liu <rliu0@outlook.com>
 
-Add a PMC SoC flag for this and set it for Tegra30, where the PMC then
-uses the CLK_M rate for the power-good timer in LP1. The power-off timer
-keeps the 32 kHz rate, since it runs before the wake-up. On boards whose
-CPU rail stays on in LP1 this only lengthens the power-good wait to the
-intended time.
-
-Tegra20 is not affected: tegra20_switch_cpu_to_clk32k() leaves SCLK at
-32 kHz until CPU0 runs again, so 32768 Hz stays right there. Tegra114 and
-Tegra124 share the Tegra30 LP1 code and probably need the same flag, but
-this was not tested on them, so they are left unchanged.
-
-Tested on a Surface RT with a 7.3.1-based kernel (libre-tegra tree) and
-nvidia,suspend-mode = <1>: CPUPWRGOOD_TIMER now reads 24000 instead of
-66, and LP1 suspend/resume works (20 of 20 cycles in one boot, woken by
-the RTC, the power button and the Windows button; resume takes about
-0.3 s). Mainline does not have a Surface RT device tree yet.
-
-The problem was investigated, and this change and its description written,
-with the help of an AI coding assistant; I reviewed the change and
-tested it on my device as described above.
-
-Fixes: 9c65b8463f41 ("ARM: tegra: Use clk_m CPU on Tegra124 LP1 resume")
-Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 ---
-Found while getting LP1 suspend to work on a Microsoft Surface RT
-(libre-tegra kernel tree, https://codeberg.org/libre-tegra/linux/pulls/10).
-The Surface RT device tree is not in mainline yet; the maintainer of that
-tree suggested sending this fix here.
----
-Changes in v2:
-- Limit the change to Tegra30 with a PMC SoC flag: Tegra20 keeps SCLK
-  at 32 kHz until CPU0 runs, so v1 would have stretched its LP1
-  power-good wait to seconds (Sashiko review).
-- Fixes: 9c65b8463f41, which added the SCLK burst to CLK_M, instead of
-  95872f427eca (Sashiko review).
-- Look up CLK_M only on ARM, the only user (Sashiko review).
-- Split a multiple assignment (checkpatch --strict).
-- Link to v1: https://patch.msgid.link/20261122-tegra-pmc-lp1-cpu-good-time-v1-1-152c7ad6113a@proton.me
-
-To: Thierry Reding <thierry.reding@kernel.org>
-To: Jonathan Hunter <jonathanh@nvidia.com>
-To: Stephen Warren <swarren@nvidia.com>
-Cc: Thierry Reding <treding@nvidia.com>
-Cc: linux-tegra@vger.kernel.org
----
- drivers/soc/tegra/pmc.c | 39 ++++++++++++++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/soc/tegra/pmc.c b/drivers/soc/tegra/pmc.c
-index 721e9596b07d..fa2ee129fbba 100644
---- a/drivers/soc/tegra/pmc.c
-+++ b/drivers/soc/tegra/pmc.c
-@@ -419,6 +419,12 @@ struct tegra_pmc_soc {
- 	bool has_usb_sleepwalk;
- 	bool supports_core_domain;
- 	bool has_single_mmio_aperture;
-+
-+	/*
-+	 * The wake-up interrupt bursts SCLK, and with it the PMC clock, from
-+	 * 32 kHz to CLK_M before the PMC counts the LP1 CPU power-good time.
-+	 */
-+	bool lp1_wakes_on_clk_m;
- };
+diff --git a/drivers/bus/tegra-aconnect.c b/drivers/bus/tegra-aconnect.c
+index f5e685199f06..677da266736c 100644
+--- a/drivers/bus/tegra-aconnect.c
++++ b/drivers/bus/tegra-aconnect.c
+@@ -52,6 +52,7 @@ static int tegra_aconnect_probe(struct platform_device *pdev)
  
- /**
-@@ -432,6 +438,7 @@ struct tegra_pmc_soc {
-  * @soc: pointer to SoC data structure
-  * @tz_only: flag specifying if the PMC can only be accessed via TrustZone
-  * @rate: currently configured rate of pclk
-+ * @clk_m_rate: rate of CLK_M, if it clocks the PMC on LP1 exit
-  * @suspend_mode: lowest suspend mode available
-  * @cpu_good_time: CPU power good time (in microseconds)
-  * @cpu_off_time: CPU power off time (in microsecends)
-@@ -474,6 +481,7 @@ struct tegra_pmc {
- 	bool tz_only;
- 
- 	unsigned long rate;
-+	unsigned long clk_m_rate;
- 
- 	enum tegra_suspend_mode suspend_mode;
- 	u32 cpu_good_time;
-@@ -3139,6 +3147,16 @@ static int tegra_pmc_probe(struct platform_device *pdev)
- 		pmc->rate = clk_get_rate(pmc->clk);
- 	}
- 
-+	if (IS_ENABLED(CONFIG_ARM) && IS_ENABLED(CONFIG_PM_SLEEP) &&
-+	    pmc->soc->lp1_wakes_on_clk_m) {
-+		struct clk *clk_m = clk_get_sys(NULL, "clk_m");
-+
-+		if (!IS_ERR(clk_m)) {
-+			pmc->clk_m_rate = clk_get_rate(clk_m);
-+			clk_put(clk_m);
-+		}
-+	}
-+
- 	err = tegra_pmc_init(pmc);
- 	if (err < 0) {
- 		dev_err(&pdev->dev, "failed to initialize PMC: %d\n", err);
-@@ -3168,6 +3186,7 @@ static int tegra_pmc_probe(struct platform_device *pdev)
- #if defined(CONFIG_ARM)
- 	mutex_lock(&early_pmc->powergates_lock);
- 	early_pmc->rate = pmc->rate;
-+	early_pmc->clk_m_rate = pmc->clk_m_rate;
- 	iounmap(early_pmc->base);
- 	early_pmc->base = pmc->base;
- 	mutex_unlock(&early_pmc->powergates_lock);
-@@ -3525,6 +3544,7 @@ static const struct tegra_pmc_soc tegra30_pmc_soc = {
- 	.has_blink_output = true,
- 	.has_usb_sleepwalk = true,
- 	.has_single_mmio_aperture = true,
-+	.lp1_wakes_on_clk_m = true,
- };
- 
- static const char * const tegra114_powergates[] = {
-@@ -5141,27 +5161,40 @@ void tegra_pmc_set_suspend_mode(enum tegra_suspend_mode mode)
- 
- void tegra_pmc_enter_suspend_mode(enum tegra_suspend_mode mode)
+ static void tegra_aconnect_remove(struct platform_device *pdev)
  {
--	unsigned long long rate = 0;
-+	unsigned long long rate = 0, good_rate = 0;
- 	u64 ticks;
- 	u32 value;
++	of_platform_depopulate(&pdev->dev);
+ 	pm_runtime_disable(&pdev->dev);
+ }
  
- 	switch (mode) {
- 	case TEGRA_SUSPEND_LP1:
-+		/*
-+		 * The CPU rail is switched off at 32 kHz. On Tegra30 the
-+		 * wake-up interrupt bursts SCLK (and with it the PMC clock)
-+		 * to CLK_M before the PMC counts the CPU power-good time, see
-+		 * the SCLK burst policy set up by
-+		 * tegra30_switch_cpu_to_clk32k(). Count that time in CLK_M
-+		 * cycles there, so that the CPU rail has ramped up before
-+		 * CPU0 is released. clk_m_rate is 0 on other SoCs.
-+		 */
- 		rate = 32768;
-+		good_rate = early_pmc->clk_m_rate ?: rate;
- 		break;
- 
- 	case TEGRA_SUSPEND_LP2:
- 		rate = early_pmc->rate;
-+		good_rate = rate;
- 		break;
- 
- 	default:
- 		break;
- 	}
- 
--	if (WARN_ON_ONCE(rate == 0))
-+	if (WARN_ON_ONCE(rate == 0)) {
- 		rate = 100000000;
-+		good_rate = rate;
-+	}
- 
--	ticks = early_pmc->cpu_good_time * rate + USEC_PER_SEC - 1;
-+	ticks = early_pmc->cpu_good_time * good_rate + USEC_PER_SEC - 1;
- 	do_div(ticks, USEC_PER_SEC);
- 	tegra_pmc_writel(early_pmc, ticks, PMC_CPUPWRGOOD_TIMER);
- 
-
----
-base-commit: 4843f6873f7c4835e62f2c73ba0fd538e57a2f22
-change-id: 20261122-tegra-pmc-lp1-cpu-good-time-b17680b0a56f
-
-Best regards,
---  
-Jerome Berclaz <jerome.berclaz@proton.me>
-
-
