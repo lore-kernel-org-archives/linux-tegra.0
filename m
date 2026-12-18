@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.48
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797588710;
-	b=FeyHHrl7LRoGvMvrwEiig3sjFrbDQytJ5ppD4AgYXKUVLlqpTLjZWI4H4JsSRdvrS807
-	 ZWBj7HY5dv75jAl2smR2VXAuL0pijXxJpMBQImIFYdwNSNzVXrTaJwapsRPmgu7BOOv5U
-	 G2zPyASrOUE9B5vbV4IQ98v9xR6adD4LO3ouue/icG5g5Ogc8hg4BNoZ9vMUyXTE1Ywoi
-	 JnTlsH0sq0ZM7s3chFm+GKkMxaMVbFyQbTOCn58MLc+ir41oIbQt9KFA3C1zp+TFPWD6S
-	 CrWfdG/URBFIXvSOplLtQkXhyNfBtq7sRIz8ycU5uZAfFnVlbqXjGiBUF9ipXBANoXA==
+	t=1797598562;
+	b=pYZCxOCSyBCUdhwTfJ2/QwcmvWmPiC5HeA1walvFcp876OFXeSqwCCI4PRCAMkvI2DwP
+	 EsSC3I70wAxzLv2jZ020H8F+jlyxCMMwonZjFGrmyT0NximzvQ6nult902rtxkE4XAMqP
+	 rvkswmkNN3eau2qCVz4iuuuFrXsCbaQTYUlQ5FTIT6DhV19vhHk72Zk+fqzRGwsQMACXP
+	 BmATGMLMYOI0h0K/XDlfgFuwMPZsq9Ve6cG2APCbK+VR5PL0Tpdo9pFGPfrRba7TPU+yL
+	 etEK86rARa4WaPPDsrVeCfj0c+ojhPWiPlWnVZSVySMnNdV3xeKkErSxPc4drJblTKA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588710;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3ANzxXLS5wm8rAhi5cCXCphHUwWLc2oSDc+5tlgZlr4=;
-	b=POVrDRBPPoWR1dhcpEjsM4ipHCs4WoS6Es646eSbNN1oC/o4FgE9LpijyVc531YA5aAf
-	 2gYKgoZPI39maCtjDFLsG6VndZdtF3VuefEARWrS1KkpIhb9YK8KAqbtRYIDsObzYZA7z
-	 PHEsqcJfpxy3WBUSGJ/JLk2dv2k6GcFmSW2WW8/K0RFz0qbvcUQz7fWXuKP/8Vt2Iy+e3
-	 0ZjchZ5JnvxGebUHDq+Y6JhWEWP1rNHRmsrjccEEHXvI0u7sE/avvy05XbZ3EFHbe1khA
-	 NGknplabMhbVBxkpMYXQgxCsNk4mwsYfs6s0fCEsW38XB+1a5t4+x8SfGBRD0kduRQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598562;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
+	b=QJczIhAgh1uboRw5kYu/KdBsrXG7C/u/9qVnA4uL63OvUHdQPNuYUsEKXgomZjv43vxh
+	 R8hUOLnwLMCRRWLsodirvT3sw3CHFJCjaQSWHKh80aV3ky1i/75Qke7vtOZzdvy81L6P9
+	 eNqq7eSFUiGtvqDlMQyt6v+2CAEZYDP8krr0Q+1keLZ3Gg7bubjGhq6m7vrFcrI0PIpkR
+	 5YKAK0dy9tv03rcoGNqDGPoIEVavyukZIPiSCbvQea2J4WVYzPnATu6JjeU4Q7lujZP9l
+	 TU8bkZmLO5FQTeLvN7MoDqgfALfG9gZH6gIaU6ou/dNtPiwVjIlS1o3nrgUlmn8hhQg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IpLf1Ik7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.48
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010048.outbound.protection.outlook.com [52.101.201.48])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKNQf3+C;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC6B4606A685;
-	Fri, 18 Dec 2026 10:11:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC6B4606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F8B7606A69B;
+	Fri, 18 Dec 2026 12:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IpLf1Ik7
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=QFJfPGYHWXBpWTEcaxML90zMslbzgCRQ2OfFTdsKDkZOGimkOoUe4GYEt61b1oBJPODUt2+mJmiOPo8PluHJ+bPVqelMBDkMjtzLAaDuvJfdhgFI3rsNiP4J1sJoIFXe11xYRj2EdSG9cz6C2xwh2d6zNcJcx+lbEouCJCBvS1KNYj6bN+U3EihTEsnW37cQ3tiUWDbuVuztx80/8bt7xmTbZ0kDEkM2f2vyZdTeF9GwBYANHqxWHUy4WH62FrLoA8rAEPVlrM941sDpLelOdFYxZ5wZMr62Wv7bK4fyFxEUF2LG+HxwcBCtYi6fwMDuYGtLQ9ttySeDAVAlBYMyFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3ANzxXLS5wm8rAhi5cCXCphHUwWLc2oSDc+5tlgZlr4=;
- b=RZn9ZY429FQeVnkllWd8XR3DO5fAlxkPp3s39mFD8srD3ObCTzMBqbTtYWVUaTrD5AIhGNRwaCnKGRQ/RiuMcUIhEJ2j8q2/61p8UNGyO1R8Zn+psbGyZvKJsTgz1hB/SqbLvijQP1sg9/Ykxq4eCTZH+Ebf4ESQNoy+jNqd8RS1KvNRLyZbm2LgMrl2G1MBDWLHj10LYLwwInby9VzWZC0mhCqBqMBik1ySyfPGVC6AfMKaTnRd4obd/ZSekpRCv2dq0e3rOsptSG7/X+mzuuNHtHQV9bsAfCc+qGRhZYZflY16KqeVuqa+hgvfaRqTVFczGglDKqAlofu9k0Y8BQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3ANzxXLS5wm8rAhi5cCXCphHUwWLc2oSDc+5tlgZlr4=;
- b=IpLf1Ik7XTDwDzNFgIwZ2qMVuJ476fULgJEjnYLm2MUyntpKSyKps2Q4dtHXr2DWclufGjjlEEawWcKpWbR8ifu1etoSY4XX0f+EBN+MvApa59lc9J3j+6xOiPcMOGlm+nxvsgCfGZ/GecXuxcnsGhk0mRp0sPdprrl0xljs1gvPFTPU3LaLSkSlAjnPqtd+fJ83UGJtPB8S0DNdiLkSCiDDSfYpfmhbDuIGg+qCr7PMD2Nz16MEwKF1+xiuHE+QFjvie3hBub4eyAsrGib1Kng7oEelfxUrfnK9PimEJ60yKhqPMm2EnyqQ3IG/UjZ4ujQP8p++CEdn5naiMRAkmg==
-Received: from BN9PR03CA0746.namprd03.prod.outlook.com (2603:10b6:408:110::31)
- by CYYPR12MB8963.namprd12.prod.outlook.com (2603:10b6:930:c3::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 10:11:41 +0000
-Received: from BN3PEPF00022BC7.namprd05.prod.outlook.com
- (2603:10b6:408:110:cafe::a0) by BN9PR03CA0746.outlook.office365.com
- (2603:10b6:408:110::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Fri,
- 18 Dec 2026 10:11:40 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- BN3PEPF00022BC7.mail.protection.outlook.com (10.167.248.212) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Fri, 18 Dec 2026 10:11:40 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
- 2026 02:11:18 -0800
-Received: from [127.0.1.1] (10.126.231.37) by rnnvmail201.nvidia.com
- (10.129.68.8) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Fri, 18 Dec
- 2026 02:11:16 -0800
-From: Jon Hunter <jonathanh@nvidia.com>
-Date: Fri, 18 Dec 2026 10:11:00 +0000
-Subject: [PATCH v2 3/3] usb: gadget: tegra-xudc: Deactivate on probe
- failure
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LKNQf3+C
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797598561;
+	b=paOebwsuhXFYt1WRr9KPeUWun1y2xFXFiF4tGKXbe1B177L8+wwMFMAFDs3PDwwkYcdm
+	 g+UO9pwPXqPKDVmJ7gOXwnOuUH901gCWCVKsYVcQyLpczwBAAWDdSrNvEBErx6H0tIZs8
+	 IY+EOSk6zyockOwevWDC72ZXAcfi0MbuYJRrlvb0zsNBgLoedsncztjWwsOlDxBVnTbbV
+	 aJJzDkl4EUxZUS3+zGQczd/X4EDn1zB2bUrH46gMh1yJkjIZzYiSben7QlO2ypQHaUDaz
+	 hiMIb6FswV58wtIVSxYxL0ghMHlbM6es2uT07KuBLmcvbClSEn0Q+DBvO8TgVDK3+0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797598561;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
+	b=lOjItj6IaolX0ey7cBjB5RM7+qft9gUmWSfQPjl9e7uX1wheGCIjiMatl4GvXcEbeEoj
+	 9DV6PijPAKN93SgK+tNEdH8gtTf3dN/a3HzV1X3IdqYNUdytfXjv2pav5Ug4HbL3G5W2Q
+	 h2uro8WaSdjkgnpE355i7K5BAoV9oVGdlIPBJrFtWZT3PLnl44SgKS/E405TChFAPAxev
+	 VYWC0e8FDPFTrDl8sP3hUP2ePJqKpgVNEr9LtEAgkVDGXVQzz8jRCZcrzzNioRMTUAD8y
+	 0+ro8C5dN389IPwXkpktZJUKy5OyCv19DNKu7YX97qIa9Y59u29W02q47SE9VZSnssA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 713751F000D9;
+	Fri, 18 Dec 2026 12:56:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598561;
+	bh=wFzOcnXEP3/1rQYKa0iQzptk6Xbc03f7rBaLfNuBwm0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=LKNQf3+Cpft88uwGmYvjQPxEV1j095MJnXy5x4KT7nFd8Sv+/pSVPwOMuGDNos0jf
+	 EQYYQ+X5Td7azQL9eMmYFzwpM/C3rcvzlqSbhRe3nOHPIl9igusWnk4IgSZeSaaxTZ
+	 Z9NeKNSEEXe0xJpygGlCDgdewL7nIJrSOZl1qaRziN8LB0xP5zOxMVhQXVUTnQzMY4
+	 CWAooZ4XF7BHkUfs8tLX3FE2DmhTFJyrmrKdkowSfZq09x6z5ok1xVGd0bjHU13lnW
+	 fYvFJqriyp1Hek2faKrDeBroKKaaX7DDFXy59dctrE2d1S4dBUmybzaYVXgola5aRG
+	 RAJl9xsV3VdHg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C09FE552D2;
+	Fri, 18 Dec 2026 12:56:00 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 19:56:00 +0700
+Subject: [PATCH] usb: chipidea: host: Do not bounce pre-mapped URBs
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -106,97 +83,72 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQqDMAwA0F8JORuwFUT6K2OHNo0zg7mQzjEQ/
+ 122Hd/l7djEVRom2NHlrU2fKyYIHSAveb0JacUEGPs4hhgm4kVNq2Qyl0c2k0qbFyojcx76oca
+ ZsQM0l1k/v/hy/btt5S78+m54HCfGBn3yegAAAA==
+X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>
+Cc: linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797598559; l=1545;
+ i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=zRWxn6Bbjy7fNuSn0TRtfA1XF+ONbiWdeHe2PApifUg=;
+ b=VRG4tE6wcoV3HidnUk67qMtqJTjQfBgcynyJwSZGE2rPJDbDD6NXWDGAZQAVOVkeO2u7G8z6O
+ gdz/Og4tDRvBsmZzmmTv1RrrURRMcqE7XvKz2VrT1KgsPy33nlCG1oB
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
+ auth_id=1925
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-tegra-usb-v2-3-2621f0151d5d@nvidia.com>
-References: <20261218-tegra-usb-v2-0-2621f0151d5d@nvidia.com>
-In-Reply-To: <20261218-tegra-usb-v2-0-2621f0151d5d@nvidia.com>
-To: Neill Kapron <nkapron@google.com>, Greg Kroah-Hartman
-	<gregkh@linuxfoundation.org>, Thierry Reding <thierry.reding@kernel.org>,
-	Felipe Balbi <felipe.balbi@linux.intel.com>, Nagarjuna Kristam
-	<nkristam@nvidia.com>
-CC: Thierry Reding <treding@nvidia.com>, <linux-usb@vger.kernel.org>,
-	<linux-tegra@vger.kernel.org>, Jon Hunter <jonathanh@nvidia.com>
-X-Mailer: b4 0.16.1-dev
-X-ClientProxiedBy: rnnvmail201.nvidia.com (10.129.68.8) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BC7:EE_|CYYPR12MB8963:EE_
-X-MS-Office365-Filtering-Correlation-Id: 49a9706a-cfac-48eb-4ae2-08df5cef4f43
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|18002099003|22082099003|261026140227099003|261022075727099003|261021123027099003|261026121527099003|261028144727099003|261102123227099003|261021121427099003|261009223027099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	5P9BJmE0BohvXlWXfeJcJsRadL7d65xP04x0wOQSI+4urxS3YzzfnVdv4I1yYyWxCWhz10R0/nptFzI8+PG3bWNwtUHW18O3d3ibBC0y3YRTcRuZnFxg0O6e/jeaJb679eP2V+5EiOPeN94RSWODoQ1vvwAk53M62DNwmdErq3cGnejzG5y8/UYgFD98r0efyQSPbrEXc1omN+jm+Y5NzA3oGip4SujT6hUDsY258B06ZIrvRCgvTJW29VfKKf9orJtFD0jDJvmBaK23R4bW1iMHniYllZs3xmFjA/+sxbyTgVrONU+4k8qYjzwE4tvjONNSozD+TzG+z9iDqK8d3IAHoMUInfmntDtMnTE/Sf0k8cycG7BjzAork1tjzh/zIoZuIpHl/SFpZXvBdQrSpyXsf1No6QhEhj6Dn9/UoWUV8EDfykqIyRLCoIeOpe9XOc/e6qmkn8pzKQCIjpyjQLBItusbWI64cx35vKT9XgeXSNrGvLINLrVPlea9+SuLim34UlH1A5XILMmwbTQvxOOnCBqXjCUj0A7E7eNBRY1itbrqiFv4pbnrCny+R5Ix8jT4VrnAZce1bIHeUBEZf47qKL6lBYvJGqXvLPMKy5gZ+So2C3cyobXULFTmRvDfWvwAj992a6A2PfuY23Jq7GK9Ni+qPOLX5mCdz1Gh3XimNMbDMmlHjMnkczsXtD4PMtrJqYw7bjfP6VDUuW1VGA==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(18002099003)(22082099003)(261026140227099003)(261022075727099003)(261021123027099003)(261026121527099003)(261028144727099003)(261102123227099003)(261021121427099003)(261009223027099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	/MKNJLo89MgTsfghzNYTdqXMsL74BlMI9XzGEgVtmFA0DAhyWoFs3aa+q9J21dJ4n0qtatjpOvQqP/0aNaqJf4jnpK3Lk6Kgno/tpfZSKSFpWWvEMCvgDBecWJHS7iG5oxxhC4guREDdtUBmdY5gTVJwU23OlpHKtv1ormj3mB7aiORB761WQukNlV/6fscJMdc9xBIvZFwtaMpftDpiY4gOhW1nzS5YBGUrJD6vn1eZacAIL5WGnvBHooW7yKhrBDGrltHCrBnjwXdrYGyyBNYfqfNjqbDEeQGUuC5Cp73n0D9PlNAAQ5aMArcjpTavV9eOnFsO2uU7p4YTtsZaEKTitUThB14Bc24xT88xGZajrbmEGMp5bkhbhoYIycZPJFeWaubwtXZgfl6BWXLEAJJTg+1ncPS2lRSdu8+EcjbbQXW/k0EuDEiZ0feAj97/
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 10:11:40.4985
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 49a9706a-cfac-48eb-4ae2-08df5cef4f43
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BN3PEPF00022BC7.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8963
 
-XUDC can runtime-resume during probe before gadget registration
-completes. If registration fails, the probe unwind can leave the
-controller active. For example, gadget registration can resume the XUDC
-before creating the gadget sysfs link.
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-On probe failure, after disabling runtime PM, use the runtime PM status
-to decide whether to deactivate XUDC. Guard the status check with
-CONFIG_PM because the no-PM stub returns false for the suspended state.
+With URB_NO_TRANSFER_DMA_MAP the controller writes to urb->transfer_dma,
+not to the bounce buffer, which is then copied over the received data.
 
-Fixes: 49db427232fe ("usb: gadget: Add UDC driver for tegra XUSB device mode controller")
-Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
+This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
+reports never change.
+
+Pre-mapped buffers are aligned and at least 32 bytes long, so skip them.
+
+Fixes: 7ab8716713c9 ("usb: chipidea: Fix DMA overwrite for Tegra")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- drivers/usb/gadget/udc/tegra-xudc.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
+the built-in gamepad reports stick and button state again.
+---
+ drivers/usb/chipidea/host.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/usb/gadget/udc/tegra-xudc.c b/drivers/usb/gadget/udc/tegra-xudc.c
-index fe9b580dce79..5143d153a023 100644
---- a/drivers/usb/gadget/udc/tegra-xudc.c
-+++ b/drivers/usb/gadget/udc/tegra-xudc.c
-@@ -3900,6 +3900,8 @@ static int tegra_xudc_powerdomain_init(struct tegra_xudc *xudc)
- 	return 0;
- }
- 
-+static int tegra_xudc_deactivate(struct tegra_xudc *xudc);
-+
- static int tegra_xudc_probe(struct platform_device *pdev)
+diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
+index 3862aebccb23..597ea1283a05 100644
+--- a/drivers/usb/chipidea/host.c
++++ b/drivers/usb/chipidea/host.c
+@@ -416,7 +416,8 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
  {
- 	struct tegra_xudc *xudc;
-@@ -4054,6 +4056,12 @@ static int tegra_xudc_probe(struct platform_device *pdev)
+ 	struct ci_hdrc_dma_aligned_buffer *temp;
  
- disable_runtime_pm:
- 	pm_runtime_disable(&pdev->dev);
-+
-+	/* Gadget registration may have resumed XUDC before failing. */
-+	if (IS_ENABLED(CONFIG_PM) &&
-+	    !pm_runtime_status_suspended(&pdev->dev))
-+		tegra_xudc_deactivate(xudc);
-+
- 	disable_irq(xudc->irq);
- free_eps:
- 	tegra_xudc_free_eps(xudc);
-@@ -4137,7 +4145,7 @@ static void tegra_xudc_remove(struct platform_device *pdev)
- 	tegra_xusb_padctl_put(xudc->padctl);
- }
- 
--static int __maybe_unused tegra_xudc_deactivate(struct tegra_xudc *xudc)
-+static int tegra_xudc_deactivate(struct tegra_xudc *xudc)
- {
- 	unsigned long flags;
- 	u32 val;
+-	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
++	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0
++	    || (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP))
+ 		return 0;
+ 	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
+ 	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
 
--- 
-2.43.0
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
