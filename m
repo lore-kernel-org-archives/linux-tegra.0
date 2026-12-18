@@ -1,101 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797612857;
-	b=03B6HXGI4TeCmZWxzS79MyLvENcFAN+SW2z30cbXWdQrKuXIBIVBll7e/gkAEdjVR5VH
-	 pT77EDNK06hi0JbQBr377a6VUMBaffzT9X2LMFdJF2jupW0GqT1Q7P+0x1bNNSSgZR3V8
-	 KEZ90umU32np25a8f2HVEywVgkqLndNIPoIlZw2/bX71CrXAjcyrCVz1DuOk2mK3xvB7/
-	 kCGlNtoQAi1BTkJBBeJyLcybw8UwDqvTl4UIaanqwTDyr2cG/WwyJVDygIW1yRsHuGZfV
-	 MoA93dYFuucVeM+w+DHQVxq0FnBTNoFP3CNKkVayoRSMFI/TexZ5p5TOOIlAmNQoTTw==
+	t=1797617920;
+	b=Dd3BBiJKzTKjMyh+9Aqn+F5SrbvZWE1ala0675bq/eu8TUadSFOWi6rxACiNE3aUiU30
+	 /XrsHpD/VyOoj/sMyXwkLSeSmtKq9MP627xcwyYQearUEznBvZwtOkRJ9yoaM7zkOYdjt
+	 5W1l12V1SFYqW9BxcPxJmCQa4oiHVh71hI3MCDra4kLEoPrZNkqt+y4IeGymOunep9NJB
+	 yz0nuqDbDNjIYERBmZRxLhZyIMEygLSCT66vC9Gq1p4rDP6pSDEeKFfyuaejPPqa8iwdb
+	 rehYQ85HHiNEgGOu1vlPAjfsR5ooxPRcvHfYkzQNt+ONNndUBn6fBUUOpe3oZ1pg4WA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797612857;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-	b=PkAfW1bLn9UkSJASH6YH8tRqQhU4wjin73tfmZ5joNbQaWORbBQD52QrYZvLOFepva7F
-	 kNeeuUWX/sJuGwALtcjYwLz8HDu5sciTNfzK8+j4qrrXVbExtLumWDA2yYY2UtMQJghWK
-	 T+fJ7eE7Ua2lMEZftbYI4zOBsj7tZStAoQVz/rARG9GFc4zlpNnJq0sHCXTDZo+ic8DLW
-	 vH2QjIGqoFoNxvu0LkTQHmdnusi+GwrmQkU64UpXSoGSXIVEcOwRt9VELf+9m+BfZ0s8t
-	 3sml9oTkegtcow4cGA3hHWlAWdN3dx1jXwDHQRrclvp1A07xfzmYx5it0/GqXUNRv9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797617920;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
+	b=BxGNkE0T1732eG6hb/Hi57wk0BtTdN2AlyTvAQAmMWPYhqRE0egH/ulc/1Q46pvatS+X
+	 JuVGkcdVx62CdX/Gi9itYtvXcJxeZ3lB4vz/shsd3w8QZCx4LIJnM/0jAfPqqGd/m4twS
+	 C3yflXve2DPOuVKmAqcCnRt7pzeIgFZpEG0qtgevNar6tEBCcu1aWTcruceV3FtnguOFQ
+	 RA6HpyU/00qKzNfFFV91JNKlafIA7f14so/dquVKS0v1fEOaTf+QZHDCNvsCe7H9m4nAq
+	 b/JS4syWejvogC1PVmppaGub8+fz1NO7uC83JTDxHAe26b4pJ1jCtPdxPDnWSBM76Sw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F14E606A32D;
+	Fri, 18 Dec 2026 18:18:40 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCDGsf+r
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797617920;
+	b=GKLFkWDCt0F+kOyM1oy77ZwW595ACYlBMA7Ua62SA1hRnyOFNZVafRL3n2KyCoqedqWh
+	 hEHgWGZNwynd0jPZAc3Ggm4FPemjCit8ZoiyRoPx5zci9lZ/NwnhkpHu+rPcZveiVOgP3
+	 3o8iYAIRiSXxzXgodPgaetD4R0HAGpQNKG6r5DInd4+O442PTAVbIqSWV2dpfAZsrEaz9
+	 Mm656Tbv2Q7KpfZvxorodomU1lT3rTg+3UoqnVQ+mDA9FXYQUmVGgxsYdxmYMXaiD4psp
+	 G2L/5qCBehRKqpk49H0N7CygCSGH2EHH4sNGyINhDBmEfH5vudxjIFaHlREBfU0Emmw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797617920;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
+	b=I1vY4jsm2VvP9cvootoIRKyieCZg8UttEp+OkdycRaYr1fEl1loelilBriOHqBrNZone
+	 2xq1M4Fi4eQX52eS3Iv5EpAi93OJu5Zyr3E4KeMLfd2EoAziHOAOQlaWsDuX5NjAknblC
+	 JaUTQOvNTMSOl/PkTsNRqvPkQqKGSxUycGsm9cpdVMJqHNjNJBD8Ta0WVIxXTXSOul+uK
+	 UNLCDXVSftdc2wJoVArREs1+exFkiCU6K/Img4/8fsbXn8S5nr2RKpQKGecRs05kNWrfd
+	 oBdJmE9e6k8A8bJaioj3mEluHiyOnPi54a9ClQePbt4x5u9W0NcPK6MYA7nbhG65VCg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 733A2606A32F
-	for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 16:54:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 733A2606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eT2EeSu2
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a2a394335so2761794eec.1
-        for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 08:54:17 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797612856; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ELqze0aSBiRt+rZ26qDGHPd2h+ro8K6a+qF9tKTDVgzRD/CFszzTGu2tGDPaBch9pa
-         V598bFlqvTfAObfdYHoY8IobgHBUAnGpnAzaxf5REMj1KAV29ysruVjiloGuuigOzA4r
-         ugVEaFAT+o+vbADMENhYHijWX7l5pJIV9rJrk0acjU7KfrrcIcotQQUN9xR9LlestLQ2
-         CobH7Urb/JrIHFK2YaUXcPKlx7KuNeuj9qm3IipyEzrSMzgPVXbryZymNRKhS3k23XC8
-         tGedj3AJy+EleTkHQ4gtmTx7kUIA/82TEXNHASYou7W/HGvGv+WMiO/yNyF0VECzGeiG
-         tSxw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        fh=/yuynIhwqbVzYZTL01I3++f6U/BECtNjemPIOoOISW8=;
-        b=YY2xIFOxRHkgeG4NyJ2cwlBOad4vvJ9uuRsBlfQbmYtuRbLtzQu5NvcTWV+0P0KR2b
-         qAn/+EQwuGt0+GmYHNSSvO7ald5Z7lzsfChGWOa8H3yx0I0tEISoM+wde7Bo1ygZcr+v
-         RzXPquE0zrodB/EqMKKPFwjBgaUdGhzCcHv4VMYoomDqAE36lVJh4nBlCYzj20+kzNH5
-         OJdiSgba3/5WuqzCdon6OqHRMpGpDFcWAsiPuG4TdMZ2Ji5JPGXUDejHTm7J3HxluNw3
-         q6Q8r+1/qlUzgHnepcURkxqrarTK3MqckW8flxxTtQ4n9tfuIFncYX+UzMYqOUXjtQsp
-         FXfQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797612856; x=1798217656; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        b=eT2EeSu20f9tlCKo6OJHmM8jJ3hlwC23qI7CTnTVZRjbVy5JNSn5iV2l90Xmn0fMB+
-         JycphYS3ee1fKofnnItXH2HFZJo/q2ldSK/XcjmgIqAabmR1sxiIFx9jyiIgiE1mxvxi
-         zurnpA3dX3dSbLJoRxb05VxS8M9IkXwpRvFJKansm1qWp7B70w2axYnjbANTQqomk6KB
-         u5r1JGmCCk2W1qOCwag/ibgjRpmCMCmK1s1wXRxmfGaBNARZDN/FXg5c6jm/spvXQuhQ
-         A4X8hXU2bCoBVrAGI3c4dgScjJLTyiy6g+KiauHTE3ZKDPXTgn9ytuLXOdhYSVXsEecT
-         hxsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797612856; x=1798217656;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FW89WwN+DhryXjQJaf9QSji54tuGewKbs5LKySZl/NU=;
-        b=P7J63hyKy5sQITnTLNI9UrDHu0WYZz1D3VYfIzXXmrh4G1+N3Eh/l4f7EnxGV5BTWY
-         DsC8McHRSdLIbmpnUkQ1z2TE0IRyRe3fHnfhc7iDEB1ANj+0M2eRGtEDPcqLPKZB4Ltk
-         K5f2K2M2wSSQ9iCbM5dgRnim1xHB8fIoSuGHoTlRxk/VrOtpg4DnUlRsvb+ixqRhS3pm
-         /WoJUmJcfaUFVeVAFY8mfNTNBN+5yN2WGMqWanb4VkUrZmxsQr6Z6yYcJYTnZW81q9gi
-         LgdbLD5sAJ0dULKKRY0RDr31exzkR2n8P4QFhjhECAo2yT8ILdCUXCbO6Q/o3SuX1YZ5
-         3Vug==
-X-Forwarded-Encrypted: i=1; AL+hErHBTdhMnaDXNjx3frrhY6c06UtyyOuE02CqstxIk86PhCETLSI21p5ndqHADXvXVXfE4FpXQMtObAN9Mw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLmrsR4Ap/t1S23QmrAzRsNm1xksE4bR0sacDp0A11i06dAPdf
-	d2vbiBvvkxs+blfKCuTd84VXR3GcrEAW2o2T5V0QaCg1MWt5dXCqvHMv4JbtIfbJPEJ9a7d1MY1
-	Nr/35y/q6mrtMKyHyG7E6NO4gpAThRus=
-X-Gm-Gg: AZFdTZeu3dBPK9rTvAFc92yT1GmajZpIwydcbLGIqm4hIaz3bkx90v/L7A12YEBlXV7
-	Bp3pvosOCBC8oscyskRGESUY+ArpOh7/P+l3p8ujcf+YjFM1/dqTTJsfFWDW+65S5fzA40FHnzK
-	HUT5fG3XGagvYnIZPBGLrhFtkQ9i2Qwl755uNbTx3FGm4gfPwW+iYWdk1x3eabzcV4qbiLf6hHy
-	GNu5oi7nG53uUSlRkbpOdVzpr1Cv3jrJ7SRUecMg0GpMc68/arfH7Eq6F+UCytbfuwT7Z8eF8Fd
-	lh3Xlf0TYp2vnXA8n8afUPCubZI5U++j59GK9gZRlVbUS2KzcNRTYwVxP5pPD+tcZWCm/jrCE7B
-	AIWbiQCw0UbqBnMJqYkCnoo4Gp3g8y6W3LoI8abDXM+VTjqa5pUl+7hPm/mzhJ6sBow21Zeg0vg
-	Z96VLu9fBFUvBYUsclka8Ma6Wel8ceUTMQdT0EJi0JlwNpUJbkSrNEhve6mVtv8FjCjy05W3HX
-X-Received: by 2002:a05:7301:1984:b0:38a:7bc2:f802 with SMTP id
- 5a478bee46e88-38a7bc2f886mr5954819eec.21.1797612856374; Fri, 18 Dec 2026
- 08:54:16 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 82F2B1F000D9;
+	Fri, 18 Dec 2026 18:18:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797617920;
+	bh=mmKajLiYciDf4opvH5Ogy45zw8tUSeHWlHHnzFYhf18=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=GCDGsf+riUqqJP3P1UVr7BNZpahzedkd0z0JtFNdg6o8IA3qlq/GYmkLIfJybvaaP
+	 TVBoL5pKeDQ9dg3gLEsJJn9LrXxXpkXJi6B6Vpdbv8TXBIAln2ifN5CZjAQhZYNXnk
+	 447knL3bdAxmoUFAXpoRBL+vqV5FwiNhTpKQy57ovTlJJ8Ur4/jY0IueTFMH1Rp+8w
+	 iO8w+kkSwA/A5H7kKmhpAThnX2dVjrsaA83/i7CZdl6H78M6IFOGb8FYoqZ15nRHbI
+	 mRJ369hlNUtKlphq3rYnKsMLgDAM4Mx3pAzsrVAO8cj3DORpvSdQOwrbhc74KZ2ygc
+	 fPJp2FWc73+Nw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D39BC55446;
+	Fri, 18 Dec 2026 18:18:38 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 01:18:38 +0700
+Subject: [PATCH v2] usb: chipidea: host: Bounce pre-mapped URBs properly
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,110 +82,134 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218-tegra-rt5640-amps-v1-0-8c1d66b818e2@gmail.com> <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
-In-Reply-To: <20261218-tegra-rt5640-amps-v1-3-8c1d66b818e2@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 18 Dec 2026 18:54:03 +0200
-X-Gm-Features: Aa3M54pUo-3DU1vL1a1gZW-N0RGFLSL7gJ5_bh-4mHT5OMhAXL9ftSIUG2ElWx4
-Message-ID: <CAPVz0n1JOVeyyhrsK-VUgnYOEVamwj=KmCNYafDD6F4=ZGiXaw@mail.gmail.com>
-Subject: Re: [PATCH 3/3] ASoC: tegra: machine: Add the SHIELD Portable RT5640 card
-To: azkali.limited@gmail.com
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Thierry Reding <thierry.reding@gmail.com>, linux-sound@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-tegra@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-chipidea-premapped-urb-v2-1-c7b1aff636d2@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WNQQqDMBAAvxL27BYT0Yqn/kM8xM2qW6qGRKVF/
+ HvRPqDHgWFmh8hBOEKldgi8SZR5gkqZRAENduoZxUGlwKSm0EaXSIN4cWzRBx6t9+xwDS22BZH
+ N0syZjiBR4AN38r7CdfPjuLZPpuWsncYgcZnD5zpv+vT+TjaNGqmjQufZ3aRl/uhHK68bzSM0x
+ 3F8AUPF6rPOAAAA
+X-Change-ID: 20261218-chipidea-premapped-urb-b6cca303d2fc
+To: Xu Yang <xu.yang_2@nxp.com>, Peter Chen <peter.chen@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Dmitry Osipenko <digetx@gmail.com>, Thierry Reding <treding@nvidia.com>, 
+ Peter Geis <pgwipeout@gmail.com>
+Cc: =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ linux-usb@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797617918; l=3779;
+ i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=WWJSDnbUyIw6p+VXOiNEakzJDVR5uTt3v/BpTRtGEkY=;
+ b=tdj2UMKA9leR8MfIuhqnt/JGjWsCogtfj0lsZrH/j+w5G/DCQ3qBXQEs/F0EpseOQSrYICzwz
+ rjNunKbhr7LC/mf8O4g8guK0ET4W1Br5bumcLBhSX7B4aYqqajj30AX
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
+ auth_id=1925
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-=D0=BF=D1=82, 18 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 18:3=
-6 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> The NVIDIA SHIELD Portable (Tegra114) has an RT5640 for the headphones
-> and two TFA9887 amplifiers for the speakers, all three on I2S1. Add a
-> card with the amplifiers on the RT5640 link.
->
-> The link is limited to what the amplifiers take, 16 bit up to 48 kHz;
-> the RT5640 alone goes up to 96 kHz.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
->  sound/soc/tegra/tegra_asoc_machine.c | 34 ++++++++++++++++++++++++++++++=
-++++
->  1 file changed, 34 insertions(+)
->
-> diff --git a/sound/soc/tegra/tegra_asoc_machine.c b/sound/soc/tegra/tegra=
-_asoc_machine.c
-> index b73a6fbee70b..8db63bcacddb 100644
-> --- a/sound/soc/tegra/tegra_asoc_machine.c
-> +++ b/sound/soc/tegra/tegra_asoc_machine.c
-> @@ -904,6 +904,39 @@ static const struct tegra_asoc_data tegra_rt5640_dat=
-a =3D {
->         .add_hp_jack =3D true,
->  };
->
-> +SND_SOC_DAILINK_DEFS(rt5640_tfa989x,
-> +       DAILINK_COMP_ARRAY(COMP_EMPTY()),
-> +       DAILINK_COMP_ARRAY(COMP_CODEC(NULL, "rt5640-aif1"),
-> +                          COMP_CODEC(NULL, "tfa989x-hifi"),
-> +                          COMP_CODEC(NULL, "tfa989x-hifi")),
-> +       DAILINK_COMP_ARRAY(COMP_EMPTY()));
-> +
-> +static struct snd_soc_dai_link tegra_rt5640_tfa989x_dai =3D {
-> +       .name =3D "RT5640",
-> +       .stream_name =3D "RT5640 PCM",
-> +       .init =3D tegra_asoc_machine_init,
-> +       .dai_fmt =3D SND_SOC_DAIFMT_I2S |
-> +                  SND_SOC_DAIFMT_NB_NF |
-> +                  SND_SOC_DAIFMT_CBC_CFC,
-> +       SND_SOC_DAILINK_REG(rt5640_tfa989x),
-> +};
-> +
-> +static struct snd_soc_card snd_soc_tegra_rt5640_tfa989x =3D {
-> +       .components =3D "codec:rt5640",
-> +       .dai_link =3D &tegra_rt5640_tfa989x_dai,
-> +       .num_links =3D 1,
-> +       .fully_routed =3D true,
-> +};
-> +
-> +static const struct tegra_asoc_data tegra_rt5640_tfa989x_data =3D {
-> +       .mclk_rate =3D tegra_machine_mclk_rate_256,
-> +       .card =3D &snd_soc_tegra_rt5640_tfa989x,
-> +       .add_common_dapm_widgets =3D true,
-> +       .add_common_controls =3D true,
-> +       .add_common_snd_ops =3D true,
-> +       .add_hp_jack =3D true,
-> +};
-> +
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-I would use *roth* instead of *tfa989x* since this is roth specific
-configuration.
+With URB_NO_TRANSFER_DMA_MAP the controller uses urb->transfer_dma, so
+replacing urb->transfer_buffer with a bounce buffer changes nothing: the
+transfer still goes to the original buffer, and for IN the untouched
+bounce buffer is then copied over the received data.
 
->  /* RT5677 machine */
->
->  SND_SOC_DAILINK_DEFS(rt5677_aif1,
-> @@ -1216,6 +1249,7 @@ static const struct of_device_id tegra_machine_of_m=
-atch[] =3D {
->         { .compatible =3D "nvidia,tegra-audio-max98090", .data =3D &tegra=
-_max98090_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5631", .data =3D &tegra_r=
-t5631_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5640", .data =3D &tegra_r=
-t5640_data },
-> +       { .compatible =3D "nvidia,tegra-audio-rt5640-roth", .data =3D &te=
-gra_rt5640_tfa989x_data },
->         { .compatible =3D "nvidia,tegra-audio-rt5677", .data =3D &tegra_r=
-t5677_data },
->         { .compatible =3D "nvidia,tegra-audio-sgtl5000", .data =3D &tegra=
-_sgtl5000_data },
->         { .compatible =3D "nvidia,tegra-audio-trimslice", .data =3D &tegr=
-a_trimslice_data },
->
-> --
-> 2.56.1
->
->
+This breaks the SHIELD Portable (Tegra114) gamepad: its 14-byte HID
+reports never change.
+
+Check the alignment of transfer_dma for these URBs and drop the flag
+while the bounce buffer is in place, so the core maps it. transfer_dma
+and the flag are restored afterwards. Pre-mapped URBs without a CPU
+address or with an sg table are left alone.
+
+Fixes: fc53d5279094 ("usb: chipidea: tegra: Support host mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+Tested on the NVIDIA SHIELD Portable (Tegra114, roth) on v7.4-rc7:
+the built-in gamepad reports stick and button state again.
+
+I wrote v1. The v2 rework was written by the Claude AI assistant after
+the Sashiko review; I reviewed it and tested it on the device.
+---
+Changes in v2:
+- Bounce unaligned pre-mapped URBs instead of skipping all of them
+- Fixes tag points at the commit that added the bounce code
+- New subject, was "Do not bounce pre-mapped URBs"
+- Link to v1: https://patch.msgid.link/20261218-chipidea-premapped-urb-v1-1-cfc615372085@gmail.com
+---
+ drivers/usb/chipidea/host.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/chipidea/host.c b/drivers/usb/chipidea/host.c
+index 3862aebccb23..8c50c486b0e0 100644
+--- a/drivers/usb/chipidea/host.c
++++ b/drivers/usb/chipidea/host.c
+@@ -32,6 +32,8 @@ struct ehci_ci_priv {
+ 
+ struct ci_hdrc_dma_aligned_buffer {
+ 	void *original_buffer;
++	dma_addr_t original_dma;
++	unsigned int original_flags;
+ 	u8 data[];
+ };
+ 
+@@ -397,6 +399,10 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ 	temp = container_of(urb->transfer_buffer,
+ 			    struct ci_hdrc_dma_aligned_buffer, data);
+ 	urb->transfer_buffer = temp->original_buffer;
++	if (temp->original_flags) {
++		urb->transfer_dma = temp->original_dma;
++		urb->transfer_flags |= temp->original_flags;
++	}
+ 
+ 	if (copy_back && usb_urb_dir_in(urb)) {
+ 		size_t length;
+@@ -415,11 +421,20 @@ static void ci_hdrc_free_dma_aligned_buffer(struct urb *urb, bool copy_back)
+ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ {
+ 	struct ci_hdrc_dma_aligned_buffer *temp;
++	bool aligned;
+ 
+ 	if (urb->num_sgs || urb->sg || urb->transfer_buffer_length == 0)
+ 		return 0;
+-	if (IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4)
+-	    && IS_ALIGNED(urb->transfer_buffer_length, 4))
++
++	if (urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP) {
++		if (!urb->transfer_buffer || urb->sgt)
++			return 0;
++		aligned = IS_ALIGNED(urb->transfer_dma, 4);
++	} else {
++		aligned = IS_ALIGNED((uintptr_t)urb->transfer_buffer, 4);
++	}
++
++	if (aligned && IS_ALIGNED(urb->transfer_buffer_length, 4))
+ 		return 0;
+ 
+ 	temp = kmalloc(sizeof(*temp) + ALIGN(urb->transfer_buffer_length, 4), mem_flags);
+@@ -431,7 +446,10 @@ static int ci_hdrc_alloc_dma_aligned_buffer(struct urb *urb, gfp_t mem_flags)
+ 		       urb->transfer_buffer_length);
+ 
+ 	temp->original_buffer = urb->transfer_buffer;
++	temp->original_dma = urb->transfer_dma;
++	temp->original_flags = urb->transfer_flags & URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_buffer = temp->data;
++	urb->transfer_flags &= ~URB_NO_TRANSFER_DMA_MAP;
+ 	urb->transfer_flags |= URB_ALIGNED_TEMP_BUFFER;
+ 
+ 	return 0;
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-chipidea-premapped-urb-b6cca303d2fc
+
+Best regards,
+--  
+Azkali Manad <azkali.limited@gmail.com>
+
+
