@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797572660;
-	b=3YSl57WVYqHzxsL9F0K3G7Z2FqclJNDzKzYNr7qKS5xvk4gIhaWR6OWyrCXbRjNsysDu
-	 Rv5VKIj7ZvLHboKgo65itpdQe+HRvnObGWoev9V/ct2KBDnHLVYOLmZ+F5x7seiAN/B0z
-	 Vd6mXQauYjyMQSS6h7hcIdm/bkYbsrYLkbVPPecBrY7huICD4ldBs0tfagL+Gfm49f3sM
-	 pWI8jVuK8EgVtHI1d0yCKC4Gf3BlaAeegnsfYvt6lyx1WyxdvRuCMpQA80Ke4Pxd1dKAR
-	 T7oSsyFlOKKrDfKMRh+tuXXFxYPlz61/E0QaZdpkGgjrjfPbyKd+y0IN8wpA5T4zsbw==
+	t=1797574115;
+	b=mKYmTHh9alKzdEK7/VYjkr5HHlg2bABqbpEhUkB5VrMn1i1CziqQhk41f247WUxGvkfQ
+	 T8q1TPemuyXiKTEk269+Q7obIj8/KL7+qkiVxPZUcT3kmiW4EbVkhHVt7N2M3Yg6BjIZm
+	 bBtpdY8SvbedsUrmENn7yztVjbCjz6C8RvsbPyxAvdKb4ufQPQ2RK5MB8u68l+2JaOMJz
+	 t+4di64fzDCR6kNB9/uIgkeq5zlPGxkx+J6i5PVwjgwpDnhVHIkvA63vDQbYueHeJpkft
+	 ups8H4WI3YP4grkwhvEFKTO9JRXunM66O9wTUgHJxk61cTMf5x/7YMxq5dZ7HB4CfqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797572660;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797574115;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
 	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5X7QmlcCasNl+GrAhRC/WOR0LnXmGs8C4LipS0mStys=;
-	b=01QF5uVr3rARtNGQNAG7JYl8nCQBE75cIHDcKQnLOPqN9tK4Opx9xZZ/1Dlw+1klwhYO
-	 V4hBeAmhsitrqi2wfih6PWbqOmsvszB/pbCTn52orua5U0YRfJeKYc8pK7/l1L7sdZwxN
-	 bVaJlTa5LrQmJx09KWA3nYtFp+7RwuzzZBL++txvRuBppdsmE7lyI83caDWllDBMUa/X+
-	 L8qsS1vrItg/qlYw3fBiCyrmpewvbXMpbmBWJG9D6Gjw1Vjt2+KYgLgywJTO1sMx3fhZu
-	 GBxZIglspJTdekIul7kVpc4IYfZr1fqdC29YnrRYrH6kmzLm1ifkIxArmWtscadHelQ==
+	bh=UWBuDobAve/+stftr2g6eyck5z5M5n3HEkgXTxzUBSE=;
+	b=wgz0TtOdxQh7Jh6m7pG2FYv6/62BTuK2UGkx1aA9/X+UFU1KJMlDh1AOhG8E344bswbz
+	 mbkbUAROmXu8I7rqB3GaZ8pZRLlnOtm6lFLsuZ1nBvUfDd4fbZ+u6SjLsk94Li4/mVCSF
+	 TChdUwS0myVDVCMtROzUMqO680FtCIHSwhi8CBcWpPU6Nj1QT7R5uTN0Nmk4X40qF6O5v
+	 JjarcXk7UN2fNROI7ZuNVIBxFAJlu07QRqauoSdvuS5s5HWKZOeV+Cb9Tyb3OmWkcwMDI
+	 gewipq78ms5nMLKYbf+1BQSkBxc5+Y8Oecu4YLII5pPuXv3IW7UlrPwAuCEozNKDihQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sYCMWg9R;
-	arc=none smtp.remote-ip=115.124.30.132
-Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jcqhOdhC;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6304A606A31D;
-	Fri, 18 Dec 2026 05:44:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6304A606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35859606A33C;
+	Fri, 18 Dec 2026 06:08:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35859606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sYCMWg9R
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jcqhOdhC
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797572656; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=5X7QmlcCasNl+GrAhRC/WOR0LnXmGs8C4LipS0mStys=;
-	b=sYCMWg9ReoMhMOwBZey2jN0dswuE8YldTZ2bgusL0S7yyVFwxKAg5+tsriI3SbcRcG48/Iyhe255srzZhi4kmWDblHeCltrYdiqoctHWZWVPYHdQrEDzECdYcoNxEZyA3a/V3++IjO60SEmARGiveodGKbEgjK9mrBs8A0BSr2s=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHdVuMy_1797572646;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHdVuMy_1797572646 cluster:ay36)
+	t=1797574111; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UWBuDobAve/+stftr2g6eyck5z5M5n3HEkgXTxzUBSE=;
+	b=jcqhOdhCtEWBrSKq5vOl9BpyZEO498NCJ2edFULHdQMjzr0PlVCIdZOekJ3uW+AUI+MagczvmTASo3EP/roSf15EuiIBfYTLZ2cSy0uWiyuN7SaMc7ZAyQNmGOVSGddSjFTco8ZLnlA3NfEUPfnKng60jMN/7riiHIk1GoyeHw4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHdX6Ch_1797574109;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHdX6Ch_1797574109 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Fri, 18 Dec 2026 13:44:15 +0800
+          Fri, 18 Dec 2026 14:08:31 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: Will Deacon <will@kernel.org>,
 	Mark Rutland <mark.rutland@arm.com>
@@ -55,9 +55,9 @@ Cc: Besar Wicaksono <bwicaksono@nvidia.com>,
 	Thierry Reding <thierry.reding@kernel.org>,
 	linux-doc@vger.kernel.org,
 	linux-tegra@vger.kernel.org
-Subject: [PATCH] perf/arm_cspmu: nvidia: Fix TGT address mask example
-Date: Fri, 18 Dec 2026 13:44:04 +0800
-Message-ID: <20261218054404.387317-1-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2] perf/arm_cspmu: nvidia: Fix TGT address mask example
+Date: Fri, 18 Dec 2026 14:08:26 +0800
+Message-ID: <20261218060826.419290-1-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -86,8 +86,11 @@ Qoder, an AI coding assistant, helped check the arithmetic and draft this
 documentation correction. Arithmetic checks are not hardware validation.
 
 Fixes: 3dd73022306b ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE-TGT PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
-base-commit: d0d767939b4e8d581e6f4947b8b223282b99b8b1
+v2: Add the missing Signed-off-by; no code changes.
+v1: https://lore.kernel.org/all/20261218054404.387317-1-jiangtianfeng@linux.alibaba.com/
+
 Validation: five address/mask arithmetic checks passed; the old mask
 reproduces the 0x110000 alias and the new mask rejects it. No hardware
 validation was performed.
@@ -107,3 +110,8 @@ index 0656223b61d4..a1387bf5e999 100644
  
  CPU Memory (CMEM) Latency PMU
  -----------------------------
+
+base-commit: d0d767939b4e8d581e6f4947b8b223282b99b8b1
+-- 
+2.47.3
+
