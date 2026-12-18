@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527699;
-	b=FNKxhH0obWBHXu3Ow+x4l6QLmw3753zonFgfTa/yr4sY1+Shhfmw9Wwo+23fYrUbldcR
-	 dkpkywUKv6PXtWdMwXNi/i9xOg1ptgZ3Sv+h3kUjcfrXVad/aGKWfvacooKRy+o3wQ472
-	 N5TM2VRZ1UlftcxxIjnzE7rhu1A2Fgs29JuEELZGofLFI4OYebFpyiyDdL7KBhXpcSyjb
-	 dCT8K082JeDaOUi/eBCkRE7BJiazr5lFFXB5TA3WjY4n7NSz6FQiNw+kXtwmvxDyBb0fs
-	 gTAImJdkbo2LBMDvpDYwfyLmRX3Ccd4lw48i706pcTxU5PRwZPuGDfPvcRk9Nk/CK7Q==
+	t=1797560654;
+	b=1qLliFQi4AypAWQEJYAuwwv24vb6p7VunvgveyYON8Xed4PVWwctCJR/io1A9zkumTXj
+	 O21/+A4nRHyD+toGKItTBn+VvxZ2397CZ2fdA/Crx85kWCMuhqtir744sCHzVHJ/syAtY
+	 1+37pjaJB1rVRiUNWMyRsUzA8qKr23Uo/DBb6ElLrXCP+EwPwrIS9xkp+b4EQ+mEyx9a0
+	 xk5obDBzEfLMhq53afEzk5PLcKSKoIaa6XOZU8GY8D6Hb/+sZ8lST+YJYoU9al0DLDy/j
+	 jGURQvNlGkPHA5wast4HJz/sjFSbf5yqvxa2X+FOdlKBDzqBd/mzwOJD1WxlY6c8zsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527699;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Last-TLS-Session-Version;
-	bh=Ps/EqljAe3B7+TKE+tRPagP6KR4qp9uZWrDn4GLuZkU=;
-	b=k6VWtXCPU17ZJxK1UPrCsguxUQPaDXNCFQsP+Q47J7YyHSHC3g+B+aLMr5rEtkDO8Zhj
-	 yLOxjh/KHdKeV6w2KMcTQBjXBj/uTVHYyVR7nrw+JZERKRadGnqKgaK2F0OWQ6cm8Fzmd
-	 5cjqqBLWJo9i2S39BZFQLo2wqn1tvTYW5RdGcjKBcXBjcmucEdkCFnheRgoV8x6coUCZD
-	 npGGZCSB9jBOtxkZsQOlW3lstvvaRYBEJkH7nVid1WrqNKIaePcNHeK/X4vX/NFuRR8Z+
-	 671KtB7meeIdaJzXpB57F1vtWutklu0BSoCl+c5JsSoL/cZV2QNIPt98RHRa+L290Zw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797560654;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=thFQOhjjMctoAy9ByyLcvFK5M1yqq7Y/MKZV+7UN/mU=;
+	b=WocKF2QvH7EWonhVtp/CvhXlX5opKGxFkMUrgiZyK37Ui4VLlbG9Rgg5/UKp28F4C6ob
+	 YfzfTOq2FcgO2lR+927TydS2X8XnEN/4ilepwACoRrGCbXuyXEhhvhQunZ2Em2StMsEZW
+	 M2wj2WmL0vYYidMjyBNfbadvcD1uxCH8OjEytl5xTHniKI2+w2q5biOFa7gg1zBvJ05HT
+	 2tjMmjtxVUxVr4xiUK6X7GTMjB//KLcRt88TJUUyiJrhSkjWG2lBxDoLzvNODfFQT30La
+	 uhhMebZVHWDfJk55/ao463+58EE1qgs1uow08kz1dTDWbsYz77ru6/pyIgcZm5ZO9hA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GYshxPd2;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=IEUA4Hdp;
+	arc=none smtp.remote-ip=115.124.28.74
+Received: from out28-74.mail.aliyun.com (out28-74.mail.aliyun.com [115.124.28.74])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AF6E606A6AC
-	for <linux-tegra@vger.kernel.org>; Thu, 17 Dec 2026 17:14:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AF6E606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 599C9606A68F;
+	Fri, 18 Dec 2026 02:24:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 599C9606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=GYshxPd2
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 61014C072B8;
-	Thu, 17 Dec 2026 17:15:14 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id B9D5F60439;
-	Thu, 17 Dec 2026 17:14:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A697F103C1FA4;
-	Thu, 17 Dec 2026 18:14:42 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797527693; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=Ps/EqljAe3B7+TKE+tRPagP6KR4qp9uZWrDn4GLuZkU=;
-	b=GYshxPd2UgHYxGY7WFtdEiStBi5Cv0YvuPhsuxpPRpN5XyzDw4g3fV88kVJL9HWgZdgeHy
-	BBm0UK0+SjlPpGxAlz+MZ9vxznm+6xBUrIwgLsdJqatlVNukztYmHPfaz1GzrAzHJGlZMQ
-	VnL5TNkv8RrUgz+mX+fzmcpqvtNaVQfGViLF87bXAkX3CDgqWXilJvjtjuFzeGHuZCYWaT
-	GkvrRmEZb9JxphJ3yc5jCZrKj3T3wapN6ZHeXljaJc7gKOk0Eomn4O1UmtIPvI8Bbu8dp6
-	KgGdgk8Z01dsryXXmMjki4zKh1Xhy/qfLuDiYhjinuE0yFxh1rp+KnNWyKOzDg==
+	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=IEUA4Hdp
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797560648; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=thFQOhjjMctoAy9ByyLcvFK5M1yqq7Y/MKZV+7UN/mU=;
+	b=IEUA4Hdp+xWr9H9YArvhJ9+mz0biEmOeKiCKE9AggfI1tjsnw4DyQ5hFVKnJtJUbThbN9WeLegrK/iOtZ2otZs8oo9u1kG5JHuipsAcrPGs3cM7bUwZF2AR4l+uYgllqQFXYozqWLmrXCqRkoehhe1IUpOtuxtuI0Ifepmjji94=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07755224|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00681912-0.00294137-0.99024;FP=13503323673918858938|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=5;RT=5;SR=0;TI=SMTPD_---.kQZXxLw_1797560647;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kQZXxLw_1797560647 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 18 Dec 2026 10:24:08 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] firmware: tegra: bpmp: keep the debugfs read inside the buffer
+Date: Fri, 18 Dec 2026 10:24:07 +0800
+Message-ID: <20261218022407.136844-1-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -59,64 +61,56 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 11/11] drm/panel: remove the get_orientation()
- callback
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Inki Dae <inki.dae@samsung.com>, Seung-Woo Kim <sw0312.kim@samsung.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Stefan Agner <stefan@agner.ch>, 
- Alison Wang <alison.wang@nxp.com>, Paul Kocialkowski <paulk@sys-base.io>, 
- Yannick Fertre <yannick.fertre@foss.st.com>, 
- Raphael Gallais-Pou <raphael.gallais-pou@foss.st.com>, 
- Philippe Cornu <philippe.cornu@foss.st.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Samuel Holland <samuel@sholland.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Douglas Anderson <dianders@chromium.org>, Ondrej Jirman <megi@xff.cz>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Igor Reznichenko <igor@reznichenko.net>, Michael Walle <mwalle@kernel.org>, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- Jagan Teki <jagan@edgeble.ai>, Jianhua Lu <lujianhua000@gmail.com>, 
- =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
- Purism Kernel Team <kernel@puri.sm>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-samsung-soc@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com, 
- linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, 
- Romain TISSERAND <romain.tisserand@gmail.com>
-In-Reply-To: <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
-References: <20261216-drm-panel-orientation-v2-0-10f900a0d5c8@oss.qualcomm.com>
- <20261216-drm-panel-orientation-v2-11-10f900a0d5c8@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 18:13:59 +0100
-Message-Id: <179752763942.808129.12832646226771535498.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 16:47:47 +0200, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com> wrote:
-> All implementations were copies of the code that lives in the panel core
-> now, and none is left.
+debugfs_show() asks the BPMP for the contents of a debugfs file and writes
+what came back to the seq file:
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Tested-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+    err = mrq_debugfs_read(bpmp, namephys, len, dataphys, datasize,
+                           &nbytes);
 
+    if (!err)
+            seq_write(m, datavirt, nbytes);
+
+The number of bytes is reported by the firmware, and nothing checks it
+against the size of the buffer that was handed to it, so a response that
+claims to be longer than the buffer makes the driver copy whatever follows
+the buffer into the file, which is then readable from userspace.
+
+Limit the length to the size of the buffer.
+
+A userspace copy of debugfs_show(), with a 4096-byte buffer and a firmware
+reply claiming 4196 bytes, is reported by AddressSanitizer:
+
+  ERROR: AddressSanitizer: unknown-crash
+  READ of size 4196
+
+Fixes: f2381f652266 ("firmware: tegra: Add BPMP debugfs support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Fang Xieyan <fangxy@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+ drivers/firmware/tegra/bpmp-debugfs.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/tegra/bpmp-debugfs.c b/drivers/firmware/tegra/bpmp-debugfs.c
+index 33c6300af964..da8c871df04c 100644
+--- a/drivers/firmware/tegra/bpmp-debugfs.c
++++ b/drivers/firmware/tegra/bpmp-debugfs.c
+@@ -617,8 +617,12 @@ static int debugfs_show(struct seq_file *m, void *p)
+ 	err = mrq_debugfs_read(bpmp, namephys, len, dataphys, datasize,
+ 			       &nbytes);
+ 
+-	if (!err)
++	if (!err) {
++		if (nbytes > datasize)
++			nbytes = datasize;
++
+ 		seq_write(m, datavirt, nbytes);
++	}
+ 
+ 	dma_free_coherent(bpmp->dev, datasize, datavirt, dataphys);
+ free_namebuf:
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.50.1
 
