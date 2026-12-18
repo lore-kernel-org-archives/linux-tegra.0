@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797630697;
-	b=wMA0Tks4oEMMlj1OftgTksqGJKw8TWNsQxQLh24MARrkSQrRrZ6bjEm+rDaeVekhdq0X
-	 w0cntQ2t0hoFN7FZ061rusx7CLOmfF5HVvj/OjjlNwH3xlV5rmwrBr5yMZqKDj4I2F8GH
-	 eI1OCcmXjoU8qEi9ZSoa2ZAfLYEd7MZz6CRU7c/Qrv+JraZMroLidZqhJdPdT7zbX3YVb
-	 M+2UoTjfCoTN2QN5nUWEsCz2OGurTb+0HqymjUg7IKVN/plBrje8fF5DfE7mhR1aC04wt
-	 hO4uk+/fmrpH2Lr3BKLwzY8NozeF21jTTuK+flB0KpIM4T/xDUlkhXvgnKtNrCEy+3g==
+	t=1797630699;
+	b=wMmoLy929Rga1nASlQzi9PoG1hs8eSeH44S0A+/OX5R4XVW1+oKG8dAARaQh4c2mxaaG
+	 Ub/KyLozjE3m1Wq7P77doaWrltLD2mR+7YXIFUIJqMFpAFFJNDuDwQPOfE6Z6J1puY0ax
+	 Ya8a2mni/rrdIcq9RGJx30cnVb45es50JEFrq7KjEZkiOWtrDXruNWr0/q2c0AFzDKgB5
+	 Hj2rQBelWaLc9NviL5kPWhMWRK1R2Kh1K1v3xSQQgK0hmfbb71ao6uRhUmUJZsYPu2ujG
+	 pfkiDNNF+RFVa1oiAC/Wf9rf9P/PwT1Jf/VW3H3gghFuTpXz4J4KSpMab5mNkP+2MFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797630697;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797630699;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=CrtgwD70VqHhhRKOdqbzykgF0Lew/LzK8BbJg3weaLo=;
-	b=w06uPPi7A+xBiq8VktwYzaO3JvScvPc4YLhSkrAGbkw/hSFAcmsc4+b8DhgpObe2TG3u
-	 sssDXKX6MaNmhT8LnjEGuflNfwpW9PjNW9RTPKAEFlTDk3jLW21XwVcLn9rk53JFa6fB9
-	 K4MY7dUN6OR8NO3+vhNApx/fImSduliNviadLyVN9UMZkbrFGzHSOL5sB0xN1dg3oQ3xV
-	 Wgz8kKhZOixk2dYaSKuMHOERieO4rGhSV8eR+94vGb/zzjWRc1W3PKrUz6dz719JxJOEz
-	 d3z+Jm4fX7HoFIo79F4XekOvM0OLabGA6wbTIgBVgDEgRZj2bIUf8EucXk16/4wLzXg==
+	bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
+	b=sjP4UQwJeAWIRB/InANRtabC6ltd2spaXIKzQj1hiyW/IxNkGEVRV+brqkDiAjmqx4BI
+	 pAga9azT565IjSK7jQTxlxGJv32JhhyzUmjLKUrw5KkUQpDCOVKoYB41nHymJvZBWt7El
+	 vh2JOpuY7n2zBKZgtv3fu7Rj0bpZjO6blFfIDcpQV3PPt2vfljXsu1XfNiO/CYiT1dIAq
+	 2rmSRH1kjw3einPVCncxWlllCs+Y6vpZCvyAlX5MKDSYgaGbTNhdPTeAKwJS65YHwlDWl
+	 9qEH1Hjn/qieuI/ZAvZMeQ1Z6xdGCP1Ldg9UFapKhvYi4MTBozEPnTI/tQ3rLRk/DmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nts5Yr16;
-	arc=none smtp.remote-ip=209.85.208.51
-Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0zuwiG3;
+	arc=none smtp.remote-ip=209.85.208.47
+Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE2A606A32D
-	for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 21:51:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FE2A606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CB5606A32D
+	for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 21:51:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40CB5606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nts5Yr16
-Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso2411804a12.2
-        for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 13:51:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z0zuwiG3
+Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c93c3accdaso1281839a12.0
+        for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 13:51:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797630695; x=1798235495; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797630697; x=1798235497; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CrtgwD70VqHhhRKOdqbzykgF0Lew/LzK8BbJg3weaLo=;
-        b=nts5Yr16lf7Cfum/vTaKb17wnSXGhooX0lOkrkjjuJjZt+ba2ZEnjZqYiukKVFVn3D
-         WxqtSQXyf+p+yBwHNSfSjX67EDqmpxPz1X9lbwKp+AlyJjQ3sT8DqoXUFRgUY0BJNCAB
-         F2vfEcrqTGQrYVe1cW42SyrZsWw1J2Lwgcl6qjWmvG2PiH8sV/YFjQ8qlCu2PItDf1wv
-         aQ21nGlhOF/YFqDNky0dVgMHTF1ApaJNxKgz9lpEeD6yNMyQFXGMRhxRJ44GlEIcbS4m
-         YmxnjWviM7nvMF/lIVIiE0EzMi5h68PcEjvQu0Q+doGhECaeg7z+wv1+MPTKYdKH/OlN
-         io4w==
+        bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
+        b=Z0zuwiG3RYBUbVLrD+d+aG1hQggj5FpSGXKv4APk1kKs9yz12ag4nc+cnReNI7q7H4
+         BeMIZJnkMgBA6Ql3slYr4NoSkgg3wvL0/X/QGQWCfutdqmqRxVYLFTKQpmSGnxbah/5g
+         IA7hmpwLcztGiZXpbX+CeY1CobELwycLEBFax1mGjz7OVwrMerexDPQ3qrWlR5GXGk44
+         LyPYMQvdOxZ2kB6Tv1HBMTGKaW/KOYGw+PYx8uYjPoZ8/KKbnbGiQ5ShYzAkUy8JKpvp
+         O3tJvOWCzn1esOM+8XEhpQz0Vyf5VwmuUM9J2b197cg8hsUtfe+pTt2ByQLfjmkqJQOD
+         YstA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630695; x=1798235495;
+        d=1e100.net; s=20260707; t=1797630697; x=1798235497;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CrtgwD70VqHhhRKOdqbzykgF0Lew/LzK8BbJg3weaLo=;
-        b=LnOpmKYLM7krvnzOd/DlijSnaYd5LJlPRhFotKLpVTFh4LLuuh/A68xfnXlCtouLke
-         EJOEIFooZkxcAA5tlJAzEs3oUp8Vg9Mog56Db2Z4ZIeFjd9WaEO3WhYMW7UA7gQDD15d
-         YHl2+X9VEpzCQoIdvj0vb19dKBcCmnETQs+j1SlFeJeh946qSzo0pgepwRPmj8r6k73n
-         E2RTNt0UkdwzOlN9d3QcnMpXgdn1FNdqZE1UcZiJY51t2Yru/6PLQonxsJztEbFJmXiW
-         casYVIu1Q+ttPn7zKA/LA/2Y93mUNBlhH1SwNIS1EF5P2JMmU7xGYOh7ffWkGS6e331e
-         25YQ==
-X-Forwarded-Encrypted: i=1; AL+hErGqYYjIzqyXMTb+/os7vQrqXERd5LQuRunHqy3iBEKMTalBoL8jGxORtnBz3fLzanPbzSgM68FCGdQzdQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/bOP6QWzJYGmbwCDwf9FIxpE7HDPFl5MMjkl8vStRmN3iR9oL
-	WhrFpEl0WmFjDiLUb+FotvxYydilJhEsQjZjFxXr2LZLgeVpphgFhNab
-X-Gm-Gg: AZFdTZdXzLV7CwurmbebMekAFgJQkOhhS/lZG4m2KdRj0Y6G9naEJ/IubHBuRU3Zttn
-	UBArmN36aDIRIOR5GQCA3KCirs5xDKhTjY7nme0xsNMF4a5Dg59wXivX8lDXQoLdsL4E4Xq8Bl6
-	dU9vtNiLqxRHX9ov2J7ZC6MeCcDb+JtFJpumZDd51RDzu+lcvcb+RePQV6MTV4Q1UwgwBKlN4tS
-	DKR8NAv1M/XFPukKKBvNmd5jM9jv660PmnBQiEj3MS65GdJGASOjZ7r/sUyY4t9dzKCKA/+k+NH
-	P0DGvXXOW4MK2w9OUnl9mLSQPFLCZhEzNcQzHw/Obs27S+p1SVC+PWTjS4xIpV3Sl6zHdohrrrU
-	3RyKVRtAcPkXxvikszXxs5Kii5AdCQM4sFEPIVRCmu8hLyDvuWbdl/0scR6D0WSWAuo2+psfiJN
-	pu+a29Jp5DY8GEqM43iFosMP5x2sI4PCjZe2OXkax2vNiQTEuJwa/35ybT10saX0CJ+DGTfkfOY
-	mzNMgeBJZ+WVJZudj4Uw+/nIT8ug45YlSd8vgQZo9jNi102Zam2BTCB4qTHc1yOwVJFBq+OpeOi
-	E4y56MLzUObUNg4HmW6nmAESGKnbILVqZRUgFp22tl+YGL5lk1UmPfl1y5HwGjw57nfZib14VDp
-	1JSL4RjYmrAcul6ybfgdyDcIZN80CD4Yz+kEKyLmsPzsgTiMwwLhdDM7iMuOy79ndLkw3A2lZEa
-	7jcO2uVlT5woOy2sAiV7CLkKGGs5qhbwoA/A==
-X-Received: by 2002:a05:6402:42d2:b0:6c4:4db9:1310 with SMTP id 4fb4d7f45d1cf-6cb34dad20dmr4088238a12.18.1797630695081;
-        Fri, 18 Dec 2026 13:51:35 -0800 (PST)
+        bh=KXX1vmqoV3lcIMvaU5ChK1f216Ln/E2vrCe01F774AY=;
+        b=wv3cdugWdFgK2+ONWBWYBBlui/lAqpw7CTDYTMr6FaLdg8gES+JXTNBeASENsb/PsQ
+         vzvwqMY2cXH8jbRth1bmCFjOzAKqvyJ6aD7ZcBYTpCio1/Klf2PbUtblYT4Wp/T2Q44g
+         42BEp/90EuY1mdn6CFdTcbg8x7loDMkiARFOMqteqAkuTBqpTtc34jatwUJSQT0BkGI2
+         frbOgXE4ycQO/xius16GtSj7xa7/R3OWFBN0CM09FdEEoeSaJAH2q96x5AtX3fbNxDxk
+         M3+qMUEqalLtPhE6rI48fn8MwQE2M+BqcQ/Lgkbfh/cmxtJwSSdNu+ackowEfHNCkFJL
+         6EJw==
+X-Forwarded-Encrypted: i=1; AL+hErFqfrHXVOCmHycl8uth3APWgFOpZjUlM9luP7/Yk7sjGYzjMy2bom+stZElZ8wHTQN2prv24pFx6cIcRw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxv0lJOijgcJJoE6eO+3mrWMA0++GQXZMfjme25gQzrbwHniXE
+	vo55C5wX5QJVjT41jJlJO9wOPT6AiHBjp0p+4sj4fPJ8LUS0gpwWUr6i
+X-Gm-Gg: AZFdTZcscm7jvnREWlyMrM8aN53XzCVmaFQ7UliX3+e3WrLHU/0r/156wf2NCgpIYjD
+	VEoEG8zVB1azwWvWS+Lz6LLmaoe1nMa7JP68iOtvQNrsDiSSkrlBftVHft08wZAdx/nuk5ZtuZx
+	d/O48tbOUqQBQfpZ7qWWqd+umsDlBOH6Sxr0I67QD96/3Y1RxNYemWhJLkDEssZuTNPPO/9XFbz
+	G6jRknkpLKJlCx6tJgWV0lcRqbLyky4ZD2fVkmq7CtLCbsSZFDs0fWtVUAX4xTOo9/8KUBzI8EE
+	oWUhS2MamMJOdDAsDgzsRU07XXBCSc6hx2hBN9UQy1eCuKxWabmextawb2dY5UaJUE21a2w3AIs
+	xFyrNJYA8OW6S4P0ypvoE96HHHu75//9IXHcMKBpPjK0ZJqCMqi2OJFKWLZWQ2eCATDlC6RC3hk
+	zHh2MYYpaSRCSo3hHijl6xifNi3WTj5O6UmTd4/AVRfh/ZR7gHm3ufAQk0/XjI05PEgdWLIPs9J
+	75xOB6HzDHHKHOnGhztL8zAH/Hi8cTPj3kTxwvKB6NrriclI3FpCde2YxK4poZhD6aDwR4BqN+M
+	86GmVjilFJpAxFxQe+IR29XEP2w9FewrgU5B/miSkbR0lMOJ7lwZwjjS/5TL7bApr+t0nEJeij/
+	cFk5Qq2/LzsJSnEEAV043wTJZ/NRJ6Ilq+4IERSQwZcCr38bc2FnevQdfnSOgMG3rzzN8gqWlAZ
+	MGnDFgMi3xCmWX4MKlFcaJN1TMKskujPUrpQ==
+X-Received: by 2002:a05:6402:548c:b0:6a9:8863:ada4 with SMTP id 4fb4d7f45d1cf-6cdb43a8ef7mr763634a12.3.1797630697480;
+        Fri, 18 Dec 2026 13:51:37 -0800 (PST)
 Received: from MacBookPro.lan ([2a10:3781:41a3:0:1d35:2350:642b:1849])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.32
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c971a5955fsm3177344a12.27.2026.12.18.13.51.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 13:51:33 -0800 (PST)
+        Fri, 18 Dec 2026 13:51:36 -0800 (PST)
 From: Jan van der Lugt <janlugt@gmail.com>
 To: Danilo Krummrich <dakr@kernel.org>,
 	Lyude Paul <lyude.paul@maintainer.cc>,
@@ -96,10 +96,11 @@ Cc: Ben Skeggs <bskeggs@nvidia.com>,
 	Timur Tabi <ttabi@nvidia.com>,
 	dri-devel@lists.freedesktop.org,
 	linux-tegra@vger.kernel.org,
-	Jan van der Lugt <janlugt@gmail.com>
-Subject: [PATCH 2/4] drm/nouveau: start GR before reporting GRAPH_UNITS
-Date: Fri, 18 Dec 2026 22:50:25 +0100
-Message-ID: <20261218215027.21486-3-janlugt@gmail.com>
+	Jan van der Lugt <janlugt@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 3/4] drm/nouveau: don't wait for idle when a BO gets its first backing
+Date: Fri, 18 Dec 2026 22:50:26 +0100
+Message-ID: <20261218215027.21486-4-janlugt@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261218215027.21486-1-janlugt@gmail.com>
 References: <20261218215027.21486-1-janlugt@gmail.com>
@@ -114,60 +115,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tegra (seen on GP10B), nvkm_gr_units() returns 0 until the GR engine
-has been initialised, which only happens on first use. As a result,
-NOUVEAU_GETPARAM_GRAPH_UNITS reports 0 to the first process that asks
-after the driver is loaded; later processes get the correct value.
+Since commit b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI"),
+buffers created with NOUVEAU_GEM_DOMAIN_NO_SHARE use the VM's
+reservation object, which also holds the fences of all GPU work
+submitted in that VM. nouveau_bo_move() calls ttm_bo_wait_ctx()
+unconditionally, so moving such a buffer waits for all outstanding GPU
+work in the VM, even when nothing on the GPU can be using the buffer:
+when it has no backing memory yet, or when it moves from SYSTEM to TT.
 
-NVK uses this value to size shader local memory. With 0 units, a shader
-that needs local memory traps with "SKED: 00001000 [TOTAL_TEMP_SIZE]"
-and does not run.
+ttm_bo_wait_ctx() gives up after 15 seconds and returns -EBUSY. While a
+long-running job is in flight, creating a new buffer therefore fails,
+and userspace sees an out-of-memory error (VK_ERROR_OUT_OF_DEVICE_MEMORY
+in NVK).
 
-Take a reference on the GR engine while reading the unit count, which
-initialises the engine if needed, and drop it afterwards. If there is no
-GR engine, keep reporting 0.
+Skip the wait when the buffer has no previous placement, or when it
+moves out of SYSTEM placement into TT or has no pages allocated yet. In
+those cases the GPU cannot have pending accesses to the buffer's memory.
 
-Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: as the first process
-after loading nouveau, a compute shader using local memory now runs
-instead of trapping, and GRAPH_UNITS reads 0x200000201 instead of 0.
+Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: a llama.cpp
+benchmark whose compute jobs run for more than 15 seconds failed with
+VK_ERROR_OUT_OF_DEVICE_MEMORY; with this patch it completes.
 
 The cause was found and this patch and commit message were written with
 the help of an AI coding assistant; the testing above was done on real
 hardware.
 
+Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
+Cc: stable@vger.kernel.org # v6.6+
 Signed-off-by: Jan van der Lugt <janlugt@gmail.com>
 ---
- drivers/gpu/drm/nouveau/nouveau_abi16.c | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/nouveau/nouveau_abi16.c b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-index edf867c1fdcb..0ce9494f2cec 100644
---- a/drivers/gpu/drm/nouveau/nouveau_abi16.c
-+++ b/drivers/gpu/drm/nouveau/nouveau_abi16.c
-@@ -305,9 +305,21 @@ nouveau_abi16_ioctl_getparam(ABI16_IOCTL_ARGS)
- 	case NOUVEAU_GETPARAM_HAS_PAGEFLIP:
- 		getparam->value = 1;
- 		break;
--	case NOUVEAU_GETPARAM_GRAPH_UNITS:
--		getparam->value = gr ? nvkm_gr_units(gr) : 0;
-+	case NOUVEAU_GETPARAM_GRAPH_UNITS: {
-+		struct nvkm_engine *engine;
-+
-+		if (!gr) {
-+			getparam->value = 0;
-+			break;
-+		}
-+
-+		engine = nvkm_engine_ref(&gr->engine);
-+		if (IS_ERR(engine))
-+			return PTR_ERR(engine);
-+		getparam->value = nvkm_gr_units(gr);
-+		nvkm_engine_unref(&engine);
- 		break;
-+	}
- 	case NOUVEAU_GETPARAM_EXEC_PUSH_MAX: {
- 		int ib_max = getparam_dma_ib_max(device);
+diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
+index 6dcb92575eb4..a5bfeac0870b 100644
+--- a/drivers/gpu/drm/nouveau/nouveau_bo.c
++++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
+@@ -1162,9 +1162,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
  
+ 	drm_gpuvm_bo_gem_evict(obj, evict);
+ 	nouveau_bo_move_ntfy(bo, new_reg);
+-	ret = ttm_bo_wait_ctx(bo, ctx);
+-	if (ret)
+-		goto out_ntfy;
++	if (old_reg && !(old_reg->mem_type == TTM_PL_SYSTEM &&
++			 (!bo->ttm || new_reg->mem_type == TTM_PL_TT))) {
++		ret = ttm_bo_wait_ctx(bo, ctx);
++		if (ret)
++			goto out_ntfy;
++	}
+ 
+ 	if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
+ 		ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
 -- 
 2.50.1 (Apple Git-155)
 
