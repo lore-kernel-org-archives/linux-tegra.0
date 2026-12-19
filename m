@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797681557;
-	b=XNOsJEYZf612BQaaWBQANZZZNHhnFm3sRVcCfAMz4Q0qrwmq3IuU2+m7zo2XedXdlVhF
-	 rtW7oebzOK0et66q8f8J5xZP7eIRRPwmwISvGpCuzP9Y0RYKXpdQUXk3eK7miziDV5B8E
-	 O1e1HIgjV3sN25HUjaD0NB6MxZtOf1wGWwVJs0bjfyjMn76giRhzDtlOTwFjfboQraACQ
-	 YgiWdCZV30L041gDZ7xBi605ryBo4oXK7jcFK431rmhf0gOtOLvrxO59fW0RjRdAT9fTB
-	 AEREkG8dQ93TD4ThKLFI4JYjN8tRJKXGOqLlMGIEimvpMI7MPxJpk7xTG2m/uZSOn+g==
+	t=1797687498;
+	b=c8Gwv1qL7wDETsFpKkEnL80nkxpTJkwOjgXN0PcLCzxs3/jtbQTBVOkOzCPuiqtwVufP
+	 6EAM1PL90x20xC36jzK7E2ZXmFlD2p57zyuN9zKQ7Wgc9s9QaVGTC1HbI7Yyr7g2oRNcW
+	 gt7iTUfzdH+ILEOmrfMPlh6/+NkWB+yZIMJKV/4ozn3KKaFhnylBZ5uAr0He8ZBwADnLe
+	 L3fgse+R+Or0tXtew9tVE0mnebvTQgtduT+we5xOAxInEWNSCTxtw7ues4KenvN5R3Ema
+	 sm0Qm2N936RZUc9nKSVLFTFho/jf0fE03Hyvrd5aXmuAkAPm9Q8ay95jILY6F6SavFA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797681557;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kB5MrSs2gsZkYfHdK11Rj/QSmwvlrrwpEB50ozzUJso=;
-	b=IVUfuYnN4YwGDlFrLe03ukSDsjB8PQfipkCKECjuqc2gKaNpVoR4iq9j7Yd1juOrgKQR
-	 TCIqQWBuhTOX2dWU0hhQjCQ1D9Bc/v955WBtg6Yss2y+VTRiTKsdPqtcs08QUZDyxvoSM
-	 3EP6IbZV4OKojhc4+AJQU/jsi1AhZzNfCIJs3BK2XiZjJHJN8YKYoRfAQdqcRxdKnoyIh
-	 nsN8VuAQqEAQE/uMxX16SNxCby3EgwsnKaiRXrfa/ZqCQOC3ZDXe5QQBnmP3jwkaGtdzz
-	 tjZLDt7TcnJCVuhFgcXONT5n0GbFhBpFBvRWh6DenzjjRzNk9Xf/EPSB1gzNAJLLx5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797687498;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=v1VY3h8R/SQnAxwy1jUD7ehmWuOqeLnssRwA6zHIQuk=;
+	b=f4G4Whv04McJs0PBerD+iaJhDZFMg6rkSpkBr0KfHfaxOg+d4hqAnPMDz8OVpRlOZJFD
+	 svnjND2ixgjEgek/fxUefzpPjUsh2MfSJ2ybL8+oyuJ9ynBd+EC9yzvUlRSdT5gqszvwK
+	 WqUp4roxxUV5JaxvYbx31/7QdTgCA4Z68MFinAHtSA+D1bAeLxnGd/XWe3ZUTuJx7Zuuo
+	 2Di/56PKZdqDHKba8hA1HUODb8V6vUPyjxTf/7TvGt8NUtWvbnZcMq+jqw16HikrVc2uO
+	 IDXgeTh6JaY2bXDGRxPcoLiRfVf5pm7VhAhoZQ56bVc8JOvHgZ+HFZ2CjYvPE4E5vIw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4mGqJPm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2B7606A32F;
-	Sat, 19 Dec 2026 11:59:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S4mGqJPm
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797681557;
-	b=Ys/UxvTKjANY3L/NNgNtcliZKPHRAuLthCxvlmFljIOPOq8dDD/HfH0Cr+uW+KSUcYme
-	 c+cvYL9pV60bdsrPzaabDY/9gZ4ZGdH0CuMQUltBKYwuP6JmgaO01cxC5W3Mj3I3dLQg4
-	 WGkIWta4lBo1kpDLMPBvDoqtwUaqrti6CReDzRngrw+BvcU1THeXzakU0fYba3rtO9ODR
-	 06eO6vIvKqv2Dhl1SL+od1NMlabgCqpRlhn2W2js9L9o8neIXoyWWAMCHR9qQLO4yU4OI
-	 U3dkAhAMLkbMwwkchT/M0yTPkh1X0W4Auz61CMa5kru8h3R5S0dzcoqxWMPn2BNHeqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797681557;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kB5MrSs2gsZkYfHdK11Rj/QSmwvlrrwpEB50ozzUJso=;
-	b=uW01L7C+LlaBeQDWXONJ+oXhKfD3PCmImijVJ1BPO7xHFBCBI13cFMOzWUVzrZgugjLN
-	 zKm8iH61wcqMs+4lHJJ59tChNmD299y/EJYSjseNWA2O6Z/+i38m5gU11qE6chgI2fX77
-	 iFVMoq/G+5Pln2MMXpbKEzvRVT8KClW+yOSRQUKUvZyrP0tbaCNSVLMtCmpDIpRYaawcx
-	 Hsl11WJsQeD5qpc/z08faT2FXpPQeydy8KwTlpaM30dFVlzvxjPBp3ZkORdzG0hYNm3ml
-	 /v/1ywbzpabvcMDmV9Kk7KsJp6Cv+TZfSnR+4KbYmakJfIUSJocttvIZjNLLiZ9fMWw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjufRJJ0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F2C601F000D9;
-	Sat, 19 Dec 2026 11:59:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681557;
-	bh=kB5MrSs2gsZkYfHdK11Rj/QSmwvlrrwpEB50ozzUJso=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=S4mGqJPmh+lkWALrnUUufkOMPkLJ/zF9y8T80J215R0HA8m/MJeWY2jGfDdGOyLRQ
-	 lWetAKLQW3ZZfft9LfrMxfXSpdZJwkrmWuBHjFfaaIxMm+hpVVi4FjFWsLUZ91C5pB
-	 xPW5hsjz5x8LbeekF+uS8A8VsI45RRYE65QiEjsWGETTW+fqKsE+FHjqCyT1wFEDr6
-	 d5t2NiOozXhl5acQ2LQUr3tbQ24kMpYc52UK5VDSaxB3CcezCGv5+nxfEJgG1CaUwI
-	 i+25pjAwhlqCu15O6k0GNi7QXdiBj+mqRPb7Ztn1fC4/MlnBklqifsU3VNRLmKuFW6
-	 p6DDidIjaI+9w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7FB4A55857;
-	Sat, 19 Dec 2026 11:59:16 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 18:59:15 +0700
-Subject: [PATCH] clk: tegra114: Parent mipi-cal to pll_p_out3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB08606A32F
+	for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 13:38:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEB08606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gjufRJJ0
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386bd881d39so5868984eec.1
+        for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 05:38:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797687497; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eYxTv7vXTsU22R6gdBeWpPgLlh/cGH/yo5KUjLzhekcDjHW5s5CfnhBmV84QkuTdj+
+         p/axKsVjJmiOm8HQPufsN04BMyFFaUI0xdFuKPRjFI0iQDKxn2o8ae85KXtHtsb/Kgpc
+         TpiaiJZHCB+d2lI+rESqmciSSQyCV0sdAmJy4UTPUB6jVGkoaGh2Uhk78zji5S4Y6hZh
+         Ie5WPpDKT58dUkNnWrUXha7ccHU0YcVg3B0o8SLjz76ANyosCNr4icptKZdfsDhTawQn
+         fj3ya8W4cPowId01EyoqCZN2tws+YtEjbXEdQ2D8sb4f+O+KCnhzJj/d+Lc/9unYSIYq
+         ctHQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v1VY3h8R/SQnAxwy1jUD7ehmWuOqeLnssRwA6zHIQuk=;
+        fh=9Nr+NOGUeDmadMhzzjuA15TgdATmxmRUJEFBuxtQS/o=;
+        b=XxsS6jJom4Sc1N0Wav3t8mROh6PEFKBUHZavvC+q+UwU3I/FHaQn1AImR6f4N6H6RP
+         Z9zfGRc09hwun3+w6Lzp9i/Ty1LivbLmXexcFbhzNHn91/nlcp8yiCoWNobPDEnYEWKH
+         upJnNIzIV/RgBXN2jR5g7eQ1xCtbSid0rfJfugsb2+QCOCe+49N+8TXHbF1T5Xc9VEvq
+         65YQJAqYEtpJnIi5TjzUNAZ6Us4/BATAdMSJAJR6mgo7HJwos0c49uN07g0eQnTAFaTa
+         XFK2U07xVJMeh4wEY+qhSaqufLhaWge40NJXhMKHUvzfwl5+doDE2wgrqMaXP7vSxpji
+         WKYA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797687497; x=1798292297; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v1VY3h8R/SQnAxwy1jUD7ehmWuOqeLnssRwA6zHIQuk=;
+        b=gjufRJJ0qHv7fPmgc07f48VxOAxRLKLUlVI1iukyPktbIlMDbyDoeNzVRQDzhEkF7s
+         0aecr6Wqc4jDph8u1h/OnhMXFzmzr7GPmj4/0TBANLIkA2PLavOTgz5cciGGgwh6v8oP
+         SWVNVpgzNO36pfo+RI2TNGo/fkTNbl5NtTFfxYOSwBrochtbuSVLD8n7ijmGvuVFu59j
+         9euZDhbawWa4QU5evO4LukoxzE8hQWNOUzPLKX59WLc8OuCPVYVHCrx2gvwzEDlZFYpB
+         2HqYlSd0MAaUktCfTiYKZodehn4K2wGHco0WhTmUSs4zv4yB2n65J+pdSHHCLyvhNf0+
+         7x+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797687497; x=1798292297;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v1VY3h8R/SQnAxwy1jUD7ehmWuOqeLnssRwA6zHIQuk=;
+        b=eaoqW+dMpTikpVxbADKbz+1QULHCngdku6Ncf1D7fYk/FXy0GWoMfEtESMhE4EqSHO
+         QbKqkgX6f8SK8BLfCki5McQ1kHozv+iu8HnFWC1dKW/aKBQnvpP2DdAQqXrXkhr5YRdM
+         6ywNSTJ1UKV+xGJ58nz/eG3nQAEv7+AtinhRLEUS3jmeBBVMWIVGJs9cm+x9+sm1pAEA
+         SQmn7m/h5kz6496HUG6vG9va3BOkmtleNNOeMHv8nC+3EtGm/Hgo2jdktOFCTsdvjJfQ
+         WE5STsuox1gMXriHIJsbPO7sL1mK1empFFiv/5AYrO4xdUMqsJVe5qkBPBPsahl8p9p/
+         wNyg==
+X-Forwarded-Encrypted: i=1; AL+hErFL/t7J6nwk+FM+SJDmq/d/D3LCU8QvMy6e/Y5LwOH9V5fVYHzTezJXREYOE4aN9PuYa2UWmow4IiqAXw==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHcjZgEwXoNJWz85WlNoRJpLdESf+sD2c12KJAOK0zj5u7pV+Zx
+	aAipnhQGut6pQ8v81WPvqCWEmYFSba6F/he+5XPh6WIHazHtIJhp0yqeT1tnA9tXTH4xHhtAetT
+	NxQeDudyX0OM24o+3y1t4dbC4dZICv4o=
+X-Gm-Gg: AZFdTZfKqd/55oR3g35vjxbfn32ZrInMbH5/btYzIBeddKCcZtVtPluLRZK6HdnS1Pj
+	ot+Qk4YgFp11tWLWb336w9SPDpZpdV46uRZDs+y1j6II+8Rl2b11IVLXCoGmGVGgcdxn8IS9RC7
+	74GHY9XKcO4o4AJcHehLrAirEUlYeHDERhFtrntv0twJ+1J3FfT+TzWL6xMFMJ2UF13xkUaH266
+	A+/L2/ngQvVu4GIAsLDfJwzxWfyTO1HSsrelaf7n7bitZoKKKNT/c3yIHNAj7Tpegj4E8yyisuC
+	fx1gmFgVo/HywYvQBTyZfvn92nNhXYR7MWfEM+udRxt6h0Cpx+vLaqeyRHU+yUfdL9yJcP+Ye6Y
+	/Jrf0zneea7vanvqNLTFoeBkgYQhO8wofdE6hQWQ4T36WJbk0Ba13WVftRdc+hzr1WK8KlJPBtL
+	YsqrVoVUpgZdESmNcmV6iHbm3jUTUStHY2Z/brh3Evwx79yAAWM8c=
+X-Received: by 2002:a05:7300:6d2c:b0:38a:3d57:ad5 with SMTP id
+ 5a478bee46e88-38a9cf41fc0mr2364171eec.11.1797687496875; Sat, 19 Dec 2026
+ 05:38:16 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -82,91 +105,85 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-tegra114-mipi-cal-parent-v1-1-de4abf356c2f@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQoCMQwAwK+UnDfQBKm0XxEPtcY1orWkXRGW/
- buox7nMCl1MpUNyK5i8tOuzQnI0OSjXXGdBPUNywJ4DMUUcMlsm2uFDm2LJd2zZpA4U70OIvKf
- CESYHzeSi7199OP7dl9NNyvh+sG0fm9ftLHwAAAA=
-X-Change-ID: 20261219-tegra114-mipi-cal-parent-e00669271c29
-To: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, linux-clk@vger.kernel.org, 
- linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797681554; l=2264;
- i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
- bh=cUbLrS05biTMf8L9KX+G2mppG/rnjGvhWHMR2uiCgQg=;
- b=rLeHf6i9N1Gxprmj9NUdoaV8T7yb7sUvJHSbQY/wuZ0b5EsDn3aRC2MtqGNDFg+zYy+52hHHV
- +js74+0rRRKC63t7cxgw63/mJWTPBejp4ufEQHUZJGnuDbA5bnr6zmy
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
- auth_id=1925
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com>
+In-Reply-To: <20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Sat, 19 Dec 2026 15:38:05 +0200
+X-Gm-Features: Aa3M54qhVQBn8mH9MIxVlqwEugg7K3i1ZmBA6rAdReuk1VY3P8dEHvB-dNckWCo
+Message-ID: <CAPVz0n0X7385BMjPerbSm8kbL7vyH+y940QK15_+D56mTxn0vA@mail.gmail.com>
+Subject: Re: [PATCH] gpu: host1x: mipi: Release the clock on power down
+To: azkali.limited@gmail.com
+Cc: Thierry Reding <thierry.reding@kernel.org>, Mikko Perttunen <mperttunen@nvidia.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Thierry Reding <treding@nvidia.com>, 
+	dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+=D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 13:5=
+8 Alexandre Hamamdjian via B4 Relay
+<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+>
+> tegra114_mipi_power_down() enables the calibration clock to write the
+> pad registers and never disables it again. Every power down leaks one
+> enable and the clock stays on for good.
+>
+> Fixes: 15372d4be7f0 ("gpu: host1x: mipi: Power down regulators when unuse=
+d")
+> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+> ---
+> Found on the NVIDIA SHIELD Portable (Tegra114) by watching the enable
+> count of the mipi-cal clock in clk_summary: it went up by one on every
+> panel power down. With this change it is back to 0 after boot and after
+> each panel off/on cycle, and the panel still comes back.
+>
+> Nobody noticed so far as mipi-cal sits under clk_m on Tegra114. A
+> separate patch for the clock driver moves it under PLL_P_OUT3, which then
+> stays on because of this leak.
+>
+> Tested on top of v7.4-rc7, build tested on linux-next.
+>
+> I wrote the change. The Claude AI assistant spotted the growing enable
+> count while testing, drafted this commit message and ran the builds and
+> the tests on the device.
+> ---
+>  drivers/gpu/host1x/tegra114-mipi.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/gpu/host1x/tegra114-mipi.c b/drivers/gpu/host1x/tegr=
+a114-mipi.c
+> index 49ed05d1a623..06130d453b9e 100644
+> --- a/drivers/gpu/host1x/tegra114-mipi.c
+> +++ b/drivers/gpu/host1x/tegra114-mipi.c
+> @@ -197,6 +197,8 @@ static int tegra114_mipi_power_down(struct tegra_mipi=
+ *mipi)
+>         value |=3D MIPI_CAL_BIAS_PAD_PDVCLAMP;
+>         tegra_mipi_writel(mipi, value, MIPI_CAL_BIAS_PAD_CFG0);
+>
+> +       clk_disable(mipi->clk);
+> +
+>         return 0;
+>  }
+>
+>
+> ---
+> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+> change-id: 20261219-tegra-mipi-clk-leak-069460561ad1
+>
+> Best regards,
+> --
+> Alexandre Hamamdjian <azkali.limited@gmail.com>
+>
+>
 
-The MIPI calibration logic on Tegra114 runs from PLL_P_OUT3. The
-downstream kernel enables it as "mipi-cal-fixed" next to the mipi-cal
-gate. Mainline has the gate under clk_m, so nothing turns PLL_P_OUT3 on
-and the DSI calibration times out unless the bootloader left it running:
+NAK
 
-  tegra-dsi 54300000.dsi: MIPI calibration failed: -110
+Existing patch sent 25th of Oct 2026:
+https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v1-1-6bc6e75=
+5b4cb@tsv-stahl-riesa.de/
 
-Parent the gate to pll_p_out3, the way Tegra124 has it under clk72mhz.
-Drop CLK_SET_RATE_PARENT with it, the gate has no business changing the
-rate of a PLL output that other clocks share.
+Reviewed by me and Mikko.
 
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
-Seen on the NVIDIA SHIELD Portable (roth), where the bootloader leaves
-PLL_P_OUT3 off. With this change the calibration passes at boot and on
-every panel power up, and PLL_P_OUT3 is on only while it runs.
-
-This uncovers a clock enable leak in the MIPI calibration driver that
-keeps PLL_P_OUT3 on after the first panel power down. The fix is at
-
-  https://lore.kernel.org/r/20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com
-
-and has no dependency on this patch.
-
-Tested on top of v7.4-rc7, build tested on linux-next.
-
-I wrote the change. The Claude AI assistant found the second clock by
-comparing with the downstream kernel, drafted this commit message and ran
-the builds and the tests on the device.
----
- drivers/clk/tegra/clk-tegra114.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-tegra114.c
-index 392eacf91e35..53899f2b1772 100644
---- a/drivers/clk/tegra/clk-tegra114.c
-+++ b/drivers/clk/tegra/clk-tegra114.c
-@@ -1061,8 +1061,8 @@ static __init void tegra114_periph_clk_init(void __iomem *clk_base,
- 				    &emc_lock);
- 	clks[TEGRA114_CLK_MC] = clk;
- 
--	clk = tegra_clk_register_periph_gate("mipi-cal", "clk_m", 0, clk_base,
--					     CLK_SET_RATE_PARENT, 56,
-+	clk = tegra_clk_register_periph_gate("mipi-cal", "pll_p_out3", 0,
-+					     clk_base, 0, 56,
- 					     periph_clk_enb_refcnt);
- 	clks[TEGRA114_CLK_MIPI_CAL] = clk;
- 
-
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261219-tegra114-mipi-cal-parent-e00669271c29
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-
+Maybe you should consider checking LKML before sending your AI slop?
