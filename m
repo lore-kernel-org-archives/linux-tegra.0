@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797718700;
-	b=5KB235sSyxPX4HHcMwLagZ6dzeenoJOzAYmOKGu+iqVkhJA97UZaKoe284pj04es1Etv
-	 +esqV9gD4HaEGpTFoZdThlcVjm/hSMAVnAVP4m3c9iTobAHOfAs1QSKjn/nc+zzag3YGi
-	 CAmOwOI9QfdOZxEdg5mhby5SBoWCkHa6Lw+DmKWUu7PGLfRurzgid0G5qxIU6VIf85U05
-	 TdWSqlkJZTqn2M3256V8Nt9+vDb0hi22fo24a2TSgyeslkrGw0pPDM+Wu+k31fwXGNMmg
-	 GKlMyGCDnsLRjzIlqRVF1wLT4WuDvxlCMs0g5+5jXrbJ4VQjuU1uBF184Q2e+guLNpQ==
+	b=QclP1+TJ8ZmPbfJI3i/0Dl5pzXi3jhjazWumGXOGqnAUknLR2Dbb3UFWLcTgrRok1CvV
+	 fYaZWgQeky34EAp42OW9rhIFac3XEG8E1hh/YOVTeVmatr2PKFJEh+dLjKCiBal7z9mLf
+	 71oOj0u0hzEMTP2E8/WrMFUazZrG0YeDRxAU9bXQixGge83kPOKHHfm7tj5SQu2V+yG4N
+	 msstUKf0tkorw6Fds4HxR0s9BAVkLJv+034wT+WJIETIdU8vEEhA/OMmYANOFGB68bfpn
+	 jul02vfnoYPbgkLZHH/IZfJlGi68PWHpkpTpCKvqgI80uCZh77DkwrNIVSgpF/FxcmQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797718700;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gVFQA9ZO0bgucR0IlVQ1+17n5VIE+8WDeDYCDY7wawQ=;
-	b=Qd8ydkNvw7nnS9VIFcDtq+WOyrj0Zx8Bj6pMeqJydruC5rY8w3jwnhVqdr38Rz0y1ngb
-	 f/wW8zBcA7VsA9OKbGNuh8yjtr4WJYkNeYno8FBcLRrInv5qjB5wZ6FJMedz8ntl/1tVE
-	 wtdecUTq+P0GbEUIH88BMRvcE2mK+dkpca4XmlUbE7sMGGGEEu+mAefjhCKk73pY+v8Yz
-	 sY/VkmttvdmbF+XcZk8FzlrurNIqdSyIKdMg9GGfeHclEklq1fYZG6MJBdd/fWSHhqS0f
-	 TcIaFhNXwLrsX62wm7yVDCBhUnKoadQx6EjOKxK9UlDyY2kkIPhuRX2gef+oVhsUp4g==
+	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
+	b=jh4wVQNtJcwk09l/83FbxH/Yv6fJgtRvyflu09v7bd59lBNgVNUSO2k2uKh+x5DgMx9y
+	 16T9yCj7SVVyxOHc/N04lKlGpBa7HCD6JFkaoGEnYEKrT7Q9nVxS2DVx6I5TzD/Yr0nko
+	 NQzVgBapvCxrSdCe85eWA0Wu2rF6Vjs/Lx29ezVJ86Hxiylnqj+nW7pmIyWrcSTtOjQsU
+	 pxATBj5GdChNlxZ8tJm/XCtE2gchCfn1ZpGdAlrHKzRG9gaOWAqXb3NLAvEU9vGmpAj78
+	 vpvaWH2q7XN5iEpHFnuEgk04IILVszFmMGn1r96zjbn5gpPifhGD+mUHfkvFV+liB+Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b46sf5At;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ANFlcc;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4719F606A33D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963A8606A686;
 	Sat, 19 Dec 2026 22:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b46sf5At
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ANFlcc
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797718700;
-	b=zH45uZHCi+nQM2QVbiEtblYEt5VwUdBMDf3ZesAO88LFCgKFf5vH7fG+TcFq7aT0MpiE
-	 dgvmSiKEoxTbMJ1vpmYJuGKO6M/FIgrJxT0Ju/ObqiX7wIxgRk+EYdZHJJdLyHH+FfkCR
-	 izW9/AQymMHoRHxCzTqkZ/hbcAzamZ+jwZWpM4y48pa12M2oe0mZ+wMrLqcvr+rbYot/a
-	 kzIraorwn2Ewo43pmdV/4k9PZVgwKGbPbKJsG2aEMFYkV9ncGN2BdcIyr8owGwlrJ94ya
-	 4kGKZ6fGqMa/Vx/wkTq9TuGwW+p2fxwwFYiL6YcSiyIzjI/44SxFN3hsNvV5N0BKI5g==
+	b=jDOUT0TRHRlVR5G5QEoD/aAnAH9woHwqcsnejy1u8R+1ZsNQTAaawHheK+3RiKiyDkDX
+	 bc/q5/Hu2b9AqWjh97Wq1WgRjAvW8PwSbL1MfRZrmBls12AcHbkLRSE8PjY2V5fgUEs7w
+	 Pzm6PnFUzUCHrjQOOnw7nD/UGHsukraCBHE7cmF7a64zfuUGw97Odhsnkl1rHEXxS9hli
+	 VSUCfaQgnTpxN8l486nL6suWcjPTLcnbE8kaqNfoOPmkXo5vJvBoeL6wt9HNQ1m8c8lgm
+	 7xpOzAOy8ezdYV/R+u4CwR9UErJarqhhBnSjWe2WxK4wuCEAWHp6QwyhoiQbDTrN7FQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797718700;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=gVFQA9ZO0bgucR0IlVQ1+17n5VIE+8WDeDYCDY7wawQ=;
-	b=VWoyijo9z/PklAYUyWsPF5FFffbPZBSHQWwnxZHfLmNjspLeY1zgrVV9Dj2Thf8a3HoW
-	 e2x4SO7WuwJlBbBJQl8vhT8fvIssrc0fOExI1QOcJNo5QMyjQdr9w2VViOj/3anf6A7x8
-	 P9x3V+rlnGdOtmY8aVawsQMUWpfIz69MfHLQuZzI7T06VR9jQnEQ07n9GNJ/fVC4XEJhD
-	 CZj5MzBrFwnK9l2V5VKmtYuQ7l20SMUv6jkJ7RoRei26kBiSgjOiELSQ4cVi14FxcojLN
-	 yTKkuN01VV/ZKdT7OsVrTPBfh5RWMMZLak0uSE1rhbj5UuOlghAMbRvuk7W485vB2Iw==
+	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
+	b=D6hAq/nHPc7cmpkOp0Q02iqmyopAtO/KgiZYzsNjog6rnvSoklzC5XZP5ItheqLG52/y
+	 myztrppwYo+SsuGYZEPKjsH2dP1Zwv7k1VAm1C68VlxFApm8lU+HEnMeGTnqoAczuKM2O
+	 fAHK2AIJVmQx1zQA2525dmJHw+6QEJtN+3ueYnjGSbFhHhGvX3Opij1hmrqZQ1htmm0Zu
+	 8ozX5/JtPbs8UVH2/o38gea4NgOM/6pUrO3QMLO/ZP6rmIG+ctjfloUvlnG9f3fQwcrEq
+	 kCnzpF3h317GJ5XaWKUJD00XmSs+kLCFF1Pvkjbe0pQ/Zkd8yU2CCRkB+cmRUqi1nqQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 838761F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id C755E1F000DC;
 	Sat, 19 Dec 2026 22:18:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797718700;
-	bh=gVFQA9ZO0bgucR0IlVQ1+17n5VIE+8WDeDYCDY7wawQ=;
+	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=b46sf5AtUEOMiPNk++UbB0q5Av28tbE64vnXfFP9o2JC0RcSOn/X67oVKDpr4eOw6
-	 jdXFoay/iX/ROsaQ/MuHtGT0EHfIZN7rod93r4Ni2Rr3Bw5DFtTowf+hy3gyoiIl8B
-	 LPHSg57D6kfM9D5QTrPMHEd/ifKTUqNH6LbCL/NGUWp8lxqKjQnCTP4w2qzJ13bKMi
-	 +QLMBt46CAAGkxUgE+ycPPDfAlgM2wb+zdyS3bvC8hZTvrs1LwySHVUW2zzK8NQjye
-	 Zpeee/tmHS/neEYlTRvjslf7hlwn3o3MRHzZzRI6L17CiAm7mSOmB8Kah/5cutcqSR
-	 ncatqY/Tz8u/Q==
+	b=Y7ANFlccLFUMjZCi4yO3UPidz10HqaaVKJQQGsn+FXOcGbJvEgeslZHM9vdVZrgze
+	 +A3Vp6yFj78wi4HhTv4O9QAWoYcqTJth/hexFwZ3pZTUzZTtWkYzkTMBW86WRDw4xS
+	 q3Qyrsni5x4DnhPAZzXBBPrSmAdzM1djdvuYB3Ai14ewVJsClgNC9RYU1BZEL4hP1C
+	 aMi9pTd1T3eS9SrrY0/jL6S/Xs/SwF9LlY3p6S0HnJ8s6SYvJceQQLKiN/txuFBwFx
+	 8GJRtm/WKejuyVWY1n4Ey1p3PLwzoYpm7N7LV0PVqE8rqB9YIDtGQ7fxI3rKZedDzv
+	 HH0OWnMa/ccbQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 17C32559E1;
+	by lkml.kernel.org (Postfix) with ESMTP id 5769555A16;
 	Sat, 19 Dec 2026 22:18:19 +0000 (UTC)
 From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 14:18:08 -0800
-Subject: [PATCH v3 1/5] media: videobuf2-dma-sg: do not skip the first sync
- of a new buffer
+Date: Sat, 19 Dec 2026 14:18:09 -0800
+Subject: [PATCH v3 2/5] media: videobuf2-dma-contig: do not skip the first
+ sync of a new buffer
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-tegra-vde-fixes-v3-1-4ea951c0f2e2@proton.me>
+Message-Id: <20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
 References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
 In-Reply-To: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
 To: Dmitry Osipenko <digetx@gmail.com>, 
@@ -100,13 +100,13 @@ Cc: Hans Verkuil <hverkuil@kernel.org>,
  Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
  Jerome Berclaz <jerome.berclaz@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2591;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2518;
  i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=RCDYtjTkmFuGapIJOeDPlL7tczB7g8q0Ne8mvBdzH3A=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNnqTMvypXJXHsqJflSeLZDfmzZVOvWD+Hn1O0pXFPfde
- qYTGFPaUcrCIMbFICumyMLaYJg6/wRbQKH+vEMwc1iZQIYwcHEKwESYnRn+yr2KC29adqqD+bXC
- dL3T0cevO8n5HJ4Uk/azlf/zxg8V4gx/JbO1FXL1sm9lb5ggFL31RgZvWLnBz20NwoHNWwtsww3
- ZAQ==
+ bh=jj5xYDx0Nq6zImeLovOk8OuLFlMJUoM/8B9LcnOTjBM=;
+ b=owGbwMvMwCVmvC9341tRgSLG02pJDNnqTMs8Waamzlvg+lekkX9yxCaeq6Jmkz9s3uysvWX2b
+ mNOTbmSjlIWBjEuBlkxRRbWBsPU+SfYAgr15x2CmcPKBDKEgYtTACYyQY2RYe4vuxv/FRZHP373
+ XlPdL7n4TjenEM8Wtwx20RhmqUuf9jAyXPmzLv+TVihDb6nLx8dhHReUDgYU/ivPWDlhscxtjaj
+ /DAA=
 X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
  fpr=058031659FC80650712F9EC233BE6DB1ED151072
 X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
@@ -117,67 +117,67 @@ Content-Transfer-Encoding: 7bit
 
 From: Jerome Berclaz <jerome.berclaz@proton.me>
 
-vb2_dma_sg_alloc() allocates the pages with __GFP_ZERO, which zeroes them
-through the CPU cache, and maps them with DMA_ATTR_SKIP_CPU_SYNC, leaving
-the sync to the first ->prepare(). Since commit dcf3bfe7c71d ("media:
-videobuf2: do not sync caches when we are allowed not to"), that sync is
-skipped when userspace queues the buffer with
-V4L2_BUF_FLAG_NO_CACHE_CLEAN on a queue that allows cache hints. On a
-non-coherent system the dirty lines from the zeroing can then be written
-back over the data the device has written to the buffer.
+Non-coherent MMAP buffers come from dma_alloc_noncontiguous(), whose
+memory has to be synced with dma_sync_sgtable_for_device() before the
+device uses it (Documentation/core-api/dma-api.rst). The direct mapping
+allocator zeroes the pages through the CPU cache with memset() and does
+not sync them. vb2_dc_prepare() does that sync, but skips it when
+userspace queues the buffer with V4L2_BUF_FLAG_NO_CACHE_CLEAN, so on the
+first QBUF the dirty lines from the zeroing can be written back over the
+data the device writes.
 
-The flag tells vb2 that userspace has not written the buffer through the
-CPU since the last sync; it cannot know about writes made by the kernel
-at allocation time. Ignore the hint on the first ->prepare() after the
-allocation, so that a new buffer gets the same sync as without the hint.
-Later ->prepare() calls follow the hint as before, and queues without
-cache hints are not affected.
+As for videobuf2-dma-sg, ignore the hint on the first ->prepare() after
+the allocation. Coherent buffers, USERPTR and DMABUF are not affected.
 
-Fixes: dcf3bfe7c71d ("media: videobuf2: do not sync caches when we are allowed not to")
+Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
 Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 ---
- drivers/media/common/videobuf2/videobuf2-dma-sg.c | 11 ++++++++++-
+ drivers/media/common/videobuf2/videobuf2-dma-contig.c | 11 ++++++++++-
  1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-dma-sg.c b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-index c80d3232436d..5fac1cd4f5b7 100644
---- a/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-+++ b/drivers/media/common/videobuf2/videobuf2-dma-sg.c
-@@ -53,6 +53,13 @@ struct vb2_dma_sg_buf {
- 	struct dma_buf_attachment	*db_attach;
+diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+index 94e00e6bc0fb..3a546be7b328 100644
+--- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
++++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
+@@ -44,6 +44,13 @@ struct vb2_dc_buf {
  
  	struct vb2_buffer		*vb;
+ 	bool				non_coherent_mem;
 +
 +	/*
-+	 * Set by vb2_dma_sg_alloc(): the pages were zeroed through the CPU
-+	 * cache, so the first ->prepare() syncs them even if userspace
-+	 * passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
++	 * Set for new non-coherent MMAP buffers, which have not been synced
++	 * for the device yet: the first ->prepare() syncs them even if
++	 * userspace passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
 +	 */
 +	bool				needs_initial_sync;
  };
  
- static void vb2_dma_sg_put(void *buf_priv);
-@@ -155,6 +162,7 @@ static void *vb2_dma_sg_alloc(struct vb2_buffer *vb, struct device *dev,
- 	buf->handler.put = vb2_dma_sg_put;
- 	buf->handler.arg = buf;
- 	buf->vb = vb;
-+	buf->needs_initial_sync = true;
- 
- 	refcount_set(&buf->refcount, 1);
- 
-@@ -203,10 +211,11 @@ static void vb2_dma_sg_prepare(void *buf_priv)
- 	struct vb2_dma_sg_buf *buf = buf_priv;
+ /*********************************************/
+@@ -126,7 +133,7 @@ static void vb2_dc_prepare(void *buf_priv)
  	struct sg_table *sgt = buf->dma_sgt;
  
+ 	/* This takes care of DMABUF and user-enforced cache sync hint */
 -	if (buf->vb->skip_cache_sync_on_prepare)
 +	if (buf->vb->skip_cache_sync_on_prepare && !buf->needs_initial_sync)
  		return;
  
+ 	if (!buf->non_coherent_mem)
+@@ -138,6 +145,7 @@ static void vb2_dc_prepare(void *buf_priv)
+ 
+ 	/* For both USERPTR and non-coherent MMAP */
  	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
 +	buf->needs_initial_sync = false;
  }
  
- static void vb2_dma_sg_finish(void *buf_priv)
+ static void vb2_dc_finish(void *buf_priv)
+@@ -220,6 +228,7 @@ static int vb2_dc_alloc_non_coherent(struct vb2_dc_buf *buf)
+ 		return -ENOMEM;
+ 
+ 	buf->dma_addr = sg_dma_address(buf->dma_sgt->sgl);
++	buf->needs_initial_sync = true;
+ 
+ 	/*
+ 	 * For non-coherent buffers the kernel mapping is created on demand
 
 -- 
 2.53.0
