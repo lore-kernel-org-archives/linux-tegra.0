@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797718700;
-	b=QclP1+TJ8ZmPbfJI3i/0Dl5pzXi3jhjazWumGXOGqnAUknLR2Dbb3UFWLcTgrRok1CvV
-	 fYaZWgQeky34EAp42OW9rhIFac3XEG8E1hh/YOVTeVmatr2PKFJEh+dLjKCiBal7z9mLf
-	 71oOj0u0hzEMTP2E8/WrMFUazZrG0YeDRxAU9bXQixGge83kPOKHHfm7tj5SQu2V+yG4N
-	 msstUKf0tkorw6Fds4HxR0s9BAVkLJv+034wT+WJIETIdU8vEEhA/OMmYANOFGB68bfpn
-	 jul02vfnoYPbgkLZHH/IZfJlGi68PWHpkpTpCKvqgI80uCZh77DkwrNIVSgpF/FxcmQ==
+	b=eQ4FqKv72l9lfhnKjrUrqzz6+a8MNIgxNOyZDb48j7H71Ybyn/g94VyH4ca5dJk62f4W
+	 zV+IJrfwTq8Egpa+6ZSmxXLplRyTRVW1kr2dOrN/mthxlWeUOJMgkOne6bTn7msEIh0YP
+	 qnjiL4JgSSAYJEE0MeiF+VV1MQs2ZMhXjgZu4j/N0SGxUusofREHdaynuTbqdgzfBHsh1
+	 l4yW2el4WVbgCdlzrqAnl/5+foaQzrpSnzbeNAALRZ3h8ay8qtpI60P4YILQshczYLX+7
+	 ppVkBnXHVqUbYaAEWYZpyrNmMy5tkKhmNvPM0xyYduwrxFfOZ36T4SGAdPCwaylBBag==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797718700;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
-	b=jh4wVQNtJcwk09l/83FbxH/Yv6fJgtRvyflu09v7bd59lBNgVNUSO2k2uKh+x5DgMx9y
-	 16T9yCj7SVVyxOHc/N04lKlGpBa7HCD6JFkaoGEnYEKrT7Q9nVxS2DVx6I5TzD/Yr0nko
-	 NQzVgBapvCxrSdCe85eWA0Wu2rF6Vjs/Lx29ezVJ86Hxiylnqj+nW7pmIyWrcSTtOjQsU
-	 pxATBj5GdChNlxZ8tJm/XCtE2gchCfn1ZpGdAlrHKzRG9gaOWAqXb3NLAvEU9vGmpAj78
-	 vpvaWH2q7XN5iEpHFnuEgk04IILVszFmMGn1r96zjbn5gpPifhGD+mUHfkvFV+liB+Q==
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
+	b=hwcOklko85dWZB0mFMWey/NFCZuDB+6CPzsGepWraavnsKFoxdYjxkmudFtzOoFOn/of
+	 /i6sdYUAkq+U29mO801bamwXQ1lx4nR3Kszs7IavTHJI7nKV8DFaCGGXTyQzgot3Ru+2e
+	 59+vO6cfPdc7WF9zuFWWgqg1E++WT4HblUtJhA6dfHhvGd5He1GxVaLuah3Dm+peCbeU9
+	 J7xkqhTtQrpQzLt72UP0oOk8ItT3Pxa3kOZxiFwUtv8qILwhqeqDunCfNQo36Pme8JHGk
+	 uoiABSTEiLBPHiFp+b4gt/8V9/71XoaYC47s6d2z8VviN/ZUGpvqd5tW5jdsEjqv0MQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ANFlcc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9v9rrTJ;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 963A8606A686;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF0E2606A333;
 	Sat, 19 Dec 2026 22:18:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y7ANFlcc
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c9v9rrTJ
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797718700;
-	b=jDOUT0TRHRlVR5G5QEoD/aAnAH9woHwqcsnejy1u8R+1ZsNQTAaawHheK+3RiKiyDkDX
-	 bc/q5/Hu2b9AqWjh97Wq1WgRjAvW8PwSbL1MfRZrmBls12AcHbkLRSE8PjY2V5fgUEs7w
-	 Pzm6PnFUzUCHrjQOOnw7nD/UGHsukraCBHE7cmF7a64zfuUGw97Odhsnkl1rHEXxS9hli
-	 VSUCfaQgnTpxN8l486nL6suWcjPTLcnbE8kaqNfoOPmkXo5vJvBoeL6wt9HNQ1m8c8lgm
-	 7xpOzAOy8ezdYV/R+u4CwR9UErJarqhhBnSjWe2WxK4wuCEAWHp6QwyhoiQbDTrN7FQ==
+	b=xwQks3WdM+uebyIgqHAun2OfzEOYzY+XwZDhSK4Ju20m0Ih6nVjrwF++uKDb/T6b6xPY
+	 B2Ls+DUTaLk03QIp77zSqVkRJauKpdzxR56k5DKxxuZMUCq4Ht6/O954R5luEhjABQofl
+	 SNp/n4xk0c1H506fQXEe+IEKjF2ar8Ocz/DZcflbzPxE3czjADHDOttrMgobwJXIlTLTV
+	 DqMe2heXSO6p7MW8SMhhO0N5uQZfJT4fSJ9Jmrr/hW8rJjY2DSRerP8C6scPKS4H4md0s
+	 HB0ogLTxkF7CI4dCXX8EWUmB+lIRPFh8F0DsQC67CfaAtVwR6txDP//jWq48fSDENNg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797718700;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
-	b=D6hAq/nHPc7cmpkOp0Q02iqmyopAtO/KgiZYzsNjog6rnvSoklzC5XZP5ItheqLG52/y
-	 myztrppwYo+SsuGYZEPKjsH2dP1Zwv7k1VAm1C68VlxFApm8lU+HEnMeGTnqoAczuKM2O
-	 fAHK2AIJVmQx1zQA2525dmJHw+6QEJtN+3ueYnjGSbFhHhGvX3Opij1hmrqZQ1htmm0Zu
-	 8ozX5/JtPbs8UVH2/o38gea4NgOM/6pUrO3QMLO/ZP6rmIG+ctjfloUvlnG9f3fQwcrEq
-	 kCnzpF3h317GJ5XaWKUJD00XmSs+kLCFF1Pvkjbe0pQ/Zkd8yU2CCRkB+cmRUqi1nqQ==
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
+	b=Qwv6BlCSVzuradTlgnvz3hWC3OUZ8C9PYkhT7K/0hdRDnUmHwAlnmbeA8Qmg1cYlZpHW
+	 mJwNo5cHmqwGI3oFkeD7DNuzJ4KC84oVe8Zu8Pr7GFS4p4hrViIke0PLY1QcdkXRHKR+Z
+	 uu179qjYpSgjfh9+5KO+HynxLc2Q85eafYKfN0iyyHh/Cj5IRCo/hHfiWa4bpNrhfDH5I
+	 7xajX6N/HrJ7ZpYS55jnzhaCEv6V4a7N3dMYN2O6as0b7mchtVrhx8V0Uc04mBBxETxfP
+	 g6tGpgGdncXduaP3afflSqBN+Ha+wojlW3MOyOqHWF+jWlRktFK6Pp96VJluE2MpoyQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C755E1F000DC;
-	Sat, 19 Dec 2026 22:18:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C0DC1F000DD;
+	Sat, 19 Dec 2026 22:18:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797718700;
-	bh=qgdUzy09ItypG9LJcSf5c9ewBwY3OlEdbFY+kyZd0dU=;
+	bh=LOIV5w3QBkXDPfxdO4zNqcAGnTnq06bZPDDRvv4nZHY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Y7ANFlccLFUMjZCi4yO3UPidz10HqaaVKJQQGsn+FXOcGbJvEgeslZHM9vdVZrgze
-	 +A3Vp6yFj78wi4HhTv4O9QAWoYcqTJth/hexFwZ3pZTUzZTtWkYzkTMBW86WRDw4xS
-	 q3Qyrsni5x4DnhPAZzXBBPrSmAdzM1djdvuYB3Ai14ewVJsClgNC9RYU1BZEL4hP1C
-	 aMi9pTd1T3eS9SrrY0/jL6S/Xs/SwF9LlY3p6S0HnJ8s6SYvJceQQLKiN/txuFBwFx
-	 8GJRtm/WKejuyVWY1n4Ey1p3PLwzoYpm7N7LV0PVqE8rqB9YIDtGQ7fxI3rKZedDzv
-	 HH0OWnMa/ccbQ==
+	b=c9v9rrTJqrBjKp5cs14inuriXGuBPanh3CHQGUwfDwroR85JP8d8+3u3j9oplfU8n
+	 WdelFelbuSJ8UHUHAm7zp9eOWtNOdce8IxvujsXfF1ibdKoXCBcqOBQK5C8omM+D87
+	 M0+74xk0LaNcerh1ZE+p9Kfh6KvplywOqAtGzdZiDHcTVrdBlByVzSYfZx9zEy4jqY
+	 L/J46g95uLq0vJd4uYnPB4SZCulFEZiYQfhPuAW1qfxVqJI8+rrkqGdml6sP/cAj5F
+	 SviGdKqIMP5fSI67mqrdwOI2sFn8clJ02EQ+zEeSj2F1GwI44qFpO1Y0U5vQoL0Emt
+	 rPdEys/VZkPYQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5769555A16;
+	by lkml.kernel.org (Postfix) with ESMTP id 8E9B155A1A;
 	Sat, 19 Dec 2026 22:18:19 +0000 (UTC)
 From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 14:18:09 -0800
-Subject: [PATCH v3 2/5] media: videobuf2-dma-contig: do not skip the first
- sync of a new buffer
+Date: Sat, 19 Dec 2026 14:18:10 -0800
+Subject: [PATCH v3 3/5] media: tegra-vde: size the bitstream buffer from
+ the frame size
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
+Message-Id: <20261219-tegra-vde-fixes-v3-3-4ea951c0f2e2@proton.me>
 References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
 In-Reply-To: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
 To: Dmitry Osipenko <digetx@gmail.com>, 
@@ -100,13 +100,13 @@ Cc: Hans Verkuil <hverkuil@kernel.org>,
  Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
  Jerome Berclaz <jerome.berclaz@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2518;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3650;
  i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=jj5xYDx0Nq6zImeLovOk8OuLFlMJUoM/8B9LcnOTjBM=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNnqTMs8Waamzlvg+lekkX9yxCaeq6Jmkz9s3uysvWX2b
- mNOTbmSjlIWBjEuBlkxRRbWBsPU+SfYAgr15x2CmcPKBDKEgYtTACYyQY2RYe4vuxv/FRZHP373
- XlPdL7n4TjenEM8Wtwx20RhmqUuf9jAyXPmzLv+TVihDb6nLx8dhHReUDgYU/ivPWDlhscxtjaj
- /DAA=
+ bh=kJHoU0CMEe6RC59IG7EbFer7MMg05Zf4/IQYTbO464Y=;
+ b=owGbwMvMwCVmvC9341tRgSLG02pJDNnqTMt1qgSYVF+GaZb0y+jP3567mSH4zvkLqj9YVOUSP
+ KVDubo6SlkYxLgYZMUUWVgbDFPnn2ALKNSfdwhmDisTyBAGLk4BmEh1KyPD7zn+JwN/PvJucli6
+ ZOqynQUb3n52OZjacqFw09aSgIoDtxgZJp/+fiHI698J44BNXraLz/32jtOPXKW66tKecyVL5qm
+ 9ZwUA
 X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
  fpr=058031659FC80650712F9EC233BE6DB1ED151072
 X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
@@ -117,67 +117,86 @@ Content-Transfer-Encoding: 7bit
 
 From: Jerome Berclaz <jerome.berclaz@proton.me>
 
-Non-coherent MMAP buffers come from dma_alloc_noncontiguous(), whose
-memory has to be synced with dma_sync_sgtable_for_device() before the
-device uses it (Documentation/core-api/dma-api.rst). The direct mapping
-allocator zeroes the pages through the CPU cache with memset() and does
-not sync them. vb2_dc_prepare() does that sync, but skips it when
-userspace queues the buffer with V4L2_BUF_FLAG_NO_CACHE_CLEAN, so on the
-first QBUF the dirty lines from the zeroing can be written back over the
-data the device writes.
+tegra_try_coded_fmt() makes every bitstream (OUTPUT) buffer at least 2 MiB.
+When the decoder sits behind the SMMU, the buffers use vb2_dma_sg_memops,
+i.e. cached pages, and videobuf2 cleans the whole plane for every queued
+buffer (once in dma_buf_end_cpu_access() when user space has written the
+slice data, once more in __buf_prepare()). With 2 MiB per buffer that is
+about 4 MiB of cache maintenance per decoded frame, although a 720p frame
+is typically well below 200 KiB.
 
-As for videobuf2-dma-sg, ignore the hint on the first ->prepare() after
-the allocation. Coherent buffers, USERPTR and DMABUF are not affected.
+Use half of a raw 4:2:0 frame as the default minimum instead (704 KiB
+at 1280x720, 1.5 MiB at 1920x1080), still aligned to SXE_BUFFER and never
+below 256 KiB. User space can still ask for more, now up to 8 MiB,
+more than a raw frame at the largest supported size (1920x2032). The old
+code took any request up to 2 GiB, and turned larger ones into 2 MiB
+only because they overflowed the signed comparison with SZ_2M.
 
-Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
+The format set at open is 16x16 and now gets the 256 KiB floor; the
+stateless decoder interface has userspace set the coded format with the
+stream's resolution before it allocates buffers.
+
+The minimum now follows the resolution, so a resolution change with
+OUTPUT buffers allocated (which tegra_s_coded_fmt() allows) keeps the
+sizeimage of those buffers rather than reporting a larger one.
+
+Measured on a Microsoft Surface RT (Tegra 30) with GStreamer
+v4l2slh264dec on a 720p Constrained Baseline file: the v7/l2c210 clean
+and invalidate functions in the decoding thread were about 21% of all CPU
+samples before the change.
+
 Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 ---
- drivers/media/common/videobuf2/videobuf2-dma-contig.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/media/platform/nvidia/tegra-vde/v4l2.c | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-index 94e00e6bc0fb..3a546be7b328 100644
---- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-+++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-@@ -44,6 +44,13 @@ struct vb2_dc_buf {
+diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+index f2ca1c7ed9ba..934e01a80ffc 100644
+--- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
++++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
+@@ -633,8 +633,9 @@ static int tegra_try_coded_fmt(struct file *file, void *priv,
+ 	struct v4l2_pix_format_mplane *pix_mp = &f->fmt.pix_mp;
+ 	struct tegra_ctx *ctx = file_to_tegra_ctx(file);
+ 	const struct tegra_vde_soc *soc = ctx->vde->soc;
+-	int size = pix_mp->plane_fmt[0].sizeimage;
++	unsigned int size = pix_mp->plane_fmt[0].sizeimage;
+ 	const struct tegra_coded_fmt_desc *desc;
++	unsigned int min_size;
  
- 	struct vb2_buffer		*vb;
- 	bool				non_coherent_mem;
+ 	desc = tegra_find_coded_fmt_desc(ctx, pix_mp->pixelformat);
+ 	if (!desc) {
+@@ -646,7 +647,14 @@ static int tegra_try_coded_fmt(struct file *file, void *priv,
+ 				       &pix_mp->height,
+ 				       &desc->frmsize);
+ 
+-	pix_mp->plane_fmt[0].sizeimage = max(ALIGN(size, SXE_BUFFER), SZ_2M);
++	/* half of a raw 4:2:0 frame by default, never below 256 KiB */
++	min_size = ALIGN(pix_mp->width * pix_mp->height * 3 / 4, SXE_BUFFER);
++	min_size = max_t(unsigned int, min_size, SZ_256K);
 +
++	/* cap requests at 8 MiB, more than a raw frame at 1920x2032 */
++	size = clamp_t(unsigned int, size, min_size, SZ_8M);
++
++	pix_mp->plane_fmt[0].sizeimage = ALIGN(size, SXE_BUFFER);
+ 	pix_mp->field = V4L2_FIELD_NONE;
+ 	pix_mp->num_planes = 1;
+ 
+@@ -691,6 +699,15 @@ static int tegra_s_coded_fmt(struct file *file, void *priv,
+ 	if (!desc)
+ 		return -EINVAL;
+ 
 +	/*
-+	 * Set for new non-coherent MMAP buffers, which have not been synced
-+	 * for the device yet: the first ->prepare() syncs them even if
-+	 * userspace passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
++	 * OUTPUT buffers that are already allocated keep their size across
++	 * a resolution change, so keep the sizeimage they were allocated
++	 * with.
 +	 */
-+	bool				needs_initial_sync;
- };
++	if (vb2_is_busy(vq))
++		f->fmt.pix_mp.plane_fmt[0].sizeimage =
++			ctx->coded_fmt.fmt.pix_mp.plane_fmt[0].sizeimage;
++
+ 	ctx->coded_fmt_desc = desc;
+ 	ctx->coded_fmt = *f;
  
- /*********************************************/
-@@ -126,7 +133,7 @@ static void vb2_dc_prepare(void *buf_priv)
- 	struct sg_table *sgt = buf->dma_sgt;
- 
- 	/* This takes care of DMABUF and user-enforced cache sync hint */
--	if (buf->vb->skip_cache_sync_on_prepare)
-+	if (buf->vb->skip_cache_sync_on_prepare && !buf->needs_initial_sync)
- 		return;
- 
- 	if (!buf->non_coherent_mem)
-@@ -138,6 +145,7 @@ static void vb2_dc_prepare(void *buf_priv)
- 
- 	/* For both USERPTR and non-coherent MMAP */
- 	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
-+	buf->needs_initial_sync = false;
- }
- 
- static void vb2_dc_finish(void *buf_priv)
-@@ -220,6 +228,7 @@ static int vb2_dc_alloc_non_coherent(struct vb2_dc_buf *buf)
- 		return -ENOMEM;
- 
- 	buf->dma_addr = sg_dma_address(buf->dma_sgt->sgl);
-+	buf->needs_initial_sync = true;
- 
- 	/*
- 	 * For non-coherent buffers the kernel mapping is created on demand
 
 -- 
 2.53.0
