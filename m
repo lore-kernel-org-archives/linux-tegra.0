@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797687898;
-	b=X2MJ6c2AvWwCTtfkaWRxHo327Txb7KQRW+LY51aqKjKYiuj95ESoQ3hsPpB6klM+2lX5
-	 HoyTQwwc831G1BIXqQH2mtamtJK6HDKBCq+yq7L3MwGB79n+Amqlc297HZd2Ny4KFdjcx
-	 I8yKN0pg3N/28L/aTh/UZ3FdxAjqXcFaXtAeYPPF5jwVcSwaG05gLcuiMuYGCUFvcm8H7
-	 mCrix0J5l5D3RTZEkPmyxK4xs2VD/489alN/dAYsKy98GB7OgY2RR4Nrren1wRrf2c5hx
-	 oDrxubSm3zkDchXTvl69fwC39dbL3a+CBOFn9+Y/KUFCKFlqEet+UC4OvJ88nyvthow==
+	t=1797689399;
+	b=KpH5CGy4zooIICNMgP/8ZkZCWgQxUcL9Xf8ihjzFs8sEYlyUKaY7T8lT8VhTqff+StwG
+	 o1mXWpX3c6FkpkTNSFgJr6YjKFl8Vbqehr1c7F7ERkzYzRASBQwkHj6UdPqpNsjWSZCMn
+	 KF39vAS4XTLNZDhK84b0I1GifAdWe7Db7GelmilkUJCtBGtjcUTrbzjLkzSNX8m2LlXeH
+	 8rG3eVjd7tWyDe2Wyuo3fIF0n1bWBkmR/kyK8FdYRYIDkIY1Xrw8XPiBjLJXI+Sw5B6pN
+	 kXVZJBoM7B4mxPMy58Lx1EnBvList8OhPdWiYlvnaKg+fn9CHpK2X+tfLIdV2+SlbEw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797687898;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797689399;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-	b=MbTvtVSfQZCkkMapmoV3N18f2UZllArHs+DT8fwiTzHS+2PXxUYRV0F6cgoPujY/9i6r
-	 yBV2ELLUmysFwDdosHGWCxo/6RVJ/P0g7Ut805rjbSbBp/Q4KezwiNkid8dPUVtB6OOw/
-	 kIPk5N55YI06Ss4Lu0GazT8FIcIKhsbK9cElySbVt2CWOSEDbz3NI5H5/D+0CtzAA4n3c
-	 pYIqtSpq3ZhPs5LgSLQsedxR13z9gd7i6R3E+NLo2K1ezOOeXdoSDOjYnUZkRWDDe/X25
-	 UjT44K1vl/spbTe9V33Du9EwjbzbCxF9mfviuIarGGODc8OylCwShTYWc+E4e3evJKA==
+	bh=7oyrO9u1nmz0mja52oYQ+isQcpkkDuaKvcY4XGMIEEQ=;
+	b=vpFSh9YPfp3D0YCxh7aoeG5HMt7eL2jRfvO3We6n+h4eSn/o4z212650ljlud7P/96E1
+	 Ir6IbRAEI30n6/4X0qPRIDScOVBjHfPVDSs0RFCbTD8NykHYLKx77ySyDfstvurpQUU8c
+	 QnfK9rBMLVcVeDbY796dqCESid5mm6A7muDpLjnE9n3Sp+ByWlEKWHrB40RAjMGxYRqPz
+	 A7B1Z/sde2+sJ7Qqd/ucwwxi3H//D9Y81HjQKTIMmqpymAbyHC7PgKjIkkqtB+HKeO0R8
+	 id8CQyvbSZw0AmGSvFzJbvMsDSu2hb5H8F7imc24kAqyMFIFYVJM7ebS9ubVrcXkcnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF6PkQqL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiS8bXG7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E89A6606A332
-	for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 13:44:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E89A6606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1406D606A332
+	for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 14:09:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1406D606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cF6PkQqL
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a4e434818so1390405eec.0
-        for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 05:44:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797687897; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fiS8bXG7
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-38a456f1491so8642771eec.1
+        for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 06:09:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797689398; cv=none;
         d=google.com; s=arc-20260327;
-        b=LOaeHsv1aJLgsQ4THW4VLOxUBAanAkOAOrtZPO57y2hxrFgvmlIzJuPaIBEsIDuWSG
-         cVpj4RvSa19BlkqAkuA48PcIMnEX4mcU91ANo0nIpeRGEvOSgTsMLPTVcEIXDcZY47Ou
-         o/7DN8/4n9coH4AuXkcU63tt8RMQjEIKptdev9jZDKIKLuIv/HDzR5nVIfyQLs7PiiXv
-         9Hadm5zwNAkvF08U0Ez36hflt5ETd6JjA+LsTR4OMSmsYNXDv2eKKErP+j0RDSvhfkL0
-         evvPk4YSupOH9B+ecNdAg/HZtmTP0EZXY9rAQNEjxdgPZHmCwpQazuIXWb5SvowKL37p
-         NG3Q==
+        b=B03RPT7SZt58stdG+ceT2JtXo52HFrLV9JPLmDdQvg9QeMVJjpY0wxAgN391xHWx9L
+         /XOYDiqEx0QS8PD3HGztDKTxRox/AHeOhvZgWniK54IH74kX7l9kyb/OZQYK1lEqPipd
+         6SO5KhWhJaezR745z6L457mqZd606nr7XUCWCyPejPVe6JFvY51pi28eQE5EcSxS75QK
+         In4YANLpd2AEtEagrBTH83S73xkPeZS/J0U8TaG9q6BMhOLWwV3qu0SR/Z83vkPg0xw+
+         e+MbwTR+XKOUVMD/9um4nkKJR0mjPXHfAOoNODHqRLkQn819wDFv8Asplbu5GgC6DjzR
+         m9SA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        fh=Ir64H5bLu35r1WgwmWj+Ui2eEdSIJhz6O10Py2Lx3Oo=;
-        b=PbkLpw+5nrcsC1W8zjTgIGGMG5Ex+tKL006qKbbNiwSBVvqdxmvrwCA+ia33wkSL5P
-         cWC3l9GWIvljUpRPMZMyAvDcbmOM0b/fMysEjF7B2SwY9itxHTNQrG5wbDKg/EmHtRFG
-         +bS7fHI0SRSP1zs32RI5igaZ9aCvvrxElDGkJvORdH/aCDfvmsORbAZ1FPYsi1pQNpLb
-         bv4lDY4pbqXxMMX7TqZbtry5AAQqgNNxTCWTP3/cWZae7MqH0qZhNJ+Ert67VP+sGDSU
-         +MHCu+5+51Qz/DLDWc8ViETuHKH7gAjLFJcaxjFzo9cwn6NPTy0uK29Yu0B2CkALbRLe
-         sIrw==;
+        bh=7oyrO9u1nmz0mja52oYQ+isQcpkkDuaKvcY4XGMIEEQ=;
+        fh=o7vbzr+UfZ25ntWgtTX2UHcTHqtogaT/fWwrEVBLW6M=;
+        b=N2YILEpztkksJ0AkWa1yUeivrZm/kv7pUXyyEnlhevFwzuA7S/+xj1aaGwLdoI6GGI
+         ILzKnwIVA4TtZYswKM+mjScq+gkpxr2jrzHoNri2qrKsJqdtOTe6u27ji8mPQnN/m464
+         RiTA3BvOSVh+AGX2OqylQ3magX3TNCpoj2kMUQwI2uIObqFnBLx7zMG4CQY196invK2Z
+         9Gg0hzsJ6R2oXYwOrktYxjVzWsq1MLa2ufhKAcLlNSfeNkPS/BIt8hytRgdsB/SbiQ8d
+         gl0qctrRPA/I9O7vY6IoJRW2mpShfew+2vgHuQF4N8kg08L1Uvmq/R7Ytv/qsRl/FgfW
+         LOlg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797687897; x=1798292697; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797689398; x=1798294198; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        b=cF6PkQqLQipbqacJywsRWtydjy2h39ST2gKZlbISXR53fInq3QNnASxhl6XlgURjzz
-         EXsKhSHRciDXFwNvcWlAHoOotUy6LHqz+cdgKtHPQ9q6N1wGR1PBFfF8x3SmUXTVoht8
-         80LkK7jKFfdFkzOwOg1jsPMlTD09rn69+ZuqiWfT7yUECZv/GT9Ctm+8WuM6OCNqHpfF
-         FZ+O/zRDzPSTeYqYvicGhFiq8NOt04/YxvhBq6HMKiYrjPh1DuCga1EtqWKU3iJ6fAOC
-         NiZbg6o8fwOx5L7ZI5dJNi2kHsGz99lprN2qDhGKKFaV3yKv91wLOZFEjOwrrX08pzJX
-         DvDw==
+        bh=7oyrO9u1nmz0mja52oYQ+isQcpkkDuaKvcY4XGMIEEQ=;
+        b=fiS8bXG7giDh9WFZuCK7sKzvR1tpMMgvF+nj/0SFGUYF7D0J+tYrylOjb+LtqRz3nL
+         7q47WFkl5J69lxnKODGNYxCWRBTj19IlfJhpcyhUwgk2nk7iDiL3CN1lVodRE6wogMkl
+         f1seMpYsNkL3IuOFzcc8PBXKxZXSlVfa1GfMr6yE8Wiz9N0ODTwckJlgkxwZpeheoTir
+         dvV1q2U77uL7T/2IE36gQJT9mjtR5CmNTIWfCJWRQxmDXhW6FZjXGUxwYS6+DIe0YZ4+
+         GUAaAhwjFLLIl9aQt/lhZA42CBcR8PNnZRWwBDsapIFVxp0T+zfkNqBiBo/f5Ei011n8
+         SKfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797687897; x=1798292697;
+        d=1e100.net; s=20260707; t=1797689398; x=1798294198;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=TqTf8KqQoRxg/JRZqrAHuUXdJNFuO7Skcl6Icpr4z9k=;
-        b=SbKOu7IlDPawTW8KDBuHl4a6Fo/p4TxREhOerlttto8mjE9aHaUlkaaO7+t+SpWTt1
-         bI5g93EAzl5sN6/0pyIi4oFNS6EVPvsQGYIkCV7hhV48ywMbwzDWYwUSWZjRNDVH+3Ed
-         pvx5H9G+7IPklHJOZp4a6UHpCAB4i4LXb/Ikd6iGflKN3KRahTUMAZ5AZi1mT51XQtDx
-         6895oIqGSF2GLtfkrIaqEn/GMjqltVhQgl+BnceCHia9+3fN/H/RgGHOuZXxPBhWGly0
-         WtF1Eb17iP2BirjTJC9oVsRbyAxWpiA9jxloWsn1AudZu0sLQ4AsEX1Av47Eih01VX0e
-         Ba1w==
-X-Forwarded-Encrypted: i=1; AL+hErGZIksIIlP8WLMQQvBB3qK5MALfrunSJ5J50BIRZqbN6TwuyDLa0qyLR0y05TYQOdSaAHhzbye8JdreAg==@vger.kernel.org
-X-Gm-Message-State: AB4q+uH8f7JyQgBtoENvrdO4SR60xizVKp7nw/qHXzk04YzBrAcjVtbP
-	sUC/UbJxdBo2Yq+selkAD85YpJFuXfk47uJd/zoainZiAgrehO9BPmQUGLSqiyklbyGazHzIx9+
-	hvdAlhpQS2fKQFhQ54zZJwnVoCpSh6ycu6X/3
-X-Gm-Gg: AZFdTZeqDnvr8uDe7RgGmf9kCV6K1kTJ2YnE7LyrY29Y5UKujMVzYrbJH0kgUB7DQWx
-	xtLw0Rh8aP2j+dsEJOlWkE6RWMDZFeoGaiq9wbtDOibe5EyIhlEC65efqPbCT8efbbaqzJDGRTr
-	egWiJHW6iUU1kp55+ZoLYRpke457w8b/ffJ6zUkh3KwWft9Zkoj+V4gwQWHyMGibbIFXfz85R3K
-	mDNWAwANk8GfG9JOpmEBz72H7n4SX8rVGWZUmGIlYN5mPsuWOQ7HltsrIgbRU7+56hH6sUmNPbw
-	L3cCMODVcUtnm+olooVJeDohd30lcQ6fK2tLsJhOxzq5zEEiX5ZhflmMc491s5TDT40Jkgyyuy+
-	wwa5ufFXbL4eXaIGDz9L4Re1v9LqgTFgpQ0Qe7g4EK1teVRueISyAbCRJglCd+xpykWJFHtMDgR
-	SCXetaQCNJ697sFZD48pUdgLzkYYaCqvljkRglr22X/Of1+gEm0AM4zp5d9exSFcCjYk2Aq9ZY
-X-Received: by 2002:a05:7300:4794:b0:36c:a3ae:936e with SMTP id
- 5a478bee46e88-38a921e394amr4476648eec.5.1797687897091; Sat, 19 Dec 2026
- 05:44:57 -0800 (PST)
+        bh=7oyrO9u1nmz0mja52oYQ+isQcpkkDuaKvcY4XGMIEEQ=;
+        b=odbWbegG1XC/tbxgqm69FNNOfuIqN+ElooKQvWoPYViMMLskbA9rJ4rlP+dpmU2mxY
+         zkgG8izEoNTTclxb9r+HSPTPxERXdf157rfO16IkoLP31ARrS4ArUFrLsR2k1WfJGTn1
+         Q471PmqRLhx+4BO+tNTNwi5MEJJAIpY7O2lEBw4USl7gRPgOF8D8O2d2CDwe4PuiiuBl
+         lT8PYDAW3vfMxGE7jRcSWk/i4DRJ+ytxVrMubKwiZY7a53BreXlI7FXUvpGR1Gp+MMDw
+         Gh0oSFhqzGe3xqvMioJi+cX9IiGXBbbVP/uiUy5eS1TNfyOCh8smK7GTiYC13G+13qI3
+         4EHA==
+X-Forwarded-Encrypted: i=1; AL+hErHkA14iWdLGI/6KM6Qe0ErjBeFjk9GSz/TUcHi8NMSHxShU+wDKcE3+6aXWh9eodcbuc9nffK6m8KH3pQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uHOjnqX7qSPwf41+/l+FEYdp/wDFK9HzKRI44ZJBscmJLcSUa1E
+	s/McE0bo17zYybiQGK0fD77zxCKF2vTtCiapFfPdxj5OLh+e7ZsHFsJqmJCO13LhDL56XNWN770
+	HyCffrW6NsBu9VxdszjLJ6E1JEmyCvTs=
+X-Gm-Gg: AZFdTZc+Q19IrRs741eTCbFqHnKWazYVtKiMWVkNXjqH9fO+JDcwOKuProp9oMSnEf8
+	/bd/8CAwS/m0RDx1VGx0SFMPWuWCyRiBVohuEPJ11vqg9yreYrttO7p+2WOTnYbKNJRaqV445QH
+	GnOgKSkT2GR8EXEAb/SRCjJu6R0q5gZJu8VTTQkcKwD4CnQgg+rFYWnLAOFfZqbJGuMv9AJ0ZGs
+	cA254KC7HvT/BDFXZsLLx/FnghsF5X5H2cwrGKBXYcjKWvicdHoL+QU9cufXfiI7hrcsAYYrun9
+	p+2ur3mXAzYLAPZiwVGsTmRZc9tFwEpjIMbnBorsNDIYAvzIHFpwmHFYafx3tXDtM9EeW4mlEMa
+	aWhp9uJRcANqfT5RwdyyPkX+R40Qkvq0hMZ9eFZai4phBo5zGfANOA7plQcDlW0AcbHjy6MHXPP
+	N6IifOpy7hr8NwzSMeROUeAZPmtUKjOKS9gpYnzgoPaQavEYnHkX76
+X-Received: by 2002:a05:7300:5415:b0:386:8d2:929b with SMTP id
+ 5a478bee46e88-38a9a08b170mr2807821eec.23.1797689397955; Sat, 19 Dec 2026
+ 06:09:57 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,95 +105,108 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219-tegra114-mipi-cal-parent-v1-1-de4abf356c2f@gmail.com>
-In-Reply-To: <20261219-tegra114-mipi-cal-parent-v1-1-de4abf356c2f@gmail.com>
+References: <20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c2@gmail.com>
+ <CAPVz0n0X7385BMjPerbSm8kbL7vyH+y940QK15_+D56mTxn0vA@mail.gmail.com> <CAL5cOWt3J0nTrA3HJE3VAMp58iwMT7D5J2ciKpV1YP_sCwn5Dw@mail.gmail.com>
+In-Reply-To: <CAL5cOWt3J0nTrA3HJE3VAMp58iwMT7D5J2ciKpV1YP_sCwn5Dw@mail.gmail.com>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Sat, 19 Dec 2026 15:44:45 +0200
-X-Gm-Features: Aa3M54rtC_vv33zsGNGEfAJfODnvgKJfYgxm-qVXEppmdsxHzB7U2pKi68y1KcM
-Message-ID: <CAPVz0n3+5k8YUq3x83VC7W=LDm=Oe3bb2K9q9nQL_O-BB7Uqyg@mail.gmail.com>
-Subject: Re: [PATCH] clk: tegra114: Parent mipi-cal to pll_p_out3
-To: azkali.limited@gmail.com
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
+Date: Sat, 19 Dec 2026 16:09:45 +0200
+X-Gm-Features: Aa3M54okhsNSxrql_FWlzHBHYgLgv0c5jTfBoOtZ_voU6N4UOehB3ZNcphGi5xw
+Message-ID: <CAPVz0n1yQR0AU5gSHN-WUcjizFJgUXjzTMLdfSMLa29DmHx46w@mail.gmail.com>
+Subject: Re: [PATCH] gpu: host1x: mipi: Release the clock on power down
+To: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, Mikko Perttunen <mperttunen@nvidia.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Thierry Reding <treding@nvidia.com>, 
+	dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 13:5=
-9 Alexandre Hamamdjian via B4 Relay
-<devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> From: Alexandre Hamamdjian <azkali.limited@gmail.com>
->
-> The MIPI calibration logic on Tegra114 runs from PLL_P_OUT3. The
-> downstream kernel enables it as "mipi-cal-fixed" next to the mipi-cal
-> gate. Mainline has the gate under clk_m, so nothing turns PLL_P_OUT3 on
-> and the DSI calibration times out unless the bootloader left it running:
->
->   tegra-dsi 54300000.dsi: MIPI calibration failed: -110
->
-> Parent the gate to pll_p_out3, the way Tegra124 has it under clk72mhz.
-> Drop CLK_SET_RATE_PARENT with it, the gate has no business changing the
-> rate of a PLL output that other clocks share.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-> ---
-> Seen on the NVIDIA SHIELD Portable (roth), where the bootloader leaves
-> PLL_P_OUT3 off. With this change the calibration passes at boot and on
-> every panel power up, and PLL_P_OUT3 is on only while it runs.
->
-> This uncovers a clock enable leak in the MIPI calibration driver that
-> keeps PLL_P_OUT3 on after the first panel power down. The fix is at
->
->   https://lore.kernel.org/r/20261219-tegra-mipi-clk-leak-v1-1-92b329c6a8c=
-2@gmail.com
->
-> and has no dependency on this patch.
->
-> Tested on top of v7.4-rc7, build tested on linux-next.
->
-> I wrote the change. The Claude AI assistant found the second clock by
-> comparing with the downstream kernel, drafted this commit message and ran
-> the builds and the tests on the device.
-> ---
->  drivers/clk/tegra/clk-tegra114.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-teg=
-ra114.c
-> index 392eacf91e35..53899f2b1772 100644
-> --- a/drivers/clk/tegra/clk-tegra114.c
-> +++ b/drivers/clk/tegra/clk-tegra114.c
-> @@ -1061,8 +1061,8 @@ static __init void tegra114_periph_clk_init(void __=
-iomem *clk_base,
->                                     &emc_lock);
->         clks[TEGRA114_CLK_MC] =3D clk;
->
-> -       clk =3D tegra_clk_register_periph_gate("mipi-cal", "clk_m", 0, cl=
-k_base,
-> -                                            CLK_SET_RATE_PARENT, 56,
-> +       clk =3D tegra_clk_register_periph_gate("mipi-cal", "pll_p_out3", =
-0,
-> +                                            clk_base, 0, 56,
->                                              periph_clk_enb_refcnt);
->         clks[TEGRA114_CLK_MIPI_CAL] =3D clk;
+=D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 16:0=
+2 Alexandre Hamamdjian
+<azkali.limited@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
 >
 >
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261219-tegra114-mipi-cal-parent-e00669271c29
 >
-> Best regards,
-> --
-> Alexandre Hamamdjian <azkali.limited@gmail.com>
+> On Sat, Dec 19, 2026 at 8:38=E2=80=AFPM Svyatoslav Ryhel <clamor95@gmail.=
+com> wrote:
+>>
+>> =D1=81=D0=B1, 19 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 1=
+3:58 Alexandre Hamamdjian via B4 Relay
+>> <devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>> >
+>> > From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+>> >
+>> > tegra114_mipi_power_down() enables the calibration clock to write the
+>> > pad registers and never disables it again. Every power down leaks one
+>> > enable and the clock stays on for good.
+>> >
+>> > Fixes: 15372d4be7f0 ("gpu: host1x: mipi: Power down regulators when un=
+used")
+>> > Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+>> > ---
+>> > Found on the NVIDIA SHIELD Portable (Tegra114) by watching the enable
+>> > count of the mipi-cal clock in clk_summary: it went up by one on every
+>> > panel power down. With this change it is back to 0 after boot and afte=
+r
+>> > each panel off/on cycle, and the panel still comes back.
+>> >
+>> > Nobody noticed so far as mipi-cal sits under clk_m on Tegra114. A
+>> > separate patch for the clock driver moves it under PLL_P_OUT3, which t=
+hen
+>> > stays on because of this leak.
+>> >
+>> > Tested on top of v7.4-rc7, build tested on linux-next.
+>> >
+>> > I wrote the change. The Claude AI assistant spotted the growing enable
+>> > count while testing, drafted this commit message and ran the builds an=
+d
+>> > the tests on the device.
+>> > ---
+>> >  drivers/gpu/host1x/tegra114-mipi.c | 2 ++
+>> >  1 file changed, 2 insertions(+)
+>> >
+>> > diff --git a/drivers/gpu/host1x/tegra114-mipi.c b/drivers/gpu/host1x/t=
+egra114-mipi.c
+>> > index 49ed05d1a623..06130d453b9e 100644
+>> > --- a/drivers/gpu/host1x/tegra114-mipi.c
+>> > +++ b/drivers/gpu/host1x/tegra114-mipi.c
+>> > @@ -197,6 +197,8 @@ static int tegra114_mipi_power_down(struct tegra_m=
+ipi *mipi)
+>> >         value |=3D MIPI_CAL_BIAS_PAD_PDVCLAMP;
+>> >         tegra_mipi_writel(mipi, value, MIPI_CAL_BIAS_PAD_CFG0);
+>> >
+>> > +       clk_disable(mipi->clk);
+>> > +
+>> >         return 0;
+>> >  }
+>> >
+>> >
+>> > ---
+>> > base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+>> > change-id: 20261219-tegra-mipi-clk-leak-069460561ad1
+>> >
+>> > Best regards,
+>> > --
+>> > Alexandre Hamamdjian <azkali.limited@gmail.com>
+>> >
+>> >
+>>
+>> NAK
+>>
+>> Existing patch sent 25th of Oct 2026:
+>> https://lore.kernel.org/lkml/20261025-upstream-host1x-mipi-clk-v1-1-6bc6=
+e755b4cb@tsv-stahl-riesa.de/
+>>
+>> Reviewed by me and Mikko.
+>>
+>> Maybe you should consider checking LKML before sending your AI slop?
 >
 >
+> I will be more careful. My goal is to upstream some fixes (mixed of AIand=
+ hand made) for T114.
+> I hope to submit without too much friction. Sorry for the duplicated work=
+load this was not my intention.
 
-NAK
-
-Existing patch sent 30th of Sep 2026:
-https://lore.kernel.org/all/20260930-b4-dalmore-fixes-mipical-clk-v1-1-0518=
-be6c7979@nvidia.com/
-
-Yet again, maybe you should consider checking LKML beforehead?
+Please do not take this personally, but this is like 4th or 5th report
+of same issue. Integrating patches may take quite some time
+unfortunately.
