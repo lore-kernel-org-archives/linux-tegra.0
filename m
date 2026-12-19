@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797633889;
-	b=c5K57SEm7kYf4XvELttrhuqqekhBMMFCuJ2B9qmsC51IzdVwDokE8nxUxUmebs6LzEXz
-	 aDmZA7vWEOMNMkOhGZrs1SHP1GOAhGjt7cFFlyZ4/CsghRCdIQj3vhXzWbJMsYE8aHFav
-	 21yQA8KULbkDlvKnUg5XJzX6sVrrQ657r/QiIODks3/6xZSrUXh5o4gK8nv3/6qsggG1H
-	 pKW93B8gT/246E2C8F5iRaOHLQCL3VfyEGvbVI6gQCbalhrateCQ3+v6UJdjHN9hqhYME
-	 QeII/dmIJ5mzXkepIj/SZ8P76fcge9RzIQaZn9UqzgMVfe8ocSST6Fgc85YpvgadFLg==
+	t=1797671966;
+	b=Z0SibSQlZr7OUJA5Z6BiROtE8kmdLrQECXtnPlSdMlJhpz7WHdzU78eEXc/OhB0j9cZ/
+	 zhqbWD7yBq40DYGz9iwDka9yCQPBJMbgtkrCyrSCnZkostRRNWEcz/qCKsZmSW+PFq32D
+	 UgZWlwlWYZEF4uCNCpmR/tuXrQXMHuz4Dd0mhPDtBmVnBb57wdpMwfFSySarSOMMMGsoI
+	 iZvzu1l0z0LwItRt9AV2piAhPjrfeoAvsrr3/FRQg36ikaiYW9ZQ55x9HO/19VnFk/ZDy
+	 I85O8w4Q6Ox+J8NQst9yCRvF1Y5RpniDKCi14KlhOwNzN2Y7ndLswTHm46ExlanV8Kw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797633889;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JAwliV5trLVWsCBbb23hgeBPxNDuB1NtDTr+sFkGdyE=;
-	b=Km4HKY8sHBQW3DsnlOy9ubwid+XnIQ+NKfq2B4moAS+lGQ9i9Ko1yjuUyoUsbx6dxF4C
-	 dhO99/ocvGxkUt5cMSWaN7SGvebyfUZ6dZLhDAvmNO5f9/fQJiYBdWaEwKxYoDfTCBD+0
-	 7iORTHAP7FeNCl4cEO3+nD0TS7oUByKkuLwK5pnMORe3muAu7OehIZjtila2UdYqLneW+
-	 fnfLScrVrz4IGP6ty6lmXfSIwz6qDgtzAzUhQEqmWxDjX7rcAzfpNh1Em6Qb8+U33+OPT
-	 H/6E90PApA3KOKrP8JYutKPa7RhETwD9SdCUBqFNF32FxbiU4MAsIz2dV674pwvjsTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797671966;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=STsJoi0TM8benGEM6m/K0d2V7KqfFYImDZ+sl3YlHHg=;
+	b=iEXvihdFLGLxV17Lpa4mb9ynLg22I3lkITO15gxPZwHVQs7pAX3ZWLbCJ3s6YTf1BAaJ
+	 XfGFmO58jzxmKrVJxsNiAf3g6NFGze1Hy4Rpo0YfvgN5T8mWtgsCYXdAGQvmqLYgVd14T
+	 SeJczpESS5q+RI3Br3jPR3dLVWdp19EfMHqITXr06U6FyypzEFyLrW39OjQ0l4RzpvpDv
+	 CLqJ6dPbKTmoRK3a6xXAnHLQvavhe9PjKWOuQIGv6pp+UNjn0Q594D7n/wiWPIU9W9SBi
+	 Ho2SeVtai4PVE6GVqs8c7N2g8kbVDjVsANLX+Y9OxW28mUSunoXsFOyXbow3OlmC2mQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmIsdewh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.215.177
-Received: from mail-pg1-f177.google.com (mail-pg1-f177.google.com [209.85.215.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL3ceLfM;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5656606A32F
+	for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 09:19:26 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kL3ceLfM
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797671966;
+	b=YKpmavLJsJToi0CyxCMg6ZTp/FSGDpXpi1FYObXOx0tNbyOM0heJWLOtZ+kfshFR7uzX
+	 V1zWlvmmDYSMXcaObnysI+iNu77PsrPgmGgDiy0LIfZDwZAR4sw9sGpXu5ZbWedlf8RDY
+	 eeszg6BgZHt1ektbElns/UBYexH1UpUmkpp7cefz1a49zOLz5pyaRmEQkz6xJvva11Rnt
+	 QOV9bOt/dk46lJz59rUreOXrcCaRZzT84JCVewvwXG+fZvb4aStLj0nvOcIKS26lHcm1K
+	 peEaaEMp399o6GqKBK18dHd2BhT9ZkQReCsxcL9BCb9+Mkw5MThfEiIHA1jJH3dWPuQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797671966;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=STsJoi0TM8benGEM6m/K0d2V7KqfFYImDZ+sl3YlHHg=;
+	b=CWWCC3ac6rDkK17t6EAPuyi9DOpsUaztcVWAOP2S1zIl9s9YWkxIr5BSRh5mK3QSlei8
+	 28K3JpGOqTzBBc3Xfmvra35WyXeXB89yXooXvhD+oxAxhO024ag14RJOU/pMq1IxoffTx
+	 QBKyC9DSLhHmaXIUJ6Feh1DAynwMTUvWW51cdLE8FWZLXyTJYG3w/zLikHAK5HbE1z9nL
+	 7u5zKvINhekUx2fiKSbVqz3xK/HftHRGTotfY0IzOvaoRHYXdgSzryEg1doQEl+3sBZ8U
+	 fqEE/IK2bbSlhY83lfvsnCc7Tik93HSJJqHJCFxyZ2TfBT5JzueEDloal4AywbdHYmw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32115606A32D
-	for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 22:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32115606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WmIsdewh
-Received: by mail-pg1-f177.google.com with SMTP id 41be03b00d2f7-ce146f2b8f9so1176788a12.2
-        for <linux-tegra@vger.kernel.org>; Fri, 18 Dec 2026 14:44:49 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797633888; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TH8ysfaE7Svis4vw9Qrh3G1J3YvoEFjn0IQs4uXoqhfM9+H03EG2eX1DJr1uC5HXFU
-         SqoPkOhmb/ZyRY3mRttwNB7x7LUvXRHuclJRmabk8n7XmvzgD3f6SaqG/RE+kgp/OBz9
-         6+alRO9y8pGRJydKU3D9ywm1fJ+9KRmb/zc/gUye724wp1+HeqsfUezIhMQUmjxOfDCB
-         6TT0GeetssigTnvKIdyQwqHaaBJ4H8wArXLxvlpG3KayfVnJCzp/ZTBTMoBMwJW9qFq5
-         KxuAQpBKlHPgCR/4j09WHBDLAI6/2aiiQ4zqN+65pLeIO6vl9mzifJm2jt623/fLf1ED
-         bHiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JAwliV5trLVWsCBbb23hgeBPxNDuB1NtDTr+sFkGdyE=;
-        fh=WdWBXcdP+w1+wm2h5kiVcyhzTufgTLklwAVqbp7tLPQ=;
-        b=X6siFH+Z5qgKz/cOa7wgLUrT+163TiCw9IMO+4eQ9GsYL7BS0DLiDdNeePUIwZ9KQo
-         FOzBG0Ipwwxidm1G3vxFTgVNEscLnV2ycj4ZTs+fZ8H6anp/HNkRdUhLqARjUFv6FjVO
-         jZDGFCnDKcsqoIgilspAJNmTm56vtPX5fvGrCWlch4yo3GFS/atPH6rJ/seOZjz8DYUO
-         XOwYGXPixXejRK9Qv11VqZNe52XB+BGgD15tSLzqiPWXtwYv5OzsQH/mXWpmnt4XOdfo
-         r4OrZWR1BiNPD9G3JUa9CdBsibOpkgZPfg9MKgrLDPqzas/dtKs1A0Q3GH357P4hQDyl
-         QbvQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797633888; x=1798238688; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JAwliV5trLVWsCBbb23hgeBPxNDuB1NtDTr+sFkGdyE=;
-        b=WmIsdewhJ5col1FvXZZXLzCzVoStGsuICn386k6CZCw58cetusrpH+elRQOHCGvGep
-         ugtNlZoZvFM9Mg0JjyRrw8A2R5mLm/Iq4cp1+7uDR/FWpbc+fNSjHgxBOl+sSC35MwjK
-         EttUt9qHv5Acz0D0l6rIWQd5WLPXndrjjENj7OLmm58GtA5SWv4XL4gQOH+9aS+ln2n/
-         sg+DRtLyZRpahRkJQLs6fPMN+L5M9fdjjSowi8+CRubMTtQVj+fV1R9oWX4AAwyYBbz6
-         l9Az5KA+QJ7GZq6rXA6ume1Rsx8baGl8nekXCRuBMVYRuDuKuVU6qNtnClQaojuaYqmr
-         JOjQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633888; x=1798238688;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JAwliV5trLVWsCBbb23hgeBPxNDuB1NtDTr+sFkGdyE=;
-        b=XC3WXyOOZkk/1cq25xEkm/SgC0ZiagDk4JQdBDkQ7vapYZdEVh0Og6Vkd0GWBqNdtr
-         vLP2aWkP2cfJQsGEzgubxq6YJcsrezDV47ck25aP1WCl+bTbs3/clSqIM+FL9/KPQP7D
-         JDaR3BZG9Eg1IXZXhSBsQMcONQcl/7FDXDaQhN3pJiVmQ08MzKr7kObnkBwGC4ECSCHz
-         W21inl4R6eVsn3pn2CUES+xiGoEGgllST22/wf8SKtgyk/8RRR0iZiZ9D3U0R5LMlQ1h
-         vj+REyRiIKlT7qwjAsDP67FWsMizM4PVqOaD8ubBS2+fqP8Pa4pgMGqAC5Pf5XTjsNQG
-         oMPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHKbEXi1Nk+0QEW5iSHUQ+Osl0NkmQgzyOGQm0yJCyoB7/R+Rlf/JVoiMmeRqXSVNuQpeCUWjKYy3AkOQ==@vger.kernel.org
-X-Gm-Message-State: AB4q+uETAzSQfZjD6OmPZPGk5k96b/A5UMyJmEmWRfb6CbophuSmwyfg
-	1taTbfYZabpgXzQ8aGvf49frW1vvPRS0R9AcTCFd8/IITx1Wf0MV3I/1rqeWymbCJBMdITNQFut
-	ajl8omYOYrpeB+Nyb7FxW7qkbhh0WFVA=
-X-Gm-Gg: AZFdTZe8ozKhxocDsa6kwlQwh7puwEKnjzU9lunbHYe5gPvCH9ckQ75TvsXu0w3pcDJ
-	aj+vRs9l8pPkYdlMEedOw53jTlm99fzm+twJjBa3KRChVa3Pf9TL02ysk20zBRGMyC3+nfL7ORW
-	kSYzk5IFNGmtlxLFMYbymb+gVB6nN+SwRaqfQLA5hq/A7RDOZTYwmHg687hE85rOVpmqM06uFRd
-	+fuidpcjQos1c2W0E8MwB4eTYQ27CQ9L58twh1/oF68UINnRgEA8vZqFnKmvZuJSGmqmpHku2GK
-	DzfCODluG53UW2BsW33rg0aj16lFKyc2iw07d77egWehRBboy0grqSeQvELMGJ2LA0ymGxr4IMT
-	V9yCkyLlGVMyFM/Go3wSbRoIjaROfC5QGuNmOJ6BueI0jBCftb6wq0lDWRQRiggz/ediTHZ1LG9
-	TmP44YI1YH+/vRl+s79rtkPMQf7zzcg5sPhOvcO8oRyuPu8ZFPCDiI3vl0TgC5AVLe
-X-Received: by 2002:a05:6300:210d:b0:3f8:e0d0:1de3 with SMTP id
- adf61e73a8af0-42cb777ce59mr44500637.46.1797633888392; Fri, 18 Dec 2026
- 14:44:48 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id CB05C1F000D9;
+	Sat, 19 Dec 2026 09:19:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797671966;
+	bh=STsJoi0TM8benGEM6m/K0d2V7KqfFYImDZ+sl3YlHHg=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kL3ceLfMdhvEgW0g+Zeel3rnSH4Yy76WcdwhvlFF2zkn7Y+i+1q/Da5EMXUrIrRp0
+	 ryTMc2MlUh5vBqCde+V+s9KDTxwUcwpXOX2abTU0Me2FA66U/+E8O1xSmTUF8QZTCt
+	 nF/NjCSZYrGFdcw1EugsFj8LJv5ThQwdymP+gfD6jpWJdchIphjhgDefqrJwE3V/0j
+	 5hblDI3hS+Y8nvm0wKmLCI+XF17R6OLJ7CACWIM4s909u9cUIFFnrWv/ju9Rhgc7Mc
+	 sZWrLULSO9TTmOLFhm3za1geSxTNZhl1SeOJTgmPQkQbGzYN2u5yZyWoV0LVJblVKz
+	 TTvTi30yfOgGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2C605557A1;
+	Sat, 19 Dec 2026 09:19:25 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 16:19:24 +0700
+Subject: [PATCH] drm/tegra: Initialize the polling helper after the outputs
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -104,84 +82,105 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261218215027.21486-1-janlugt@gmail.com> <20261218215027.21486-4-janlugt@gmail.com>
-In-Reply-To: <20261218215027.21486-4-janlugt@gmail.com>
-From: Dave Airlie <airlied@gmail.com>
-Date: Sat, 19 Dec 2026 08:44:33 +1000
-X-Gm-Features: Aa3M54oq7ci0id01RhlM1DhxKdhbIdR-quc-mrpHCcaBLeg8c-tpaapB2UOPyuc
-Message-ID: <CAPM=9tz9hMPg1RHcvgVZuRLwvwqTWqcdcs9e=x0mwtksn24VoQ@mail.gmail.com>
-Subject: Re: [PATCH 3/4] drm/nouveau: don't wait for idle when a BO gets its
- first backing
-To: Jan van der Lugt <janlugt@gmail.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Lyude Paul <lyude.paul@maintainer.cc>, 
-	nouveau@lists.freedesktop.org, Dave Airlie <airlied@redhat.com>, 
-	Jonathan Hunter <jonathanh@nvidia.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Timur Tabi <ttabi@nvidia.com>, dri-devel@lists.freedesktop.org, 
-	linux-tegra@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261219-tegra-drm-hpd-poll-order-v1-1-2bfb19a8fcf9@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQqDMAwA0F8pORtYexDtr4wdTBM14mxJdQzEf
+ x/bju/yTqhiKhWiO8HkpVXzBtH5xkGah20SVIboINxC64PvcZfJBmR74lwYS15XzMZiSNR2RD5
+ 1PAo0DorJqO9ffX/8XQ9aJO3fD67rA+waoPR8AAAA
+X-Change-ID: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+To: Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797671964; l=2499;
+ i=azkali.limited@gmail.com; s=20261218; h=from:subject:message-id;
+ bh=XLcib+vzv1a/McD4wLa7BGOu0i45KgnoP4T2Csa4AbY=;
+ b=bOS9LWnBAZ82LN5NBozlmZeIxI00s7p7YowNqba0m2himtcY3QHwwwvFBEeGcIh/dr00ZHSsm
+ UiCAnSSsKDoCDw+Xc2d6Bh0nOB1dxT605ti5yVVtuSTeLzhIVm89ai7
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=76CMjtryjo7+vXWLhDyPiyjTZndpMKhUlX2ATuW10t4=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20261218 with
+ auth_id=1925
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-At least this one we've had patches on the list in the last week for this
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-https://lore.kernel.org/nouveau/20261217-nouveau-bo-wait-v5-0-17adcaaedddc@redhat.com/T/#t
+drm_kms_helper_poll_init() enables hotplug detection on the connectors
+it finds, but the outputs only register theirs in host1x_device_init(),
+which runs after it. Since commit 8e9c475060bf ("drm/bridge:
+display-connector: don't autoenable HPD IRQ") the HPD interrupt is
+requested disabled, so it is never enabled and a cable is never
+detected.
 
-Dave.
+The order dates from commit a7303f773571 ("drm/tegra: Do not use
+->load() and ->unload() callbacks"). Initialize the polling helper once
+the outputs are there, and stop it before they go away on the error
+path.
+
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
+---
+Tested on the NVIDIA SHIELD Portable (Tegra114) on top of v7.4-rc7: the
+HPD interrupt now fires on plug and unplug and the HDMI connector status
+follows without a forced detect. On linux-next it is build tested only.
+
+I wrote the change. The Claude AI assistant tracked the cause down to the
+init order, drafted this commit message and ran the builds and the tests
+on the device.
+---
+ drivers/gpu/drm/tegra/drm.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpu/drm/tegra/drm.c b/drivers/gpu/drm/tegra/drm.c
+index 9fdb9e70eb0a..edb4197804e9 100644
+--- a/drivers/gpu/drm/tegra/drm.c
++++ b/drivers/gpu/drm/tegra/drm.c
+@@ -1184,12 +1184,12 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	drm->mode_config.funcs = &tegra_drm_mode_config_funcs;
+ 	drm->mode_config.helper_private = &tegra_drm_mode_config_helpers;
+ 
+-	drm_kms_helper_poll_init(drm);
+-
+ 	err = host1x_device_init(dev);
+ 	if (err < 0)
+ 		goto poll;
+ 
++	drm_kms_helper_poll_init(drm);
++
+ 	/*
+ 	 * Now that all display controller have been initialized, the maximum
+ 	 * supported resolution is known and the bitmask for horizontal and
+@@ -1282,6 +1282,8 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	if (tegra->hub)
+ 		tegra_display_hub_cleanup(tegra->hub);
+ device:
++	drm_kms_helper_poll_fini(drm);
++
+ 	if (tegra->domain) {
+ 		mutex_destroy(&tegra->mm_lock);
+ 		drm_mm_takedown(&tegra->mm);
+@@ -1291,7 +1293,6 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 
+ 	host1x_device_exit(dev);
+ poll:
+-	drm_kms_helper_poll_fini(drm);
+ 	drm_mode_config_cleanup(drm);
+ domain:
+ 	if (tegra->domain)
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
 
 
-On Sat, 19 Dec 2026 at 07:51, Jan van der Lugt <janlugt@gmail.com> wrote:
->
-> Since commit b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI"),
-> buffers created with NOUVEAU_GEM_DOMAIN_NO_SHARE use the VM's
-> reservation object, which also holds the fences of all GPU work
-> submitted in that VM. nouveau_bo_move() calls ttm_bo_wait_ctx()
-> unconditionally, so moving such a buffer waits for all outstanding GPU
-> work in the VM, even when nothing on the GPU can be using the buffer:
-> when it has no backing memory yet, or when it moves from SYSTEM to TT.
->
-> ttm_bo_wait_ctx() gives up after 15 seconds and returns -EBUSY. While a
-> long-running job is in flight, creating a new buffer therefore fails,
-> and userspace sees an out-of-memory error (VK_ERROR_OUT_OF_DEVICE_MEMORY
-> in NVK).
->
-> Skip the wait when the buffer has no previous placement, or when it
-> moves out of SYSTEM placement into TT or has no pages allocated yet. In
-> those cases the GPU cannot have pending accesses to the buffer's memory.
->
-> Tested on a Jetson TX2 (Tegra186, GP10B) with NVK: a llama.cpp
-> benchmark whose compute jobs run for more than 15 seconds failed with
-> VK_ERROR_OUT_OF_DEVICE_MEMORY; with this patch it completes.
->
-> The cause was found and this patch and commit message were written with
-> the help of an AI coding assistant; the testing above was done on real
-> hardware.
->
-> Fixes: b88baab82871 ("drm/nouveau: implement new VM_BIND uAPI")
-> Cc: stable@vger.kernel.org # v6.6+
-> Signed-off-by: Jan van der Lugt <janlugt@gmail.com>
-> ---
->  drivers/gpu/drm/nouveau/nouveau_bo.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/gpu/drm/nouveau/nouveau_bo.c b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> index 6dcb92575eb4..a5bfeac0870b 100644
-> --- a/drivers/gpu/drm/nouveau/nouveau_bo.c
-> +++ b/drivers/gpu/drm/nouveau/nouveau_bo.c
-> @@ -1162,9 +1162,12 @@ nouveau_bo_move(struct ttm_buffer_object *bo, bool evict,
->
->         drm_gpuvm_bo_gem_evict(obj, evict);
->         nouveau_bo_move_ntfy(bo, new_reg);
-> -       ret = ttm_bo_wait_ctx(bo, ctx);
-> -       if (ret)
-> -               goto out_ntfy;
-> +       if (old_reg && !(old_reg->mem_type == TTM_PL_SYSTEM &&
-> +                        (!bo->ttm || new_reg->mem_type == TTM_PL_TT))) {
-> +               ret = ttm_bo_wait_ctx(bo, ctx);
-> +               if (ret)
-> +                       goto out_ntfy;
-> +       }
->
->         if (drm->client.device.info.family < NV_DEVICE_INFO_V0_TESLA) {
->                 ret = nouveau_bo_vm_bind(bo, new_reg, &new_tile);
-> --
-> 2.50.1 (Apple Git-155)
->
