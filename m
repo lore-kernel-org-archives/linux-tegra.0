@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797710891;
-	b=05o3dT2DzL87BZHS4kzWILz500eQJKfixYqwLkCMQ0aD4hE848lNZRermHVSEpGWN1/c
-	 HLRDIAruSCyW0JECGvPipK3EhQEVj9mS4gbgKU86OHZ0pAgsbeSvIlBn85h/z8RhF7LFV
-	 YToOAt1Tyuz4NeFFq/A8fbXOniX12Ch/NJeLZtIlATrzbIuA9ktHREshkkb8qjdyY2TgH
-	 jlIlvn1a9BrgJ4d+3N8WlL78sYFk0r4YYDz7unNrewCV4EuwVy/aCeoLqYdWoBod/rRYL
-	 iTqwxwiwcbypgyc6J07n4NRQ0++Fp+R3c3q4kkVmO4Pb/q5MpvCSrSkpFflBOqP126w==
+	t=1797710892;
+	b=cakjH+x5tFhyCYiOktSa9pUNUZM3CUEIIREhiG9+Ni9rID/7KmehzyAgwpzkkYu+BI7I
+	 LWijmoAWihG6Ju5ATGKeQvdU947Ceb4w+8qXaCMEQYvwjmhZpdxbXnt9T1HbBGBXPhDel
+	 SzTlIbzlLpyAO3YGAnfhUQjb3mg9dW7CrmnR47mR5jPyv1T+uyd9LzCOK7m/8/Z8NQD+n
+	 LbuATK38foOtBqS8x522SRq42OnLvp9+XrpLdpv4DtXKypATOr89P0nCiCmLhqdOSKndr
+	 E77OtYx46eLXE3H2grqe59oNBkSdHKJCc/8gBs+qLBKBOwYmEywcKM/RSrmNUM2dS0Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797710891;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797710892;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dKFlh3o372bc94/X507vdJeJtuPfSbLwN5Qd13akb/Y=;
-	b=4ta5FVYVBRH+hx8FfHjwGcunPs43f+4gEgQhg0FUilZ3Tc2EKy46ZhUaZchsLWViZk8g
-	 0gx6x01P5ZRw4gtjpYS8lfS45Gj1o9RPJI0w29i2wc9aGPG6lxul0S56kxt+JaPoxE/nC
-	 z7uoRiZhgbgdeEilB800zwo0/3ZOTfz+n1UMqKa6D+shyYnocFqi0GysnHsmw0qxKkk0d
-	 Q57OD5mypstgukhnvEDHIDj2yNCepJRGm9m438toLGfg5k3OhBOQP+9Gl34LHufbNp8Fv
-	 KAYsV+OQ5MaaVBUvmz/pMcI9IC+s3k9dfVps1zcgjb7IDCCtSoLcImF3FUJztSNKyBA==
+	bh=s3j3XhAQh9r9UHh8Rq7oABRWCbtBKDI5Xa+yChOFAaM=;
+	b=D9KOKinSmN2/1s8DElliC5IG9v0hnaEQAE98QzwE5C0bVUjwkqUBr0eCQ2AUky+WWZDM
+	 b/jgnLYYYZ0wXv/ufbLlUhYzKTTFEhWzWXarmNWMl8Z82HfiTCLr8oTi4MW75mAAjZ119
+	 zwW+r0aBA35HA1NGiO0klpOi6AxeecBcpFkGAfcfBJPjk1u7trc1FMhtE+O++79ExjUyM
+	 FjlK2P1By3PwaODH+i77+WJjqOSgd1o1qYeQ/DE9a1KQiUee2TPwjksrzthtCBggE7W7L
+	 lscLQt2WAY9pRAVcfZ68XuhWbYo4DZJtPZMIcKhHx3LxrOl95bDBpgJwnCCNP6a1uUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjAaVRnU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ic4CDRIk;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D86D2606A6A3;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E071A606A6A4;
 	Sat, 19 Dec 2026 20:08:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DjAaVRnU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ic4CDRIk
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797710891;
-	b=Z/UsMSIhFAm0eVyDNPrlQFFf0mCHAKWYitf/vh38lhzP3XZG3VVRiq34/vOdT8JYt+Xx
-	 Mzpf6jCEhqK/wi9QiAE4IzNyMzRiqNgQmSsFUdhpDIfYOWfUAQXJtDVWQxeuNxHliQPbJ
-	 sefltDINvJVlB+B7lHLRBp+27/XCGjN4A38uXkt+HzfHKPxhYgKwFl8waeeQXSEJGAkCh
-	 rq9lZtPjMkKVbvrONv/Q00g7X6RGilUgjIiZucs2Z+NcM58lfu9gQ5EWkspMqG+oGyBsM
-	 CgyAV9oAQy32OlqVIE1sguLshNy/5qcXtjfdGctrKB1VqBTZpw6/WFDeRkdgAseHUrg==
+	b=xjg+dOzq+UJ9iSft2SP+6peDhGgwtg4Idi3CVojER6UyFnHqv+rObDRofQFhmJzV98KX
+	 /VT87RQ55mv7Bvemu0UPssCL5UY46QnWgfJthcYkNjZHsvqe2nb1F96rlVmPQFDmpjcEY
+	 HXhNvw4UxBXcqZ9nH2RogyO+tzcNOybQHYHOc8m6vXbzJ0TLR36aBEKjk8IVl0MjjwN/J
+	 mck7mjfBPVeJkdlat3Vphr8+NPbenrk2sx0ZZVFyCAH3AV+GuqPOuIM3ibrJ8v6PSD5Rr
+	 OWL1ilvww39o1jtY9R54N1B4zudfcVzYlXFJhfAtVMWnE/G7bHgcjK8CO4J70fDnsbQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797710891;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=dKFlh3o372bc94/X507vdJeJtuPfSbLwN5Qd13akb/Y=;
-	b=2iGgZrHWpdIJe9/VFl+2UNPpb22qCyBiTEWdTjmKqGEeP8SkQW0qszk+/i6mC0D4biAb
-	 nKHrBzS9N+K8CPT65gNwWRFzFanWAkGUra4bvO/NEgxTFSfHeW3ecZbR1CuenLtVP4bRa
-	 0tJi3Fq2FoMwn+stKkOQZvs4m8+7j25azXEVnuVs9WrbOX0NwT1IAO48cK3cSeDK+wHmz
-	 ft5xOoxRtAMoJE3rMNMoqKHr2n2kZgUV3OiZSW0uNdX3dMCf2oPdq2GI1VCaIvHwZAre/
-	 hiYuSKis+9RsIXhY+Vxa7ZPVIRhJPCU8bW8rpOf50zdFTLBq8+Q9qwwEslNWKBA4Z2w==
+	bh=s3j3XhAQh9r9UHh8Rq7oABRWCbtBKDI5Xa+yChOFAaM=;
+	b=H5vcJ+ahea4MfKZ8iN0jZTriA3dZ9XVqVduKHPZjmKgHov1NQmeu7z4nYG0pkENaVOjQ
+	 IPRnfi7CzUbis3PITShU0LkU2FE4eAllSYE0Z5zP27Fl6hlUS40h3+YWs/4ub3kmHfUdC
+	 XuUuRfT3+/qnf3b0zcl0Q+LPartfXAyc/LLDPFIqScSYbrvw2S/Lc9f9cLwd2Hp2n8W0q
+	 QQDyaAWD+7YDTPOeR9iBOxS71o1lRx9SVG8asDkjh5YiPEsIjvzfvraiMH3wKNwnbCzR0
+	 1181NqgHTAGA9LYSTaEg74afCVCBJDh5Jq3dmxjvzJIx4gxnvqRRlmzHOdfZlJF2w8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 14D171F000DB;
-	Sat, 19 Dec 2026 20:08:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id CF35D1F000DD;
+	Sat, 19 Dec 2026 20:08:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797710891;
-	bh=dKFlh3o372bc94/X507vdJeJtuPfSbLwN5Qd13akb/Y=;
+	bh=s3j3XhAQh9r9UHh8Rq7oABRWCbtBKDI5Xa+yChOFAaM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DjAaVRnUkV6bw41ybpMqFtOFOYeJyKIh+qgQKGwe+TIqlMIXJv6Xp2K9lMJsZQLIj
-	 wvUwATLx8vhRbiibtdN4t8ZYjLkR/ZoSneWflXccSatNL5SVk7q+U8PwAN56fb5vzH
-	 IHeU3CE9WVjZ2uXM5Agr1ZCLQA3z/AU6Ufi6zGeaybDxI+fqU0UaXx0eeDBwHpJkNU
-	 iGkyGFXEhCJWaCjOjfLqDisTCOrxum2uGlfo1Wk8O+tNBcWJadNyoRA9oMG5fawJ7a
-	 PaVYOth16L4kHE7QNvNfvJIjpfYWPXJ9lpzKLPkoZJLJmdpH9wmjKFV6aYXZ++vYxb
-	 OsfGtRJuHh4Ww==
+	b=ic4CDRIkfDv0wP4nv2lOW9TXr8GDizzHxsypiPT9QadTxulFT4WIg41luSLj//N5A
+	 eGPA77NbhkSw0PMhVUfkAQlMIwFtsWMjB0izVM1gIoNwBFuhmIDIXeMaKYAulhFQrc
+	 WStPkn/Sdg85dat8u+f0NkWEtsOuiqFR3RwAe4PW+r9FT2/X83ZXSUOAET4sr/kD2p
+	 I8kef/U267psHZRC2mrzI+Q0xFdVudcW/dlD8AwFwBemFjoc040Zb1RaLmiVAsJmsQ
+	 kewfJw6uZlkEahdwSMRNnJiQl34KCZXqASZ/SyyYcWeMUP3hFk61CAqGG+HCsAzb6v
+	 2YhD3yjYeGedw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8BF07559DA;
+	by lkml.kernel.org (Postfix) with ESMTP id 5578C559D6;
 	Sat, 19 Dec 2026 20:08:10 +0000 (UTC)
 From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Sat, 19 Dec 2026 12:08:02 -0800
-Subject: [PATCH v2 5/5] media: tegra-vde: reject CABAC in the H.264 PPS
- control
+Date: Sat, 19 Dec 2026 12:08:01 -0800
+Subject: [PATCH v2 4/5] media: tegra-vde: clean only the used part of the
+ bitstream buffer
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-tegra-vde-fixes-v2-5-e76a84b80847@proton.me>
+Message-Id: <20261219-tegra-vde-fixes-v2-4-e76a84b80847@proton.me>
 References: <20261219-tegra-vde-fixes-v2-0-e76a84b80847@proton.me>
 In-Reply-To: <20261219-tegra-vde-fixes-v2-0-e76a84b80847@proton.me>
 To: Dmitry Osipenko <digetx@gmail.com>, 
@@ -98,13 +98,13 @@ Cc: Hans Verkuil <hverkuil@kernel.org>,
  linux-media@vger.kernel.org, linux-tegra@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Jerome Berclaz <jerome.berclaz@proton.me>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2224;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2968;
  i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=51xOhgdbY2sgKUCiE6/mtWJQZ25PTBswguXiiAADQVc=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNlqT9QlM0zj376ZOcXN6mvLHEXT3jcaKpUr/txND0rOc
- /d3OJjUUcrCIMbFICumyMLaYJg6/wRbQKH+vEMwc1iZQIYwcHEKwESyPzP8lWbV837t1WdQ8nZi
- uMs8rZNfJH445npOOf+zbir3wfWu/Ay/2VPd3QojJzWzT6xnfTBjWcilg8Z1ftPXPpR403Up1m8
- rNwA=
+ bh=QGzuKKb5twkRbC6Lv4805xFdZyT/0mlNgVHi3QsO5KQ=;
+ b=owGbwMvMwCVmvC9341tRgSLG02pJDNlqT9QrH+uo5m5t4T73fJr0eYnjpgmp4nMvcMrVBSvcm
+ DSt6sfWjlIWBjEuBlkxRRbWBsPU+SfYAgr15x2CmcPKBDKEgYtTACai0sPIsF7m8Kf1ggpMU2wn
+ 9fDczT7YcbJto8vyOb9EtdXjtrboWjD84T4capArtE8lxcKV2+/v0dmXlBddMG5YcPhf8+X0PZI
+ FfAA=
 X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
  fpr=058031659FC80650712F9EC233BE6DB1ED151072
 X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
@@ -115,68 +115,86 @@ Content-Transfer-Encoding: 7bit
 
 From: Jerome Berclaz <jerome.berclaz@proton.me>
 
-tegra-vde does not support CABAC: the hardware needs the slice headers
-of CABAC streams parsed in software, which the driver does not do. It
-notices only when the decode job runs, and then completes the buffers
-with an error. Stateless decoders in userspace (FFmpeg's V4L2 request
-hwaccel, for one) queue the job asynchronously and do not look at the
-buffer error flag, so a CABAC stream plays as broken frames.
+When the decoder sits behind the SMMU, buffers use vb2_dma_sg_memops,
+i.e. cached pages, and vb2 cleans the whole bitstream (OUTPUT) buffer
+from the CPU caches on every QBUF. FFmpeg's V4L2 request decoder makes
+these buffers width * height * 3 / 2 bytes, 1.4 MB at 720p, while a coded
+frame is usually a few KB, so most of that work is wasted: it was the
+largest remaining kernel cost of hardware H.264 playback on a Tegra30.
 
-Validate the PPS in a try_ctrl handler, as other stateless drivers do for
-features they lack, so that setting the controls fails right away. Players
-that handle that error fall back to software decoding (mpv does after a
-few frames).
+The hardware only reads the coded data and the zero padding that
+tegra_buf_prepare() writes after it. Clean that range from
+tegra_buf_prepare() and let vb2 skip its whole-buffer sync. OUTPUT
+buffers are never synced for the CPU on DQBUF already (DMA_TO_DEVICE).
 
 Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
 ---
- drivers/media/platform/nvidia/tegra-vde/v4l2.c | 31 +++++++++++++++++++++++++-
- 1 file changed, 30 insertions(+), 1 deletion(-)
+ drivers/media/platform/nvidia/tegra-vde/v4l2.c | 33 ++++++++++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
 diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-index 7df81b9739a3..57b9198e5b9c 100644
+index 32c3863cf847..7df81b9739a3 100644
 --- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
 +++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-@@ -18,10 +18,39 @@
+@@ -12,6 +12,7 @@
+  * Copyright (C) 2019 Boris Brezillon <boris.brezillon@collabora.com>
+  */
  
- #include "vde.h"
++#include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/slab.h>
  
-+static int tegra_try_ctrl(struct v4l2_ctrl *ctrl)
+@@ -214,6 +215,30 @@ static void tegra_buf_cleanup(struct vb2_buffer *vb)
+ 	__tegra_buf_cleanup(vb, vb->num_planes);
+ }
+ 
++/*
++ * With the SMMU the buffers are cached pages (vb2_dma_sg), and vb2 would
++ * clean the whole bitstream buffer on every QBUF, although the hardware
++ * only reads the coded data and its padding. Clean just that range.
++ */
++static void tegra_sync_coded_data(struct vb2_buffer *vb, unsigned int plane,
++				  size_t size)
 +{
-+	const struct v4l2_ctrl_h264_pps *pps;
++	struct device *dev = vb->vb2_queue->dev;
++	struct sg_table *sgt = vb2_dma_sg_plane_desc(vb, plane);
++	struct scatterlist *sg;
++	unsigned int i;
 +
-+	switch (ctrl->id) {
-+	case V4L2_CID_STATELESS_H264_PPS:
-+		pps = ctrl->p_new.p_h264_pps;
++	for_each_sgtable_dma_sg(sgt, sg, i) {
++		size_t len = min_t(size_t, sg_dma_len(sg), size);
 +
-+		/*
-+		 * CABAC streams need their slice headers parsed in
-+		 * software, which the driver does not do. Reject them here
-+		 * rather than failing the decode job later, so that
-+		 * userspace gets an error and can fall back to software.
-+		 */
-+		if (pps->flags & V4L2_H264_PPS_FLAG_ENTROPY_CODING_MODE)
-+			return -EINVAL;
-+		break;
++		dma_sync_single_for_device(dev, sg_dma_address(sg), len,
++					   DMA_TO_DEVICE);
++		size -= len;
++		if (!size)
++			break;
 +	}
-+
-+	return 0;
 +}
 +
-+static const struct v4l2_ctrl_ops tegra_ctrl_ops = {
-+	.try_ctrl = tegra_try_ctrl,
-+};
+ static int tegra_buf_prepare(struct vb2_buffer *vb)
+ {
+ 	struct vb2_queue *vq = vb->vb2_queue;
+@@ -264,11 +289,19 @@ static int tegra_buf_prepare(struct vb2_buffer *vb)
+ 			if (vb_data)
+ 				memset(vb_data + offset + size, 0,
+ 				       hw_size - offset - size);
 +
- static const struct v4l2_ctrl_config ctrl_cfgs[] = {
- 	{	.id = V4L2_CID_STATELESS_H264_DECODE_PARAMS,	},
- 	{	.id = V4L2_CID_STATELESS_H264_SPS,		},
--	{	.id = V4L2_CID_STATELESS_H264_PPS,		},
-+	{
-+		.id = V4L2_CID_STATELESS_H264_PPS,
-+		.ops = &tegra_ctrl_ops,
-+	},
- 	{
- 		.id = V4L2_CID_STATELESS_H264_DECODE_MODE,
- 		.min = V4L2_STATELESS_H264_DECODE_MODE_FRAME_BASED,
++			if (ctx->vde->domain && vb->memory == VB2_MEMORY_MMAP)
++				tegra_sync_coded_data(vb, i, hw_size);
+ 		}
+ 
+ 		tb->dma_addr[i] = tb->dma_base[i] + offset;
+ 	}
+ 
++	/* the range in use was synced above, skip vb2's whole-buffer sync */
++	if (V4L2_TYPE_IS_OUTPUT(vq->type) && ctx->vde->domain &&
++	    vb->memory == VB2_MEMORY_MMAP)
++		vb->skip_cache_sync_on_prepare = 1;
++
+ 	switch (pixfmt->pixelformat) {
+ 	case V4L2_PIX_FMT_YVU420M:
+ 		swap(tb->dma_addr[1], tb->dma_addr[2]);
 
 -- 
 2.53.0
