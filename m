@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.45
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797720125;
-	b=BrBc5Y7J7GaECBtyr/4GX3tFOxwRWt8JEC7PKk/uoheoQUgae5QpkWm2n9brxKZMlDVq
-	 IIio14WmzXkk/yreNw2k4T4xHoVOwhyGfDbp5m3HbCp1sFjlPHQJ8fQ4EHe/QYX5AfwCI
-	 8Wfdqiu58CHzaIw9Q3fpmQVr00fvjd7/stj3pQxCMS9oRvtDO1PG5WaYEVI6jrJwPhrh/
-	 Id3907JTLBIGRkosLUsafIIHYpIsF2hSolNkzctSne3tZiOWTxbrmxfI3VxaeMV9xfxmb
-	 WWWAEnLKOQCjoVxv6+OX9ORSlvY5CDEk896BCCMBYcIlAddx2/duRsXILDwEDYVigZA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797720125;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-	b=QAFd8SIrMnry3TV0cvDGM1/0aXCVn+AOMXQTmxyDBuqaYHeNHPXYm30jxXQzf6phZWBC
-	 Xh0Lw34giHFQDi9yOFR0bchhHqGLb+sXmr+34u5F2/cBk7xxcCOsjmFjHSo143NDPIPhN
-	 IsRHgae4LJuMXGhsIRNBAPernOrnVtunG5L+PI1p4uu7aAQ/Lbs5X2q8hBeCjqOznqYbU
-	 uJMFdOTAsvbMi/fSq4Z5luKSaAwqWzpMRwrI0gNdmTXtXQoF0fGHBIa68hiMy/ahKb4DR
-	 hjvwUcHnc/uUdmUJScZBfmO04QiCr44geakxlKTCDV8MbmPlgdzbtrxJz8GOOshrsiA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZxJhNAB;
-	arc=none smtp.remote-ip=209.85.160.45
-Received: from mail-oa1-f45.google.com (mail-oa1-f45.google.com [209.85.160.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797742516;
+	b=Oe5dWanFFMZUXofzKOpasj8f0VrHUV/Zb6TUh9MskCkJ9NGG1y2R7abM7oKaJl9HgqW1
+	 6Qu1zQde9fonO5qy0PgnWnPSLWocZ4iGjgr0/bfcqHAdwKxmu4Chaz76i5ce9KKLJUFGu
+	 B8y5Ylzxzu5x0dW2ZeAvGI7G5+vgVt7zHaIAl9ciMzGLCsYgKdO/k+k7C374pvxVICZ0e
+	 9rz5/3cv0nmhiQ5kFv1fRaZFfc6FHnXQ+vDcREErRtLKRsRczGacUL5saZTwXAkSQB8n2
+	 Bi+FmuISDmG05sbNxMtZv6nWNephl5PgSti7fw65q6wokO42KwcYxCpOfl9ZYLInljQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797742516;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=0i8G/EKkYKKnfJSz0VmG0zVHRp6bbBCw+FpcmypbOSs=;
+	b=vZGFGnnGUs/+G/ZM3wCU9V0e4rCX4yS3p5iOsFCLcbIXcPA01XFmWfTS02xm6TjGRvrG
+	 DibZzHy6qG1SAHaGdHwKaRQ1O5lDU9oXQyh5r3NiyI/20bUq6yH3JY0URMjGQv+4kau1b
+	 V7XMkf3oR0a4zAVGw3Ee1Y/T6YU+KkUQXuM9bNlURNcX+1vaRWBlltQDSzEr5SkDHWFrj
+	 KgdkyI1pJowRRT51oP29A+xFdcHGlRbwn0fKvTcFjFbvqKwR6hGNwUWunz3RD/Pf2rcoi
+	 QirCYJLheNC4xAp77zOqLh8Wzsy9DJN0yJ6Xsu3+x5JMtoPLb2YH82zksmtPEnlMJQg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCLVAT5A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 746F3606A6AC
-	for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 22:42:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 746F3606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 282A0606A31A;
+	Sun, 20 Dec 2026 04:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZZxJhNAB
-Received: by mail-oa1-f45.google.com with SMTP id 586e51a60fabf-50a68a295c2so2141069fac.1
-        for <linux-tegra@vger.kernel.org>; Sat, 19 Dec 2026 14:42:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720124; x=1798324924; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=ZZxJhNABZ9XfFWK6wewLbGjLpXT7W0Fu5FpDtOFkMt0tk534h+LaQegGQKMzkZuLVL
-         e6CN0NfHaTWSEU0SklCXchmPe6/fypSia5Hvs+9+5RSQUC6NQcTgH5cAnA2ZInb9squd
-         Q7QqmZv2UXQ3mjSXDyiQuhtv0oJS01N1XQIgcqdYh/zG7/mue/1j40Y+CJEdQi9GdHgj
-         jwv5tuFkwaO46rcD8PaVMMCHVIhaRJiZwedr1ofknnIzos4AA0y3ufyEcVhjNC0/JO3l
-         zg+qhpJRzTpW1yKJ5/xzrnjijy+PDBeKXjdWEQJnuRZ0Y+qc/Lu6Yefk/v8UX/vG38w6
-         Awcg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720124; x=1798324924;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZEXaOWbeqiQs5D/Pq01gQ2dYyAw5+L5Ma86LQ610Lm4=;
-        b=2XfF3Lkc+d1JanBDB15zuFeiH5yU78ta+96YGmWkRX37ponPciwSt+fuvw3rq01VZ2
-         rZIOPxMR2s1cneTlbhIN65Jvl4RgAdSOtA4ptAx2xoSV1UzAwIqII7te3hdW8tyNHLTq
-         w7hZkD99rgyeUySRg0iNMRvrN+Rvh9b2WlhS+7JE2tawtRbpgXxvvIGP3JzuQHVTAo1p
-         w/CrvascUvwpvIZZ6U97TDIyOgk4nmENxfE7+tFTGmu5yT1lJFYMOCl0yfZ5+c8F6a8E
-         m05lVYYI5V+KwZTGDLcIbWol9FtJgAft9MJfE1sOU2hvIvy46y5mIngIlOA4JlKif5cV
-         DGig==
-X-Forwarded-Encrypted: i=1; AL+hErH6aiWOuiOgQrOSSwbNBpTZ8aRbmgPNbSTew4kWQRn4u3W31gADwlJhesQ5zl5Q02ZRMfA1fTwscy1Vsw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHTlgBHVZJuKL8mDm6ha0DLknrU2V7Adeou+a1yPByVGI9OEbCB
-	VOBqPjVxRfva2aDmXS4gabmEz90InJsPWIYmp8maQlkVSQtab2oCEiwj
-X-Gm-Gg: AZFdTZfIdvGPooqpE8lOIfOZ1ziU2ZLxawytlqxBnaITc4/1f28KIhlfVX8BC+q59Wf
-	aHTaOK6nGYl7y+8IKJHZPG5mFOMSBsFXBAPF/80eg9m+0OXv8sRqTX7cWS8iMANHKhrd/3yurvQ
-	wREYkJEmlwac8lukAUKR9BBFHMut/XFP+I8KWsNs27sG4CqGvXjKs95py7cJEkshbLDWyOeBtav
-	evl34FgvFlRwTeUfJq8nQenxZRTAIBpwX25hRfbvoAr6/bGFukjA+liuqBMl9yPHvp12Sf9qdbJ
-	qK1AD2HHBWy1E26hmrb/wWSc4++laRh2fcRUp0hDhAC3t4BOw7G6jzgmkGs7F6GBti9WFZPwrDs
-	vN+KteShLMWqWGqnzv9gFljExoEsYRNXwnLNgUt4f3Q2Ufo2m3u1Nj5vN0SE8zPOcJx+pAcdsfn
-	ZTZ2llqqxI9Zlf6pbSA8kzQQCTnPGFR7K2JiCzrfJehzcrl4zcsvfizLiCSTAmhhGyWX87NG3S5
-	EvQJz10X3Bh7UxayS3Idm0BICrbYaDqTaW8NFKyXRbEzA1ZctTARQBZSKEV7MkFK37KuMf3uD2+
-	6I1wtVRJRloj/dUeAXOcdJFLlDueTim8XzMRtZGIKM2J49DLoSylAZO292K8gQQfI0OPTsRyJQi
-	sMbReN2Yt1AO3fw+S58HXnUmwuE6QyV61wBfKAzE7WZ24Tui7RulMuHgT1rt1OvzOZY424wKFUu
-	cum9b0JC/6foNpuJJ3bEEMTcj1FQPDUVfWOCng8wGQjEFSR4TIET2IkT/TmxJHawJACAbKZqJMK
-	KcL
-X-Received: by 2002:a05:6870:2895:b0:4a2:47f6:3cbf with SMTP id 586e51a60fabf-51219dd7867mr2339717fac.8.1797720123363;
-        Sat, 19 Dec 2026 14:42:03 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.42.02
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:42:02 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 15:41:45 -0700
-Subject: [PATCH v5 14/25] memory: tegra: Restore Tegra20 EMC timings only
- after preparation
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCLVAT5A
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797742515;
+	b=GUGUl3BdB75w/WT5ire+61DbRXElLBre3vn3GD52hhK343r09+vxyRt5X+N7oHNBPNML
+	 WtYKw239Te2jfKbEfc3/ivHrumu6u0sI7ZBD5UjM85YksT2iddPPv9QGU4GhjExaVUoFO
+	 tB5VwWfVzH6K+YxReOSWzkVt4dvIm84NVCdaUHCGmvNc1Z71Yt3JNMvMjm0F/J14cpLAl
+	 sy5pC+UKlLyEqAOeGwN2ZhKp6Xsay3ccPX2pO3EhmhgjBgTkcaQYoly4Ste+oiXJvhvxY
+	 50Ow8ZmNEY1fqBPVHJ5iIWGz9IXKMQ8kXEbis7T7nobpy0pwuFGfdX/x1tW4Frzn3Hw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797742515;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0i8G/EKkYKKnfJSz0VmG0zVHRp6bbBCw+FpcmypbOSs=;
+	b=VOhYKgKTl+lTBCe0FJI9HudEALMe2YGF1g3h0LLUmZmkIu1CUyYVzqmewVvGmuHOVPsj
+	 9zJ5GhF/OBHRUoRXJdSzTCkODOjZNFLwBRDCZp1VMf44tQ+zF/hF/7qc+tO17FPzbjDu8
+	 BHOyn5Giofhj22aYD2t6Am7vpGnpCZ1O0zDc+GpgjW/jOEqjiiVr3/glKhYPhsqx+NWkY
+	 Dd0mQ8HJpmWOHL+to8TY3NEaomudlZSP8KcDSaoH4yQBE1LG2W/LEP4iXXosJ66wFqoxk
+	 WZNv8C8aTWmha2sqpzHY+TSRnnH1u7U54sJ2WtRZSdcCEHC91UtijRW6nI+0eR6fqPg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3E9E31F000DA;
+	Sun, 20 Dec 2026 04:55:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797742515;
+	bh=0i8G/EKkYKKnfJSz0VmG0zVHRp6bbBCw+FpcmypbOSs=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dCLVAT5AdCQGAQ4i7YsDUzu7n7wPsKrmtALjRGwDOU0ewQhWIfKmbX+MjQkhAhsr8
+	 PjeSDFEk/e6YwWIlRBmkcBu6fuD3Vs53qwcSOPVia/RLsIIwBQWqILssNVYtSdQXLB
+	 KSH26lFQnj1bm1Fln8gp1vboF7XeXqnNresjUF4UyZIWHhfX6WST2emhSzP2zRQ5LM
+	 Hr8dPZ/qZ9cl+zZuoD/acSDa9nImxwEnfME3MfC0VduL+nLnxaWRkLJwpGsS8RW4cx
+	 8JXyPL+BSrbWy2FBmixp+62kYw6S1ivlsTVpP/fyea8FfNCBoCm6uZfqLmGr/NUPG4
+	 w1N7/QNyNZMrA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 98B0955B0A;
+	Sun, 20 Dec 2026 04:55:14 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Subject: [PATCH 0/4] drm/panel: Dedicated driver for the LG LH500WX1-SD03
+Date: Sun, 20 Dec 2026 11:55:12 +0700
+Message-Id: <20261220-lg-lh500wx1-panel-v1-0-e4a5719727f0@gmail.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -97,95 +85,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-clk-parent-abort-v1-v5-14-7134c0b13e45@gmail.com>
-References: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-In-Reply-To: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMTQrCMBAG0KuEWXdgMlTRXEVcxPi1HQmxJP4US
+ u8u6vJt3koN1dAouJUqXtbsXig43zlKUywj2K4UHKno3qsK55HztBN5L57nWJD5CPSHAUkl9tQ
+ 5misGW37n6fx3e15uSI9vRNv2AWUCIq51AAAA
+X-Change-ID: 20261220-lg-lh500wx1-panel-9ee48fec20a4
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
  Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>, linux-tegra@vger.kernel.org
-X-Mailer: b4 0.17-dev
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, dri-devel@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797742513; l=1526;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=a7DcSDfrXNFB7AlD6o88EqCfBE1fvC5QlquhbXir4VA=;
+ b=xRs3gKoeU48usSExXH/F14weMCFOuaGu7cQQDZOsi1FKYAVZ+s5ZrUeOr7oosqMbEpWoMCMey
+ gFkOuvyeNa3CyIaPprNGTZZiSwLbmwFSd/Hrw4Z4bqoqSHCSHiWZqKn
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
 
-If an earlier clock notifier vetoes a rate change, or if the EMC has
-no timing for the proposed rate, the Tegra20 EMC can rewrite its shadow
-registers and force a timing update even though it staged nothing.
+The LG LH500WX1-SD03 of the NVIDIA SHIELD Portable (roth) is handled by
+panel-simple, which only works while the bootloader setup lasts: after
+a reset or a power cycle the picture is smeared.
 
-ABORT starts at the head of the notifier chain. Reserve the guard
-before programming the shadow registers and release it on a failed
-lookup. Restore the old timings only for a matching preparation.
+Same approach as for the LG LD070WX3-SL01 (88a18859791e, 02349a513683):
+own binding with both supplies, a driver with the downstream init
+sequence, and the 2.8 V rail handed to the panel instead of always-on.
 
-Keep waiting for the EMC handshake on POST. The timing helpers already
-log failures, so let other notifiers finish even on a lookup error
-during rollback or a handshake timeout.
+Tested on a SHIELD Portable over panel off/on cycles. Patches 3 and 4
+are for the Tegra tree.
 
-Fixes: 96e5da7c8424 ("memory: tegra: Introduce Tegra20 EMC driver")
-Cc: Thierry Reding <thierry.reding@kernel.org>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Dmitry Osipenko <digetx@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter De Schrijver <pdeschrijver@nvidia.com>
-Cc: linux-tegra@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
- drivers/memory/tegra/tegra20-emc.c | 21 ++++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Alexandre Hamamdjian (4):
+      dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+      drm/panel: Add LG LH500WX1-SD03 panel driver
+      ARM: tegra: roth: Add the panel reset GPIO
+      ARM: tegra: roth: Hook up both panel supplies
 
-diff --git a/drivers/memory/tegra/tegra20-emc.c b/drivers/memory/tegra/tegra20-emc.c
-index 5a6af74d5384..39e395150e43 100644
---- a/drivers/memory/tegra/tegra20-emc.c
-+++ b/drivers/memory/tegra/tegra20-emc.c
-@@ -188,6 +188,7 @@ struct tegra_emc {
- 	struct tegra_mc *mc;
- 	struct icc_provider provider;
- 	struct notifier_block clk_nb;
-+	struct clk_notifier_guard clk_guard;
- 	struct clk *clk;
- 	void __iomem *regs;
- 	unsigned int dram_bus_width;
-@@ -312,26 +313,32 @@ static int tegra20_emc_clk_change_notify(struct notifier_block *nb,
- 
- 	switch (msg) {
- 	case PRE_RATE_CHANGE:
-+		if (!clk_notifier_prepare(&emc->clk_guard, cnd))
-+			return NOTIFY_BAD;
-+
- 		err = emc_prepare_timing_change(emc, cnd->new_rate);
--		break;
-+		if (err)
-+			clk_notifier_complete(&emc->clk_guard, cnd);
-+		return notifier_from_errno(err);
- 
- 	case ABORT_RATE_CHANGE:
--		err = emc_prepare_timing_change(emc, cnd->old_rate);
--		if (err)
--			break;
-+		if (!clk_notifier_complete(&emc->clk_guard, cnd))
-+			return NOTIFY_DONE;
- 
--		err = emc_complete_timing_change(emc, true);
-+		if (!emc_prepare_timing_change(emc, cnd->old_rate))
-+			emc_complete_timing_change(emc, true);
- 		break;
- 
- 	case POST_RATE_CHANGE:
--		err = emc_complete_timing_change(emc, false);
-+		clk_notifier_complete(&emc->clk_guard, cnd);
-+		emc_complete_timing_change(emc, false);
- 		break;
- 
- 	default:
- 		return NOTIFY_DONE;
- 	}
- 
--	return notifier_from_errno(err);
-+	return NOTIFY_OK;
- }
- 
- static int load_one_timing_from_dt(struct tegra_emc *emc,
+ .../bindings/display/panel/lg,lh500wx1-sd03.yaml   |  66 ++++++
+ .../bindings/display/panel/panel-simple-dsi.yaml   |   2 -
+ arch/arm/boot/dts/nvidia/tegra114-roth.dts         |   9 +-
+ drivers/gpu/drm/panel/Kconfig                      |  12 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c     | 241 +++++++++++++++++++++
+ drivers/gpu/drm/panel/panel-simple.c               |  31 ---
+ 7 files changed, 325 insertions(+), 37 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261220-lg-lh500wx1-panel-9ee48fec20a4
 
--- 
-2.53.0
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
