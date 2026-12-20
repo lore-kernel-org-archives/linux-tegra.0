@@ -1,79 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.142
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797765160;
-	b=YuOSxB7Pk8NSEYV1h0N0CWOjo42qcWTnxIMwWHlqztEi1mHAWVrwSEgPM73ALkvIQJuY
-	 iwOx3FneIS1hi+9ZI5C70+KojnRDZ8R0fL4v1Mu7usGiGlQtfSLyta4SvHvg5GCwRxFgP
-	 ECbCXa29S+pq/wLTgaVqYnDWNc1Y+fqvXE5E2E7KlB4B7UqM1Lzt+7/i/oF6gkR7eirgf
-	 tTMKDdpqzlPsvVuDpBe8eI+FhyaQN5mVS99wNbB0lllbYmL4Kk4Xvn7HAh+/iIlaTWxiw
-	 yE54NGqnMeePhXW7VztzmIv/XF7ViMI2TpdySv4xez/KC0TrodKdLj4pPZ0nDV7qCbg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797765160;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=7EZVIog2NMKFHw0X1+mrsOt9NJ5WpfGoemHtw7YySls=;
-	b=HY5ph3Vn+RyqaU6xKI220jahcjn/bnoCGNm6MmMhAWJhuawkDfgmdqG6WSh+KD5zadBO
-	 GiGX7gZnF/5/syigudbqwEqUXkuHdrIGKOLGqxXChekYrw6KQ2ARqXMoW3fYwOv+LBse7
-	 5xOAIk/TSZuZRGA8eqg0kbQ0uw77C/j50s0tVXIXV6FAuSvBuLGUbty/QyoIf3MZr5PO5
-	 c4eWc7bT8kHuB+Dr0h+4yfM1jHrk0avf08jxHpOjqgssyj+t6PwKjykgiNy0jfBquHLTv
-	 zfw9jH75++vGWRWdzIOyQsQWsbsbnrZTydT5+j34NH9CQGSQPvA8Qv0ozZIL/o3vuPw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1AjnZ1fa;
-	arc=none smtp.remote-ip=202.12.124.142
-Received: from flow-b7-smtp.messagingengine.com (flow-b7-smtp.messagingengine.com [202.12.124.142])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797773626;
+	b=eDEPxTKMlcWgX74g2V49NCq1O7tcjaZLgzEPkiYnmOsru6y0UeyHFOQCiLOCHp8xs0q/
+	 7MD6acS25OXJvjCcdrMyt1xCj9B50mLN8aqCUdxUNA5DGHkZkbgdFI8gYP9i67xrSso6Z
+	 yFuFB4aAO0J0ZqoF+MQluwUB4kRkrDk/PYmRtB6aQoqd4Yha5sNzCW+yxou7kiq3WfK0t
+	 0RLzLpEaVJZcaTVVDsDAcKgJFWSNuzMscZvlDE6cLbEIumoEspY+bkn9wh7irsb7RdKGG
+	 FmEH0NmOk+dXKrlqgkqJlOsRA5zsVQ85whX7Yr/vVy/MHWBB98XBLeDTH2PER1OwyGg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797773626;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gb+qeY5eK9tGV18kH+B574WsxrOU1qHuPDRoOWBXyQQ=;
+	b=dU+A9kdhdxEf6HUNhuKyDBDPXnRgoJcZT4UgIgwbt6DM0ghpmbKxwOPXE9njz2p0a4a9
+	 sqQRSmWXI7w/tCKlqLKlgffIeTJPQpSt9VUfEniJfrrAiFygh/uY/SXVzmv7k85axyF/O
+	 X9Vwy6EmJoj/sqhxoOX6gsGNtOmGP3fdyrNhoHSWwc+4DAJzzlhdBwbp0TYAK7AamP3U8
+	 iQvh0/xLPbTvwsFX5uAikGPkfIJArMX0O77bLmLLZY2EKvX9lRikjEy6eG6xtIkBd/neK
+	 E9mxE6jnaumu7QwS/clJoMWj3Ymb2HfOH0eC6+3+scUy+S7q/V6nfAdVJ24X5xQDdMg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epCcOuA3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D200606A31A;
+	Sun, 20 Dec 2026 13:33:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=epCcOuA3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797773626;
+	b=u6h7gQTOeoan9Y/wp5bW2uyUUC6beT4XzlsDMOdrkavUqPJAigq0BxSIjprsZoVtJGxe
+	 3LW8YQQ97R3WA4/vQASb8+mYkYOFH+FDGKIw5VbaWsGUTwhuuHyCdKa+FNLbCJQP+sG17
+	 uNlbaLM1XjLPaYdAn3e4O+nGaoiiKYP/e0xT/kgoWEcihtuzm6Zu1ckzRI4YT86mKMTEK
+	 c6VyoKDXlVWKsj1QDGpJtVb4xXAqcoHzTnakdgWSH7dg/VLFXLM8Tus5SUuViTNRDdxS0
+	 Bc2gl+Oq9NYloyBg0Whemfa94QTzr88cc+snMYtX9Nstm48rSkdf6qpOFC+TnvDyxRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797773626;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gb+qeY5eK9tGV18kH+B574WsxrOU1qHuPDRoOWBXyQQ=;
+	b=Sb8OGSXtHrQHwaR+Qo1uqV0gBbauFe6CaK9f4Unp4Vd+RqEPm6KaRZx+OoN/SoHempKq
+	 kQ1ImWoittvylRyxkQDbFt/4O3Eo2fKc5pr5N+byJSLjoZttOgH87uDD3OQ5qRqE3odfv
+	 XPB4aLjOXqz5HMuTpGYdAjrnwX9oVh7WJORuQbJp+V/7HkKmi7UPMN6wP8k5AKtRokXtx
+	 43RY+dLjFREdekDDG5ozpk8TpGWXKxUMGtZsBYXBhev8BrCbIPbyKjl1pft/oC9XOfF4X
+	 OxPP6WowSqueBBhDAYykUfCeMmyFXZQ0EcD79Zv9Ryr7tmRUovxuN+6K6NmQzFPp4bg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEC93606A325
-	for <linux-tegra@vger.kernel.org>; Sun, 20 Dec 2026 11:12:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEC93606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=1AjnZ1fa
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.stl.internal (Postfix) with ESMTP id C045D1300144;
-	Sun, 20 Dec 2026 06:12:37 -0500 (EST)
-Received: from ams-imap-13 ([10.64.2.33])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 06:12:38 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797765157; x=
-	1797768757; bh=7EZVIog2NMKFHw0X1+mrsOt9NJ5WpfGoemHtw7YySls=; b=1
-	AjnZ1fa2bH9i3F4vGfxO/rBYsO86JOWhezsjZOiHO2AaIs8Ya9hgPKMS0asrbMkH
-	p197PJzkLCr1F6Rea474dW2pF6IRto9qCyPQfAded5aLFlc/jXnjTfVp8eQRlsT/
-	WKYjv3p+/VGNro7tS7clv/wk8Zr5O3vj1H3xjtTpxVzPCMxmjAWH8bWNJQDv99zM
-	xQ5S+upy8a8XmGbzcQCTK720mhPnRG89u3S1yD820SMLZ+X8UxyLaq8iuRfdY8j9
-	6R08xaqayRHI9xO7Gk0HOKrKVeY/f7DfZCVwyLONhgSCiJAxtmc/JYGSLaVyS93d
-	/spybWBFmza74F3P6Lh2w==
-X-ME-Sender: <xms:H7gna61vtciKxlBfpMSApjAC_zrKUQqIonaUYBnoIcqfZ4CPuijKIQ>
-    <xme:H7gna37OoEy4rfDhS-26kPqyEA4p7hPsZ8iLovzmFK1fmCO9oPxHbAfSDVI8Jdu2b
-    mD2t4xFTyVquOlemjFnlaNPeq8zUCM3i7bx_tnXoHkB6eLNknQ3M9nR>
-X-ME-Proxy-Cause: dmFkZTEbIdF/yNq6IRo4GFvlSyjamkws96rXgOGgFgIZy0kLX76KesTeYlo4i2VdLBApcz
-    nXZYeZ17gwJxn6nZVZ+m/U4vxruYA++xWdBKfpvxpdsczOtpSKd45pTppsqde0XQ9rW7AH
-    djaDtje328GJCESp2NQ3ftBfzf4B0jwUdnw+ebZfTdMj29wrHdMn2Xtcfxb2ij0eQEkQsg
-    Xi4sV9WmGcp6zgDp9CnWr7TJ6DvubqH5ueeEVE+8vQrd/SXjU8dLaErwZigB1M5rRJK3Zs
-    IVsxUvmNA9WJ6CfR9Q7ZaxXmimhxutnIIwSUi6X7Ij2CWhBqVIavUUsepGl5IpzJrdcjHK
-    mF3PA+EQx8A1XN0Zp83hoe8K0jUS42vLT+y8na30xP4XeryA2kiciWA4rEh8+RV1Rqpvw8
-    OOiYJf/6/h4KEuRayRBbof5NX6tq9qx83xwxhiVtv8npOHSGmH9QYWtABTyMftbG2zSWOA
-    WaX0yB4pbk/nP6r2/PwklIH43Y/pe6z4BIFPxRfECYHk7/qnx93FNbrEh1VsmC0R/HKPsM
-    v/IfRW3arnQUzOfhwcsJhgeANX6RrfeJgXOgjI30e2nllFZ83FpY2BH1IDcLX7HyOz83Jy
-    JAwbczZIYbPXTvNKw5xZrB8zZeQGQJ7YYCvCGoftUQ3eMHa8q0orSbpYrKbw
-X-ME-Proxy: <xmx:Irgna5hVo-F4apVqWvTwEYkUvkKOdSkKpeqY9WhTucHY1oxvDFcLZw>
-    <xmx:Irgna8SHCuyfhmIZCFOxB8pV5Q6pcN5RBl78nw0-abFzQ9SCriX2lA>
-    <xmx:IrgnayYqdA6YESUDJCUepwmify-IOq9dwlAsUzjWChuaiYzaJN6OTg>
-    <xmx:IrgnaxTpQEt__s9bVZ-HOrmQFSUvYs06p2_MVYyB43orS-V9tnoctQ>
-    <xmx:JLgna6Mj062y6q74LThDRe1eZsXxgSxxpq0z6G884I0QFSTWDDJDlSpC>
-Feedback-ID: i59e84a84:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 9A92FF8009C; Sun, 20 Dec 2026 06:12:31 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	by smtp.kernel.org (Postfix) with ESMTPS id C426D1F000D9;
+	Sun, 20 Dec 2026 13:33:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797773626;
+	bh=gb+qeY5eK9tGV18kH+B574WsxrOU1qHuPDRoOWBXyQQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=epCcOuA3B7WNobCddDMRrwvt5AyPqngF1+RoHMSpHwvn2lGgzXCGVvq7lOD4GZ33f
+	 DLXDeOSj7ZCOooVuJvL6elVRGsB02/ff3gIE3N2JaCI9GnilEYuWWAhcI2f4uAX6eX
+	 Fhls06IGtdZnQ+U2YSMjCTvAfdvsjn5RsW8TvjekICflcH/y8rV8vFJi+A9b6N1diC
+	 eS/cOBY80KZy8yuISQWnUpzieLUM4JcJc7FPUxyDBUt2ipudlz5SFC9UxD9G4KSPzG
+	 w5noSzrFTO12UlHJ/gtd4APIlsxa2rvdpB9jLCPlUXGJ1a4mJyFGCtWHqYzRv0nQOu
+	 +aabftLPmju2A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 254F055CCB;
+	Sun, 20 Dec 2026 13:33:45 +0000 (UTC)
+From: Tristan Dobrowney via B4 Relay <devnull+tristan.dobrowney.ptxag.com@kernel.org>
+Date: Sun, 20 Dec 2026 08:33:43 -0500
+Subject: [PATCH RFC] spi: tegra114: use runtime PM autosuspend
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -83,91 +82,151 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AydJSpdvl4Ys
-Date: Sun, 20 Dec 2026 12:12:11 +0100
-From: "Geert Uytterhoeven" <geert@linux-m68k.org>
-To: "kernel test robot" <lkp@intel.com>, "Greg Ungerer" <gerg@linux-m68k.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-m68k@lists.linux-m68k.org,
- uclinux-dev@uclinux.org, "Thierry Reding" <thierry.reding@kernel.org>,
- "Mikko Perttunen" <mperttunen@nvidia.com>,
- "Jonathan Hunter" <jonathanh@nvidia.com>, linux-tegra@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-Message-Id: <d089f4b4-e3a4-49b8-93ee-a85ae3b319d8@app.fastmail.com>
-In-Reply-To: <20261220020709.dGP4erfO-lkp@intel.com>
-References: <20261220020709.dGP4erfO-lkp@intel.com>
-Subject: Re: [gerg-m68knommu:dt 7/21] drivers/gpu/drm/tegra/hdmi.h:122:9: warning:
- 'ACR_ENABLE' redefined
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-spi-tegra114-autosuspend-v1-1-b8e09620d3e3@ptxag.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NL3eKCTN2S1PSiRENDE93E0pL84tLigtS8FF3jJEtzM2OLpKREY1M
+ loPaCotS0zAqw0dFKQW7OSrG1tQCchDhVbwAAAA==
+X-Change-ID: 20261219-spi-tegra114-autosuspend-3b97638bba35
+To: Laxman Dewangan <ldewangan@nvidia.com>, Mark Brown <broonie@kernel.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: linux-spi@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ Tristan Dobrowney <tristan.dobrowney@ptxag.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797773624; l=5245;
+ i=tristan.dobrowney@ptxag.com; s=20261220; h=from:subject:message-id;
+ bh=0TD2qzhMTHFe4aiKoRd00RI1elVF+ihDsqSTIN6tH4Y=;
+ b=0+I4VezgWkSeBM5ldPhHWfRbS4kdFycl+gLiB8mADzJiNb3B5SoLXBGfbuw9YUi1HbewgAhGC
+ 5dmdN+ngfPWCsdyXhR4hRNCURjyVqHMftPESQlSyqudz0sxuonJbPQN
+X-Developer-Key: i=tristan.dobrowney@ptxag.com; a=ed25519;
+ pk=wW/rNMOJdBlgSYI9ZG85nAjI9JW6GekQ/3mdVKI7snQ=
+X-Endpoint-Received: by B4 Relay for tristan.dobrowney@ptxag.com/20261220
+ with auth_id=1936
+X-Original-From: Tristan Dobrowney <tristan.dobrowney@ptxag.com>
+Reply-To: tristan.dobrowney@ptxag.com
 Content-Transfer-Encoding: 7bit
 
-CC Tegra
+From: Tristan Dobrowney <tristan.dobrowney@ptxag.com>
 
-On Sun, Dec 20, 2026, at 02:11, kernel test robot wrote:
-> tree:   
-> https://git.kernel.org/pub/scm/linux/kernel/git/gerg/m68knommu.git dt
-> head:   025b3142940d444f882500dc0bd514fb1e8ee1f7
-> commit: a657e594b53c8c60d41b339c3441011d3bb105dc [7/21] m68k: coldfire: 
-> enable common clock framework
-> config: m68k-randconfig-2200-20261220 
-> (https://download.01.org/0day-ci/archive/20261220/20261220020709.dGP4erfO-lkp@intel.com/config)
-> compiler: m68k-linux-gcc (GCC) 15.3.0
-> smatch: v0.5.0-9187-g5189e3fb
-> reproduce (this is a W=1 build): 
-> (https://download.01.org/0day-ci/archive/20261220/20261220020709.dGP4erfO-lkp@intel.com/reproduce)
->
-> If you fix the issue in a separate patch/commit (i.e. not just a new 
-> version of
-> the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <lkp@intel.com>
-> | Closes: 
-> https://lore.kernel.org/oe-kbuild-all/20261220020709.dGP4erfO-lkp@intel.com/
->
-> All warnings (new ones prefixed by >>):
->
->    In file included from drivers/gpu/drm/tegra/hdmi.c:36:
->>> drivers/gpu/drm/tegra/hdmi.h:122:9: warning: 'ACR_ENABLE' redefined
->      122 | #define ACR_ENABLE         (1 << 31)
->          |         ^~~~~~~~~~
->    In file included from arch/m68k/include/asm/m5206sim.h:20,
->                     from arch/m68k/include/asm/mcfsim.h:21,
->                     from arch/m68k/include/asm/io_no.h:35,
->                     from arch/m68k/include/asm/io.h:6,
->                     from include/linux/io.h:12,
->                     from include/linux/irq.h:20,
->                     from include/asm-generic/hardirq.h:17,
->                     from ./arch/m68k/include/generated/asm/hardirq.h:1,
->                     from include/linux/hardirq.h:11,
->                     from include/linux/interrupt.h:11,
->                     from include/linux/kernel_stat.h:8,
->                     from include/linux/cgroup.h:27,
->                     from include/linux/memcontrol.h:13,
->                     from include/linux/swap.h:9,
->                     from include/linux/suspend.h:5,
->                     from include/linux/regulator/consumer.h:35,
->                     from drivers/gpu/drm/tegra/hdmi.c:17:
->    arch/m68k/include/asm/m52xxacr.h:47:9: note: this is the location of 
-> the previous definition
->       47 | #define ACR_ENABLE      0x00008000      /* Enable this ACR */
->          |         ^~~~~~~~~~
->
->
-> vim +/ACR_ENABLE +122 drivers/gpu/drm/tegra/hdmi.h
->
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  119  
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  120  #define 
-> ACR_SUBPACK_CTS(x) (((x) & 0xffffff) << 8)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  121  #define 
-> ACR_SUBPACK_N(x)   (((x) & 0xffffff) << 0)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15 @122  #define ACR_ENABLE      
->    (1 << 31)
-> edec4af4c3d6d22 Thierry Reding 2012-11-15  123  
->
-> :::::: The code at line 122 was first introduced by commit
-> :::::: edec4af4c3d6d225578290a9acc38c78147df55b drm: tegra: Add HDMI support
->
-> :::::: TO: Thierry Reding <thierry.reding@avionic-design.de>
-> :::::: CC: Dave Airlie <airlied@redhat.com>
->
-> -- 
-> 0-DAY CI Kernel Test Service
-> https://github.com/intel/lkp-tests/wiki
+spi-tegra114 never enables autosuspend, so the pm_runtime_put_autosuspend()
+the SPI core does after each message suspends the controller straight
+away, and the next message has to resume it first.
+
+On Tegra234 with an MCP2515 CAN controller on SPI, the extra latency
+overflows the MCP2515's two receive buffers under sustained 250 kbit/s
+traffic. With power/control left at auto, 16.9% of 581,328 test frames
+were lost. With this change, 4 of 569,040 were lost (one overflow) and
+the controller did not suspend during the run. Setting
+autosuspend_delay_ms to 0 brought the pre-patch loss back (16.5%).
+
+Enable autosuspend with a 500 ms delay, as spi-tegra210-quad does, and
+use pm_runtime_put_autosuspend() for the driver's own get/put pairs.
+
+Signed-off-by: Tristan Dobrowney <tristan.dobrowney@ptxag.com>
+---
+I'm sending this as an RFC because there are two things I'd like to
+check with you before it goes further.
+
+1. Is suspending the controller after every message intentional? I
+   couldn't find a reason for it in the driver's history. If some Tegra
+   generation needs it (for clock gating or reset, say), the change
+   could be limited to the SoCs that don't.
+
+2. The delay. 500 ms copies spi-tegra210-quad. The same change, with
+   300 ms, was suggested on the NVIDIA developer forum in 2023 for an
+   Orin NX user who was seeing delays between SPI transfers
+   (https://forums.developer.nvidia.com/t/orin-nx-spi-delay-between-transfers/265234/21).
+   Is there a value you'd prefer?
+
+Testing was done on a Tegra234 (Jetson Orin) board running NVIDIA's L4T
+5.15 kernel, with this change backported. Only the MCP2515's controller
+was moved to the test module, the board's other spi-tegra114 controllers
+stayed on the stock driver. Three runs on the same boot with the same
+traffic (250 kbit/s floods and bursts, plus another node's periodic
+frames), power/control left at auto, and a second CAN controller on the
+same bus as the reference. The results were:
+
+                       frames sent   lost              MCP2515 overflows
+  unpatched                581,328   98,204 (16.9%)               74,693
+  patched, 500 ms          569,040        4 (1 event)                  1
+  patched, delay 0         473,823   78,259 (16.5%)               57,926
+
+During floods the unpatched controller still went through suspend and
+resume many times a second, handling about 6,400 messages/s. With the
+patch, runtime_suspended_time did not increase at all over the run
+(+0 ms), and the controller handled about 12,600 messages/s. Setting
+power/autosuspend_delay_ms to 0 brought back both the suspending and
+the loss.
+
+It still suspends when idle: with the CAN interface down, the
+controller was suspended for 4,486 ms of a 5 s window, then resumed on
+the next message.
+
+On mainline it's compile-tested only (arm64 defconfig).
+---
+ drivers/spi/spi-tegra114.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/spi/spi-tegra114.c b/drivers/spi/spi-tegra114.c
+index d2a4ad8751d6..1936e4c243aa 100644
+--- a/drivers/spi/spi-tegra114.c
++++ b/drivers/spi/spi-tegra114.c
+@@ -141,6 +141,7 @@
+ #define SPI_RX_FIFO				0x188
+ #define SPI_INTR_MASK				0x18c
+ #define SPI_INTR_ALL_MASK			(0x1fUL << 25)
++#define TEGRA_SPI_AUTOSUSPEND_DELAY_MS		500
+ #define MAX_CHIP_SELECT				4
+ #define SPI_FIFO_DEPTH				64
+ #define DATA_DIR_TX				(1 << 0)
+@@ -1014,7 +1015,7 @@ static int tegra_spi_setup(struct spi_device *spi)
+ 	tegra_spi_writel(tspi, tspi->def_command1_reg, SPI_COMMAND1);
+ 	spin_unlock_irqrestore(&tspi->lock, flags);
+ 
+-	pm_runtime_put(tspi->dev);
++	pm_runtime_put_autosuspend(tspi->dev);
+ 	return 0;
+ }
+ 
+@@ -1438,6 +1439,12 @@ static int tegra_spi_probe(struct platform_device *pdev)
+ 
+ 	init_completion(&tspi->xfer_completion);
+ 
++	/*
++	 * Don't gate the clock between back-to-back messages; suspend
++	 * only once the bus has been idle for a while.
++	 */
++	pm_runtime_set_autosuspend_delay(&pdev->dev, TEGRA_SPI_AUTOSUSPEND_DELAY_MS);
++	pm_runtime_use_autosuspend(&pdev->dev);
+ 	pm_runtime_enable(&pdev->dev);
+ 	if (!pm_runtime_enabled(&pdev->dev)) {
+ 		ret = tegra_spi_runtime_resume(&pdev->dev);
+@@ -1506,7 +1513,7 @@ static int tegra_spi_probe(struct platform_device *pdev)
+ 	tspi->spi_cs_timing2 = tegra_spi_readl(tspi, SPI_CS_TIMING2);
+ 	tspi->def_command2_reg = tegra_spi_readl(tspi, SPI_COMMAND2);
+ 	tspi->last_used_cs = host->num_chipselect + 1;
+-	pm_runtime_put(&pdev->dev);
++	pm_runtime_put_autosuspend(&pdev->dev);
+ 	ret = request_threaded_irq(tspi->irq, tegra_spi_isr,
+ 				   tegra_spi_isr_thread, IRQF_ONESHOT,
+ 				   dev_name(&pdev->dev), tspi);
+@@ -1577,7 +1584,7 @@ static int tegra_spi_resume(struct device *dev)
+ 	tegra_spi_writel(tspi, tspi->command1_reg, SPI_COMMAND1);
+ 	tegra_spi_writel(tspi, tspi->def_command2_reg, SPI_COMMAND2);
+ 	tspi->last_used_cs = host->num_chipselect + 1;
+-	pm_runtime_put(dev);
++	pm_runtime_put_autosuspend(dev);
+ 
+ 	return spi_controller_resume(host);
+ }
+
+---
+base-commit: 7127d054230cd6f1a73cff7a229bd3cb086f8fde
+change-id: 20261219-spi-tegra114-autosuspend-3b97638bba35
+
+Best regards,
+-- 
+Tristan Dobrowney <tristan.dobrowney@ptxag.com>
+
+
