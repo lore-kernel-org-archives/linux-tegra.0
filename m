@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797875613;
-	b=sCt4asIgHnNRq33O3xLL6M3CLIUixMu4qbDYx88okGvvlaOydUhN0Y7vFquw7U+QzCDs
-	 lz0a3ZfICr08LWp41Re+p8MnNYEVdKuyRV/tH7H0R8BIewqXpxdvtwuu4w6PDqiPpLWIJ
-	 R265s51Z4j4rFOcBDHuNPE9jwWxpKn1/vwMzf36I7DPvKToZ0hs+dyTRrsXoZuumoSOtq
-	 9NMOHd6NE482Cb4lzvMCzHL6Y6qBFz+gPYt4kRN/VF5tV1KpGhR205Gp83KtwjFRm+B+F
-	 8UEIz/Dx/ksrP+9IgPUZjm3maPC4syHotGOcIDa2j9QaxeTFzbyr5wXiMV99EvHSrYg==
+	t=1797875646;
+	b=IsBgnHbHoQxWRNC+UM2TKMkT8XdKEyChHeHDTZlpVzpUZHQaHON/SnZaXNKpc1YxNJPR
+	 QAwsrIAxWFooQNLb9gjuwND1zR7//heVuYp2nU/F3aA4RImgpRwwNa6bRiNGolDdQGi85
+	 flgJrMqXudHLdGUzYFm8RclptRkr8pH2Xp6kFpih+myCNIC9MRxxr49ubE5c/YLT+E8H7
+	 HqNwq921LCzt5p4fxlw/pZD6vHm56RKAHa8sZFF8d/q7nbaYVrhZvPrwTMgQcMiM75dRM
+	 dXde9h5XW/T+A27n1JI3Kys2B+Yb0xtKc8RT7RGpsrkgDtE81Fve2jCHbQhHzV7+/Ww==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875613;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875646;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qVDi69dg4c2l5mTCrX3JSuUiv7P7HXJbe80cwAhBYWk=;
-	b=P75sfc2cTaenY4rWwG+fuJ3WNMGYh7Dwk3/ULEpQebMlpfFMykzL770VvxG0ns4OSd/l
-	 w7dB+InMLXflebbx/RTNqk8EesZ1IOKORFJ+KaS0MKt8sBakQbKyz0oRY3CS0W5STqpoh
-	 k8AeYQIrlH0pENReSikKjVv++xLS+/4KnB8GJawb6J+mry7gg4IjAudvds+ru3gRy9cjW
-	 Lvn4wBSDDfKVJhC5h4AQ0HFEdbx79Q0J25K//Nkd4tsu+fBYKjyn6Dcm/mgaCbjiSm6eI
-	 2on1ExEjjhQMkINIgoTrm8r3CfMDelwBSiC1Bx/fHoMMAEeBV20g+HcbxKLErza2C1Q==
+	bh=v+ECgjH2SdaqAxNB2CL/y9bWXUpjLI5RdUsku2zE7oY=;
+	b=OCPyK4toLeRfEiR498ywqOiVcSZbzRksCpj8JN59Aqxz2hAhB1Uo5ZATgoUFm/pmRhK2
+	 roaZWYwd5pwg9PKc+/lmlJz2XWr/eAh6QRZIj+WvSIZ6IEmy9X5VqK2YdPv/vXVSng44P
+	 L4BCrh4ma35SAD9FYNEOeo8MvnuFk9k14TuffyOfzHI26b3s8PEiitG5M5P1zTiQqcb56
+	 5oufc4E6hRfG7t1Itu2TGnUAUWY0pRfUHhfp0f8ibl1q+FApqmmUrlfiXKj3K55nWtscG
+	 ahUtujQfvJOdlxGt0P1CB2/dGa4PsTNQNuK6uZqMD9I4cW3wk0bhSD8gPWj+VxZVTgA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ssyz7742;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GPlIdBqM;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92603606CB80
-	for <linux-tegra@vger.kernel.org>; Mon, 21 Dec 2026 17:53:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6842A606BA5C;
+	Mon, 21 Dec 2026 17:54:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ssyz7742
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GPlIdBqM
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797875613;
-	b=RA0V91CazxUuXff0PCAZmqim17y1BVGw1ZEIky1GY4vE8EvzvGdS9/8+yaEnpQItaexs
-	 Gv0z6Dhs2kFzzXi1WfB1VEFOlJ8CaVpVXJ8FgmCZBZobRQN3w/yujlHwf0jDqk5GV5hnQ
-	 weWpJHKThbP/jfhzsso3W17JdnrkYjkTisTEML/VFyvDN7zQh63VfZI3SUXzRTbyclFs8
-	 0vg56JlYn2moPB9J3zwqFVqCiDLsJFo9ohMuhnbzSVQ4QPW7ahZKcwd2O3Uy5i8PCe/hi
-	 5eP4j8ODymfdFrSRpzlTfoXEyTfjQRrxIPqpu8OKNHS/Vev7PdGLaS1RmUVObU1ojtg==
+	t=1797875646;
+	b=ifTui0r1rhJdz7K4efx6C1niwDDVtGm/MnNFS3JbSsee5/aJ6Us5Qya6FRiKwhMOOqkn
+	 D1+14gGAGYHELoBSCA4j32/2axkn7Dp6/zRWS322mwWUtaY1qlMZ2JQ9sip2keFbVFdLD
+	 EwjvnNqGdgf3+Ua2uH+2DQJYlEFh64I/IhnneYbfKzpkEGhkzSFf+/3lELZKbHBYCfTG8
+	 WOIZdfkQ43bcpJMqi8bobVtOBKZuDlH1roEMWYOswKOjXBxIjcEzh5821u7lF6TsKeTcT
+	 Sg+2oWTVUo9BrVz3VxG+8vNK056bP5/AebmlKHB0gfyAOPP8k+S/dilCsPkhp/kJBLQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797875613;
+	c=relaxed/relaxed; t=1797875646;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=qVDi69dg4c2l5mTCrX3JSuUiv7P7HXJbe80cwAhBYWk=;
-	b=ye4EvYlPSQyBZZv8PjVMN3FgRmyHRg+yf3sxoFlYLlwL78B3xPUSz/Fo5Z8MIkyHvP98
-	 W+Erb8Frv7r+SIciIyUaYq/YOW/Le7B2QFv+Nx89NgD0gmNZUseOp5YAciyFWDKrXFYBJ
-	 6XkP4q8gfaD8Y8SMuFiUcEH4qJyec+oaNsk+r+SPcnDje2LERAV+CNFF2Z9bQpE3a3wup
-	 v3sK3lxB7QFRccGK9UrDxfnHL+FMSiLi4oCGYjJZB0yvC3xPEKJDCCDDyNzw5jJC2ufAZ
-	 +FAB21+I/sa8qjswl0nQCsGhUb2pXaidlsDQyHwZ3XXkw81/6cOMzXcUeGcGjwLHxIA==
+	bh=v+ECgjH2SdaqAxNB2CL/y9bWXUpjLI5RdUsku2zE7oY=;
+	b=pifoGdI7EhfFzmbqTm4ADVSFl8oEYGokRa9YajSQ92uuNXZzxCHmFLbIu8vZpEk1JVgN
+	 xaX7Jksl49/+kC2LxzEoKrub3jC+jzz8YSW6UMWgvCfCYS3S8kmh9Fq5osC2TaFbBs+83
+	 IsI/E4VxDWbTovxiQss/x2+3kFB/XcIIowTRdkiXQ4nk7aF+kYxXxVHJBDG33nGGcfG97
+	 LxwcdE4XpiooZvvitlbiDilmEDkkngUqHn5L7LBDXkiHt3HPDBhwiKhj1H1J4SrjKkLSo
+	 WTH9VLoU03Xq0adYFK4gbh6fw0lkskeHZE53D6qN39kD6RlHtkPf7gD5FuZqq3pntVQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7870A1F000D9;
-	Mon, 21 Dec 2026 17:53:32 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5A0041F000DE;
+	Mon, 21 Dec 2026 17:54:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875613;
-	bh=qVDi69dg4c2l5mTCrX3JSuUiv7P7HXJbe80cwAhBYWk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ssyz7742ELLu4xuCYxluUrGcLJ1wjSbV2Nr87V6gNCYmsYbliHbagvuqXbLx5FfLW
-	 4j0jDV+QIGrGmMk4m0hYiJem1BHnRkSCO9D9Iv8SmZ5Ke71Uy5Tyy4qMT6P6PCwwgQ
-	 5pF5+jxeWGUTCE59hQCKzDgSI8VSgRnAuzayi2IbWQJ6P+oXzoUrj6c3IjC8UTCeM+
-	 vLMtDjCLod3GQpNG5X53feFSMtvLh1AfY/3Rh8jG+pSiclResch4iYAVFmTS6faPPt
-	 +kAmfikn01NeVGfMW9AflbevQ5MT+4rNzpdlJk+zw4uE9H6gm+26fIqBbRrv/KJ+G+
-	 /FhkmjK4Pf0CQ==
+	s=k20260515; t=1797875646;
+	bh=v+ECgjH2SdaqAxNB2CL/y9bWXUpjLI5RdUsku2zE7oY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GPlIdBqM4v6Cuq/bqLsLhkh2YmTQKiNU5PDW2Z3tbn/dxIhP+hvvkRNya5QClvUjm
+	 +mb4qpf9nZnvOAnstxJ8pC9fbjkjo1JuhUAbnjzSal6hGKkQlPE4fIh6lR2xedpWRC
+	 YsWjPKsDzes/OmqmVCYOxnemYqbfko9tiXR3Dc8p1ULXjkbEpJcSacaZ3KYQcoUlUJ
+	 0+DqTT8OOOqBRBVMpXReCOhqihcW6JZQwjrkArqzeILVzlEToXhoi6PNyMjJzx1q7M
+	 zLg65dZNCvnHbSqKHNvGmDx5MGrFeDJotRYlUxnGTOybOJxY3y1woXsNL9SUKfsfnB
+	 NVn30qAlBvRiw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CBFF7563D6;
-	Mon, 21 Dec 2026 17:53:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id DB41D563DA;
+	Mon, 21 Dec 2026 17:54:04 +0000 (UTC)
 From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 00:53:31 +0700
-Subject: [PATCH] drm/tegra: dsi: Compute D-PHY timings in picoseconds and
- fix T_CLK-PRE
+Date: Tue, 22 Dec 2026 00:54:04 +0700
+Subject: [PATCH v2 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -84,288 +84,139 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-tegra-dsi-dphy-ps-v1-1-8b21cb036ae1@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMwQrCMAwA0F8JOS/QxuGgvyIeahO3eJilmUMZ+
- 3dxHt/lbejaTB0TbNh0NbfnjAliB1imPI9KJpgAOfA5MjMtOrZM4kZSpw9Vp9MQ+kFylCIBO8D
- a9G7v47xc//bX7aFl+UW4718a5r97dQAAAA==
-X-Change-ID: 20261222-tegra-dsi-dphy-ps-37047da1dcd0
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>, 
+Message-Id: <20261222-lg-lh500wx1-panel-v2-1-6d3c57df97a5@gmail.com>
+References: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+In-Reply-To: <20261222-lg-lh500wx1-panel-v2-0-6d3c57df97a5@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
  David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Thierry Reding <thierry.reding@kernel.org>, 
  Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Thierry Reding <treding@nvidia.com>, 
- Svyatoslav Ryhel <clamor95@gmail.com>, dri-devel@lists.freedesktop.org, 
- linux-tegra@vger.kernel.org, 
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
  Alexandre Hamamdjian <azkali.limited@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875610; l=8954;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797875643; l=2930;
  i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=WfPuUmigVRXaQtqMaLNec1/OFP/uY9ROR//H2JR42Rw=;
- b=sWrj4XlETWNIvPw/kudTrsJCZU9vN4SUL4te8J7+XDD+kc4AYOxhFoYVkccrXjqOlOm5ESLop
- vd39a6FFdmGDtZAkmRX5svJENDCAcNN7c5TiZ4xNjMccISD1+l+4pjo
+ bh=72QIE+AMrMAWyk2lXvXmxknHfKQAPALNIJ/b5PznC7g=;
+ b=+GoW2WdMeTypRZcK2gwqhjIcgFAcvpz2jZaxA05Pd/0iLiq2hdXpnxuv38zvLg9yi7Y9Q+sIO
+ NnHcF+Px7ZzBKef5dPDChqL8nw+nG7gU7ObIzOCAhEKMKvk1Uj0wvPa
 X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
  pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
 X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
  auth_id=774
 X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
 From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-tegra_dsi_encoder_atomic_check() computes state->period in integer
-nanoseconds via DIV_ROUND_CLOSEST(NSEC_PER_SEC, plld), which introduces
-a 50% quantization jump from 2 ns to 3 ns at plld = 400 MHz. In
-addition, mipi_dphy_timing_get_default() hardcodes timing->clkpre to 8
-(ns) instead of 8 * period (8 UI per MIPI D-PHY spec v1.2, Section 6.9,
-Table 14).
+The LG LH500WX1-SD03 is documented as a simple DSI panel, but it needs
+an init sequence, a reset line and two supplies. Give it its own schema.
 
-Whenever the byte clock period exceeds 16 ns (plld < 400 MHz),
-DSI_TIMING_FIELD(timing->clkpre, byte_period, 1) evaluates
-DIV_ROUND_CLOSEST(8, byte_period) - 1 = 0 - 1, wrapping & 0xff to 0xff
-(255 byte clocks) in DSI_PHY_TIMING_2 and causing DSI command transfers
-to time out (-ETIMEDOUT).
+power-supply becomes vdd-supply (2.8 V) and vcc-supply (1.8 V). The
+only user is the NVIDIA SHIELD Portable, updated in this series.
 
-Convert state->period (using DIV_ROUND_CLOSEST_ULL(1000000000000ULL,
-plld)) and the Tegra-private mipi-phy timing table/validator to
-picoseconds, and express clkpre as 8 * period.
-
-This is a complementary fix for the LG LH500WX1-SD03 panel driver series
-(v2), whose 60 Hz mode (66347 kHz, plld = 399 MHz) triggers the bug.
-Tested on an NVIDIA SHIELD Portable (tegra114-roth) across boot and
-DPMS off/on cycles.
-
-Fixes: dec727399a4b ("drm/tegra: Add DSI support")
 Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
-I wrote the timing conversion and T_CLK-PRE changes. An AI assistant
-helped diagnose the integer-ns rounding and T_CLK-PRE underflow, drafted
-this commit message, and ran the builds and on-device tests.
----
- drivers/gpu/drm/tegra/dsi.c      | 19 ++++++-----
- drivers/gpu/drm/tegra/mipi-phy.c | 72 ++++++++++++++++++++--------------------
- drivers/gpu/drm/tegra/mipi-phy.h |  2 +-
- 3 files changed, 47 insertions(+), 46 deletions(-)
+ .../bindings/display/panel/lg,lh500wx1-sd03.yaml   | 66 ++++++++++++++++++++++
+ .../bindings/display/panel/panel-simple-dsi.yaml   |  2 -
+ 2 files changed, 66 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/tegra/dsi.c b/drivers/gpu/drm/tegra/dsi.c
-index b5806a53e75a..fd37ef3bb80d 100644
---- a/drivers/gpu/drm/tegra/dsi.c
-+++ b/drivers/gpu/drm/tegra/dsi.c
-@@ -785,18 +785,19 @@ static void tegra_dsi_soft_reset(struct tegra_dsi *dsi)
- 		tegra_dsi_soft_reset(dsi->slave);
- }
- 
--static struct drm_connector_state *
--tegra_dsi_connector_create_state(struct drm_connector *connector)
-+static void tegra_dsi_connector_reset(struct drm_connector *connector)
- {
--	struct tegra_dsi_state *state;
-+	struct tegra_dsi_state *state = kzalloc_obj(*state);
- 
--	state = kzalloc_obj(*state);
- 	if (!state)
--		return ERR_PTR(-ENOMEM);
-+		return;
- 
--	__drm_atomic_helper_connector_state_init(&state->base, connector);
-+	if (connector->state) {
-+		__drm_atomic_helper_connector_destroy_state(connector->state);
-+		kfree(connector->state);
-+	}
- 
--	return &state->base;
-+	__drm_atomic_helper_connector_reset(connector, &state->base);
- }
- 
- static struct drm_connector_state *
-@@ -816,10 +817,10 @@ tegra_dsi_connector_duplicate_state(struct drm_connector *connector)
- }
- 
- static const struct drm_connector_funcs tegra_dsi_connector_funcs = {
-+	.reset = tegra_dsi_connector_reset,
- 	.detect = tegra_output_connector_detect,
- 	.fill_modes = drm_helper_probe_single_connector_modes,
- 	.destroy = tegra_output_connector_destroy,
--	.atomic_create_state = tegra_dsi_connector_create_state,
- 	.atomic_duplicate_state = tegra_dsi_connector_duplicate_state,
- 	.atomic_destroy_state = drm_atomic_helper_connector_destroy_state,
- 	.late_register = tegra_dsi_late_register,
-@@ -1013,7 +1014,7 @@ tegra_dsi_encoder_atomic_check(struct drm_encoder *encoder,
- 	 * Compute bit clock and round up to the next MHz.
- 	 */
- 	plld = DIV_ROUND_UP(state->bclk * 8, USEC_PER_SEC) * USEC_PER_SEC;
--	state->period = DIV_ROUND_CLOSEST(NSEC_PER_SEC, plld);
-+	state->period = DIV_ROUND_CLOSEST_ULL(1000000000000ULL, plld);
- 
- 	err = mipi_dphy_timing_get_default(&state->timing, state->period);
- 	if (err < 0)
-diff --git a/drivers/gpu/drm/tegra/mipi-phy.c b/drivers/gpu/drm/tegra/mipi-phy.c
-index 4fe05f2df637..60f0c34e2265 100644
---- a/drivers/gpu/drm/tegra/mipi-phy.c
-+++ b/drivers/gpu/drm/tegra/mipi-phy.c
-@@ -17,20 +17,20 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- 				 unsigned long period)
- {
- 	timing->clkmiss = 0;
--	timing->clkpost = 70 + 52 * period;
--	timing->clkpre = 8;
--	timing->clkprepare = 65;
--	timing->clksettle = 95;
-+	timing->clkpost = 70000 + 52 * period;
-+	timing->clkpre = 8 * period;
-+	timing->clkprepare = 65000;
-+	timing->clksettle = 95000;
- 	timing->clktermen = 0;
--	timing->clktrail = 80;
--	timing->clkzero = 260;
-+	timing->clktrail = 80000;
-+	timing->clkzero = 260000;
- 	timing->dtermen = 0;
- 	timing->eot = 0;
--	timing->hsexit = 120;
--	timing->hsprepare = 65 + 5 * period;
--	timing->hszero = 145 + 5 * period;
--	timing->hssettle = 85 + 6 * period;
--	timing->hsskip = 40;
-+	timing->hsexit = 120000;
-+	timing->hsprepare = 65000 + 5 * period;
-+	timing->hszero = 145000 + 5 * period;
-+	timing->hssettle = 85000 + 6 * period;
-+	timing->hsskip = 40000;
- 
- 	/*
- 	 * The MIPI D-PHY specification (Section 6.9, v1.2, Table 14, Page 40)
-@@ -43,14 +43,14 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- 	 * not parameterize on anything other that period, so this code will
- 	 * assumes that reverse-direction HS mode is supported and uses n = 4.
- 	 */
--	timing->hstrail = max(4 * 8 * period, 60 + 4 * 4 * period);
-+	timing->hstrail = max(4 * 8 * period, 60000 + 4 * 4 * period);
- 
--	timing->init = 100000;
--	timing->lpx = 60;
-+	timing->init = 100000000;
-+	timing->lpx = 60000;
- 	timing->taget = 5 * timing->lpx;
- 	timing->tago = 4 * timing->lpx;
- 	timing->tasure = 2 * timing->lpx;
--	timing->wakeup = 1000000;
-+	timing->wakeup = 1000000000;
- 
- 	return 0;
- }
-@@ -62,60 +62,60 @@ int mipi_dphy_timing_get_default(struct mipi_dphy_timing *timing,
- int mipi_dphy_timing_validate(struct mipi_dphy_timing *timing,
- 			      unsigned long period)
- {
--	if (timing->clkmiss > 60)
-+	if (timing->clkmiss > 60000)
- 		return -EINVAL;
- 
--	if (timing->clkpost < (60 + 52 * period))
-+	if (timing->clkpost < (60000 + 52 * period))
- 		return -EINVAL;
- 
--	if (timing->clkpre < 8)
-+	if (timing->clkpre < 8 * period)
- 		return -EINVAL;
- 
--	if (timing->clkprepare < 38 || timing->clkprepare > 95)
-+	if (timing->clkprepare < 38000 || timing->clkprepare > 95000)
- 		return -EINVAL;
- 
--	if (timing->clksettle < 95 || timing->clksettle > 300)
-+	if (timing->clksettle < 95000 || timing->clksettle > 300000)
- 		return -EINVAL;
- 
--	if (timing->clktermen > 38)
-+	if (timing->clktermen > 38000)
- 		return -EINVAL;
- 
--	if (timing->clktrail < 60)
-+	if (timing->clktrail < 60000)
- 		return -EINVAL;
- 
--	if (timing->clkprepare + timing->clkzero < 300)
-+	if (timing->clkprepare + timing->clkzero < 300000)
- 		return -EINVAL;
- 
--	if (timing->dtermen > 35 + 4 * period)
-+	if (timing->dtermen > 35000 + 4 * period)
- 		return -EINVAL;
- 
--	if (timing->eot > 105 + 12 * period)
-+	if (timing->eot > 105000 + 12 * period)
- 		return -EINVAL;
- 
--	if (timing->hsexit < 100)
-+	if (timing->hsexit < 100000)
- 		return -EINVAL;
- 
--	if (timing->hsprepare < 40 + 4 * period ||
--	    timing->hsprepare > 85 + 6 * period)
-+	if (timing->hsprepare < 40000 + 4 * period ||
-+	    timing->hsprepare > 85000 + 6 * period)
- 		return -EINVAL;
- 
--	if (timing->hsprepare + timing->hszero < 145 + 10 * period)
-+	if (timing->hsprepare + timing->hszero < 145000 + 10 * period)
- 		return -EINVAL;
- 
--	if ((timing->hssettle < 85 + 6 * period) ||
--	    (timing->hssettle > 145 + 10 * period))
-+	if ((timing->hssettle < 85000 + 6 * period) ||
-+	    (timing->hssettle > 145000 + 10 * period))
- 		return -EINVAL;
- 
--	if (timing->hsskip < 40 || timing->hsskip > 55 + 4 * period)
-+	if (timing->hsskip < 40000 || timing->hsskip > 55000 + 4 * period)
- 		return -EINVAL;
- 
--	if (timing->hstrail < max(8 * period, 60 + 4 * period))
-+	if (timing->hstrail < max(8 * period, 60000 + 4 * period))
- 		return -EINVAL;
- 
--	if (timing->init < 100000)
-+	if (timing->init < 100000000)
- 		return -EINVAL;
- 
--	if (timing->lpx < 50)
-+	if (timing->lpx < 50000)
- 		return -EINVAL;
- 
- 	if (timing->taget != 5 * timing->lpx)
-@@ -127,7 +127,7 @@ int mipi_dphy_timing_validate(struct mipi_dphy_timing *timing,
- 	if (timing->tasure < timing->lpx || timing->tasure > 2 * timing->lpx)
- 		return -EINVAL;
- 
--	if (timing->wakeup < 1000000)
-+	if (timing->wakeup < 1000000000)
- 		return -EINVAL;
- 
- 	return 0;
-diff --git a/drivers/gpu/drm/tegra/mipi-phy.h b/drivers/gpu/drm/tegra/mipi-phy.h
-index 41889a75035c..47a1dc2485de 100644
---- a/drivers/gpu/drm/tegra/mipi-phy.h
-+++ b/drivers/gpu/drm/tegra/mipi-phy.h
-@@ -13,7 +13,7 @@
-  * Alliance Specification for D-PHY, Section 5.9 "Global Operation Timing
-  * Parameters".
-  *
-- * All parameters are specified in nanoseconds.
-+ * All parameters are specified in picoseconds.
-  */
- struct mipi_dphy_timing {
- 	unsigned int clkmiss;
+diff --git a/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml
+new file mode 100644
+index 000000000000..ab56fbab6366
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.yaml
+@@ -0,0 +1,66 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/lg,lh500wx1-sd03.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: LG Corporation 5" HD TFT LCD panel
++
++maintainers:
++  - Alexandre Hamamdjian <azkali.limited@gmail.com>
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    items:
++      - const: lg,lh500wx1-sd03
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: 2.8 V analog supply
++
++  vcc-supply:
++    description: 1.8 V logic supply
++
++  backlight: true
++  port: true
++
++  reset-gpios: true
++
++required:
++  - compatible
++  - vdd-supply
++  - vcc-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/gpio/gpio.h>
++
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "lg,lh500wx1-sd03";
++            reg = <0>;
++
++            vdd-supply = <&vdd_2v8_lcd>;
++            vcc-supply = <&vcc_1v8_lcd>;
++
++            backlight = <&backlight>;
++            reset-gpios = <&gpio 59 GPIO_ACTIVE_LOW>;
++
++            port {
++                endpoint {
++                    remote-endpoint = <&dsi0_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml b/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
+index ae191bca494a..9e70fc990822 100644
+--- a/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
++++ b/Documentation/devicetree/bindings/display/panel/panel-simple-dsi.yaml
+@@ -45,8 +45,6 @@ properties:
+       - khadas,ts050v2
+         # LG ACX467AKM-7 4.95" 1080×1920 LCD Panel
+       - lg,acx467akm-7
+-        # LG Corporation 5" HD TFT LCD panel
+-      - lg,lh500wx1-sd03
+         # Lincoln LCD197 5" 1080x1920 LCD panel
+       - lincolntech,lcd197
+         # Novatek NT37700F 1080x2160 AMOLED panel
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261222-tegra-dsi-dphy-ps-37047da1dcd0
-
-Best regards,
---  
-Alexandre Hamamdjian <azkali.limited@gmail.com>
+-- 
+2.56.1
 
 
