@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874600;
-	b=a7YgCoY5UJJqsAIzWBK9AVOI+Z3k7cfIWjwvV1R0hAWR3m3+9hesA8KWLoNZ+OzwTH9d
-	 DgeWMpErKPCpCJI0mxg8/SwQCTRC6KZIA8qPbRQnt91y2bYil2ng4WgjG2Csciy+FJjjM
-	 AHqUupiR0TX2MxgXU6p5E0jmgaqqOGszy7wDuvWbE2ywcbUtgLnwAX0M8QEY9JScjHrQ4
-	 pSuDT2v7sVlXvCQLlSWGfDU7EiMWCb6XQ0efnDoGaVfQfhkC91S1mY1kOa6FPySgmUQRV
-	 at19q3IlwTGfRk+9kiNbD1YglehW4Ilj9mL/OHOVuWimCklELWITPgZb11FMMhfj3+g==
+	t=1797874757;
+	b=Yzu+FcyHqwXU8N6/uXaH7BPl3t6v83dYPa8pyOXQZ6mEzQ3cWEsRgrUAQtebsWUHIW6q
+	 +ZaKfGb0Y67IiJI1P1gH2VXrTwPoHJGSOsEL43g/iJbNHLl3MxDZAA3vhIX2eAW+VeBN+
+	 +sG8NcT34T0VY/Sk28U+LRdJmMqmKVBFtwGjbZ8B+C4IcjDlTQ/9jlhcegFBB0v44nyqf
+	 L7D3b0d++f/DK4TsorT52etOJWl+tBIYCQH44JMKuCE6cSpiIgNtzb4pA3JJeLg6EvTAe
+	 sdOOWmlw5iOeal5pKG9Hso8kW0WRBS6y8SmIYwu9Fe8XtvNifvMTjtj/pzh+pSpDr3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874757;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
-	b=pmXxsZStpG+mLXajLvItDF1Y6VyNJzINpepWw5SScpOpPUm6nO6w0RmmqTu7glO3fOMe
-	 tbELgOHon1+60MeKHCTKLjrXKx4RnEhV6muxm8O1MmxsqgrO8ipLCrn8rR2bK3k3hjsd5
-	 iIUJTYn1DmjgXS54GIr1ojuNP5NhJOkzyoI2NeQbfi4z7kGcbyg4iK+frbtwxgQs/MJwV
-	 gsVKborV3jg+K8phVYclclsnOoa/nDAS8jjsJEbG4wtwkGad/nSFIWRx+yl90HMAnqKeY
-	 TlkuijKmpYa5pgpdKnNRQVGl0bu5efSCJG3I2kJG/kM9PugQmhv2TQcBvzLxT8fwQwg==
+	bh=XDFZkPylIR1yQqZAqCgLCc5ItLDilu+HqKl8tcQMifA=;
+	b=OYMbLvRPbJ1UkQTkS288OuOcA0edYERfiiFmV9rUOMzcRw8bZVIftcJWaenduPVk2Mtp
+	 aeAirIT/6frdmdxfqOV1P1ESjYrQQ25I3xMlbSOqw2Nw0RVbJcJu0ynmzhtP6C6erl+CK
+	 NLkckDva/iTexBl6ofB9eMPVOrTEuXAmFQWy7Mt/8YFWhb3m9L8oaSn0aGgx8M6TLmFuU
+	 IW5QxkRubZ6k11xYZ2ptL/9YgWK8cXNNDxs9iwCwbI8TbMpp/I/jSvVyn2nUW7q5XQk1E
+	 H0VJTtuulaAJfrs67YIH1MFYR72mYpE6SjIsb+tn9F61A+aTTvb5IhA9p+mJLBh7u2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeiRE0gz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 014266130B8E;
-	Mon, 21 Dec 2026 17:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4185260B8339;
+	Mon, 21 Dec 2026 17:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuXUlFIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B0F11F008B5;
-	Mon, 21 Dec 2026 17:36:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeiRE0gz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5A661F000E4;
+	Mon, 21 Dec 2026 17:39:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874599;
-	bh=PRiY6a4vCgVpw+HLBvYB3W/5SkM3rQns6V+kZrxUKVo=;
+	s=k20260515; t=1797874757;
+	bh=XDFZkPylIR1yQqZAqCgLCc5ItLDilu+HqKl8tcQMifA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuXUlFIsLxEb7I5FyUeu0yjJQLxMnAvfD4tQ4l2RECDmuoTVJBTnSQmixiOopxaAN
-	 Tpr6CjvNrfs63NyoZj63ypMZRl8AYdlF4oW1ExRLJ/QBPe7gw3QQRjGKl5rWbTYMA4
-	 jWWBeVCItrbjGqvl2SNaWOxk2z+UYNOibNzcUOSBwnjsJT+6FB47n2gWFn6NZgdlof
-	 MCWVKFw47DUvGIG3rBYPTmHvvucRs1347Y+hZClvCIdn5HT1a/1hxkxBtYgt0jVMii
-	 XfrzEFS0/nD40xvIUc6OIcGhBF16qN8V9BDpjT5FGqi7g5wziVMEqnjx6pIkMbyhq7
-	 dlCxVWKx1cZyA==
+	b=LeiRE0gzoUlWJLJwq/cw9xYSlrvsaEw/lh0nw1tN0YiYWK64hdCa31an3M4MQ6xaX
+	 3G6NIcuReNxvTmYbH3meDPIefh6MkmvOvJy5v/BOrSKwT4dIG3tA/Jk1wnPa2Cav9k
+	 Moi5NsaavVUbcrKIB1pU/0GUWGBxisW/AU9YPHXTjF964CalHCeC/2Aa1TkHFOAg69
+	 XpqwizTdmnnJAblbBd9Xo9oFfvpiHNvMBXE1jOPXuSmUk99zHnaaIDIMYe7tANvLk2
+	 4FszQs7PjaVOusfJoRFOPDynPib3Ex/0Cmj+32t5JIJ4VSLAukGuUaWaskSgELTx8w
+	 YIhoVCflx8agA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
@@ -52,9 +52,9 @@ Cc: Thierry Reding <treding@nvidia.com>,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: tegra: Fix up cooling map names on Tegra194
-Date: Mon, 21 Dec 2026 12:01:12 -0500
-Message-ID: <20261221171316.1184659-757-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] arm64: tegra: Enable GPIO keys on Jetson AGX Thor
+Date: Mon, 21 Dec 2026 12:02:38 -0500
+Message-ID: <20261221171316.1184659-843-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,10 +75,12 @@ Content-Transfer-Encoding: 8bit
 
 From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit 7a58d9c9d7c15ec804c7a3cacdc39b6a4b0b93fb ]
+[ Upstream commit 973ee8b0dce11595209619303ddfba0ed7dc6a4c ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra194.
+The power and force-recovery keys are mapped to standard GPIOs so they
+can be enabled for all derived boards. In addition, the power key can be
+used to wake the system from sleep, so it needs to be marked as a wakeup
+source.
 
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
@@ -86,329 +88,329 @@ Signed-off-by: Sasha Levin <sashal@kernel.org>
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `7a58d9c9d7c1` to the checked-out **Linux v7.3.6** tree. I
-compiled all three affected Jetson board DTBs before and after the
-change. The local thermal-zone schema reported four invalid cooling-map
-names on each original DTB and produced no diagnostics on any patched
-DTB. The decoded trees differed only in those four names. This is a
-verified Device Tree correction for existing hardware, with low
-regression risk.
+I recommend backporting `973ee8b0dce1` to the checked-out **Linux
+v7.3.6** tree. The Jetson AGX Thor Developer Kit already has both
+physical buttons, and this kernel already maps the power-button GPIO to
+wake event 5. Its board DTB omits the declarations that let `gpio-keys`
+report the buttons and arm the power key during suspend. The patch
+applies without adjustment, and the compiled Thor DTB gains only the
+intended key node. Physical button operation and suspend/resume were not
+tested. [NVIDIA hardware guide](https://docs.nvidia.com/jetson/agx-thor-
+devkit/user-guide/latest/hardware_layout.html) · [Local PMC wake
+table](/home/sasha/linux-cve/drivers/soc/tegra/pmc.c:4787)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`. Action `Fix up`. The stated
-intent is to correct Tegra194 cooling-map node names. |
-| 1.2 Tags | The sole trailer is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no `Fixes`, `Reported-by`, `Tested-by`,
-`Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author says cooling-map nodes should use the `map-`
-prefix. The message gives no affected version, runtime symptom, crash,
-or user report. The local schema and validation results establish the
-specific defect. |
-| 1.4 Hidden fix | The naming change fixes a reproducible schema
-violation. Inspection of the thermal driver found no dependency on the
-individual map names that would explain a fan-control failure. |
+| 1.1 | Subsystem `arm64: tegra`. Action `Enable`. The stated intent is
+to expose the Thor power and force-recovery keys and designate the power
+key as a wake source. |
+| 1.2 | The sole trailer is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. The commit has no `Fixes`, `Reported-by`,
+`Tested-by`, `Reviewed-by`, `Acked-by`, `Link`, or `Cc` trailer. |
+| 1.3 | The author identifies fixed GPIO wiring shared by boards derived
+from this design. The message describes the missing hardware
+declarations and power-key wake capability. It gives no crash,
+reproduction report, or affected version. |
+| 1.4 | This is explicit board enablement that corrects an incomplete
+description of shipping hardware. NVIDIA identifies both buttons on the
+kit and documents the power button as a deep-sleep wake source.
+[Hardware layout](https://docs.nvidia.com/jetson/agx-thor-devkit/user-
+guide/latest/hardware_layout.html) · [Thor power-management guide](https
+://docs.nvidia.com/jetson/archives/r38.2/DeveloperGuide/SD/PlatformPower
+AndPerformance/JetsonThor.html) |
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | `tegra194-p2972-0000.dts` and
-`tegra194-p3509-0000.dtsi` each change by `+4/−4`, for `+8/−8` total.
-There is one hunk per file. Both edit board data. No function changes. |
-| 2.2 Before and after | Each hunk renames `cpu-critical`, `cpu-hot`,
-`cpu-active`, and `cpu-passive` to their `map-*` equivalents. The four
-`trip` phandles still refer to the same trips, and the respective fan
-state pairs remain `3/3`, `2/2`, `1/1`, and `0/0`. |
-| 2.3 Mechanism | The local `cooling-maps` schema sets
-`additionalProperties: false` and defines map children with
-`^map[-a-zA-Z0-9]*$`. All four original names fail that expression. All
-four replacements match. |
-| 2.4 Quality and risk | The change is minimal. Comparing the complete
-decompiled DTBs confirmed that only the four node names changed per
-board. The compatibility consideration is software or an overlay that
-addresses a node by its old literal path. I found no such reference in
-the searched kernel sources. |
+| 2.1 | `tegra264-p4071-0000+p3834.dtsi` gains 23 lines. `tegra264.dtsi`
+gains one. There are no deletions or changed functions. Both files are
+in the NVIDIA arm64 DT directory. |
+| 2.2 | The first board hunk imports the input constants. The second
+adds two active-low `EV_KEY` inputs on the always-on GPIO controller.
+EE.1 reports `KEY_SLEEP` for force recovery. AA.5 reports `KEY_POWER`,
+with `wakeup-source` and `EV_ACT_ASSERTED`. The SoC hunk imports the
+Tegra264 GPIO definitions used by the board. |
+| 2.3 | The defect is a missing DT description. Before the patch, the
+compiled board tree supplied no `gpio-keys` device for these buttons.
+With it, the existing driver can register both inputs and select the
+falling edge of AA.5 for wakeup. [GPIO keys driver](/home/sasha/linux-
+cve/drivers/input/keyboard/gpio_keys.c:599) |
+| 2.4 | The properties match the existing binding, both offsets fit
+their GPIO ports, and the PMC independently identifies AA.5 as the power
+wake input. The remaining risk is board-level behavior, principally
+physical wiring and wake operation. [Binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/input/gpio-keys.yaml:82) · [GPIO
+port definitions](/home/sasha/linux-cve/drivers/gpio/gpio-
+tegra186.c:1384) |
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame and first release | On P2972, blame traces the names to
-`cfe3af19d958`, first released in v5.0. On P3509, current-file blame
-points to `1cab0a51f62a`, which moved existing data into the shared
-include in v5.12. Blaming the preceding board file traces the names to
-`3f9efbbe57bc`, first released in v5.9. The schema gained its explicit
-rejection of unmatched children in `e62fc1821363`, first released in
-v6.4. |
-| 3.2 `Fixes` target | No `Fixes` trailer was supplied. Blame and
-release-ancestry checks independently established the provenance above.
-|
-| 3.3 File history | `fe57ff5365c9` previously corrected thermal
-**zone** names. The current checkout still contains all eight old
-**map** names. The more recent board-file history includes interrupt-
-flag and whitespace changes. |
-| 3.4 Author | `MAINTAINERS` lists Thierry Reding and Jonathan Hunter
-for Tegra architecture support. Reding authored the original P2972
-thermal-zone commit and has recent NVIDIA DTS contributions in this
-checkout. |
-| 3.5 Prerequisites | Both local file blobs exactly match the upstream
-patch preimages. The patch applies independently of the other two
-submissions in its series. |
+| 3.1 | `f369289d46e7` introduced the Thor board description without
+keys. It is absent from v7.0 and present in v7.1-rc1 and local `HEAD`,
+placing the omission in the initial v7.1 board support. Blame attributes
+the later fan context to `a93db5724ada` and the SoC include context to
+`65ef237e4810`. |
+| 3.2 | There is no `Fixes:` target to follow. The board-creation commit
+and its ancestry establish when the omission began. |
+| 3.3 | Local board-file history contains the original board support and
+the PWM fan addition. The file history also identifies `c70e6bc11d20`,
+which supplied the Tegra264 GPIO controllers. The candidate was posted
+as patch 2 of 2. |
+| 3.4 | Thierry Reding is a listed Tegra architecture maintainer. His
+local NVIDIA DTS history includes the original Thor board, its PWM fan,
+and Tegra264 PCIe support. [MAINTAINERS](/home/sasha/linux-
+cve/MAINTAINERS:26866) |
+| 3.5 | The GPIO-controller commit and `91d5b17fd387`, which populated
+Tegra264 PMC wake events, are both ancestors of local `HEAD`. Companion
+patch `3ee453a3dd11` standardizes recovery-key codes on Tegra210 and
+Tegra234. The Thor patch builds independently of it. |
 
-### Phase 4 — Mailing-list research
+### Phase 4 — Mailing list
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID.
-`b4 dig -a` found one revision, v1, posted September 2, 2026 as patch
-1/3. The retrieved thread contains the three submissions and Reding’s
-application acknowledgment. It contains no objection, requested
-revision, or stable nomination. [Original submission and thread](https:/
-/lore.kernel.org/all/20260902144240.766879-1-thierry.reding@kernel.org/)
-|
-| 4.2 Recipients and review | `b4 dig -w` identified Thierry Reding, Jon
-Hunter, and `linux-tegra@vger.kernel.org`. Both listed Tegra maintainers
-were included. The retrieved thread contains no independent review or
-test acknowledgment. |
-| 4.3 Bug report | The commit has no report link or reporter trailer,
-and the original thread describes no field failure. The schema
-diagnostic was independently reproduced locally. |
-| 4.4 Series | Patches 2/3 and 3/3 make analogous changes to Tegra186
-and Tegra210 in separate files. The Tegra194 validation test passed with
-patch 1/3 alone. |
-| 4.5 Stable discussion | The stable-inbox subject query and stable-
-recipient searches returned no matching messages. Direct web access to
-the archive was unavailable, so I also queried it with the public-inbox
-client used by `b4`. No stable-specific rationale was verified. |
+| 4.1 | `b4 dig` recovered the August 27, 2026 v1 submission. The
+original thread contains the cover letter and two patches. It contains
+no reply, objection, test report, or stable nomination. The posted and
+committed additions match line for line. Their patch IDs differ because
+the committed hunk has different surrounding context. [Original
+submission](https://lore.kernel.org/linux-tegra/20260827-tegra264-gpio-
+keys-v1-2-89518c5fb29f@nvidia.com/) |
+| 4.2 | `b4 dig -w` identified Jonathan Hunter, Rob Herring, Krzysztof
+Kozlowski, Conor Dooley, and the `devicetree`, `linux-tegra`, and
+`linux-kernel` lists among the recipients. Independent review was
+unverified. |
+| 4.3 | No reporter or bug link appears in the commit or recovered
+thread. An affected-user count is unavailable. |
+| 4.4 | `b4 dig -a` found v1 only. Patch 1 changes four files for other
+boards and supplies no definition consumed by patch 2. [Series cover
+letter](https://lore.kernel.org/all/20260827-tegra264-gpio-
+keys-v1-0-89518c5fb29f@nvidia.com/) |
+| 4.5 | Stable-list searches for the subject and Thor button terms
+returned no matches. No stable-specific objection or nomination was
+found in those searches. |
 
 ### Phase 5 — Code semantics
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Modified functions | None. The relevant consumer is the existing
-OF thermal cooling-map parser in `drivers/thermal/thermal_of.c`. |
-| 5.2 Callers | During thermal zone or cooling-device registration,
-`__thermal_zone_cdev_bind()` invokes `tz->ops.should_bind` for each
-trip. The OF registration code assigns `thermal_of_should_bind()` to
-that callback. |
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` walks its children and reads
-`trip`. `thermal_of_get_cooling_spec()` reads `cooling-device` and its
-state arguments. None of these functions matches the individual child by
-name. |
-| 5.4 Reachability | The Tegra BPMP thermal probe registers the zone,
-and the PWM fan probe registers the cooling device. The naming defect is
-directly observable when validating the board DTB. No unprivileged
-runtime trigger or cooling malfunction was established. |
-| 5.5 Similar patterns | The local Tegra186 and Tegra210 board sources
-also contain `cpu-*` map names. Their separate patches explain the
-series structure. Searches of the Tegra sources, thermal driver, and PWM
-fan driver found the old names only in board declarations. |
+| 5.1 | No functions change. The relevant existing entry points are
+`gpio_keys_probe()`, `gpio_keys_gpio_isr()`, and `gpio_keys_suspend()`.
+|
+| 5.2 | The platform driver matches `compatible = "gpio-keys"`. Probe
+parses the child nodes and calls `gpio_keys_setup_key()` for each. The
+IRQ handler runs on button transitions. The PM callback runs during
+system suspend. [Driver registration](/home/sasha/linux-
+cve/drivers/input/keyboard/gpio_keys.c:1104) |
+| 5.3 | Setup obtains each GPIO, calls `gpiod_to_irq()`, and requests
+the IRQ. Probe registers the input device. When device wakeup is
+enabled, suspend calls `gpio_keys_enable_wakeup()`, which arms only
+marked buttons through `enable_irq_wake()` and programs the selected
+edge. [Probe](/home/sasha/linux-
+cve/drivers/input/keyboard/gpio_keys.c:845) · [Wake
+setup](/home/sasha/linux-cve/drivers/input/keyboard/gpio_keys.c:945) |
+| 5.4 | A physical transition reaches the GPIO ISR, debounce callback,
+GPIO state read, and `input_event()`. Userspace can consume the
+resulting input events. The wake path uses the GPIO controller’s
+`wakeup-parent` and the PMC power-event mapping. [Event
+reporting](/home/sasha/linux-cve/drivers/input/keyboard/gpio_keys.c:360)
+· [GPIO wake-parent lookup](/home/sasha/linux-cve/drivers/gpio/gpio-
+tegra186.c:1008) |
+| 5.5 | The local Tegra194 P3509 board uses the same `KEY_SLEEP`
+recovery key, `KEY_POWER` power key, and asserted-only power wake
+arrangement. [Sibling board description](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi:2264) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Local defect | `git describe HEAD` returned `v7.3.6`, at
-`1a0388846138`. Both affected files contain all four original names, and
-this checkout’s binding rejects them. |
-| 6.2 Backport difficulty | Clean application. `git apply --check
---verbose` accepted both hunks. No context adjustment or prerequisite
-commit is needed. |
-| 6.3 Equivalent fix | The original DTBs still produced the diagnostic
-on all three boards. The earlier thermal-zone rename did not resolve
-this map-name violation. |
+| 6.1 | `git describe HEAD` reports `v7.3.6`, commit `1a0388846138`. The
+unpatched P4071 DTB contains neither button. The AON GPIO controller,
+PMC wake parent, GPIO header, and input binding are present. [Local SoC
+description](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra264.dtsi:3388) |
+| 6.2 | `git apply --check` passed. I applied the exact commit diff to a
+temporary copy of the local sources and compiled both listed Tegra264
+DTBs before and after. All four compilations completed without
+diagnostics. The P4071 DTB gained only `/gpio-keys` and its children.
+The P3971 DTB was byte-identical. |
+| 6.3 | Path-limited history and the decompiled baseline DTB show no
+equivalent board fix. The local PMC mapping supplies the wake route, but
+the baseline DTB supplies no button for `gpio-keys` to arm. |
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** under the requested classification.
-The change is confined to arm64 NVIDIA Tegra194 board descriptions. |
-| 7.2 Activity | The last 20 local NVIDIA DTS commits include board
-additions, interrupt fixes, and Tegra194 and Tegra264 updates. The
-directory is active. Blame separately establishes the age of these
-particular mappings. |
+| 7.1 | **PERIPHERAL, board-specific.** The change affects the arm64
+NVIDIA hardware description. The local DTS Makefile builds the affected
+P4071 board under `CONFIG_ARCH_TEGRA_264_SOC`. [DTS
+Makefile](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:39)
+|
+| 7.2 | The latest 20 local NVIDIA DTS commits show active development,
+including Tegra264 PCIe, PWM, pinctrl, interrupt corrections, and the
+Thor fan. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Population | Three DTBs selected by `CONFIG_ARCH_TEGRA_194_SOC`
-consume these files: Jetson AGX Xavier Developer Kit, Jetson Xavier NX
-Developer Kit with SD card, and Jetson Xavier NX Developer Kit with
-eMMC. |
-| 8.2 Trigger | Validating any of the three original DTBs against the
-local thermal-zone binding reproduced the diagnostic. The check requires
-neither Tegra hardware nor a timing condition. |
-| 8.3 Severity | **LOW.** Each original DTB compiled successfully and
-generated one thermal-schema diagnostic listing the four invalid names.
-No runtime failure was verified. |
-| 8.4 Risk–benefit | The benefit is concrete for board maintainers and
-users validating these DTBs. Regression risk is low because the compiled
-cooling properties and the driver’s lookup inputs are preserved. Out-of-
-tree consumers of literal node paths remain unverified. |
+| 8.1 | The affected population is users booting the P4071/P3834 Thor
+board DTB with GPIO input support. The resolved local arm64 defconfig
+enables Tegra264, Tegra GPIO, the Tegra PMC, GPIO keys, evdev, and
+suspend. |
+| 8.2 | Ordinary physical button use exercises the input path. Power-
+button wake additionally requires suspend and enabled device wakeup. A
+person at the board can press the keys without kernel privileges. No
+timing race is involved. |
+| 8.3 | **MEDIUM.** The stock DTB omits two physical input controls and
+leaves the documented power-button wake route unconfigured by `gpio-
+keys`. This is a user-visible functional omission. The evidence
+establishes neither a system-wide hang nor data loss. |
+| 8.4 | **Favorable for this tree.** The benefit is access to two
+existing controls and a documented wake source. Regression exposure is
+low given the board scope, existing driver and binding, clean build, and
+identical sibling DTB. Physical wake behavior remains the material test
+gap. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** Evidence for backporting includes a reproduced local
-binding violation, a clean standalone application, and successful
-before-and-after tests on every affected DTB. The limiting consideration
-is low severity. Hardware fan operation and out-of-tree overlay
-compatibility were not tested, and neither is needed to establish the
-validation fix.
+**9.1 Record:** Evidence for backporting includes documented hardware,
+the existing AA.5 wake mapping, a missing board node, compatible
+drivers, and a clean standalone build. The limitations are the narrow
+board population and lack of a hardware test or independent test report.
+The exact EE.1 wiring and end-to-end suspend/resume behavior were not
+independently measured.
 
 **9.2 Record:**
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | All three compiled DTBs passed
-the targeted thermal-schema check after the rename. |
-| Fixes a real bug affecting users | PASS | The validator identified the
-four invalid names on each affected board before the change. |
-| Fixes an important runtime issue | FAIL | The demonstrated impact is a
-schema diagnostic. No crash, corruption, hang, or hardware malfunction
-was established. |
-| Small and contained | PASS | Eight names across two board files,
-`+8/−8`. |
-| No new features or APIs | PASS | The change corrects existing node
-names and preserves the compiled property values. |
-| Applies to the local tree | PASS | Exact preimage matches and
-successful `git apply --check`. |
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS** for DT correctness and
+build testing. The compiled GPIO references, polarity, event codes, and
+wake properties match the intended declarations. Hardware testing
+remains unverified. |
+| 2. Fixes a real user-visible problem | **PASS**. The baseline DTB
+omits both documented buttons from the GPIO input path. |
+| 3. Important issue | **PASS**. A documented power-button wake method
+is a meaningful board function. Severity is **MEDIUM**. |
+| 4. Small and contained | **PASS**. Twenty-four additions in two DTS
+includes, with no driver changes. |
+| 5. No new feature or API | **PASS** under the requested existing-
+hardware DT exception. It uses established event codes, properties, and
+drivers. |
+| 6. Applies to this checkout | **PASS**. The exact patch applied and
+the affected DTB compiled without adjustment. |
 
-**9.3 Record:** The applicable exception is a **Device Tree correction
-for existing hardware**. Ordinary DTB compilation already succeeded. The
-demonstrated improvement is conformance to the binding shipped in this
-tree.
+**9.3 Record:** The applicable exception is a **device-tree update for
+existing hardware**. The local stable rules also recognize fixes with
+concrete user benefit. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.4 Record:** The verified DT defect, low regression risk, and absence
-of prerequisite changes justify backporting this commit to v7.3.6.
+**9.4 Record:** Backport the candidate on its own to the checked-out
+v7.3.6 tree.
 
 ### Verification
 
-- **Phase 1.** Checked the repository root, Makefile version, `git
-  describe HEAD`, and commit identity. Path-limited subject searches
-  located the upstream commit on `origin/master`. `git show
-  --format=fuller` verified its author, body, and sole trailer. The
-  matching project directory had no memory index.
-- **Phase 2.** Inspected both Git hunks, their blob IDs, and the diff
-  statistics. Read the local map-name expression and its
-  `additionalProperties` constraint. [Thermal-zone
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187)
-- **Phase 3.** Ran line-limited blame on both current files and the
-  P3509 predecessor. Inspected the introducing, move, binding, and
-  earlier zone-rename commits. Used `git merge-base --is-ancestor`
-  against release tags and `HEAD`, path-limited file and author
-  histories, and `MAINTAINERS` to verify release boundaries, local
-  ancestry, and ownership. [Tegra maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:26866)
-- **Phase 4.** Ran `b4 dig`, `-a`, `-w`, and `-m`, then read all four
-  messages in the saved thread. Direct archive web requests failed,
-  including HTTP 403 on the stable search. After correcting an initial
-  client-configuration error, the public-inbox subject search retrieved
-  the original thread and the stable-specific queries returned no
-  matches. [Patch thread](https://lore.kernel.org/all/20260902144240.766
-  879-1-thierry.reding@kernel.org/)
+- **Phase 1.** Located the upstream commit by subject and board path.
+  `git show` confirmed the author, message, and sole trailer. NVIDIA’s
+  guides confirmed the physical buttons and documented wake use.
+- **Phase 2.** `git show --numstat --patch` confirmed all three hunks
+  and the `+23/+1` counts. Compared the properties with `gpio-
+  keys.yaml`, the input constants, the Tegra264 GPIO port table, and the
+  PMC wake table.
+- **Phase 3.** Ran line-limited blame on both DTS files and the PMC
+  table, path-limited file and author logs, `git show` on the board and
+  companion commits, and `git merge-base --is-ancestor` for board
+  introduction, prerequisites, and mainline inclusion. These established
+  the introduction boundary and dependencies above.
+- **Phase 4.** Ran `b4 dig` with its default, `-a`, `-w`, and `-m`
+  modes. Direct web access to lore failed, and b4’s initial lookup
+  methods returned errors. Its fallback recovered the three-message
+  thread. Compared the mail and commit diffs directly to resolve the
+  patch-ID difference. Stable-list `lei` queries returned no matches,
+  and the exact-subject archive response said “No results found.”
 - **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified the probe, callback assignment, child
-  iteration, phandle comparisons, and state decoding. Searched for
-  sibling declarations and literal old paths. [Thermal core
-  binding](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:906) ·
-  [OF map lookup](/home/sasha/linux-
-  cve/drivers/thermal/thermal_of.c:295)
-- **Phase 6.** Compared `HEAD` blobs with the upstream parent, searched
-  local file history for related fixes, and ran `git apply --check
-  --verbose`. Both preimages matched and both hunks passed. A final
-  scoped `git diff` confirmed the board sources were untouched.
-- **Phase 7.** Inspected the last 20 commits under
-  `arch/arm64/boot/dts/nvidia`, the board model properties, the P3509
-  include sites, and the three configured DTB targets. [NVIDIA DTB
-  targets](/home/sasha/linux-cve/arch/arm64/boot/dts/nvidia/Makefile:29)
-- **Phase 8.** Used the checkout’s `dtc` to compile the three DTBs
-  before and after in a temporary directory. Decompiled all six and
-  compared each pair. Normalizing exactly four child names made each
-  pair identical. Ran `dt-validate` with the checkout’s `thermal-
-  zones.yaml` and inspected its output: three diagnostics before, zero
-  after. This test covered the thermal binding. Hardware behavior and
-  external overlays remain unverified.
-- **Phase 9.** Compared those results with the checkout’s stable rules
-  and the requested existing-hardware DT exception. The decision rests
-  on the reproduced validation defect and measured patch scope. [Local
-  stable-kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7)
+  body inspection traced platform binding, IRQ setup, input reporting,
+  suspend callbacks, and GPIO-to-PMC wake forwarding. Compared the local
+  Tegra194 sibling declaration.
+- **Phase 6.** Checked the release tag, Makefile version, include chain,
+  board history, and baseline DTB. Ran `git apply --check`, then
+  preprocessed, compiled, decompiled, and compared both Tegra264 boards
+  under `/tmp`. The Thor DTB resolved both references to `gpio_aon`,
+  with offsets **33** and **5**, active-low flags, key codes **142** and
+  **116**, and wake enabled only on power.
+- **Phases 7–8.** Checked the DTS Makefile, latest 20 subsystem commits,
+  driver Kconfig and Makefile entries, and resolved arm64 defconfig. The
+  input and wake drivers are available in that configuration.
+- **Phase 9.** Checked the local stable rules against the diff, build
+  results, and documented hardware behavior. **Unverified:** runtime key
+  events, physical EE.1 wiring, and waking a suspended Thor with this
+  patched DTB. Compilation and source inspection are the extent of the
+  local testing.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts  | 8 ++++----
- arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi | 8 ++++----
- 2 files changed, 8 insertions(+), 8 deletions(-)
+ .../dts/nvidia/tegra264-p4071-0000+p3834.dtsi | 23 +++++++++++++++++++
+ arch/arm64/boot/dts/nvidia/tegra264.dtsi      |  1 +
+ 2 files changed, 24 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-index 5462200f11767..478464464bcba 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p2972-0000.dts
-@@ -2450,22 +2450,22 @@ cpu_trip_passive: passive {
- 			};
+diff --git a/arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi b/arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi
+index 4550e843f513c..d9c2d85d9b917 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra264-p4071-0000+p3834.dtsi
+@@ -1,5 +1,8 @@
+ // SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
  
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
++#include <dt-bindings/input/linux-event-codes.h>
++#include <dt-bindings/input/gpio-keys.h>
++
+ / {
+ 	aliases {
+ 		serial0 = &{/bus@0/serial@c4e0000};
+@@ -22,4 +25,24 @@ fan: pwm-fan {
+ 		pwms = <&pwm4 0 40000>;
+ 		#cooling-cells = <2>;
+ 	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++
++		key-force-recovery {
++			label = "Force Recovery";
++			gpios = <&gpio_aon TEGRA264_AON_GPIO(EE, 1) GPIO_ACTIVE_LOW>;
++			linux,input-type = <EV_KEY>;
++			linux,code = <KEY_SLEEP>;
++		};
++
++		key-power {
++			label = "Power";
++			gpios = <&gpio_aon TEGRA264_AON_GPIO(AA, 5) GPIO_ACTIVE_LOW>;
++			linux,input-type = <EV_KEY>;
++			linux,code = <KEY_POWER>;
++			wakeup-event-action = <EV_ACT_ASSERTED>;
++			wakeup-source;
++		};
++	};
+ };
+diff --git a/arch/arm64/boot/dts/nvidia/tegra264.dtsi b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+index 6b2e3a6ab810f..db2ce0aa410e0 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra264.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra264.dtsi
+@@ -1,6 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0-only OR BSD-2-Clause
  
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-index 6f4879c49da24..569d181b2ad2d 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194-p3509-0000.dtsi
-@@ -2433,22 +2433,22 @@ cpu_trip_passive: passive {
- 			};
- 
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
- 				};
- 
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
+ #include <dt-bindings/clock/nvidia,tegra264.h>
++#include <dt-bindings/gpio/nvidia,tegra264-gpio.h>
+ #include <dt-bindings/interrupt-controller/arm-gic.h>
+ #include <dt-bindings/mailbox/tegra186-hsp.h>
+ #include <dt-bindings/memory/nvidia,tegra264.h>
 -- 
 2.53.0
 
