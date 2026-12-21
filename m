@@ -1,62 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874083;
-	b=eVtYKIXQM8dJGcqxujsZfVG2leqMTicZLd2MRxPGT++cu7Oynxn3OL3J10yuV7+/OjPp
-	 d6aKM3wpnzMP/VB08Fnjor2G3nZj/5+xaCq9UXrcjpHg/UDsVhaJLJn4TwgrUzUMdfVAQ
-	 3xkuPJsF6UikZDJaZ190SNw/nc0vfkLTZw2hEqSYKCvNj+0szgJ73L2HITV0DlLZylYKi
-	 9k6MH2kwTHY+lkD1QTEELChkLDBmm7sNPX/mdld1sNBOWNDO8hosviPBe9GhiNz7zOlXb
-	 4xGtHA+zVsZpTdRg0Tx3ExP3bPC23FKZQukZmnAEbfcw0NoofANQzPS/Nox+PPy1pvQ==
+	t=1797874344;
+	b=Zzhz5XYwkmL0yXV62aOYdco6vTlN/sq89mG/DbpjLjYjQ5+TXkcmbjSCz5z8AGjZFKeO
+	 xvu1pgOhDMC2gM2BdSWwf2kqrrIs7IEhrlngO+V/tg3Yld9qDa+/MzCtObXEGwmgqXMPd
+	 nHKrd0UZOsV7psL6wKdAJ1KfLd0fN4S97S/UjUfArdhYDA4aLbCuJCKEiYph6D4VdYDAf
+	 iQfnZNOAFq6UMt0UNx4l5osbJuako/1m4muT36/cKB2RkeewsNm/IaTn7D0CP/Xvfd7iq
+	 Qlcf3y9cWXMFm5wg5oDOHhsoTT1evFIQCwyIlzrAHI436RhBQZKW0nl/3B09rWAXBDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874083;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874344;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
-	b=rXdVRb3oitM8arzFHkv7JGPDviteUlHDIFzhKgLV7I9VKcpQBwwPaDih0iGyVX72HP8p
-	 +yJEO7c3TGVR8uxEZdKXU84MXPJHYa+j+RaHRoI03cBVUrFwAnw5kx1N+rxknR7KtzVRT
-	 v5UmHPT5OQZHKbt5x4tQyxUA2t+Bzvrbc6+zAzn9+vcefit/zmSjYHZ/TniwP3M714/YU
-	 8p7eabiygaf9Cjb8mumXLw7O0sRr9CTulBv+58YE7UvHFTIleKyx8jfED//t+d+IeinUz
-	 rFZEcv7Bw+XdZ+d+0iMX5JUAoBktKLJ86ALsdWLkkWH46jSr8ip45AiyrE0U8fmJ/1g==
+	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
+	b=xamK88/tHhAa/wr9IgLjwFg6mESxkVPMXCbQislgmczMSN8VrypkK8ENoOlB8O0Fvwkb
+	 3VFJMkH8FRUBrUmjcfIWmc96X6KQQxAC2Ku96uMm8e6X3wL+aPt2W1l7OIwDp4UfgpjoJ
+	 jSigfrkMwPIIV+ZWSymQXVYUfe/kQ2YIQBLkPs1HuN7bc4qDFu3P9XlKYueEbuW5EDo5B
+	 fkaIX88GCIFPAA1uu3mkNcfmYgjSY5MA7rMG9Euoe0u6jLuxVcchAzw/K5asB0zeuxgdl
+	 AtDjpmBXTC0wNzZl7XRt4Pp+jZXt1xwldCIfG/5dduypLQ7p+caYB8BwWvTWU2LLCfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BF66090858;
-	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8E3609CB1E;
+	Mon, 21 Dec 2026 17:32:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8111F000DB;
-	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzEMeaVg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4A5AF1F000DD;
+	Mon, 21 Dec 2026 17:32:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874083;
-	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
+	s=k20260515; t=1797874344;
+	bh=ddSq+Km3oSe5aNUrAaIkwlbj1wsLWzNIfgKR2OO2fs8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IkhIOtMx391OVyg9XcMpUiyNovsESc30lIFpuBnOa6NdAIHYcqYAyezqVfNWvVMWi
-	 81DyAptJvXjGwsRbnfagVN7GBEslRKWTgMhag3D1X6YYn4C9FSBDPROkB/kPdR9VsR
-	 P0BqKMCyns2oPNa9bo0Qqybxa44LnDNl3PEyoFnewkLlKmYXyssi7QakrWbrPBMCCT
-	 FOHX3nMvzUTvdchwYHrPfdgd/sfO8cF7qK1LWRcqf8C0Px8joFmWfhss8ViXzkY0dG
-	 fzOK1scjYOn6aZWGlNTdrt4yJy/J9+OarW/77YhDhgJlHKXO3EDcHK/N7MTK+upmfc
-	 3cQsI+B0RN/cw==
+	b=EzEMeaVg+/pY8zQ/lFDoysUv59qI/JBUfAE3pvzxjg1MKRjy4uxwgqQ8+HOASIMlD
+	 aApDU/6FJxIqpBo2L2aVM3E+8acBQahTNFZv92eNDbr2sKTQ4rsldOcX39JKY4q8yH
+	 F1Vdrc1KeG82HRDxs42M4xUhLvUZcrW4r+6eIOxoJNb04EsnznoZDrZaQFP6ve3m9Y
+	 v4e5+XM7XgEPNTQn7NKz+9p4P8P1qtOIDLj0R2BHHsujiTiB6wsMs9mET4J1p5LhBn
+	 Lt8Li9gA3TQsyHXL96sHmb7/b5md6me/ROcznoHOm2GvH99J+W889xduW5qgYwz/IG
+	 omvsJe0WHdPBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
-	Sheetal <sheetal@nvidia.com>,
-	Takashi Iwai <tiwai@suse.de>,
+Cc: Aaron Kling <webgeek1234@gmail.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	perex@perex.cz,
-	tiwai@suse.com,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
 	thierry.reding@gmail.com,
 	jonathanh@nvidia.com,
-	alsa-devel@alsa-project.org,
+	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/tegra: Add Tegra268 HDMI/DP codec ID
-Date: Mon, 21 Dec 2026 11:56:25 -0500
-Message-ID: <20261221171316.1184659-470-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Enable DMA Support on Tegra194 QSPI
+Date: Mon, 21 Dec 2026 11:58:45 -0500
+Message-ID: <20261221171316.1184659-610-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -75,287 +74,403 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
+From: Aaron Kling <webgeek1234@gmail.com>
 
-[ Upstream commit 42bbdb212cb37d3653ef7542114b8cd3e6263657 ]
+[ Upstream commit 9263ab9369b26dd8b8f210e114084640bf9bf5b1 ]
 
-The Tegra268 HDMI/DP HDA codec reports codec ID 0x10de0037, which is
-not present in the Tegra HDMI codec driver's device table. Add this
-ID so the driver can bind to the Tegra268 codec.
+Without dma enabled pio mode is used and flash storage such as the one
+on the p3668 module times out and cannot complete any transfers. In some
+cases, these timeouts cause hangs and cbb faults.
 
-Tegra268 uses the same HDMI/DP codec programming model as Tegra234.
-Reuse MODEL_TEGRA234 to enable DP MST, dynamic pin output assignment
-and HDMI interrupt trigger control for Tegra268.
-
-Signed-off-by: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
-Signed-off-by: Sheetal <sheetal@nvidia.com>
-Link: https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com
-Signed-off-by: Takashi Iwai <tiwai@suse.de>
+Signed-off-by: Aaron Kling <webgeek1234@gmail.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `42bbdb212cb37` to the checked-out v7.3.6 tree.** Its Tegra
-HDMI driver already implements the required codec model, but its device
-table cannot match `0x10de0037`. The patch applies cleanly and the
-patched driver object compiles. A test using v7.3.6’s actual HDA
-matching function confirmed that the new ID selects `MODEL_TEGRA234` and
-all 13 existing entries retain their mappings. Physical playback on
-Tegra268 remains unverified.
+The Tegra194 QSPI nodes in this 7.3.6 tree still have no DMA channels,
+so the SPI NOR on the Jetson Xavier NX board stays in PIO and times out.
+The driver change this device-tree update depends on is already present,
+and the four-line addition matches the hardware description that landed
+upstream.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `ALSA: hda/tegra`. Action `Add`. The stated
-  intent is to bind the existing Tegra HDMI/DP driver to the Tegra268
-  codec.
-- **1.2 Record:** The trailers, in order, are `Signed-off-by: Anupama
-  Kunkulagunta <akunkulagunt@nvidia.com>`, `Signed-off-by: Sheetal
-  <sheetal@nvidia.com>`, `Link:
-  https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com`,
-  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
-  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
-  `Cc` trailers. [Original submission](https://patch.msgid.link/20261104
-  102955.1089991-1-sheetal@nvidia.com)
-- **1.3 Record:** The author identifies the hardware-reported ID and
-  states that Tegra268 uses Tegra234’s programming model. The described
-  failure is specific to driver binding. The message gives no affected
-  kernel version, crash trace, or playback test result.
-- **1.4 Record:** The subject describes the change directly. It corrects
-  a missing device match without changing executable code.
+**Step 1.1**
+Record: [arm64: tegra / device tree] [Enable] [DMA on both Tegra194 QSPI
+controllers]. The verb is “enable,” but the body describes a hardware
+failure, not a new feature.
 
-### Phase 2 — Diff
+**Step 1.2**
+Tags present:
+- `Signed-off-by: Aaron Kling <webgeek1234@gmail.com>` (author)
+- `Signed-off-by: Thierry Reding <treding@nvidia.com>` (Tegra
+  maintainer, applied the patch)
 
-- **2.1 Record:** One file, `sound/hda/codecs/hdmi/tegrahdmi.c`, changes
-  by **+1/−0**. The sole hunk edits `snd_hda_id_tegrahdmi[]`. No
-  function changes.
-- **2.2 Record:** Before the patch, an ordinary lookup of `0x10de0037`
-  reaches the table terminator. Afterward, it finds the new entry with
-  `driver_data = MODEL_TEGRA234`. This affects normal codec enumeration.
-  [Local table]( /home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:292) · [HDA
-  matcher](/home/sasha/linux-cve/sound/hda/common/bind.c:21)
-- **2.3 Record:** This is a hardware-identification fix. The existing
-  probe sets `dp_mst`, `dyn_pin_out`, and `hdmi_intr_trig_ctrl` when the
-  matched model is `MODEL_TEGRA234`. [Tegra probe](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:261)
-- **2.4 Record:** Regression risk is very low for existing devices. The
-  vendor/codec ID match is exact, and the test preserved every earlier
-  mapping. The remaining hardware-specific uncertainty is whether
-  Tegra268 behaves as the author describes during playback.
+No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-by:`,
+`Link:`, or `Cc: stable`. Absence of `Fixes:` and `Cc: stable` is
+expected for this review. No syzbot report.
 
-### Phase 3 — Git history
+**Step 1.3**
+Record: Without `dmas` / `dma-names`, the controller stays in PIO. SPI
+NOR on the p3668 module (Jetson Xavier NX) cannot finish transfers: they
+time out, and some timeouts hang the machine with CBB (control-backbone)
+faults. Root cause given by the author: PIO is used because DMA was
+never described in the SoC dtsi. No kernel version range is stated in
+the message.
 
-- **3.1 Record:** Blame attributes the split Tegra table to
-  `73cd0490819d2` and the present model-selection code to
-  `ad781b550f9a8`. This driver path and model check are present in
-  v6.17. A missing ID has no line to blame, and the history examined
-  identifies no commit that removed `0x10de0037`. There is no
-  established regression-introduction release.
-- **3.2 Record:** There is no `Fixes` target to follow. The
-  superficially similar `1148bb0c5827e` restored Tegra IDs `0x10de0033`
-  and `0x10de0035`.
-- **3.3 Record:** The closest local precedent is `5f4338e5633dc`, which
-  added Tegra238 to this same table with `MODEL_TEGRA234`. The candidate
-  is a standalone change.
-- **3.4 Record:** Anupama Kunkulagunta has prior sound contributions in
-  this checkout, including Tegra MVC change `116c535ea4770` and codec
-  IRQ change `b613e2b407503`. Takashi Iwai, the candidate’s committer
-  and final signatory, is a listed sound maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
-- **3.5 Record:** The upstream parent contains high-bit-rate audio
-  change `91efff289f410`, which is absent locally. It adds a separate
-  pin-setup callback. The ID entry uses none of its additions, as
-  confirmed by applying and compiling the candidate against v7.3.6
-  alone.
+The v2 cover letter (25 May 2026) adds that this is specifically the SPI
+NOR on Xavier NX, that reads and writes work once DMA is enabled, and
+that the companion driver change is required because enabling DMA
+against the SPI device’s address space produces MMU faults.
 
-### Phase 4 — Mailing-list evidence
+**Step 1.4**
+Record: This is a device-tree bug fix written as “enable.” The DMA
+engine and the `rx`/`tx` names already exist in the driver and in the
+binding. The patch only fills in the missing hardware description.
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, an unnumbered single patch submitted November 4, 2026.
-  Takashi Iwai replied that he had applied it. The two-message thread
-  contains no objections, requested changes, test results, or stable
-  nomination. [Submission](https://patch.msgid.link/20261104102955.10899
-  91-1-sheetal@nvidia.com) · [Maintainer
-  reply](https://lore.kernel.org/linux-sound/87y0b8u08g.wl-
-  tiwai@suse.de/)
-- **4.2 Record:** Original recipients included sound maintainers
-  Jaroslav Kysela and Takashi Iwai, Tegra maintainers Thierry Reding and
-  Jonathan Hunter, and the `linux-sound`, `linux-tegra`, and `linux-
-  kernel` lists. Iwai’s reply is the only review response in the
-  retrieved thread. [Original submission](https://patch.msgid.link/20261
-  104102955.1089991-1-sheetal@nvidia.com)
-- **4.3 Record:** The `Link` points to the patch submission. The archive
-  search found no separate user bug report or count of affected systems.
-- **4.4 Record:** The revision and sender searches identified one patch.
-  Neither the submission nor the reply names a companion patch.
-- **4.5 Record:** Stable-list searches for `Tegra268 HDMI codec` and
-  `0x10de0037` both returned “No results found.” [Stable archive
-  query](https://lore.kernel.org/stable/?q=0x10de0037)
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1**
+Record: One file, `arch/arm64/boot/dts/nvidia/tegra194.dtsi`, +4/−0. Two
+hunks, both in `spi@3270000` (QSPI0) and `spi@3300000` (QSPI1). Scope:
+single-file device-tree property addition.
 
-- **5.1 Record:** No function is added or modified. The affected objects
-  are the ID table, its HDA module-device-table export, and the codec
-  driver that references it. [Driver registration](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:308)
-- **5.2 Record:** `hda_bus_match()` dispatches to `hda_codec_match()`.
-  On a match, the latter saves the entry in `codec->preset`.
-  `hda_codec_driver_probe()` passes that entry to the registered
-  `tegrahdmi_probe()` callback. [Bus match](/home/sasha/linux-
-  cve/sound/hda/core/hda_bus_type.c:45) · [Probe
-  dispatch](/home/sasha/linux-cve/sound/hda/common/bind.c:124)
-- **5.3 Record:** `tegrahdmi_probe()` calls
-  `snd_hda_hdmi_generic_alloc()`, sets the three model flags, and calls
-  `tegra_hdmi_init()`. Initialization parses the codec and sets up its
-  converters and pins. [Tegra initialization and
-  probe](/home/sasha/linux-cve/sound/hda/codecs/hdmi/tegrahdmi.c:230)
-- **5.4 Record:** The Tegra controller’s probe worker calls
-  `azx_probe_codecs()` and `azx_codec_configure()`, which invokes
-  `snd_hda_codec_configure()` for each codec. Driver selection happens
-  during device setup, before an application opens an audio stream. The
-  core can try a generic fallback after a vendor match fails, so the
-  demonstrated impact is loss of the Tegra-specific path. Total audio
-  loss is unverified. [Controller worker](/home/sasha/linux-
-  cve/sound/hda/controllers/tegra.c:589) · [Per-codec
-  configuration](/home/sasha/linux-
-  cve/sound/hda/common/controller.c:1245) · [Generic
-  fallback](/home/sasha/linux-cve/sound/hda/common/bind.c:290)
-- **5.5 Record:** Five existing entries, `0x10de0031` through
-  `0x10de0035`, already use `MODEL_TEGRA234`. The candidate follows that
-  same pattern. [Local table](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:301)
+**Step 2.2**
+Before: each QSPI node has clocks, resets, and `status = "disabled"`,
+and no DMA. After: both nodes also have
 
-### Phase 6 — Local applicability
+- QSPI0: `dmas = <&gpcdma 5>, <&gpcdma 5>;` `dma-names = "rx", "tx";`
+- QSPI1: `dmas = <&gpcdma 6>, <&gpcdma 6>;` `dma-names = "rx", "tx";`
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. Both the Tegra driver and the required probe branch
-  exist. The ID is absent. [Local Makefile](/home/sasha/linux-
-  cve/Makefile:2) · [Local driver](/home/sasha/linux-
-  cve/sound/hda/codecs/hdmi/tegrahdmi.c:271)
-- **6.2 Record:** `git apply --check --verbose` succeeded at line 303
-  with a −35-line offset. The same patch applied to a temporary copy of
-  the checked-out source and compiled without edits.
-- **6.3 Record:** Searches of local HDA code and path-limited history
-  found no equivalent match for `0x10de0037`. The before-patch matcher
-  test independently confirmed the miss.
+Same channel for rx and tx, which is the pattern already used by the I2C
+and UART nodes in this file. Nodes stay disabled until a board enables
+them.
 
-### Phase 7 — Subsystem context
+**Step 2.3**
+Record: [Device-tree hardware description fix] [missing DMA request
+lines force PIO]. Category (h): hardware description, not a lock,
+refcount, or memory-safety change in C.
 
-- **7.1 Record:** ALSA HDA, NVIDIA Tegra HDMI/DisplayPort codec.
-  Criticality is **peripheral** because this change affects one hardware
-  ID.
-- **7.2 Record:** The HDA subsystem is actively maintained. Its 20 most
-  recent local commits include probe, unbind, and hardware-specific
-  fixes. The Tegra codec file itself has only four commits in the
-  checked-out history.
+**Step 2.4**
+The change is four lines and matches
+`Documentation/devicetree/bindings/spi/nvidia,tegra210-quad.yaml`:
+`dmas` is optional, `dma-names` must be `"rx", "tx"`, and `iommus` is
+forbidden on `nvidia,tegra194-qspi`. v1 had also added `iommus` and
+`dma-coherent` on the QSPI nodes; v2 dropped those, which is what the
+binding requires. Channels 5 and 6 are not used by any other `gpcdma`
+client in this dtsi, and `dma-channel-mask = <0xfffffffe>` on `gpcdma`
+only excludes channel 0. Regression risk is limited to Tegra194 boards
+that enable QSPI and then issue transfers larger than the 64-word FIFO;
+those transfers move from PIO to GPCDMA. The in-tree board that enables
+QSPI is the one the patch fixes.
 
-### Phase 8 — Impact and risk
+## Phase 3: Git history
 
-- **8.1 Record:** The affected population is systems that expose codec
-  `0x10de0037` and enable `CONFIG_SND_HDA_CODEC_HDMI_TEGRA`. [Driver
-  Kconfig](/home/sasha/linux-cve/sound/hda/codecs/hdmi/Kconfig:80)
-- **8.2 Record:** The trigger is deterministic whenever the codec is
-  enumerated and normal vendor matching runs. HDA reads the ID from the
-  codec. The traced path requires no unprivileged application action or
-  timing window. [Hardware ID read](/home/sasha/linux-
-  cve/sound/hda/core/device.c:71)
-- **8.3 Record:** **Medium severity** for affected hardware. The missing
-  match prevents the Tegra driver from selecting its display-audio
-  configuration. Neither the code change nor the report establishes a
-  crash, corruption, security issue, or complete playback failure.
-- **8.4 Record:** Benefit is direct for the affected codec. Risk to
-  other devices is very low. The before-and-after test preserved all 13
-  old entries, selected the intended model for the new ID at two
-  revision values, and left the neighboring unlisted IDs unmatched.
+**Step 3.1**
+Record: QSPI0 was added without DMA by `96ded827a2e8da` (“arm64: tegra:
+Add QSPI nodes on Tegra194”, 27 Jan 2021) and is an ancestor of HEAD.
+QSPI1’s current node text is from the 2022 sort commit `79ed18d9ece474`.
+The missing properties have been absent since the nodes were introduced.
 
-### Phase 9 — Stable rules and decision
+**Step 3.2**
+No `Fixes:` tag. Not applicable. The omission dates to the node addition
+above, not to a later regression.
 
-- **9.1 Record:** Evidence for inclusion is the verified matching
-  failure, an existing compatible model identified by the submitter, a
-  one-line diff, a clean application, a successful compile, and a
-  passing matcher test. The material limitation is the absence of a
-  Tegra268 hardware test. End-to-end board enumeration and playback
-  remain unverified.
-- **9.2 Record:** The six requested criteria are assessed below. The
-  local stable rules explicitly admit device-ID additions independently
-  of the serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+**Step 3.3**
+Recent `tegra194.dtsi` history is unrelated (SMMU, PCIe ASPM, UART DMA,
+GIC cells). `git log --grep='Tegra194 QSPI' --` those paths is empty:
+this fix is not already in the tree. It is patch 2/2 of “Enable DMA
+Support on Tegra194 QSPI.” Patch 1/2 is already here (next step).
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The driver object compiled and
-the actual matching logic passed before-and-after tests. Physical
-playback was outside the test. |
-| Fixes a real functional issue | PASS | The unpatched table misses the
-hardware ID identified in the submission. |
-| Important crash, security, corruption, or deadlock issue | FAIL | The
-established impact is hardware recognition. The device-ID exception
-applies. |
-| Small and contained | PASS | One insertion in one existing table. |
-| No new feature implementation or API | PASS | The entry selects an
-existing probe branch. |
-| Applies to the local tree | PASS | Clean application and successful
-object build on v7.3.6. |
+**Step 3.4**
+Aaron Kling is a recurring Tegra device-tree contributor in this tree
+(display SMMU, Tegra210 OPP/NVDEC, Jetson Nano), not the subsystem
+maintainer. Thierry Reding is the binding maintainer and applied this
+patch on 18 Aug 2026 (“Applied now, thanks”).
 
-- **9.3 Record:** The qualifying exception is **a new device ID for an
-  existing driver**.
-- **9.4 Record:** Include the commit as written for this checkout. No
-  prerequisite or backport adjustment was identified.
+**Step 3.5**
+Dependency: `f469138a77ac5` (“spi: tegra210-quad: Allocate DMA memory
+for DMA engine”, author date 25 May 2026, committed 1 Jun 2026) is an
+ancestor of HEAD. It is the same series’ patch 1/2 (`Suggested-by:
+Thierry Reding`). It points `dma_alloc_coherent()` / map / unmap at
+`dmaengine_get_dma_device()` so mappings use the GPCDMA device, which
+already has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-coherent`.
+The cover letter states that enabling DMA without that change causes MMU
+faults. That prerequisite is already in this tree, so the device-tree
+patch stands alone here.
 
-### Verification
+`nvidia,tegra194-qspi` uses `tegra186_qspi_soc_data`, where `has_ext_dma
+= true`. `tegra_qspi_init_dma()` calls `dma_request_chan(dev, "rx")` and
+`"tx"`. With no `dmas` property that returns an error other than
+`-EPROBE_DEFER`, the driver logs “falling back to PIO” and leaves
+`use_dma` false. Transfers then take
+`tegra_qspi_start_cpu_based_transfer()`. Timeouts hit
+`wait_for_completion_timeout()`, `WARN_ON_ONCE`, “transfer timeout”, a
+PIO stop, and `tegra_qspi_reset()`.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact subject in path-limited upstream history. Read
-the Git author, committer, full message, and trailers. Confirmed the
-commit is an ancestor of `origin/master`. |
-| 2 | Inspected `git show`, `--numstat`, the local ID macro, table, and
-probe. Confirmed one insertion and no function changes. `git diff
---check` passed. |
-| 3 | Blamed the table and model branch. Read file and author histories,
-inspected the prior ID restoration and high-bit-rate change, and checked
-ancestry with `git merge-base --is-ancestor`. The historical path lookup
-at v6.16 found no such file. The v6.17 lookup found the model check. |
-| 4 | Ran `b4 dig -c 42bbdb212cb37` with its revision, recipient, and
-mbox options. Read both thread messages. Direct archive-page fetches
-failed, but public-inbox mbox queries succeeded for the submission,
-related mail, and stable-list searches. |
-| 5 | With no semcode tool available, traced registration, matching,
-probe dispatch, controller enumeration, generic fallback, and the model
-flags through local source. Compared the five sibling model entries. |
-| 6 | Checked HEAD and the Makefile, searched local code and file
-history for the ID, and compared the local file to the upstream parent.
-Ran the apply check and compiled the patched translation unit as an
-x86-64 object using the v7.3.6 build environment. The tracked driver
-file remained unchanged. |
-| 7 | Checked `MAINTAINERS`, the 20-entry `sound/hda` history, and the
-history of `tegrahdmi.c`. |
-| 8 | Ran a host-side harness with the checkout’s `hda_codec_match()`,
-ID macros, and before-and-after tables. All assertions passed. Checked
-the host’s enumerated HDA IDs. Neither was Tegra268, so physical
-playback and generic-fallback behavior on that codec remain
-**unverified**. |
-| 9 | Checked the six criteria against the local stable rules, including
-their explicit device-ID provision. |
+## Phase 4: Mailing list
+
+`b4 dig` was not run: this commit is not in the local history and the
+review packet did not include a SHA. Lore returned HTTP 403. The thread
+was read from the openwall archive.
+
+**Step 4.1**
+Record: v2 cover https://lists.openwall.net/linux-kernel/2026/05/25/310,
+patch 2/2 at `.../309`, message id `20260525-tegra194-qspi-
+iommu-v2-2-a11c53f804b2@gmail.com`. v1 (15 May 2026) was a 3-patch
+series that also added `iommus` and `dma-coherent` on the QSPI nodes. v2
+dropped the binding patches and those properties and added the driver
+change. Thierry applied v2 unchanged on 18 Aug 2026. No NAK on v2. The
+applied text matches v2 and current mainline `tegra194.dtsi` (QSPI0 has
+`dmas = <&gpcdma 5>, <&gpcdma 5>`). No reviewer `Cc: stable` was found
+in the messages that were retrieved.
+
+**Step 4.2**
+To/Cc included Thierry Reding, Jonathan Hunter (Tegra maintainers), the
+original QSPI driver author Sowjanya Komatineni, Mark Brown (SPI), and
+the devicetree, linux-tegra, and linux-spi lists.
+
+**Step 4.3**
+No separate bugzilla or syzbot report. The cover letter is the bug
+report: every SPI NOR transfer on Xavier NX times out, and some CBB
+faults lock the unit. The author says the same series was tested on
+Tegra194 (cover letter says p3518; the patch text says p3668) and on
+Tegra210 / p3450. p3518 is not a board file in this tree. The in-tree
+Xavier NX devkit is `tegra194-p3509-0000+p3668-0000.dts`, which includes
+`tegra194-p3509-0000.dtsi` and sets `spi@3270000` okay with a
+`jedec,spi-nor` flash at 102 MHz, quad width.
+
+**Step 4.4**
+The series is two patches. Patch 1 is already in 7.3.6. Patch 2 is the
+change under review. v1’s extra IOMMU properties were intentionally not
+part of what was applied.
+
+**Step 4.5**
+No stable-list discussion was retrieved (lore 403). Nothing in the
+thread says the patch was rejected for stable.
+
+## Phase 5: Code semantic analysis
+
+**Step 5.1**
+No C function is modified. The properties are consumed by
+`tegra_qspi_init_dma()` and, once `use_dma` is set, by
+`tegra_qspi_start_transfer_one()` (`use_dma && total_fifo_words >
+QSPI_FIFO_DEPTH`, FIFO depth 64).
+
+**Step 5.2**
+`tegra_qspi_init_dma()` is called only from probe. QSPI0 is enabled by
+the p3509 carrier dtsi, which the Xavier NX developer-kit dts includes.
+QSPI1 is not enabled by any Tegra194 board dts in this tree. Both
+controllers are `status = "disabled"` in the SoC dtsi, so other Tegra194
+boards are unaffected until they enable the node.
+
+**Step 5.3**
+Probe requests the `"rx"` and `"tx"` channels from `&gpcdma`. The GPCDMA
+node is `dma-coherent` and sits on `TEGRA194_SID_GPCDMA_0`. After the
+driver fix already in this tree, coherent allocations and maps use that
+DMA engine device.
+
+**Step 5.4**
+Reachable whenever the QSPI driver probes and a SPI NOR (or other
+client) transfers. On the Xavier NX devkit that is normal boot and any
+flash access, not a debug-only path. An unprivileged user who can read
+that MTD/block device can exercise it; the failure also happens during
+normal system use of the module flash.
+
+**Step 5.5**
+Other Tegra194 peripherals in the same dtsi already use `dmas = <&gpcdma
+N>, <&gpcdma N>` with `dma-names = "rx", "tx"`. Tegra234 QSPI is a
+different design (`has_ext_dma = false`, internal DMA, `iommus` on the
+controller) and is out of scope. No second Tegra194 QSPI node was left
+without the same properties; both controllers are updated.
+
+## Phase 6: This tree
+
+**Step 6.1**
+Record: `git describe HEAD` is `v7.3.6` (`VERSION = 7`, `PATCHLEVEL =
+3`, `SUBLEVEL = 6`). Both QSPI nodes exist and still have no `dmas` /
+`dma-names` (QSPI0 at lines 916–927, QSPI1 at 1006–1017). The bug is
+present. The nodes have been in the tree since the 5.12 era.
+
+**Step 6.2**
+The surrounding properties (`resets = <&bpmp TEGRA194_RESET_QSPI0/1>;`
+then `status = "disabled";`) match the patch context. Expected to apply
+cleanly with a line-number offset. `gpcdma` exists with `#dma-cells =
+<1>`.
+
+**Step 6.3**
+No earlier “Enable DMA Support on Tegra194 QSPI” commit on these files.
+The driver half, `f469138a77ac5`, is already an ancestor. Upstream
+master already contains these four lines; 7.3.6 does not.
+
+## Phase 7: Subsystem
+
+**Step 7.1**
+Record: [arm64 Tegra device tree / SPI] [platform-specific, but the
+affected board’s on-module flash does not work]. Not core mm/vfs, and
+not a staging driver.
+
+**Step 7.2**
+`tegra194.dtsi` is still actively updated in this tree (SMMU, PCIe, UART
+DMA, GIC). The QSPI description itself has been stable and incomplete
+since 2021.
+
+## Phase 8: Impact and risk
+
+**Step 8.1**
+Record: [platform-specific] Tegra194 boards that enable QSPI. In this
+tree that is the Jetson Xavier NX developer kit (p3668 module + p3509
+carrier) SPI NOR on QSPI0.
+
+**Step 8.2**
+Trigger: any transfer while the driver is stuck in PIO because channel
+request failed. The author reports every flash transfer times out, not
+only a rare race. Not a privilege boundary; it breaks the storage device
+and can lock the machine.
+
+**Step 8.3**
+Record: [SPI transfer timeouts, controller reset, and CBB faults that
+lock the unit] [CRITICAL for that board: storage unusable and occasional
+full-system hang]. Severity is not a universal kernel oops, but it is a
+real hang and a dead storage device on a supported devkit.
+
+**Step 8.4**
+Benefit: restores the on-module flash and removes the hang on a
+supported board, using DMA the driver has implemented for years. Risk:
+four device-tree lines, channels free, binding-legal, and the MMU fix
+they depend on is already in 7.3.6. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**For backporting**
+- Real failure: flash timeouts, hangs, and CBB faults on Xavier NX.
+- Device-tree correction for hardware the driver already supports.
+  Stable rules allow this class of DT fix.
+- Four lines, no new API, no new driver, nodes remain disabled by
+  default.
+- Maintainer applied it; v2 addressed the v1 IOMMU mistake; mainline has
+  the same change.
+- The companion driver patch that prevents MMU faults is already in this
+  tree.
+- Channel IDs do not collide, and the GPCDMA mask allows them.
+
+**Against**
+- Only Tegra194 QSPI users are affected, and only one in-tree board
+  enables the controller.
+- No `Fixes:` or stable tag, and no independent syzbot report. Those are
+  not reasons to reject.
+- Cover-letter test board name p3518 does not exist in this tree; the
+  patch text and the in-tree dts both point at p3668, which is the board
+  that enables this flash.
+
+**Unresolved**
+- Could not read lore directly (HTTP 403), so review comments beyond the
+  v2 changelog, the applied reply, and v1’s diff were not read in full.
+- DMA request IDs 5 and 6 were not checked against a Tegra194 TRM. They
+  are the IDs the maintainer applied and that mainline carries, and they
+  are free in this dtsi.
+
+**Stable rules**
+1. Obviously correct and tested? **PASS** — matches the binding and
+   existing GPCDMA clients; author tested Tegra194 flash; maintainer
+   applied it.
+2. Fixes a real bug that affects users? **PASS** — Xavier NX SPI NOR
+   timeouts in this tree’s p3509 dtsi.
+3. Important? **PASS** — storage does not work; some failures lock the
+   machine (CBB).
+4. Small and contained? **PASS** — +4 lines, one file.
+5. No new features or APIs? **PASS** — describes DMA the driver already
+   requests.
+6. Applies to this tree? **PASS** — nodes and context match;
+   prerequisite `f469138a77ac5` is already present. Backporting the DT
+   change onto a tree that lacks that driver commit would fault; that is
+   not this tree.
+
+**Exception category:** device-tree fix for existing hardware.
+
+This should be backported to 7.3.6. It makes the QSPI flash on the
+Jetson Xavier NX usable and removes the PIO timeouts and CBB hangs, and
+the driver change required for those DMA mappings is already in this
+tree.
+
+Verification:
+- [Phase 1] Parsed subject and body; tags are only the author and
+  Thierry Reding sign-offs. No Fixes, Cc stable, or Reported-by.
+- [Phase 1] Cover letter at https://lists.openwall.net/linux-
+  kernel/2026/05/25/310: Xavier NX SPI NOR times out and can CBB-fault;
+  v2 dropped IOMMU properties and added the driver patch because DMA
+  without it causes MMU faults.
+- [Phase 2] Diff is +4 lines in `tegra194.dtsi`: QSPI0 GPCDMA 5, QSPI1
+  GPCDMA 6, names `rx`/`tx`.
+- [Phase 2] Binding `nvidia,tegra210-quad.yaml` allows those
+  `dmas`/`dma-names` and sets `iommus: false` for non-Tegra234
+  compatibles, including `nvidia,tegra194-qspi`.
+- [Phase 2] Grep of `tegra194.dtsi`: channels 5 and 6 are unused;
+  `gpcdma` `dma-channel-mask = <0xfffffffe>` excludes only channel 0;
+  the node has `iommus = <&smmu TEGRA194_SID_GPCDMA_0>` and `dma-
+  coherent`.
+- [Phase 3] `git blame`: QSPI0 added by `96ded827a2e8da` (2021-01-27)
+  without DMA; ancestor of HEAD.
+- [Phase 3] `git merge-base --is-ancestor f469138a77ac5 HEAD` succeeded.
+  That commit switches DMA allocations to `dmaengine_get_dma_device()`
+  and links to the v2 patch 1/2 message id.
+- [Phase 3] `tegra194-qspi` uses `tegra186_qspi_soc_data.has_ext_dma =
+  true`. `tegra_qspi_init_dma()` falls back to PIO when
+  `dma_request_chan()` fails. `tegra_qspi_start_transfer_one()` uses DMA
+  only when `use_dma` is set and the transfer exceeds `QSPI_FIFO_DEPTH`
+  (64). Timeout path logs “transfer timeout”, warns, stops PIO/DMA, and
+  resets the controller.
+- [Phase 4] v2 patch 2/2 text matches the commit under review. Thierry’s
+  18 Aug 2026 reply: “Applied now, thanks.” v1 patch 3/3 had extra
+  `iommus` and `dma-coherent` that v2 removed.
+- [Phase 4] Mainline `tegra194.dtsi` (fetched from torvalds/linux
+  master) contains `dmas = <&gpcdma 5>, <&gpcdma 5>` on `spi@3270000`.
+  This tree does not.
+- [Phase 5] `spi@3270000` is enabled with `jedec,spi-nor` in
+  `tegra194-p3509-0000.dtsi`, included by
+  `tegra194-p3509-0000+p3668-0000.dts` (Jetson Xavier NX Developer Kit).
+  No other Tegra194 board dts enables these nodes.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. Local QSPI nodes at the
+  cited lines have no DMA properties. `git log --grep='Tegra194 QSPI'`
+  on the touched paths is empty.
+- [Phase 6] p3518 does not appear under `arch/arm64/boot/dts/nvidia`.
+- [Phase 8] Failure mode is from the commit message and cover letter
+  (timeouts, hangs, CBB lockups), consistent with the PIO fallback and
+  timeout handler in `spi-tegra210-quad.c`.
+- UNVERIFIED: full lore thread (HTTP 403) and a TRM citation for GPCDMA
+  request IDs 5 and 6. Neither changes the result: the applied v2 text,
+  the binding, the free channels, and the in-tree prerequisite were
+  checked directly.
 
 **YES**
 
- sound/hda/codecs/hdmi/tegrahdmi.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/sound/hda/codecs/hdmi/tegrahdmi.c b/sound/hda/codecs/hdmi/tegrahdmi.c
-index ebb6410a48313..0b9bed98e8cdf 100644
---- a/sound/hda/codecs/hdmi/tegrahdmi.c
-+++ b/sound/hda/codecs/hdmi/tegrahdmi.c
-@@ -303,6 +303,7 @@ static const struct hda_device_id snd_hda_id_tegrahdmi[] = {
- 	HDA_CODEC_ID_MODEL(0x10de0033, "SoC 33 HDMI/DP",	MODEL_TEGRA234),
- 	HDA_CODEC_ID_MODEL(0x10de0034, "Tegra264 HDMI/DP",	MODEL_TEGRA234),
- 	HDA_CODEC_ID_MODEL(0x10de0035, "SoC 35 HDMI/DP",	MODEL_TEGRA234),
-+	HDA_CODEC_ID_MODEL(0x10de0037, "Tegra268 HDMI/DP",	MODEL_TEGRA234),
- 	{} /* terminator */
- };
- MODULE_DEVICE_TABLE(hdaudio, snd_hda_id_tegrahdmi);
+diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+index c8d754e60729b..d713d67f2611e 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+@@ -926,6 +926,8 @@ spi@3270000 {
+ 				 <&bpmp TEGRA194_CLK_QSPI0_PM>;
+ 			clock-names = "qspi", "qspi_out";
+ 			resets = <&bpmp TEGRA194_RESET_QSPI0>;
++			dmas = <&gpcdma 5>, <&gpcdma 5>;
++			dma-names = "rx", "tx";
+ 			status = "disabled";
+ 		};
+ 
+@@ -1016,6 +1018,8 @@ spi@3300000 {
+ 				 <&bpmp TEGRA194_CLK_QSPI1_PM>;
+ 			clock-names = "qspi", "qspi_out";
+ 			resets = <&bpmp TEGRA194_RESET_QSPI1>;
++			dmas = <&gpcdma 6>, <&gpcdma 6>;
++			dma-names = "rx", "tx";
+ 			status = "disabled";
+ 		};
+ 
 -- 
 2.53.0
 
