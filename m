@@ -1,96 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797816183;
-	b=iGn8Lqd7WWCgrg0XVu6AOiRIZ4xFz0nSGQwi/yhh5HoHKV/shcQaQ+eetPB4g96F0gZp
-	 0HLrn84TW52OFRXAOasquBf85pZSBLuUZZCcSIpXd8o4zYKCkj1ls8+VoRUXJqMpR9BhQ
-	 /wplxasKZ8GtQHZ2nAeP8MRyPLvRhAgr098AwkXtJhZ2axOwJc/TkMbz89gYuCtxkMN2N
-	 47SA9fr5kdklxYLoY4AylyHXVyYf4g7bp4UkTTMafN4uwx4Eioft6kY+2eu8cIcVeqcIi
-	 VAKUYaPw7/1XCQt3LD35l8lSCkUmYXu3HwGjlDPlwnZsFzfCdspwMCrYhD+VXHmEMMg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797816183;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-	b=LcRPhzvOvT6xiIky/26Y03EcW2CSFFU0LE57zJ7RkF/n4Pviniw5lntBdLhmoiuzZk6J
-	 YMViehJ6LTFmD2bhrZNTjwpJdQ5VsZxZhuOCD1tSYCjwp66aXM9GN6tjMQ9ftM/k0Rz0Q
-	 Wv/pdMxGYhyLM9EqT5iQK9numyxQXUy4/iNgSpdXplCwb6F1j8F0IR9iQFPvt2XRwNgSH
-	 KdhxEgsc+KhjV6pE37r/8X5OvTxQ4vSTljh91/WDtp6ebjdEiZohLBcxIpdAVdZw39gQs
-	 pMPR5Gs1nt4jn39MPxkOcJnmR7x+WQbO7KeXmfMhWSvm2Z3OsJ2dKGBX/BWC4My6Lfw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797820351;
+	b=IqSfz3H8GoywsgiwwbRqopFgsz8qIw04cS5B2y73n2K9MxyU4Nxpz4JyJPPv4f/24EF7
+	 T7avlTJCJk0zqTxklozE8nOSTzuz0UDW+lgKHw6qU5BQg1ui10TaAITcg+GusTUJ6S5kd
+	 dUvYCPNYLhVUZcFM8+m4vgjWOnbiBDTv+9lpmEyb6EtWnvnIljU3GkIkqNRXcupI5vKNA
+	 v8vZp+5XFp7mv+a17cL0dwBPD+PD5Z8qA/3i+7XujOlnh8ja5WWt25Gk+tuJhsi9YLxE+
+	 bZwuWmmnaufwp4ZWBN8ei0ZCKcC61U9S9dF6h8xm4+PKX4ZnwBxhbxfmGItGWqGs3cQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797820351;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jHrVimKSdcaLrI3CsziMooH/PARhpB981chpBDCCrYA=;
+	b=4j/dat4S9ybvevjEBX+c/phkEAmINh3VHxIqAAiNSnwIIYlYX6pYcK6FOZYoaubOYJKJ
+	 +a86taRP32QvyVEqrs2rR5zxm5NRsD/rADxDNVsurca4FlkflRXd96GR6n4RAjmUkxbLH
+	 KKVZLsPSP9LOnxMThx2VCHqHQk308wf1+E6ml+zXHqtvTyH+ejOuuOhf6jQLuTUd9yNNb
+	 kACUvAnlFYl6hZupay/FaC/bx60ielLVkAG1LsLwfQ7dAl7Xy/DQA0c1uj25B4PrQu2OQ
+	 wTv7+YPNHNc81uJven9j6ulHaj8vsh6bF2CV12tyETFzvnkADCbNWf27wGYtl/+Ktxw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bdq8Aq69;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D64C606A31A
+	for <linux-tegra@vger.kernel.org>; Mon, 21 Dec 2026 02:32:31 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bdq8Aq69
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797820351;
+	b=B4ahS47PS837dfBwUS4L+DcYhxYKZpZsqfdYnrmaZuvzxUerDIUcM66/1k299RHWHgxZ
+	 hU8a+i06ddDzYWQ+37fnek0+IugqcnXFXwml25fcw36muOKsUZJ9iYAc2bxDetEthM+62
+	 NLRClhPfL5BgooJrYOKheGDo3y0k66++3A3QglCuuWSdGlHkCX+ifs8gwqAuktNn2FW64
+	 LkK9SmPnzfHW6PJuSAH3x8xHK2RHG0+5UK4INF1AhmoUxlHcJPop6MfWM19SnU1ySmJYt
+	 hFvRWuAlGj3c/Cdh5CO8VZ9PBh7DYQIs2QcDH0VvfGLkmNccHyowWxWa04UMQfR0zBw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797820351;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=jHrVimKSdcaLrI3CsziMooH/PARhpB981chpBDCCrYA=;
+	b=SUcbjNnGAztnH+Iuavm9C1pkLgJvNo7xEtc+pgKrEGrg5/IBYP4PGOXZ7ivaOyUOVMvg
+	 e2zQev9PpB+HNgy1tx7XNSlXd7XE5z0ORxCelikeLy6kAtpergmlEvDiA2GiMCq+/9pQ7
+	 rgjPADNWNLZfh4fCQiplVrRyfOiB87I1oY4tpdlfR8OyIiqzdgZZa92S0MOdfbi/y2G2u
+	 ACSWLJJqvizESEKKRHEJA37caNPFJ4Pk/tCGTwBF/bAcayPw+N0H4b6taBe57fOsbfzXX
+	 YCLNPViEoflLbXUn4/c9CRaJLEPHofEQx3+gRYN6i8aXmmBmC6zao9YapKIpoV9EjqA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A587606A32F
-	for <linux-tegra@vger.kernel.org>; Mon, 21 Dec 2026 01:23:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A587606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jWj6xmO6
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-55f19d45cf4so40285791cf.0
-        for <linux-tegra@vger.kernel.org>; Sun, 20 Dec 2026 17:23:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816181; x=1798420981; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-        b=jWj6xmO6ONh0s6rusnVLnhso79AEk7AfcyXKOFB2xXdIgYZSO8XFcSszTDlaulDfiz
-         KRRNg0XDo5X4QqUfJCl2DbFfcCLHA9IduCLO1g9aqbsTAWKtdmiryBKwcmgL0hRRlP4S
-         rflBMr4GTzbpYdyRO8jeUCwIf+BbZ01+PPSsSulRCCnm2GuqORHp+GQ9xkD6ml61RbXn
-         IOBBuzwQXJ28bX8QaHCydvA3FlMb8ljSAon4oB2BcroORfBoomG3dbCMmdcXXV1P6UpD
-         kVND4t9irrQ9scwWsR19GtftfRzRSkyXbrIGDIylXnQQpny0miw0RZJRMmOj8wgxevWE
-         sc2w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816181; x=1798420981;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Cvu47+ST/CupLYY4UQ1/j+gvdvCeymYwbjqfX9GnP80=;
-        b=B/bwpREXyxefTRGsBU875N8+aFxCDSpO7tXbfy15x+/D05mmUcVJ1TDnDITZKAA7QY
-         IM8v54kADjsuXxtQl0tBfT/Z+soTZX1UWNPpqMLuFr/67lwBXi6MFZlmve9OmOjXLbwO
-         PX/Jk8Cushmn3HGH23wPKje9TNEP6yNJGnvkImXZzxtTS3LrK09ZURSnVuJFGeEaM1px
-         4FMTbMgNLPwRQMAn8yI8ipL5EFntfmQmk+zHhPbUndcvxtOJEmsasPJ0ddr+p5Qm1TwA
-         GNoZX+O7TahBoM2pCQ1yQq7fGX+o864kYdnLYAeA+cKDFWXUFoB6kN4V2t432mLi+IqF
-         f65A==
-X-Forwarded-Encrypted: i=1; AL+hErH/zOLXCAY1RpPuoKcg+gUlA8JZDJWFhqZnohI2ChKmL83j7cmzXUtPdMIplO4EA5I+ceFN2qU59SxiXw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvwvj6qEvcPVkFLXrSrpNtB4ppiL4AWz/KRlQhoeu4gqhV/Xwn
-	DKjnI1nTktuI88RR8OY1Gz8tCDOOyt9gs3lqJC7CgRn64mSg6pz7mSq6
-X-Gm-Gg: AZFdTZe2xUTFDysGdDXSCri6YC1QTEgYqlPGiWgxbsPTTxEOwcaxhzjRVsaW2GRrXtH
-	gbqUatj2bQGpVN5BPTGouhZ56GqoYHlZxENO3ykZD/g5tpeIHYg+W8jO8kvlmPMTpxtIRTChGSX
-	cpNIVdTZSrbPJ4laPc59/ICMv52jMT99VbUyqvHMRESzp4NqTPeD3uKqNssj8kHCvjgUbyO1R54
-	BJAq6eg6FVbQQAowgsuMKKmxCb6lWYg+hS19gnxBLxBc/nHdeL0zjZ7D5YITdBddo6uqHrO1CAT
-	oAdgoAEEzO/vBCCX+41r0uG/lq60yfPquOK6gw52t9Lg1X8aN7NLDFuAL08Uov8pshyr1YYYt5P
-	du03/+YddZEbcNaWnMVyHBhX/WEufa24BkbmLiE92XAZTrCdjG6nH591A1smgAk9lEpHZX9ByiL
-	+qpFFZaXu8NI1RHEKy/7x7FNlLoGKOgjFVjhGV6hPfOgmkyCgfmbUZkvyTVsXDCGosIm41XtvBm
-	YHY9D6PoWUXu5ceFzxvUZJ8WFuXXbdap3jUBTL/GaPsxxCrnTwyCbubUbfAtFZBM2RaZ67C6k9d
-	MhSVn686KO+RQ1P91RQeKRoTiXSu3qRVfOQbSrM8ZmGPTm4/fALYsxZsMEM+XRyMlTEoITERGip
-	0Qwe/vyWRPSRXxgw1Tf6fMaKVrbg2Og==
-X-Received: by 2002:a05:622a:874f:20b0:55e:299d:411b with SMTP id d75a77b69052e-5606a51c612mr78332791cf.43.1797816181354;
-        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a6824a1sm49543991cf.23.2026.12.20.17.23.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:23:01 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Dmitry Osipenko <digetx@gmail.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>,
-	Jonathan Hunter <jonathanh@nvidia.com>
-Cc: linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Yifei Gao <gyf161023@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] media: tegra-vde: Fix m2m device use-after-free on unbind
-Date: Mon, 21 Dec 2026 01:22:52 +0000
-Message-ID: <20261221012253.23359-1-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	by smtp.kernel.org (Postfix) with ESMTPS id CE8501F000D9;
+	Mon, 21 Dec 2026 02:32:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797820351;
+	bh=jHrVimKSdcaLrI3CsziMooH/PARhpB981chpBDCCrYA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Bdq8Aq69CtFnuHRJvscuNv58lFiXZlERWy/ypITj/hgFEWTJH1J7wDAiJJeXZ+DtC
+	 IV8eGF45oUVlxyjmkb5JMsEfq9ZeG2iKUvQiN2lglMiRcmHD47vgifDmnoX6bLa8d0
+	 bL+Z4Opc3Oh+bTxS8U0FkSELAi4zSE8YTBkcWOYT9/Op5Gu8lYDJb1Y4d6n18XTLxA
+	 KmqrOBG+frZ6ZNtU40q+bexJByi83XEbATzoJ+KiCkNJc7QqUEN7IC0gf1ZLIEPsZv
+	 399lgFIR0v3MzPkHwDNEUA7e+xh8RjnIgh+gHLG6AQpndcmc4XuQcPl6l6UijAL03r
+	 grJ+V8eXN312A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3146C55DDC;
+	Mon, 21 Dec 2026 02:32:30 +0000 (UTC)
+From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 09:32:29 +0700
+Subject: [PATCH v2] drm/tegra: Initialize the polling helper after the
+ outputs
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -100,83 +83,116 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-tegra-drm-hpd-poll-order-v2-1-dae8f10d075f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/42NSwqDMBBArxJm7ZROFqKueo/iIp+JpqiRiUqLe
+ PeivUCXDx7v7ZBZImdo1A7CW8wxTdAoXShwvZk6xuihUaDvuiRNNS7ciUEvI/azxzkNAybxLGh
+ tWVlLrvKBoVAwC4f4vtLP9sd5tS92y9k7jT7mJcnnem90en9sNkJCbYOl2lTBhfrRjSYON5dGa
+ I/j+AIplitk0gAAAA==
+X-Change-ID: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+To: Thierry Reding <thierry.reding@kernel.org>, 
+ Mikko Perttunen <mperttunen@nvidia.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797820349; l=2869;
+ i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
+ bh=oMoac8dz5jREQXq3Ic5Ven9IoRUiylfmDaOQMIi00Z4=;
+ b=mC6i8k3vGxPit0KKhFCzSTAyLMeiIBAgD64rkkd2bFE31j5tssF4CWti5Byov7am6I3ZCwziD
+ djyxXsDz2epCwcqiUQVfLB0J31cIIhfzM7TM2sM6DAetIrQF3/pumXK
+X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
+ pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
+X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
+ auth_id=774
+X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Reply-To: azkali.limited@gmail.com
+Content-Transfer-Encoding: 7bit
 
-tegra_vde_v4l2_deinit() frees vde->m2m before it unregisters the device
-nodes and destroys vde->wq. A decode in flight at unbind keeps running
-on vde->wq, and tegra_decode_complete() then finishes the job on the
-freed m2m device. The probe error path likewise frees vde->m2m while
-/dev/videoN is still registered.
+From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Unregister the device nodes first, suspend the m2m device so that no
-new job is started, drain vde->wq, and only then release vde->m2m.
+drm_kms_helper_poll_init() enables hotplug detection on the connectors
+it finds, but the outputs only register theirs in host1x_device_init(),
+which runs after it. Since commit 8e9c475060bf ("drm/bridge:
+display-connector: don't autoenable HPD IRQ") the HPD interrupt is
+requested disabled, so it is never enabled and a cable is never
+detected.
 
-Found by static analysis.
+The order dates from commit e2215321ff18 ("drm/tegra: Implement
+race-free hotplug detection"). Initialize the polling helper once the
+outputs are there and the initial state exists, and stop it first on
+the error path.
 
-Fixes: 24d5d2bafb46 ("media: staging: tegra-vde: Support V4L stateless video decoder API")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 ---
-Depends on "media: tegra-vde: init m2m before registering the video device"
-(https://lore.kernel.org/all/20261211152409.1718101-1-yuanfuxie@stu.pku.edu.cn/),
-not yet merged.
-The m2m core can still run job_work after v4l2_m2m_release(); that is a
-core issue and not addressed here.
-Compile-tested only.
+Tested on the NVIDIA SHIELD Portable (Tegra114) on top of v7.4-rc7: the
+HPD interrupt fires on plug and unplug, the EDID is read on plug and the
+HDMI connector status follows without a forced detect. On linux-next it
+is build tested only.
 
- .../media/platform/nvidia/tegra-vde/v4l2.c    | 20 +++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+I wrote v1. For v2 the Claude AI assistant made the reorder asked for in
+review, and ran the builds and the tests on the device.
+---
+Changes in v2:
+- Initialize the polling helper after the initial state is created, not
+  right after the outputs (Sashiko).
+- Stop it at the hub label, before the hub cleanup.
+- Reference the commit the order really dates from.
+- Link to v1: https://patch.msgid.link/20261219-tegra-drm-hpd-poll-order-v1-1-2bfb19a8fcf9@gmail.com
+---
+ drivers/gpu/drm/tegra/drm.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/nvidia/tegra-vde/v4l2.c b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-index f74b356be..0c54e782c 100644
---- a/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-+++ b/drivers/media/platform/nvidia/tegra-vde/v4l2.c
-@@ -978,7 +978,7 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 						 MEDIA_ENT_F_PROC_VIDEO_DECODER);
- 	if (err) {
- 		dev_err(dev, "failed to register media controller: %d\n", err);
--		goto release_m2m;
-+		goto unreg_video_device;
- 	}
+diff --git a/drivers/gpu/drm/tegra/drm.c b/drivers/gpu/drm/tegra/drm.c
+index 9fdb9e70eb0a..547a072c26e3 100644
+--- a/drivers/gpu/drm/tegra/drm.c
++++ b/drivers/gpu/drm/tegra/drm.c
+@@ -1184,8 +1184,6 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	drm->mode_config.funcs = &tegra_drm_mode_config_funcs;
+ 	drm->mode_config.helper_private = &tegra_drm_mode_config_helpers;
  
- 	v4l2_info(&vde->v4l2_dev, "v4l2 device registered as /dev/video%d\n",
-@@ -986,9 +986,9 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
+-	drm_kms_helper_poll_init(drm);
+-
+ 	err = host1x_device_init(dev);
+ 	if (err < 0)
+ 		goto poll;
+@@ -1249,6 +1247,8 @@ static int host1x_drm_probe(struct host1x_device *dev)
+ 	if (err)
+ 		goto hub;
  
++	drm_kms_helper_poll_init(drm);
++
+ 	/*
+ 	 * Only take over from a potential firmware framebuffer if any CRTCs
+ 	 * have been registered. This must not be a fatal error because there
+@@ -1279,6 +1279,8 @@ static int host1x_drm_probe(struct host1x_device *dev)
  	return 0;
  
--release_m2m:
--	v4l2_m2m_release(vde->m2m);
-+unreg_video_device:
- 	video_unregister_device(&vde->vdev);
-+	v4l2_m2m_release(vde->m2m);
- unreg_v4l2:
- 	v4l2_device_unregister(&vde->v4l2_dev);
- unreg_media_device:
-@@ -1003,14 +1003,18 @@ int tegra_vde_v4l2_init(struct tegra_vde *vde)
- 
- void tegra_vde_v4l2_deinit(struct tegra_vde *vde)
- {
-+	media_device_unregister(&vde->mdev);
- 	v4l2_m2m_unregister_media_controller(vde->m2m);
-+	video_unregister_device(&vde->vdev);
+ hub:
++	drm_kms_helper_poll_fini(drm);
 +
-+	/*
-+	 * Stop new jobs from being started and wait for the running one,
-+	 * whose completion work uses vde->m2m, before releasing it.
-+	 */
-+	v4l2_m2m_suspend(vde->m2m);
-+	destroy_workqueue(vde->wq);
- 	v4l2_m2m_release(vde->m2m);
+ 	if (tegra->hub)
+ 		tegra_display_hub_cleanup(tegra->hub);
+ device:
+@@ -1291,7 +1293,6 @@ static int host1x_drm_probe(struct host1x_device *dev)
  
--	video_unregister_device(&vde->vdev);
- 	v4l2_device_unregister(&vde->v4l2_dev);
--
--	media_device_unregister(&vde->mdev);
- 	media_device_cleanup(&vde->mdev);
--
--	destroy_workqueue(vde->wq);
- }
--- 
-2.34.1
+ 	host1x_device_exit(dev);
+ poll:
+-	drm_kms_helper_poll_fini(drm);
+ 	drm_mode_config_cleanup(drm);
+ domain:
+ 	if (tegra->domain)
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-tegra-drm-hpd-poll-order-bb68bb1c8dfe
+
+Best regards,
+--  
+Alexandre Hamamdjian <azkali.limited@gmail.com>
+
 
