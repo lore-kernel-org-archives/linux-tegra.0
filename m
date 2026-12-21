@@ -1,50 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873440;
-	b=K/ms3LDljPfjLIFLUdfYHSo7TLJV8gIUxwKvBNqSAa8ydXvQRHTkvfSyNRmQKr2W5ofY
-	 NuC6ryKgecYGmPCUMJqN8kmJlBvHn1/0AIDmp4DY6qiezap5iNOgGexKiOMmPJughHSrV
-	 H9RKCHR6MzV6R2gU45y/jCN6hcZi/JebKFw5JDMeniUjJhTQKgxnrJS42Y1JFi3zyLo9P
-	 gwd6bFl00Lu9Herw4M4DyiW5hrZFp80ygd6JQHY52xQzq4QfjB0LL5FdVNlc1IrAjDJi5
-	 gj/Q/cWRN4UU8RrwJ3/DaXIsbSFl2HGd3WQLxqoar468Y52nVyElQ6BU/knCJmDXXaQ==
+	t=1797873493;
+	b=I9cM2TfjWe+uoJjLbw5fApIRFhrZqJ01oJrJASgN9enobHxFQcPWL9B1N88KiT7iyiWa
+	 OI/aUzohYykS++cPFEaCaXtsw0d3gxWqau6GHyN5e9JGhNjZWoIpAn661CqXe3FING9Qu
+	 uxNHx4LZye017JS/Hj2IAzncSh3o3rjdniZRXhyevBGzgYa9eFhyrbLZ6nRvMf14pc+XW
+	 3zVg0cABhNeO3RIy6c+1RW44WnpxONkmVyp+BeKJf/g5RV0RyWfF8oyV0DfBe5c7D9OR2
+	 Ycbh/MDm5vzMqB5Qu2fKh+JPUy6sE7BNbvvjDy3/wOX8ZA7U88n0PP9NV2n1Gx5UBYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873440;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873493;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
-	b=e3s5UD8+EIhjbtvmlbICCq/jbrj8IRHQZxSikUgvCeOCW6xhMemJ3je+2pHWoC14CQJl
-	 FLwrCZH4QeGvbp+oD8zG3+A4nEkRj5Ov8Wp3PqWZwZu/htOqUIrNQUzHfQYhUjHdLJLPK
-	 AYpylqup3QGdrXf2OaVqwWjUa8z4hllMmlLo5Z3b1Y4HRymJTYx3c7tnHAi4PvOJWPkJP
-	 dXNYORbfgoU6n2qMfNt/YXPnYHWSN6hnvt1iO7zcX0QhVsk10bq6TYwMejd7EvLTlTQ2U
-	 mwuVGFgn9zwlYHMNlAIScNBNmIstXrv7E8OohHga4dnF9SUodAnVzJP5yOeECNd5g1w==
+	bh=phG47wOXy/Ty2zAwgrqHbmyksaXiLpczJshrK9KwHR0=;
+	b=zO6klRVTJmFqVcXXQCOwck3+3hC3QxlAtc2c+QSRwKm3G8wcb+FrB1v84OwJBYuaowht
+	 DHurvbUFcsalQbmxwVhuQoNrbRp8X7IVjX3BQP4zqxi6jAFINwUziEyhaa8vwaTwuAwji
+	 dT/aeOBVx7KvaSRYKbSoxBGQyEDAaTvNEh3dR85cRMd+HXJ6fgbYZNtcLyQAM0GGaMbZe
+	 8teIn1vhqty5ZDvSH75q0JAKaWEGolUR+7rthLp+3wRVQCNgpRuwQEz6SopUIA39DttPY
+	 MhLkkyeUeIJ2BIZbYd4S5f3UapWbS+23EV6U0mfy5FkPEFCyuRsTUUPsHf2phfja5ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx1uVnBz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8FE606F9CB;
-	Mon, 21 Dec 2026 17:17:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115A460A2637;
+	Mon, 21 Dec 2026 17:18:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8071F008B3;
-	Mon, 21 Dec 2026 17:17:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx1uVnBz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE77C1F00AC4;
+	Mon, 21 Dec 2026 17:18:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873439;
-	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
+	s=k20260515; t=1797873492;
+	bh=phG47wOXy/Ty2zAwgrqHbmyksaXiLpczJshrK9KwHR0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PT8xCDXDWlKB5st2NCaX8wrXyezZYe2XmRUdqJKaMCYktj+TXL2OmUPTrYcB7OGN1
-	 T0VgW7u82g4xaQIJdVXmdsBysjCu+Nzv4K8ha3FoS7HTfE/eanzDvTbFfS2v3icsAE
-	 OsPoaZqEKcC3AOE04At++tV1p9LbypZsulpuqGB1pAvQmcswDPEtqNJjVtMlV990EV
-	 a/67lRNSz+L9PCPn+3OVbUBdgvEGdIB4LEct5iNYGdEVsI7fP6zZf2cdMxDXSiVHR1
-	 Om3G9gF2YWFLTARWB/mFj62rJPTO7+ttdd4bx2YWn8ieXj+yxMyW1ODy9XFcLp0o8M
-	 VBhN/1qKWv8og==
+	b=Wx1uVnBzjjSahefZNVKqQOqNfXzXHG7tfYWZywmJbF9gtCs9QTRfUFeP9uMPPMUZg
+	 3Th5jyoVDHr9nzeSdAvPIM9NhSHwbjGWlV7/hFNUgPS7m2VIMjy2Iu2hSsIH1VCswu
+	 dNQY8P8qcTR2iiTbuHZ9KUsocZhm7tSe4Xd1mtV/VuJ468szTmwovJcyc02ALmVfiV
+	 W0W7lr7oqaKSglWuI6YwsrG4+e8GuLGPr1Y+ELyX0hXZ+2EH6kZ5A6gcDVklJTzjzi
+	 MKwEZXovjAb/etKQoxgPRjPl/k4BP7IlKEhihRPBe0ET5rWl7wyuvEpmlW5ldTidDC
+	 qlbyzXUOZx3MA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Manikanta Maddireddy <mmaddireddy@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
 	robh+dt@kernel.org,
 	krzysztof.kozlowski+dt@linaro.org,
@@ -53,9 +52,9 @@ Cc: Manikanta Maddireddy <mmaddireddy@nvidia.com>,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Use iommus for PCIe endpoint controllers
-Date: Mon, 21 Dec 2026 11:50:44 -0500
-Message-ID: <20261221171316.1184659-129-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Fix up cooling map names on Tegra210
+Date: Mon, 21 Dec 2026 11:51:14 -0500
+Message-ID: <20261221171316.1184659-159-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -74,285 +73,325 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Manikanta Maddireddy <mmaddireddy@nvidia.com>
+From: Thierry Reding <treding@nvidia.com>
 
-[ Upstream commit ee0dab4e823de3df0b7c3e1d2d5d7742fa376244 ]
+[ Upstream commit 936029c7c1ccc18decc0e79f360bc90121ef7676 ]
 
-Tegra PCIe endpoint controllers are platform devices and issue DMA as SoC
-masters. Attach them directly to the SMMU with an iommus property so the
-platform device gets an IOMMU fwspec and domain during probe.
+Cooling map nodes should be prefixed with map-, so make the necessary
+adjustments on Tegra210.
 
-The endpoint controllers supported by the Tegra194/234 PCIe driver expose a
-single endpoint function. They do not need iommu-map or iommu-map-mask
-properties because there is no endpoint function/device ID mapping to
-express. Those properties also do not attach the endpoint controller
-platform device itself to the SMMU.
-
-Use direct iommus properties for the Tegra194 and Tegra234 PCIe endpoint
-nodes and remove the unnecessary iommu-map properties from those nodes.
-
-Signed-off-by: Manikanta Maddireddy <mmaddireddy@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# Backport review: arm64: tegra: Use iommus for PCIe endpoint
-controllers (ee0dab4e823de)
+**Backport `936029c7c1ccc` to the checked-out Linux v7.3.6 tree.** I
+compiled all seven Tegra210 board DTBs listed in this checkout and
+validated them against its thermal-zone binding. The originals produced
+nine diagnostics for invalid cooling-map names. With the patch, the same
+check produced zero. Comparing the decompiled DTBs showed that only the
+six source node names changed. The benefit is a verified Device Tree
+correction for existing hardware. The thermal driver already reads the
+mappings correctly.
 
-**Recommendation: YES.** On v7.3.6, a Tegra194 or Tegra234 PCIe
-controller run in endpoint mode is never attached to the SMMU. Its DMA
-has no stream mapping, and the default SMMU setting aborts such traffic.
-This seven-line DT change restores the attachment, and it only touches
-nodes that are disabled by default.
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
-- **1.1 Record:** Subsystem `arm64: tegra:` (DT). The verb is "Use"; the
-  stated intent is to attach the PCIe endpoint controller platform
-  devices to the SMMU with `iommus`.
-- **1.2 Record:** The only tags are the author's SoB (Manikanta
-  Maddireddy, NVIDIA PCIe developer) and Thierry Reding's SoB (Tegra
-  maintainer). There is no Fixes:, Reported-by:, Reviewed-by:, Tested-
-  by: or Link:.
-- **1.3 Record:** The endpoint controllers are platform devices that
-  issue DMA as SoC masters. `iommu-map`/`iommu-map-mask` "do not attach
-  the endpoint controller platform device itself to the SMMU", so the
-  device never gets an IOMMU fwspec or domain. The message names no
-  symptom.
-- **1.4 Record:** This is a hidden bug fix. The DT has described these
-  devices wrongly since v5.17 (T194) and since the Tegra234 PCIe nodes
-  were added in ec142c44b0261 (T234), as Phase 3 shows.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | Subsystem `arm64: tegra`. Action “Fix up.” The stated
+intent is to give Tegra210 cooling-map children the `map-` prefix. |
+| 1.2 Tags | The complete trailer list is `Signed-off-by: Thierry Reding
+<treding@nvidia.com>`. There are no reporter, tester, reviewer,
+acknowledgment, link, fixes, or stable trailers. |
+| 1.3 Body | The author identifies a node-naming requirement. The
+message gives no affected release, runtime symptom, error output, or
+reproduction procedure. |
+| 1.4 Hidden fix | The naming change corrects a reproducible schema
+violation. The local binding accepts names matching `^map[-a-zA-Z0-9]*$`
+and sets `additionalProperties: false` on `cooling-maps`. The old
+`cpu-*` and `dram-*` names fail that rule. [Thermal-zone
+binding](/home/sasha/linux-
+cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) |
 
-## Phase 2: Diff
-- **2.1 Record:** Two files: `tegra194.dtsi` (+3/−6) and `tegra234.dtsi`
-  (+4/−8). It changes 7 `pcie-ep@*` nodes, 3 on T194 and 4 on T234. Each
-  node drops 2 lines and gains 1.
-- **2.2 Record:** Before: `iommu-map = <0x0 &smmu SID 0x1000>; iommu-
-  map-mask = <0x0>;`. After: `iommus = <&smmu SID>;` with the same SID
-  and SMMU instance.
-- **2.3 Record:** Hardware-description fix, a missing IOMMU binding for
-  a DMA master. In `drivers/iommu/of_iommu.c:136`, `iommu-map` is only
-  consulted for `dev_is_pci()` devices. Platform devices go through
-  `of_iommu_configure_device()`, which reads `iommus`. So the EP
-  platform device gets no fwspec.
-  - Without a fwspec, `tegra_dev_iommu_get_stream_id()` returns false.
-    `tegra186_mc_probe_device()` then never programs the MC stream-ID
-    override for the PCIEx clients, and the SMMU has no stream-match
-    entry for them.
-  - `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y, so that DMA is
-    aborted ("Blocked unknown Stream ID"). This covers host writes into
-    EPF BAR buffers and the EP's eDMA.
-- **2.4 Record:** The fix is obviously correct: same SIDs, same SMMU
-  instances, and the same pattern every other Tegra platform device
-  uses. It is minimal. The risk is confined to EP mode, which is off by
-  default.
+### Phase 2 — Diff
 
-## Phase 3: Git history
-- **3.1 Record:** On T194, ba02920c51deb (v5.14, which carried a
-  `Fixes:` tag) added `iommus` plus `iommu-map` to all PCIe nodes,
-  endpoint nodes included. Its message said that without them "by
-  default the ARM SMMU will fault". 1ff75059077c0 (v5.17) then removed
-  `iommus` from all 9 nodes, reasoning that "the iommus property is not
-  needed since we use iommu-map". That holds for the root-port nodes but
-  not for the endpoint nodes, so EP has been broken since v5.17. On
-  T234, the endpoint nodes never had `iommus` (ec142c44b0261 introduced
-  the `iommu-map` form).
-- **3.2 Record:** There is no Fixes: tag. The effective regressing
-  commit, 1ff75059077c0, is in this tree.
-- **3.3 Record:** It is a standalone single patch. There have been no
-  follow-ups or reverts in mainline up to v7.4-rc4+ (origin/master).
-- **3.4 Record:** The author is NVIDIA's active Tegra PCIe developer,
-  with many tegra194 EP and DWC commits in 7.1–7.3 (BAR rework, PERST#
-  handling and others), so EP mode is in active use.
-- **3.5 Record:** No prerequisites. The SID macros and SMMU labels all
-  exist in v7.3.6.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | The P3450 board DTS changes four lines, `+4/−4`. The
+Tegra210 SoC DTSI changes two, `+2/−2`. This is a two-file DT fix with
+no modified functions. |
+| 2.2 Board hunk | Under `cpu-thermal/cooling-maps`, `cpu-critical`,
+`cpu-hot`, `cpu-active`, and `cpu-passive` become `map-critical`, `map-
+hot`, `map-active`, and `map-passive`. Each entry keeps its original
+trip and fan state, respectively `3`, `2`, `1`, and `0`. [Board
+mappings](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts:1970) |
+| 2.2 SoC hunk | Under `mem-thermal/cooling-maps`, `dram-passive` and
+`dram-active` become `map-passive` and `map-active`. The `dram_nominal`
+trip still selects EMC state `0`, and `dram_throttle` still selects
+state `1`. [SoC mappings](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra210.dtsi:2166) |
+| 2.3 Mechanism | The defect is in the DT description. The validator
+rejects the child names. Both original and patched DTBs compile
+successfully. |
+| 2.4 Quality | All replacement names satisfy the existing binding. The
+decompiled output confirms that the trip phandles, cooling-device
+phandles, state limits, and thresholds are preserved. The compatibility
+consideration is that the six node paths change. |
 
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig` finds v1 only, at https://patch.msgid.link/20
-  260923071320.1131096-1-mmaddireddy@nvidia.com. The thread mbox has no
-  replies (no NAKs, no stable discussion), and the applied version
-  matches v1.
-- **4.2 Record:** It went to the DT binding maintainers (Rob, Krzysztof,
-  Conor), Thierry and Jon Hunter, and the devicetree and linux-tegra
-  lists. Thierry applied it.
-- **4.3–4.5 Record:** There is no bug report link. I did not search
-  lore/stable further. The commit is in v7.4-rc1.
+### Phase 3 — Git history
 
-## Phase 5: Code semantics
-- **5.1–5.4 Record:** The affected path is `of_dma_configure` →
-  `of_iommu_configure` → arm-smmu-nvidia `probe_finalize` →
-  `tegra_mc_probe_device`, run at platform-device probe. EPF drivers
-  allocate their BAR backing with `dma_alloc_coherent(epc->dev.parent)`,
-  which is this platform device, and program the inbound ATU with the
-  returned address. With an IOMMU domain, that address is an IOVA the
-  SMMU translates. Without one, the transactions are blocked.
-- **5.5 Record:** I found no code in v7.3.6 `drivers/pci/endpoint/` or
-  the DWC/Tegra EP drivers that uses `iommu-map`, so removing it loses
-  nothing.
+| Step | Record: |
+|---|---|
+| 3.1 Origins | Ordinary blame points to the board-node sort
+`79ed18d9ece47`. Move-aware blame and the original diff trace the four
+CPU names to `6f78a9460f275`, “Enable PWM fan on Jetson Nano,” first
+released in v5.6. The two DRAM names came from `e12325f699e6f`, “Hook up
+EMC cooling device,” first released in v5.8. The binding acquired its
+explicit `additionalProperties: false` in `e62fc18213632`, first
+released in v6.4. All three changes are ancestors of local `HEAD`. |
+| 3.2 Fixes target | No `Fixes:` trailer to follow. The origin findings
+above come from the affected lines and release ancestry. |
+| 3.3 File history | Recent changes to the target files include a P3450
+USB mode correction and Tegra210 clock and interconnect edits. The
+adjacent upstream cooling-map patches touch Tegra194 and Tegra186 files.
+Neither is needed for the Tegra210 patch. |
+| 3.4 Author | Thierry Reding and Jonathan Hunter are listed as Tegra
+architecture maintainers. Reding also authored the two sibling cooling-
+map patches and earlier Tegra DT binding corrections. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:26866) |
+| 3.5 Prerequisites | The patch uses only existing DT nodes and
+properties. Applying this commit alone to v7.3.6 was sufficient to build
+and validate all seven DTBs. |
 
-## Phase 6: This tree
-- **6.1 Record:** The tree is v7.3.6. All 7 endpoint nodes carry the
-  exact `iommu-map` lines being replaced. Board files (p2972, p3509,
-  p3737, p3768) fully describe the endpoint nodes with `status =
-  "disabled"`; users enable them with an overlay.
-- **6.2 Record:** `git apply --check` applies cleanly (T194 hunks at
-  offset −4).
-- **6.3 Record:** No other fix for this is present.
+### Phase 4 — Mailing-list investigation
 
-## Phase 7: Subsystem
-- **7.1 Record:** arm64 DT, NVIDIA Tegra194/234 (Jetson AGX Xavier, Orin
-  and IGX). PERIPHERAL, platform-specific.
-- **7.2 Record:** Active; the PCIe EP code changed a lot in 7.1–7.3.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
+patch 3/3, submitted September 2, 2026. `b4 dig -a` found one revision,
+v1. The recovered thread contains the three patches and Reding’s
+September 10 application acknowledgment. It contains no technical
+objection, requested revision, or stable nomination. [Original
+submission](https://lore.kernel.org/linux-
+tegra/20260902144240.766879-3-thierry.reding@kernel.org/) · [Maintainer
+reply](https://lore.kernel.org/linux-
+tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/) |
+| 4.2 Recipients | `b4 dig -w` identifies Thierry Reding, Jon Hunter,
+and `linux-tegra@vger.kernel.org`. The thread records no independent
+review or test result. |
+| 4.3 Bug report | The commit and recovered thread contain no linked bug
+report or report of cooling failure. The schema diagnostics were
+reproduced locally. |
+| 4.4 Series | Patches 1/3 and 2/3 make corresponding corrections on
+Tegra194 and Tegra186. Their diffs touch disjoint files. |
+| 4.5 Stable discussion | Searches of the stable archive for the exact
+subject and for Tegra210 cooling-map terms both returned “No results
+found.” This finding is limited to those searches. |
 
-## Phase 8: Impact and risk
-- **8.1 Record:** Affects only Tegra194/234 users who run a controller
-  in PCIe endpoint mode.
-- **8.2 Record:** It triggers on any DMA through the EP controller (BAR
-  accesses into EPF buffers, eDMA), with the SMMU enabled as it is by
-  default. That is deterministic, not a race.
-- **8.3 Record:** EP data transfer fails with SMMU aborts and faults.
-  The feature does not work: MEDIUM-HIGH.
-- **8.4 Record:** The benefit is a working EP mode on supported
-  hardware. The risk is very low: 7 lines of DT in disabled-by-default
-  nodes, and root-port mode is untouched.
+### Phase 5 — Code semantics
 
-## Phase 9: Synthesis
-- **9.1 For:** It corrects a wrong hardware description with a concrete
-  fault mechanism, verified in the code (of_iommu, tegra186 MC, arm-smmu
-  bypass default). The defect dates to v5.17 and has been present ever
-  since, including in this tree. The patch is tiny, applies cleanly and
-  needs nothing else. Precedent: ba02920c51deb fixed the same SMMU-fault
-  class for these nodes with a `Fixes:` tag.
-- **9.1 Against:** No user report, no symptom in the message, no review
-  tags, and endpoint nodes are disabled by default.
-- **9.1 Unresolved:** I have no runtime confirmation of the SMMU fault
-  on v7.3.6. The mechanism is derived from reading the code.
-- **9.2 Stable rules:**
-  1. Correct: PASS
-  2. Real bug: PASS (EP DMA blocked)
-  3. Important: PASS (a hardware feature is non-functional)
-  4. Small: PASS (7 insertions, 14 deletions)
-  5. No new feature: PASS
-  6. Applies: PASS
-- **9.3 Exception category:** DT fix for an incorrect hardware
-  description of existing hardware.
-- **9.4 Decision:** YES.
+| Step | Record: |
+|---|---|
+| 5.1 Functions changed | None. The runtime consumer examined was the OF
+thermal binding code. |
+| 5.2 Callers | `tegra_soctherm_probe()` calls
+`devm_thermal_of_zone_register()`. Zone registration installs
+`thermal_of_should_bind` as the callback. The thermal core calls it when
+binding a cooling device to a trip. [Tegra probe](/home/sasha/linux-
+cve/drivers/thermal/tegra/soctherm.c:2202) · [Callback
+registration](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:423) ·
+[Thermal core](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:923)
+|
+| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
+`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
+matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads
+`cooling-device` and its state arguments. None of those operations tests
+the child’s name. [Map lookup](/home/sasha/linux-
+cve/drivers/thermal/thermal_of.c:295) · [Cooling
+specification](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:243) |
+| 5.4 Reachability | Device registration reaches the runtime parser with
+either spelling. The demonstrated failure occurs when a user runs DT
+schema validation, with no device access or timing condition required. |
+| 5.5 Similar patterns | The local Tegra210 DTSI already uses the
+schema-valid name `map0` for other maps. The Tegra186 and Tegra194 files
+contain the same `cpu-*` pattern addressed by the sibling commits.
+[Tegra210 example](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/tegra210.dtsi:2125) |
 
-## Verification
-- [Phase 1] `git show ee0dab4e823de`: only two SoBs; in v7.4-rc1 (`git
-  describe --contains`: v7.4-rc1~162^2^2~4).
-- [Phase 2] `drivers/iommu/of_iommu.c:92-96,136`: `iommu-map` is used
-  only for PCI devices; platform devices use `iommus`.
-- [Phase 2] `include/linux/iommu.h:1622` and
-  `drivers/memory/tegra/tegra186.c:126`: the MC SID override needs a
-  fwspec.
-- [Phase 2] `drivers/iommu/arm/Kconfig:30`:
-  `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y; `arm-smmu.c`
-  blocks unknown stream IDs.
-- [Phase 3] `git log -S`: ba02920c51deb added `iommus` to the T194 EP
-  nodes; 1ff75059077c0 (v5.17) removed `iommus` from all 9 T194 PCIe
-  nodes; T234's `iommu-map` came in with ec142c44b0261.
-- [Phase 3] No follow-ups or reverts to these files or bindings in
-  `ee0dab4e823de..origin/master`.
-- [Phase 4] `b4 dig -a` found a single v1. The `-m` mbox holds 1 message
-  and no replies.
-- [Phase 5] `grep` of `drivers/pci/endpoint`, `pcie-designware-ep.c` and
-  `pcie-tegra194.c`: none of them use `iommu-map` or `of_map_id`.
-- [Phase 6] `git describe HEAD` = v7.3.6. All 7 target nodes are
-  present. `git apply --check` is clean (offset −4 on T194).
-- [Phase 6] Board files keep the endpoint nodes `status = "disabled"`.
-  The SMMU nodes (`smmu`, `smmu_niso0`, `smmu_niso1`) have no `status`
-  line, so they are enabled.
-- UNVERIFIED: there is no runtime reproduction of the SMMU fault in EP
-  mode on v7.3.6, and I did not check whether dtbs_check accepts
-  `iommus` under the EP binding (the binding is unchanged upstream as
-  well).
+### Phase 6 — Local applicability
+
+| Step | Record: |
+|---|---|
+| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, commit
+`1a0388846138e`. All six offending names and the binding that rejects
+them are present in this checkout. |
+| 6.2 Backport difficulty | `git apply --check` passed for the upstream
+diff. It also applied cleanly to isolated copies of the two files from
+`HEAD`. No context adjustment or prerequisite patch was needed. |
+| 6.3 Equivalent fix | The local file history and source show the
+original names. Testing the unmodified DTBs reproduced the diagnostics,
+ruling out an effective local fix. |
+
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is NVIDIA
+Tegra210 platform descriptions, including the Jetson Nano Developer Kit.
+The patch changes no thermal-core code. |
+| 7.2 Activity | The last 20 local NVIDIA DT commits include PCIe and
+fan additions, interrupt corrections, and schema-related edits. The
+affected map definitions themselves date to the origin commits in step
+3.1. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | All seven Tegra210 DTBs listed by the local Makefile
+inherit the two DRAM maps. P3450 and P3541 also contain the four CPU
+maps. The before-and-after validation confirmed that distribution.
+[Board targets](/home/sasha/linux-
+cve/arch/arm64/boot/dts/nvidia/Makefile:20) |
+| 8.2 Trigger | Validating these DTBs against the local thermal-zone
+binding reproducibly emits one memory-zone diagnostic per board and one
+additional CPU-zone diagnostic on each of P3450 and P3541. The check ran
+unprivileged. |
+| 8.3 Severity | **LOW.** The verified failure is nine schema
+diagnostics. Both sets of DTBs compile, and the runtime parser accepts
+both naming schemes. The investigation found no evidence of lost fan
+control, incorrect memory cooling, or a crash. |
+| 8.4 Trade-off | The validation benefit is concrete and the backport
+risk is low. An external overlay targeting an old node by literal path
+would need updating. The kernel supports such `target-path` lookups. A
+scoped in-tree search found no reference to the affected paths. External
+overlay use is unverified. [Overlay target
+resolution](/home/sasha/linux-cve/drivers/of/overlay.c:694) |
+
+### Phase 9 — Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** reproducible binding violations on seven
+existing board targets, a standalone clean apply, and a before-and-after
+test showing only the intended name changes. **Against:** low
+operational severity and a change to six DT paths. **Unverified:**
+physical-board behavior and out-of-tree consumers of those paths. |
+| 9.2 Stable rules | **PASS** — correctness and testing, with nine
+thermal diagnostics reduced to zero. **PASS** — real defect affecting
+users who validate these DTBs. **FAIL** — the ordinary serious-runtime-
+issue criterion. **PASS** — small and contained at `+6/−6`. **PASS** —
+no new feature or API. **PASS** — clean applicability to the local tree.
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:9) |
+| 9.3 Exception | The review criteria supplied here explicitly allow DT
+corrections for existing hardware. This qualifies because it repairs a
+tested violation of the binding shipped in v7.3.6. |
+| 9.4 Decision | Include the standalone Tegra210 change for this
+checkout. The demonstrated benefit is sufficient under the DT exception,
+and the compiled output bounds the change to the intended node names. |
+
+### Verification
+
+- **Phase 1.** Read the local commit object, message, trailers, and
+  binding. A path-limited search of local `master` missed the commit.
+  The same search on `v7.4-rc1` located `936029c7c1ccc`, whose subject,
+  message, and diff match the candidate.
+- **Phase 2.** Inspected `git show --stat --patch` and both local DT
+  definitions. Compared decompiled before-and-after DTBs for every
+  listed Tegra210 board. Every difference was one of the specified
+  renames.
+- **Phase 3.** Used bounded `git blame`, move-aware blame, path-limited
+  history and pickaxe searches, the originating diffs, release ancestry
+  checks, author history, and `MAINTAINERS`. These distinguished the
+  board-node move from its introduction and established the release
+  boundaries and sibling patch scope.
+- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
+  read all four recovered messages. Direct browser and raw archive
+  fetches failed, and mirror attempts did not supply the thread. The
+  `b4` mbox supplied it. The stable archive’s public-inbox search
+  endpoint returned no matches for either query.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection traced the Tegra probe, callback registration,
+  thermal-core caller, map iteration, and phandle parsing. Sibling DT
+  searches confirmed the naming patterns.
+- **Phase 6.** Checked `HEAD`, the Makefile version, the target files,
+  their recent history, `git apply --check`, and actual application to
+  isolated copies. The two repository files matched `HEAD` after
+  testing.
+- **Phase 7.** Examined the board model, DT include relationships, local
+  board Makefile, Tegra maintainer entry, and the last 20 NVIDIA DT
+  commits.
+- **Phase 8.** Compiled all seven DTBs before and after, including the
+  Makefile’s per-board symbol flags. Ran an isolated `dt-validate`
+  against the checkout’s `thermal-zones.yaml` and compared complete
+  decompilations. The validator reported nine diagnostics before and
+  none after. A separate P3450 compile showed the same two unrelated USB
+  unit-address warnings on both sides. Checked overlay target resolution
+  and searched in-tree for literal uses of the old map paths.
+- **Phase 9.** Compared the observed results with the local stable rules
+  and the requested existing-hardware DT exception. Testing covered
+  compilation and thermal-schema validation. Physical hardware and
+  third-party overlays were outside the verified evidence.
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra194.dtsi |  9 +++------
- arch/arm64/boot/dts/nvidia/tegra234.dtsi | 12 ++++--------
- 2 files changed, 7 insertions(+), 14 deletions(-)
+ arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts | 8 ++++----
+ arch/arm64/boot/dts/nvidia/tegra210.dtsi           | 4 ++--
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-index d713d67f2611e..179865b4a03e1 100644
---- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
-@@ -2603,8 +2603,7 @@ pcie-ep@14160000 {
- 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE4R &emc>,
- 					<&mc TEGRA194_MEMORY_CLIENT_PCIE4W &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE4 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu TEGRA194_SID_PCIE4>;
- 			dma-coherent;
- 		};
+diff --git a/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts b/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
+index d78b9bd45df6c..6db23cc7ce7a7 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
+@@ -1968,22 +1968,22 @@ cpu_trip_passive: passive {
+ 			};
  
-@@ -2696,8 +2695,7 @@ pcie-ep@14180000 {
- 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE0R &emc>,
- 					<&mc TEGRA194_MEMORY_CLIENT_PCIE0W &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE0 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu TEGRA194_SID_PCIE0>;
- 			dma-coherent;
- 		};
+ 			cooling-maps {
+-				cpu-critical {
++				map-critical {
+ 					cooling-device = <&fan 3 3>;
+ 					trip = <&cpu_trip_critical>;
+ 				};
  
-@@ -2795,8 +2793,7 @@ pcie-ep@141a0000 {
- 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE5R &emc>,
- 					<&mc TEGRA194_MEMORY_CLIENT_PCIE5W &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE5 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu TEGRA194_SID_PCIE5>;
- 			dma-coherent;
- 		};
+-				cpu-hot {
++				map-hot {
+ 					cooling-device = <&fan 2 2>;
+ 					trip = <&cpu_trip_hot>;
+ 				};
  
-diff --git a/arch/arm64/boot/dts/nvidia/tegra234.dtsi b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
-index 5e29316a4d759..6fb2ff1253c41 100644
---- a/arch/arm64/boot/dts/nvidia/tegra234.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
-@@ -4694,8 +4694,7 @@ pcie-ep@140e0000 {
- 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE10AR &emc>,
- 					<&mc TEGRA234_MEMORY_CLIENT_PCIE10AW &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE10 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu_niso1 TEGRA234_SID_PCIE10>;
- 			dma-coherent;
+-				cpu-active {
++				map-active {
+ 					cooling-device = <&fan 1 1>;
+ 					trip = <&cpu_trip_active>;
+ 				};
  
- 			status = "disabled";
-@@ -5099,8 +5098,7 @@ pcie-ep@141a0000 {
- 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE5R &emc>,
- 					<&mc TEGRA234_MEMORY_CLIENT_PCIE5W &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE5 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu_niso0 TEGRA234_SID_PCIE5>;
- 			dma-coherent;
+-				cpu-passive {
++				map-passive {
+ 					cooling-device = <&fan 0 0>;
+ 					trip = <&cpu_trip_passive>;
+ 				};
+diff --git a/arch/arm64/boot/dts/nvidia/tegra210.dtsi b/arch/arm64/boot/dts/nvidia/tegra210.dtsi
+index 67a70ac41114b..e044627d38614 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra210.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra210.dtsi
+@@ -2165,12 +2165,12 @@ mem-shutdown-trip {
+ 			};
  
- 			status = "disabled";
-@@ -5195,8 +5193,7 @@ pcie-ep@141c0000 {
- 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE6AR &emc>,
- 					<&mc TEGRA234_MEMORY_CLIENT_PCIE6AW &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE6 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu_niso0 TEGRA234_SID_PCIE6>;
- 			dma-coherent;
+ 			cooling-maps {
+-				dram-passive {
++				map-passive {
+ 					cooling-device = <&emc 0 0>;
+ 					trip = <&dram_nominal>;
+ 				};
  
- 			status = "disabled";
-@@ -5291,8 +5288,7 @@ pcie-ep@141e0000 {
- 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE7AR &emc>,
- 					<&mc TEGRA234_MEMORY_CLIENT_PCIE7AW &emc>;
- 			interconnect-names = "dma-mem", "write";
--			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE7 0x1000>;
--			iommu-map-mask = <0x0>;
-+			iommus = <&smmu_niso1 TEGRA234_SID_PCIE7>;
- 			dma-coherent;
- 
- 			status = "disabled";
+-				dram-active {
++				map-active {
+ 					cooling-device = <&emc 1 1>;
+ 					trip = <&dram_throttle>;
+ 				};
 -- 
 2.53.0
 
