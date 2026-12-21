@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873827;
-	b=wQ+ZE5PB763lgOx95jclVgWu6+zM9UIX2l7p8K4vnKOFxzQttPXgkWMnNyDCltgxo0XB
-	 tDMZCD5Kr+9MCSpJ6KDz638ed5kMhSbmxjmfvDltxOXA9zQAMNsBsyip2Sb+DMcPa0sx4
-	 s6gJ6gRTEGEMwWRNKB+SngV50WpZFxOWUNzDXxIIJ5ZtnQoYbuN5AYBQA+psr7I3GPCIN
-	 hoCdVneeiaAEbN6HpyfLlGbOAUUv58O2o0aagnHzfAUJNhFRIF+XQqUh4caq9Np5RFqyS
-	 Gqlw7IJgfU025AKc2qhDT+RoBWUANL9f0ntefqghWXDIiu7ABjm8mngvoCu4BSZLhoA==
+	t=1797874083;
+	b=eVtYKIXQM8dJGcqxujsZfVG2leqMTicZLd2MRxPGT++cu7Oynxn3OL3J10yuV7+/OjPp
+	 d6aKM3wpnzMP/VB08Fnjor2G3nZj/5+xaCq9UXrcjpHg/UDsVhaJLJn4TwgrUzUMdfVAQ
+	 3xkuPJsF6UikZDJaZ190SNw/nc0vfkLTZw2hEqSYKCvNj+0szgJ73L2HITV0DlLZylYKi
+	 9k6MH2kwTHY+lkD1QTEELChkLDBmm7sNPX/mdld1sNBOWNDO8hosviPBe9GhiNz7zOlXb
+	 4xGtHA+zVsZpTdRg0Tx3ExP3bPC23FKZQukZmnAEbfcw0NoofANQzPS/Nox+PPy1pvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873827;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874083;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
-	b=v+Xa9zCTWQEeLmle38IuHA1doh1pQM1Pe2nXQwjaJYU4WADMNGQ2bTJYK17+bRTFJW2s
-	 H34KtcDMFKl7K8ByNl9/AUOXdLUCZJDcwvwTIUTgcwRBL/iLrxBfwRATT4+xfm8XvfdLO
-	 r7DgSLQT0jetAQ7g5BXzloMCgGmYD8NIYnSA2sp1KPhZ/DWFw/ee5VP4fLS66ooZOICKC
-	 ZGx2s+3ND8Ps1omIPp3vViI34ico7DSBWM7dpCVNJOy/TybzGNAoNUaYPeMIUVjr3btv5
-	 MogeHd3LGEULmZEngXqXvVy9U7ZblR1pZvlxzapq0QeeA0Js+4FSBmF2MgemmeTtKQA==
+	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
+	b=rXdVRb3oitM8arzFHkv7JGPDviteUlHDIFzhKgLV7I9VKcpQBwwPaDih0iGyVX72HP8p
+	 +yJEO7c3TGVR8uxEZdKXU84MXPJHYa+j+RaHRoI03cBVUrFwAnw5kx1N+rxknR7KtzVRT
+	 v5UmHPT5OQZHKbt5x4tQyxUA2t+Bzvrbc6+zAzn9+vcefit/zmSjYHZ/TniwP3M714/YU
+	 8p7eabiygaf9Cjb8mumXLw7O0sRr9CTulBv+58YE7UvHFTIleKyx8jfED//t+d+IeinUz
+	 rFZEcv7Bw+XdZ+d+0iMX5JUAoBktKLJ86ALsdWLkkWH46jSr8ip45AiyrE0U8fmJ/1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A840360A2603;
-	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5BF66090858;
+	Mon, 21 Dec 2026 17:28:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330661F000E7;
-	Mon, 21 Dec 2026 17:23:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IkhIOtMx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E8111F000DB;
+	Mon, 21 Dec 2026 17:28:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873827;
-	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
+	s=k20260515; t=1797874083;
+	bh=hg75cfb5QWZ6TJLlxMSML5L2suWiEWBP9nxsIPmW0Zc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IyuFqcIm8VkFaxgOp7Fr2QxVIEXk4PcKqSOtqVvReKNOt2kqJMFN49f0lOw2HAIg4
-	 xp986qUJlFsYFLB0f+TZriOXVEQ87cyvIaAaNHx3ty6ixqYMeFTLOk3BG5h4afKRl9
-	 Xqv3dWUmPplnL8lQIGQfNvc+TKl4gmz7FQ1BsqXtqlbh6rhV7iTn8ZWJXEslh6Knj+
-	 Zjji1WifkSOB+T/kSbbSa1d4JM7fke3qPWzrMOWnALGIpwloYfHvQwDNF4Edp9Nlmy
-	 +C3TwBo27GSzoPp5iYz1uIWrFCBn7v7eDIkCPA9rLcFYiQKzt1otg0p+8q0vSD0FVg
-	 8JP4+rMQgEupg==
+	b=IkhIOtMx391OVyg9XcMpUiyNovsESc30lIFpuBnOa6NdAIHYcqYAyezqVfNWvVMWi
+	 81DyAptJvXjGwsRbnfagVN7GBEslRKWTgMhag3D1X6YYn4C9FSBDPROkB/kPdR9VsR
+	 P0BqKMCyns2oPNa9bo0Qqybxa44LnDNl3PEyoFnewkLlKmYXyssi7QakrWbrPBMCCT
+	 FOHX3nMvzUTvdchwYHrPfdgd/sfO8cF7qK1LWRcqf8C0Px8joFmWfhss8ViXzkY0dG
+	 fzOK1scjYOn6aZWGlNTdrt4yJy/J9+OarW/77YhDhgJlHKXO3EDcHK/N7MTK+upmfc
+	 3cQsI+B0RN/cw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jon Hunter <jonathanh@nvidia.com>,
-	Thierry Reding <treding@nvidia.com>,
+Cc: Anupama Kunkulagunta <akunkulagunt@nvidia.com>,
+	Sheetal <sheetal@nvidia.com>,
+	Takashi Iwai <tiwai@suse.de>,
 	Sasha Levin <sashal@kernel.org>,
-	robh+dt@kernel.org,
-	krzysztof.kozlowski+dt@linaro.org,
+	perex@perex.cz,
+	tiwai@suse.com,
 	thierry.reding@gmail.com,
-	devicetree@vger.kernel.org,
+	jonathanh@nvidia.com,
+	alsa-devel@alsa-project.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] arm64: tegra: Add the USB Type-C controller for IGX Orin
-Date: Mon, 21 Dec 2026 11:54:18 -0500
-Message-ID: <20261221171316.1184659-343-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ALSA: hda/tegra: Add Tegra268 HDMI/DP codec ID
+Date: Mon, 21 Dec 2026 11:56:25 -0500
+Message-ID: <20261221171316.1184659-470-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,333 +75,287 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jon Hunter <jonathanh@nvidia.com>
+From: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
 
-[ Upstream commit 720ff66b5a00b8fbe86715995b9697f4e955a52d ]
+[ Upstream commit 42bbdb212cb37d3653ef7542114b8cd3e6263657 ]
 
-Add the USB Type-C controller that is present on the NVIDIA IGX Orin
-platform and hook up the Type-C controller connector to the USB2 OTG
-port on the Orin SoC. The vdd-supply for the Type-C controller is
-provided by fixed voltage 5V regulator and so populate this regulator
-for the IGX platform too.
+The Tegra268 HDMI/DP HDA codec reports codec ID 0x10de0037, which is
+not present in the Tegra HDMI codec driver's device table. Add this
+ID so the driver can bind to the Tegra268 codec.
 
-Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
-Signed-off-by: Thierry Reding <treding@nvidia.com>
+Tegra268 uses the same HDMI/DP codec programming model as Tegra234.
+Reuse MODEL_TEGRA234 to enable DP MST, dynamic pin output assignment
+and HDMI interrupt trigger control for Tegra268.
+
+Signed-off-by: Anupama Kunkulagunta <akunkulagunt@nvidia.com>
+Signed-off-by: Sheetal <sheetal@nvidia.com>
+Link: https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com
+Signed-off-by: Takashi Iwai <tiwai@suse.de>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `720ff66b5a00` to the checked-out Linux 7.3.6 tree.** Its IGX
-Orin device tree enables USB2 port 0 for dual-role operation but omits
-the STUSB1600 that reports cable events to its role switch. I reproduced
-the resulting binding error on the unmodified board DTB. The patch
-applies without edits, and the patched DTB passes the relevant binding
-checks. Physical host/device switching was not tested.
+**Backport `42bbdb212cb37` to the checked-out v7.3.6 tree.** Its Tegra
+HDMI driver already implements the required codec model, but its device
+table cannot match `0x10de0037`. The patch applies cleanly and the
+patched driver object compiles. A test using v7.3.6’s actual HDA
+matching function confirmed that the new ID selects `MODEL_TEGRA234` and
+all 13 existing entries retain their mappings. Physical playback on
+Tegra268 remains unverified.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`, action `Add`. The stated
-intent is to describe the USB Type-C controller fitted to IGX Orin and
-connect it to the SoC’s USB2 OTG port. |
-| 1.2 Tags | `Signed-off-by: Jon Hunter <jonathanh@nvidia.com>` and
-`Signed-off-by: Thierry Reding <treding@nvidia.com>` are the complete
-trailers. There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-
-by`, `Acked-by`, `Link`, or `Cc` trailers. |
-| 1.3 Body | The author identifies the physical controller, its
-connection to the OTG port, and its fixed 5 V supply. The message gives
-no affected version, runtime failure report, or reproduction procedure.
-|
-| 1.4 Hidden fix | The additive wording understates a concrete omission.
-The local DTS already declares `usb-role-switch`, and its binding
-requires a `connector` or `port` child. The shipped DTB has neither. |
+- **1.1 Record:** Subsystem `ALSA: hda/tegra`. Action `Add`. The stated
+  intent is to bind the existing Tegra HDMI/DP driver to the Tegra268
+  codec.
+- **1.2 Record:** The trailers, in order, are `Signed-off-by: Anupama
+  Kunkulagunta <akunkulagunt@nvidia.com>`, `Signed-off-by: Sheetal
+  <sheetal@nvidia.com>`, `Link:
+  https://patch.msgid.link/20261104102955.1089991-1-sheetal@nvidia.com`,
+  and `Signed-off-by: Takashi Iwai <tiwai@suse.de>`. There are no
+  `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or
+  `Cc` trailers. [Original submission](https://patch.msgid.link/20261104
+  102955.1089991-1-sheetal@nvidia.com)
+- **1.3 Record:** The author identifies the hardware-reported ID and
+  states that Tegra268 uses Tegra234’s programming model. The described
+  failure is specific to driver binding. The message gives no affected
+  kernel version, crash trace, or playback test result.
+- **1.4 Record:** The subject describes the change directly. It corrects
+  a missing device match without changing executable code.
 
 ### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One board DTS changes,
-`arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts`, with 36
-insertions, zero deletions, and three hunks. No function changes. |
-| 2.2 Hunk behavior | **1.** Adds the STUSB1600 at I²C address `0x28`,
-GPIO K.6 level-low IRQ, both supply references, and a dual-role
-connector. **2.** Adds the reciprocal endpoint on the existing `usb2-0`
-role switch. **3.** Defines the controller’s fixed 5 V `vdd` supply.
-These affect normal device discovery and cable handling. |
-| 2.3 Mechanism | Without the I²C child, DT enumeration cannot
-instantiate this controller. Without the graph connection, the connector
-cannot identify this Tegra port as its role-switch provider. |
-| 2.4 Quality | The changes are confined to the board. In the compiled
-result, both endpoints point back to each other, both supply phandles
-resolve at the stated voltages, and the interrupt resolves to the main
-GPIO controller. Electrical behavior remains unverified. |
+- **2.1 Record:** One file, `sound/hda/codecs/hdmi/tegrahdmi.c`, changes
+  by **+1/−0**. The sole hunk edits `snd_hda_id_tegrahdmi[]`. No
+  function changes.
+- **2.2 Record:** Before the patch, an ordinary lookup of `0x10de0037`
+  reaches the table terminator. Afterward, it finds the new entry with
+  `driver_data = MODEL_TEGRA234`. This affects normal codec enumeration.
+  [Local table]( /home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:292) · [HDA
+  matcher](/home/sasha/linux-cve/sound/hda/common/bind.c:21)
+- **2.3 Record:** This is a hardware-identification fix. The existing
+  probe sets `dp_mst`, `dyn_pin_out`, and `hdmi_intr_trig_ctrl` when the
+  matched model is `MODEL_TEGRA234`. [Tegra probe](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:261)
+- **2.4 Record:** Regression risk is very low for existing devices. The
+  vendor/codec ID match is exact, and the test preserved every earlier
+  mapping. The remaining hardware-specific uncertainty is whether
+  Tegra268 behaves as the author describes during playback.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | Blame on the current file points to `a034db9e4dc8`, which
-combined the board files. Following the old carrier DTS shows that
-`c95711d7dbc4` introduced the OTG declaration without a connector when
-IGX Orin support first appeared in v6.5. |
-| 3.2 `Fixes` target | No tag to follow. I independently verified that
-the original board support and the later consolidation are ancestors of
-local `HEAD`. |
-| 3.3 File history | The local interrupt fix `2aedc7afffc6` changes the
-audio codec IRQ. The difference between the candidate’s parent DTS and
-the local DTS concerns GPIO keys. Neither changes the USB wiring. |
-| 3.4 Author | `MAINTAINERS` lists Jon Hunter and Thierry Reding for
-Tegra architecture support. Hunter previously added Type-C controller
-wiring for Jetson AGX Xavier in `006fc90c2ab8`. |
-| 3.5 Prerequisites | The STUSB160x driver (`da0cb6310094`), Tegra role-
-switch support (`f67213cee2b3`), and Tegra Type-C graph binding
-(`d4e0199bb554`) are all ancestors of local `HEAD`. The patch needs no
-companion backport. |
+- **3.1 Record:** Blame attributes the split Tegra table to
+  `73cd0490819d2` and the present model-selection code to
+  `ad781b550f9a8`. This driver path and model check are present in
+  v6.17. A missing ID has no line to blame, and the history examined
+  identifies no commit that removed `0x10de0037`. There is no
+  established regression-introduction release.
+- **3.2 Record:** There is no `Fixes` target to follow. The
+  superficially similar `1148bb0c5827e` restored Tegra IDs `0x10de0033`
+  and `0x10de0035`.
+- **3.3 Record:** The closest local precedent is `5f4338e5633dc`, which
+  added Tegra238 to this same table with `MODEL_TEGRA234`. The candidate
+  is a standalone change.
+- **3.4 Record:** Anupama Kunkulagunta has prior sound contributions in
+  this checkout, including Tegra MVC change `116c535ea4770` and codec
+  IRQ change `b613e2b407503`. Takashi Iwai, the candidate’s committer
+  and final signatory, is a listed sound maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:25610)
+- **3.5 Record:** The upstream parent contains high-bit-rate audio
+  change `91efff289f410`, which is absent locally. It adds a separate
+  pin-setup callback. The ID entry uses none of its additions, as
+  confirmed by applying and compiling the candidate against v7.3.6
+  alone.
 
 ### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
-found one revision, v1, submitted September 10, 2026. The retrieved
-thread contains the patch and Reding’s September 11 upstream acceptance.
-It contains no change request, objection, or stable nomination.
-[Original thread](https://lore.kernel.org/linux-tegra/20260910-tegra-
-for-7-4-arm64-dt-v1-1-52e7bc535489@nvidia.com/T/) |
-| 4.2 Review recipients | The submission went to Thierry Reding, Rob
-Herring, Krzysztof Kozlowski, and Conor Dooley, with the devicetree,
-linux-tegra, and linux-kernel lists copied. Reding replied. The thread
-records no independent review or test from the other recipients. |
-| 4.3 Bug report | Neither the commit nor the original thread identifies
-a reporter or affected-user count. NVIDIA independently lists one Type-C
-connector on this development kit. [NVIDIA IGX Orin
-specifications](https://www.nvidia.com/en-us/edge-
-computing/products/igx/) |
-| 4.4 Series | The maintainer’s reply identifies the patch as `1/1`. The
-revision and author searches found no companion in the submission. |
-| 4.5 Stable discussion | The exact-subject stable archive query
-returned no match. Some broader queries returned HTTP 403, so the
-absence of all prior stable discussion is unverified. |
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, an unnumbered single patch submitted November 4, 2026.
+  Takashi Iwai replied that he had applied it. The two-message thread
+  contains no objections, requested changes, test results, or stable
+  nomination. [Submission](https://patch.msgid.link/20261104102955.10899
+  91-1-sheetal@nvidia.com) · [Maintainer
+  reply](https://lore.kernel.org/linux-sound/87y0b8u08g.wl-
+  tiwai@suse.de/)
+- **4.2 Record:** Original recipients included sound maintainers
+  Jaroslav Kysela and Takashi Iwai, Tegra maintainers Thierry Reding and
+  Jonathan Hunter, and the `linux-sound`, `linux-tegra`, and `linux-
+  kernel` lists. Iwai’s reply is the only review response in the
+  retrieved thread. [Original submission](https://patch.msgid.link/20261
+  104102955.1089991-1-sheetal@nvidia.com)
+- **4.3 Record:** The `Link` points to the patch submission. The archive
+  search found no separate user bug report or count of affected systems.
+- **4.4 Record:** The revision and sender searches identified one patch.
+  Neither the submission nor the reply names a companion patch.
+- **4.5 Record:** Stable-list searches for `Tegra268 HDMI codec` and
+  `0x10de0037` both returned “No results found.” [Stable archive
+  query](https://lore.kernel.org/stable/?q=0x10de0037)
 
 ### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Modified functions | None. The relevant existing consumers are the
-I²C core, `stusb160x_probe()`, and the Tegra XUSB pad controller. |
-| 5.2 Callers | `of_i2c_register_devices()` enumerates available DT
-children and creates I²C clients. The matching driver’s probe callback
-is `stusb160x_probe()`. On the Tegra side,
-`tegra_xusb_usb2_port_parse_dt()` sets up the role switch for the
-declared OTG port. |
-| 5.3 Callees | The STUSB probe gets the supplies and connector,
-registers the Type-C port, looks up the switch with
-`fwnode_usb_role_switch_get()`, and initializes the threaded IRQ. The
-lookup follows the firmware graph to the provider. |
-| 5.4 Reachability | A cable event reaches `stusb160x_irq_handler()`,
-then attach/detach handling, `stusb160x_set_data_role()`, and
-`usb_role_switch_set_role()`. Tegra’s callback schedules PHY
-notification work consumed by its host and gadget drivers. This is a
-physical connection event and requires no privileged userspace
-operation. |
-| 5.5 Similar patterns | The local Jetson AGX Xavier DTS uses reciprocal
-endpoints between a Type-C controller and a Tegra OTG port. The local
-STM32MP15 DK DTS also instantiates `st,stusb1600`. |
+- **5.1 Record:** No function is added or modified. The affected objects
+  are the ID table, its HDA module-device-table export, and the codec
+  driver that references it. [Driver registration](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:308)
+- **5.2 Record:** `hda_bus_match()` dispatches to `hda_codec_match()`.
+  On a match, the latter saves the entry in `codec->preset`.
+  `hda_codec_driver_probe()` passes that entry to the registered
+  `tegrahdmi_probe()` callback. [Bus match](/home/sasha/linux-
+  cve/sound/hda/core/hda_bus_type.c:45) · [Probe
+  dispatch](/home/sasha/linux-cve/sound/hda/common/bind.c:124)
+- **5.3 Record:** `tegrahdmi_probe()` calls
+  `snd_hda_hdmi_generic_alloc()`, sets the three model flags, and calls
+  `tegra_hdmi_init()`. Initialization parses the codec and sets up its
+  converters and pins. [Tegra initialization and
+  probe](/home/sasha/linux-cve/sound/hda/codecs/hdmi/tegrahdmi.c:230)
+- **5.4 Record:** The Tegra controller’s probe worker calls
+  `azx_probe_codecs()` and `azx_codec_configure()`, which invokes
+  `snd_hda_codec_configure()` for each codec. Driver selection happens
+  during device setup, before an application opens an audio stream. The
+  core can try a generic fallback after a vendor match fails, so the
+  demonstrated impact is loss of the Tegra-specific path. Total audio
+  loss is unverified. [Controller worker](/home/sasha/linux-
+  cve/sound/hda/controllers/tegra.c:589) · [Per-codec
+  configuration](/home/sasha/linux-
+  cve/sound/hda/common/controller.c:1245) · [Generic
+  fallback](/home/sasha/linux-cve/sound/hda/common/bind.c:290)
+- **5.5 Record:** Five existing entries, `0x10de0031` through
+  `0x10de0035`, already use `MODEL_TEGRA234`. The candidate follows that
+  same pattern. [Local table](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:301)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Target and omission | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The compiled baseline contains the enabled OTG port and
-role-switch flag, but lacks the STUSB1600 node and both endpoint links.
-|
-| 6.2 Application and build | `git apply --check --verbose` passed. The
-last hunk moved seven lines because of unrelated key definitions. Both
-DTBs compiled with the same five pre-existing PCIe warnings. Targeted
-`dt-validate` reported the missing child before the patch and no
-diagnostics afterward. |
-| 6.3 Alternative fix | Path-limited history searches and inspection of
-the flattened baseline found no equivalent controller or graph
-connection. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
+  `1a0388846138`. Both the Tegra driver and the required probe branch
+  exist. The ID is absent. [Local Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Local driver](/home/sasha/linux-
+  cve/sound/hda/codecs/hdmi/tegrahdmi.c:271)
+- **6.2 Record:** `git apply --check --verbose` succeeded at line 303
+  with a −35-line offset. The same patch applied to a temporary copy of
+  the checked-out source and compiled without edits.
+- **6.3 Record:** Searches of local HDA code and path-limited history
+  found no equivalent match for `0x10de0037`. The before-patch matcher
+  test independently confirmed the miss.
 
-### Phase 7 — Subsystem
+### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** — ARM64 Tegra board description for
-the NVIDIA IGX Orin Development Kit. |
-| 7.2 Activity | The latest 20 local NVIDIA DTS commits include IRQ
-corrections, binding corrections, and board enablement. The IGX file
-history shows that this specific omission dates to the original board
-support. |
+- **7.1 Record:** ALSA HDA, NVIDIA Tegra HDMI/DisplayPort codec.
+  Criticality is **peripheral** because this change affects one hardware
+  ID.
+- **7.2 Record:** The HDA subsystem is actively maintained. Its 20 most
+  recent local commits include probe, unbind, and hardware-specific
+  fixes. The Tegra codec file itself has only four commits in the
+  checked-out history.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users booting this IGX Orin DTB. Runtime benefit
-requires the existing `CONFIG_TYPEC_STUSB160X` driver and USB role-
-switch support. The ARM64 defconfig does not explicitly enable the STUSB
-driver. |
-| 8.2 Trigger | Device discovery occurs at I²C adapter registration.
-With the driver enabled, normal cable attachment or removal exercises
-the role-notification path. The omission is deterministic in the
-baseline DTB. |
-| 8.3 Severity | **MEDIUM** — Linux lacks controller-driven host/device
-selection on this connector. The evidence establishes a board-function
-defect. No crash, corruption, or security impact was reported. |
-| 8.4 Trade-off | Meaningful benefit on the affected board and low
-regression risk. The patch supplies the missing hardware description to
-existing drivers. The residual uncertainty is operation on physical IGX
-hardware. |
+- **8.1 Record:** The affected population is systems that expose codec
+  `0x10de0037` and enable `CONFIG_SND_HDA_CODEC_HDMI_TEGRA`. [Driver
+  Kconfig](/home/sasha/linux-cve/sound/hda/codecs/hdmi/Kconfig:80)
+- **8.2 Record:** The trigger is deterministic whenever the codec is
+  enumerated and normal vendor matching runs. HDA reads the ID from the
+  codec. The traced path requires no unprivileged application action or
+  timing window. [Hardware ID read](/home/sasha/linux-
+  cve/sound/hda/core/device.c:71)
+- **8.3 Record:** **Medium severity** for affected hardware. The missing
+  match prevents the Tegra driver from selecting its display-audio
+  configuration. Neither the code change nor the report establishes a
+  crash, corruption, security issue, or complete playback failure.
+- **8.4 Record:** Benefit is direct for the affected codec. Risk to
+  other devices is very low. The before-and-after test preserved all 13
+  old entries, selected the intended model for the new ID at two
+  revision values, and left the neighboring unlisted IDs unmatched.
 
-### Phase 9 — Stable decision
+### Phase 9 — Stable rules and decision
 
-**9.1 Record:** The strongest evidence for backporting is the
-reproducible binding failure, the verified driver path, the presence of
-all prerequisites, and the clean result on the target DTB. The
-limitations are the board-specific scope, configuration dependency, and
-lack of a hardware test or independent user report.
+- **9.1 Record:** Evidence for inclusion is the verified matching
+  failure, an existing compatible model identified by the submitter, a
+  one-line diff, a clean application, a successful compile, and a
+  passing matcher test. The material limitation is the absence of a
+  Tegra268 hardware test. End-to-end board enumeration and playback
+  remain unverified.
+- **9.2 Record:** The six requested criteria are assessed below. The
+  local stable rules explicitly admit device-ID additions independently
+  of the serious-bug criterion. [Stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
 
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Before/after DTB build, targeted
-schema validation, and binary checks of the graph, supplies, and IRQ.
-Test coverage is structural. |
-| Fixes a real bug | PASS | The baseline DTB omits a fitted controller
-and violates the role-switch binding. |
-| Important issue | PASS | The omission prevents automatic role
-selection through that controller during ordinary use of the board’s
-Type-C connector. |
-| Small and contained | PASS | 36 added lines in one board DTS. |
-| No new feature or API | PASS | Uses existing hardware, drivers,
-bindings, and role-switch interfaces. |
-| Applies to this tree | PASS | The upstream diff applies and the
-patched 7.3.6 DTB builds. |
+| Obviously correct and tested | PASS | The driver object compiled and
+the actual matching logic passed before-and-after tests. Physical
+playback was outside the test. |
+| Fixes a real functional issue | PASS | The unpatched table misses the
+hardware ID identified in the submission. |
+| Important crash, security, corruption, or deadlock issue | FAIL | The
+established impact is hardware recognition. The device-ID exception
+applies. |
+| Small and contained | PASS | One insertion in one existing table. |
+| No new feature implementation or API | PASS | The entry selects an
+existing probe branch. |
+| Applies to the local tree | PASS | Clean application and successful
+object build on v7.3.6. |
 
-**9.3 Record:** This qualifies under the requested exception for a
-device-tree correction to existing hardware. It also fixes an
-independently verifiable defect in the local DTB.
-
-**9.4 Record:** Backport the upstream patch unchanged to this checkout.
+- **9.3 Record:** The qualifying exception is **a new device ID for an
+  existing driver**.
+- **9.4 Record:** Include the commit as written for this checkout. No
+  prerequisite or backport adjustment was identified.
 
 ### Verification
 
-- **Phase 1** — Read the upstream commit body and extracted its trailers
-  with `git show`. Matched the subject and diff blob IDs to the supplied
-  candidate.
-- **Phase 2** — Checked the full diff, `--numstat`, and `--check`.
-  Compared the three hunks with the local controller, connector,
-  regulator, and pad-controller bindings. [Tegra role-switch
-  binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-
-  padctl.yaml:262)
-- **Phase 3** — Blamed both the current DTS and its predecessor. Used
-  path-limited board and author history, inspected the relevant commits,
-  and checked ancestry with `git merge-base --is-ancestor`. The original
-  board commit is absent from v6.4 and present in v6.5-rc1 and local
-  `HEAD`.
-- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
-  modes and read both messages. Direct web fetches failed, but the mbox
-  supplied the full thread. Queried the Tegra and stable archives and
-  checked NVIDIA’s published connector specification. [Maintainer
-  reply](https://lore.kernel.org/linux-
-  tegra/178912284008.3590838.1903924603073103664.b4-ty@b4/)
-- **Phase 5** — Semcode was unavailable. Traced I²C enumeration, probe,
-  graph lookup, threaded IRQ handling, role updates, and Tegra PHY
-  notifications in the checkout. Compared the Xavier and STM32 device
-  trees. [STUSB probe](/home/sasha/linux-
-  cve/drivers/usb/typec/stusb160x.c:634) · [Tegra role-switch
-  registration](/home/sasha/linux-cve/drivers/phy/tegra/xusb.c:660)
-- **Phase 6** — Verified the tag and Makefile version, dry-applied the
-  diff, then applied it to a temporary copy of the local DTS. Compiled
-  both DTBs with the local includes, compared compiler warnings, and ran
-  targeted `dt-validate`. Two initial binary-inspection helpers failed
-  to build or load. `pylibfdt` successfully verified the address, IRQ,
-  supply voltages, and reciprocal phandles. The checkout’s board file
-  was untouched. [Local OTG declaration](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts:173)
-- **Phases 7–8** — Checked `MAINTAINERS`, NVIDIA DTS history, the board
-  build target, Kconfig, defconfig, and the host/gadget notification
-  consumers. Severity and regression risk are assessments based on that
-  scope and call path. [Driver configuration](/home/sasha/linux-
-  cve/drivers/usb/typec/Kconfig:91)
-- **Phase 9** — Compared those results with the checkout’s stable rules
-  and the requested DT exception. **Unverified:** physical cable
-  switching, independent runtime testing, affected-user count, and a
-  comprehensive history of stable-list discussion. [Local stable-kernel
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact subject in path-limited upstream history. Read
+the Git author, committer, full message, and trailers. Confirmed the
+commit is an ancestor of `origin/master`. |
+| 2 | Inspected `git show`, `--numstat`, the local ID macro, table, and
+probe. Confirmed one insertion and no function changes. `git diff
+--check` passed. |
+| 3 | Blamed the table and model branch. Read file and author histories,
+inspected the prior ID restoration and high-bit-rate change, and checked
+ancestry with `git merge-base --is-ancestor`. The historical path lookup
+at v6.16 found no such file. The v6.17 lookup found the model check. |
+| 4 | Ran `b4 dig -c 42bbdb212cb37` with its revision, recipient, and
+mbox options. Read both thread messages. Direct archive-page fetches
+failed, but public-inbox mbox queries succeeded for the submission,
+related mail, and stable-list searches. |
+| 5 | With no semcode tool available, traced registration, matching,
+probe dispatch, controller enumeration, generic fallback, and the model
+flags through local source. Compared the five sibling model entries. |
+| 6 | Checked HEAD and the Makefile, searched local code and file
+history for the ID, and compared the local file to the upstream parent.
+Ran the apply check and compiled the patched translation unit as an
+x86-64 object using the v7.3.6 build environment. The tracked driver
+file remained unchanged. |
+| 7 | Checked `MAINTAINERS`, the 20-entry `sound/hda` history, and the
+history of `tegrahdmi.c`. |
+| 8 | Ran a host-side harness with the checkout’s `hda_codec_match()`,
+ID macros, and before-and-after tables. All assertions passed. Checked
+the host’s enumerated HDA IDs. Neither was Tegra268, so physical
+playback and generic-fallback behavior on that codec remain
+**unverified**. |
+| 9 | Checked the six criteria against the local stable rules, including
+their explicit device-ID provision. |
 
 **YES**
 
- .../nvidia/tegra234-p3740-0002+p3701-0008.dts | 36 +++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ sound/hda/codecs/hdmi/tegrahdmi.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-index 97cede1fcb70a..a4ddffb16d85f 100644
---- a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
-@@ -93,6 +93,29 @@ rt5640_ep: endpoint {
- 				};
- 			};
- 
-+			typec@28 {
-+				compatible = "st,stusb1600";
-+				reg = <0x28>;
-+				interrupt-parent = <&gpio>;
-+				interrupts = <TEGRA234_MAIN_GPIO(K, 6) IRQ_TYPE_LEVEL_LOW>;
-+				vdd-supply = <&vdd_5v_sys>;
-+				vsys-supply = <&vdd_3v3_sys>;
-+
-+				connector {
-+					compatible = "usb-c-connector";
-+					label = "USB-C";
-+					data-role = "dual";
-+					power-role = "dual";
-+					typec-power-opmode = "default";
-+
-+					port {
-+						typec_con_ep: endpoint {
-+							remote-endpoint = <&usb_role_switch0>;
-+						};
-+					};
-+				};
-+			};
-+
- 			/* carrier board ID EEPROM */
- 			eeprom@55 {
- 				compatible = "atmel,24c02";
-@@ -173,6 +196,12 @@ usb2-0 {
- 					mode = "otg";
- 					usb-role-switch;
- 					status = "okay";
-+
-+					port {
-+						usb_role_switch0: endpoint {
-+							remote-endpoint = <&typec_con_ep>;
-+						};
-+					};
- 				};
- 
- 				usb2-1 {
-@@ -473,4 +502,11 @@ vdd_3v3_wifi: regulator-vdd-3v3-wifi {
- 		regulator-boot-on;
- 		enable-active-high;
- 	};
-+
-+	vdd_5v_sys: regulator-vdd-5v-sys {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd-5v-sys";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
+diff --git a/sound/hda/codecs/hdmi/tegrahdmi.c b/sound/hda/codecs/hdmi/tegrahdmi.c
+index ebb6410a48313..0b9bed98e8cdf 100644
+--- a/sound/hda/codecs/hdmi/tegrahdmi.c
++++ b/sound/hda/codecs/hdmi/tegrahdmi.c
+@@ -303,6 +303,7 @@ static const struct hda_device_id snd_hda_id_tegrahdmi[] = {
+ 	HDA_CODEC_ID_MODEL(0x10de0033, "SoC 33 HDMI/DP",	MODEL_TEGRA234),
+ 	HDA_CODEC_ID_MODEL(0x10de0034, "Tegra264 HDMI/DP",	MODEL_TEGRA234),
+ 	HDA_CODEC_ID_MODEL(0x10de0035, "SoC 35 HDMI/DP",	MODEL_TEGRA234),
++	HDA_CODEC_ID_MODEL(0x10de0037, "Tegra268 HDMI/DP",	MODEL_TEGRA234),
+ 	{} /* terminator */
  };
+ MODULE_DEVICE_TABLE(hdaudio, snd_hda_id_tegrahdmi);
 -- 
 2.53.0
 
