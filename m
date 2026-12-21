@@ -1,60 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873493;
-	b=I9cM2TfjWe+uoJjLbw5fApIRFhrZqJ01oJrJASgN9enobHxFQcPWL9B1N88KiT7iyiWa
-	 OI/aUzohYykS++cPFEaCaXtsw0d3gxWqau6GHyN5e9JGhNjZWoIpAn661CqXe3FING9Qu
-	 uxNHx4LZye017JS/Hj2IAzncSh3o3rjdniZRXhyevBGzgYa9eFhyrbLZ6nRvMf14pc+XW
-	 3zVg0cABhNeO3RIy6c+1RW44WnpxONkmVyp+BeKJf/g5RV0RyWfF8oyV0DfBe5c7D9OR2
-	 Ycbh/MDm5vzMqB5Qu2fKh+JPUy6sE7BNbvvjDy3/wOX8ZA7U88n0PP9NV2n1Gx5UBYw==
+	t=1797873827;
+	b=wQ+ZE5PB763lgOx95jclVgWu6+zM9UIX2l7p8K4vnKOFxzQttPXgkWMnNyDCltgxo0XB
+	 tDMZCD5Kr+9MCSpJ6KDz638ed5kMhSbmxjmfvDltxOXA9zQAMNsBsyip2Sb+DMcPa0sx4
+	 s6gJ6gRTEGEMwWRNKB+SngV50WpZFxOWUNzDXxIIJ5ZtnQoYbuN5AYBQA+psr7I3GPCIN
+	 hoCdVneeiaAEbN6HpyfLlGbOAUUv58O2o0aagnHzfAUJNhFRIF+XQqUh4caq9Np5RFqyS
+	 Gqlw7IJgfU025AKc2qhDT+RoBWUANL9f0ntefqghWXDIiu7ABjm8mngvoCu4BSZLhoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873493;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873827;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=phG47wOXy/Ty2zAwgrqHbmyksaXiLpczJshrK9KwHR0=;
-	b=zO6klRVTJmFqVcXXQCOwck3+3hC3QxlAtc2c+QSRwKm3G8wcb+FrB1v84OwJBYuaowht
-	 DHurvbUFcsalQbmxwVhuQoNrbRp8X7IVjX3BQP4zqxi6jAFINwUziEyhaa8vwaTwuAwji
-	 dT/aeOBVx7KvaSRYKbSoxBGQyEDAaTvNEh3dR85cRMd+HXJ6fgbYZNtcLyQAM0GGaMbZe
-	 8teIn1vhqty5ZDvSH75q0JAKaWEGolUR+7rthLp+3wRVQCNgpRuwQEz6SopUIA39DttPY
-	 MhLkkyeUeIJ2BIZbYd4S5f3UapWbS+23EV6U0mfy5FkPEFCyuRsTUUPsHf2phfja5ng==
+	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
+	b=v+Xa9zCTWQEeLmle38IuHA1doh1pQM1Pe2nXQwjaJYU4WADMNGQ2bTJYK17+bRTFJW2s
+	 H34KtcDMFKl7K8ByNl9/AUOXdLUCZJDcwvwTIUTgcwRBL/iLrxBfwRATT4+xfm8XvfdLO
+	 r7DgSLQT0jetAQ7g5BXzloMCgGmYD8NIYnSA2sp1KPhZ/DWFw/ee5VP4fLS66ooZOICKC
+	 ZGx2s+3ND8Ps1omIPp3vViI34ico7DSBWM7dpCVNJOy/TybzGNAoNUaYPeMIUVjr3btv5
+	 MogeHd3LGEULmZEngXqXvVy9U7ZblR1pZvlxzapq0QeeA0Js+4FSBmF2MgemmeTtKQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx1uVnBz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115A460A2637;
-	Mon, 21 Dec 2026 17:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A840360A2603;
+	Mon, 21 Dec 2026 17:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wx1uVnBz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE77C1F00AC4;
-	Mon, 21 Dec 2026 17:18:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IyuFqcIm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 330661F000E7;
+	Mon, 21 Dec 2026 17:23:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873492;
-	bh=phG47wOXy/Ty2zAwgrqHbmyksaXiLpczJshrK9KwHR0=;
+	s=k20260515; t=1797873827;
+	bh=glM+w2UlTqJuV5gM9OR8wBQARXDL7+2Dy/Issy7LEo0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Wx1uVnBzjjSahefZNVKqQOqNfXzXHG7tfYWZywmJbF9gtCs9QTRfUFeP9uMPPMUZg
-	 3Th5jyoVDHr9nzeSdAvPIM9NhSHwbjGWlV7/hFNUgPS7m2VIMjy2Iu2hSsIH1VCswu
-	 dNQY8P8qcTR2iiTbuHZ9KUsocZhm7tSe4Xd1mtV/VuJ468szTmwovJcyc02ALmVfiV
-	 W0W7lr7oqaKSglWuI6YwsrG4+e8GuLGPr1Y+ELyX0hXZ+2EH6kZ5A6gcDVklJTzjzi
-	 MKwEZXovjAb/etKQoxgPRjPl/k4BP7IlKEhihRPBe0ET5rWl7wyuvEpmlW5ldTidDC
-	 qlbyzXUOZx3MA==
+	b=IyuFqcIm8VkFaxgOp7Fr2QxVIEXk4PcKqSOtqVvReKNOt2kqJMFN49f0lOw2HAIg4
+	 xp986qUJlFsYFLB0f+TZriOXVEQ87cyvIaAaNHx3ty6ixqYMeFTLOk3BG5h4afKRl9
+	 Xqv3dWUmPplnL8lQIGQfNvc+TKl4gmz7FQ1BsqXtqlbh6rhV7iTn8ZWJXEslh6Knj+
+	 Zjji1WifkSOB+T/kSbbSa1d4JM7fke3qPWzrMOWnALGIpwloYfHvQwDNF4Edp9Nlmy
+	 +C3TwBo27GSzoPp5iYz1uIWrFCBn7v7eDIkCPA9rLcFYiQKzt1otg0p+8q0vSD0FVg
+	 8JP4+rMQgEupg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Thierry Reding <treding@nvidia.com>,
+Cc: Jon Hunter <jonathanh@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
 	robh+dt@kernel.org,
 	krzysztof.kozlowski+dt@linaro.org,
 	thierry.reding@gmail.com,
-	jonathanh@nvidia.com,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Fix up cooling map names on Tegra210
-Date: Mon, 21 Dec 2026 11:51:14 -0500
-Message-ID: <20261221171316.1184659-159-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] arm64: tegra: Add the USB Type-C controller for IGX Orin
+Date: Mon, 21 Dec 2026 11:54:18 -0500
+Message-ID: <20261221171316.1184659-343-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,325 +73,333 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Thierry Reding <treding@nvidia.com>
+From: Jon Hunter <jonathanh@nvidia.com>
 
-[ Upstream commit 936029c7c1ccc18decc0e79f360bc90121ef7676 ]
+[ Upstream commit 720ff66b5a00b8fbe86715995b9697f4e955a52d ]
 
-Cooling map nodes should be prefixed with map-, so make the necessary
-adjustments on Tegra210.
+Add the USB Type-C controller that is present on the NVIDIA IGX Orin
+platform and hook up the Type-C controller connector to the USB2 OTG
+port on the Orin SoC. The vdd-supply for the Type-C controller is
+provided by fixed voltage 5V regulator and so populate this regulator
+for the IGX platform too.
 
+Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `936029c7c1ccc` to the checked-out Linux v7.3.6 tree.** I
-compiled all seven Tegra210 board DTBs listed in this checkout and
-validated them against its thermal-zone binding. The originals produced
-nine diagnostics for invalid cooling-map names. With the patch, the same
-check produced zero. Comparing the decompiled DTBs showed that only the
-six source node names changed. The benefit is a verified Device Tree
-correction for existing hardware. The thermal driver already reads the
-mappings correctly.
+**Backport `720ff66b5a00` to the checked-out Linux 7.3.6 tree.** Its IGX
+Orin device tree enables USB2 port 0 for dual-role operation but omits
+the STUSB1600 that reports cable events to its role switch. I reproduced
+the resulting binding error on the unmodified board DTB. The patch
+applies without edits, and the patched DTB passes the relevant binding
+checks. Physical host/device switching was not tested.
 
 ### Phase 1 — Commit message
 
 | Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `arm64: tegra`. Action “Fix up.” The stated
-intent is to give Tegra210 cooling-map children the `map-` prefix. |
-| 1.2 Tags | The complete trailer list is `Signed-off-by: Thierry Reding
-<treding@nvidia.com>`. There are no reporter, tester, reviewer,
-acknowledgment, link, fixes, or stable trailers. |
-| 1.3 Body | The author identifies a node-naming requirement. The
-message gives no affected release, runtime symptom, error output, or
-reproduction procedure. |
-| 1.4 Hidden fix | The naming change corrects a reproducible schema
-violation. The local binding accepts names matching `^map[-a-zA-Z0-9]*$`
-and sets `additionalProperties: false` on `cooling-maps`. The old
-`cpu-*` and `dram-*` names fail that rule. [Thermal-zone
-binding](/home/sasha/linux-
-cve/Documentation/devicetree/bindings/thermal/thermal-zones.yaml:187) |
+| 1.1 Subject | Subsystem `arm64: tegra`, action `Add`. The stated
+intent is to describe the USB Type-C controller fitted to IGX Orin and
+connect it to the SoC’s USB2 OTG port. |
+| 1.2 Tags | `Signed-off-by: Jon Hunter <jonathanh@nvidia.com>` and
+`Signed-off-by: Thierry Reding <treding@nvidia.com>` are the complete
+trailers. There are no `Fixes`, `Reported-by`, `Tested-by`, `Reviewed-
+by`, `Acked-by`, `Link`, or `Cc` trailers. |
+| 1.3 Body | The author identifies the physical controller, its
+connection to the OTG port, and its fixed 5 V supply. The message gives
+no affected version, runtime failure report, or reproduction procedure.
+|
+| 1.4 Hidden fix | The additive wording understates a concrete omission.
+The local DTS already declares `usb-role-switch`, and its binding
+requires a `connector` or `port` child. The shipped DTB has neither. |
 
 ### Phase 2 — Diff
 
 | Step | Record: |
 |---|---|
-| 2.1 Inventory | The P3450 board DTS changes four lines, `+4/−4`. The
-Tegra210 SoC DTSI changes two, `+2/−2`. This is a two-file DT fix with
-no modified functions. |
-| 2.2 Board hunk | Under `cpu-thermal/cooling-maps`, `cpu-critical`,
-`cpu-hot`, `cpu-active`, and `cpu-passive` become `map-critical`, `map-
-hot`, `map-active`, and `map-passive`. Each entry keeps its original
-trip and fan state, respectively `3`, `2`, `1`, and `0`. [Board
-mappings](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts:1970) |
-| 2.2 SoC hunk | Under `mem-thermal/cooling-maps`, `dram-passive` and
-`dram-active` become `map-passive` and `map-active`. The `dram_nominal`
-trip still selects EMC state `0`, and `dram_throttle` still selects
-state `1`. [SoC mappings](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra210.dtsi:2166) |
-| 2.3 Mechanism | The defect is in the DT description. The validator
-rejects the child names. Both original and patched DTBs compile
-successfully. |
-| 2.4 Quality | All replacement names satisfy the existing binding. The
-decompiled output confirms that the trip phandles, cooling-device
-phandles, state limits, and thresholds are preserved. The compatibility
-consideration is that the six node paths change. |
+| 2.1 Inventory | One board DTS changes,
+`arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts`, with 36
+insertions, zero deletions, and three hunks. No function changes. |
+| 2.2 Hunk behavior | **1.** Adds the STUSB1600 at I²C address `0x28`,
+GPIO K.6 level-low IRQ, both supply references, and a dual-role
+connector. **2.** Adds the reciprocal endpoint on the existing `usb2-0`
+role switch. **3.** Defines the controller’s fixed 5 V `vdd` supply.
+These affect normal device discovery and cable handling. |
+| 2.3 Mechanism | Without the I²C child, DT enumeration cannot
+instantiate this controller. Without the graph connection, the connector
+cannot identify this Tegra port as its role-switch provider. |
+| 2.4 Quality | The changes are confined to the board. In the compiled
+result, both endpoints point back to each other, both supply phandles
+resolve at the stated voltages, and the interrupt resolves to the main
+GPIO controller. Electrical behavior remains unverified. |
 
 ### Phase 3 — Git history
 
 | Step | Record: |
 |---|---|
-| 3.1 Origins | Ordinary blame points to the board-node sort
-`79ed18d9ece47`. Move-aware blame and the original diff trace the four
-CPU names to `6f78a9460f275`, “Enable PWM fan on Jetson Nano,” first
-released in v5.6. The two DRAM names came from `e12325f699e6f`, “Hook up
-EMC cooling device,” first released in v5.8. The binding acquired its
-explicit `additionalProperties: false` in `e62fc18213632`, first
-released in v6.4. All three changes are ancestors of local `HEAD`. |
-| 3.2 Fixes target | No `Fixes:` trailer to follow. The origin findings
-above come from the affected lines and release ancestry. |
-| 3.3 File history | Recent changes to the target files include a P3450
-USB mode correction and Tegra210 clock and interconnect edits. The
-adjacent upstream cooling-map patches touch Tegra194 and Tegra186 files.
-Neither is needed for the Tegra210 patch. |
-| 3.4 Author | Thierry Reding and Jonathan Hunter are listed as Tegra
-architecture maintainers. Reding also authored the two sibling cooling-
-map patches and earlier Tegra DT binding corrections. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:26866) |
-| 3.5 Prerequisites | The patch uses only existing DT nodes and
-properties. Applying this commit alone to v7.3.6 was sufficient to build
-and validate all seven DTBs. |
+| 3.1 Blame | Blame on the current file points to `a034db9e4dc8`, which
+combined the board files. Following the old carrier DTS shows that
+`c95711d7dbc4` introduced the OTG declaration without a connector when
+IGX Orin support first appeared in v6.5. |
+| 3.2 `Fixes` target | No tag to follow. I independently verified that
+the original board support and the later consolidation are ancestors of
+local `HEAD`. |
+| 3.3 File history | The local interrupt fix `2aedc7afffc6` changes the
+audio codec IRQ. The difference between the candidate’s parent DTS and
+the local DTS concerns GPIO keys. Neither changes the USB wiring. |
+| 3.4 Author | `MAINTAINERS` lists Jon Hunter and Thierry Reding for
+Tegra architecture support. Hunter previously added Type-C controller
+wiring for Jetson AGX Xavier in `006fc90c2ab8`. |
+| 3.5 Prerequisites | The STUSB160x driver (`da0cb6310094`), Tegra role-
+switch support (`f67213cee2b3`), and Tegra Type-C graph binding
+(`d4e0199bb554`) are all ancestors of local `HEAD`. The patch needs no
+companion backport. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
 | Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched the exact patch ID to
-patch 3/3, submitted September 2, 2026. `b4 dig -a` found one revision,
-v1. The recovered thread contains the three patches and Reding’s
-September 10 application acknowledgment. It contains no technical
-objection, requested revision, or stable nomination. [Original
-submission](https://lore.kernel.org/linux-
-tegra/20260902144240.766879-3-thierry.reding@kernel.org/) · [Maintainer
-reply](https://lore.kernel.org/linux-
-tegra/178904710146.3571688.13279984161484177172.b4-ty@b4/) |
-| 4.2 Recipients | `b4 dig -w` identifies Thierry Reding, Jon Hunter,
-and `linux-tegra@vger.kernel.org`. The thread records no independent
-review or test result. |
-| 4.3 Bug report | The commit and recovered thread contain no linked bug
-report or report of cooling failure. The schema diagnostics were
-reproduced locally. |
-| 4.4 Series | Patches 1/3 and 2/3 make corresponding corrections on
-Tegra194 and Tegra186. Their diffs touch disjoint files. |
-| 4.5 Stable discussion | Searches of the stable archive for the exact
-subject and for Tegra210 cooling-map terms both returned “No results
-found.” This finding is limited to those searches. |
+| 4.1 Submission and revisions | `b4 dig` matched the exact patch ID. It
+found one revision, v1, submitted September 10, 2026. The retrieved
+thread contains the patch and Reding’s September 11 upstream acceptance.
+It contains no change request, objection, or stable nomination.
+[Original thread](https://lore.kernel.org/linux-tegra/20260910-tegra-
+for-7-4-arm64-dt-v1-1-52e7bc535489@nvidia.com/T/) |
+| 4.2 Review recipients | The submission went to Thierry Reding, Rob
+Herring, Krzysztof Kozlowski, and Conor Dooley, with the devicetree,
+linux-tegra, and linux-kernel lists copied. Reding replied. The thread
+records no independent review or test from the other recipients. |
+| 4.3 Bug report | Neither the commit nor the original thread identifies
+a reporter or affected-user count. NVIDIA independently lists one Type-C
+connector on this development kit. [NVIDIA IGX Orin
+specifications](https://www.nvidia.com/en-us/edge-
+computing/products/igx/) |
+| 4.4 Series | The maintainer’s reply identifies the patch as `1/1`. The
+revision and author searches found no companion in the submission. |
+| 4.5 Stable discussion | The exact-subject stable archive query
+returned no match. Some broader queries returned HTTP 403, so the
+absence of all prior stable discussion is unverified. |
 
 ### Phase 5 — Code semantics
 
 | Step | Record: |
 |---|---|
-| 5.1 Functions changed | None. The runtime consumer examined was the OF
-thermal binding code. |
-| 5.2 Callers | `tegra_soctherm_probe()` calls
-`devm_thermal_of_zone_register()`. Zone registration installs
-`thermal_of_should_bind` as the callback. The thermal core calls it when
-binding a cooling device to a trip. [Tegra probe](/home/sasha/linux-
-cve/drivers/thermal/tegra/soctherm.c:2202) · [Callback
-registration](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:423) ·
-[Thermal core](/home/sasha/linux-cve/drivers/thermal/thermal_core.c:923)
-|
-| 5.3 Callees | `thermal_of_should_bind()` looks up the parent named
-`cooling-maps`. `thermal_of_cm_lookup()` iterates its children and
-matches the `trip` phandle. `thermal_of_get_cooling_spec()` reads
-`cooling-device` and its state arguments. None of those operations tests
-the child’s name. [Map lookup](/home/sasha/linux-
-cve/drivers/thermal/thermal_of.c:295) · [Cooling
-specification](/home/sasha/linux-cve/drivers/thermal/thermal_of.c:243) |
-| 5.4 Reachability | Device registration reaches the runtime parser with
-either spelling. The demonstrated failure occurs when a user runs DT
-schema validation, with no device access or timing condition required. |
-| 5.5 Similar patterns | The local Tegra210 DTSI already uses the
-schema-valid name `map0` for other maps. The Tegra186 and Tegra194 files
-contain the same `cpu-*` pattern addressed by the sibling commits.
-[Tegra210 example](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/tegra210.dtsi:2125) |
+| 5.1 Modified functions | None. The relevant existing consumers are the
+I²C core, `stusb160x_probe()`, and the Tegra XUSB pad controller. |
+| 5.2 Callers | `of_i2c_register_devices()` enumerates available DT
+children and creates I²C clients. The matching driver’s probe callback
+is `stusb160x_probe()`. On the Tegra side,
+`tegra_xusb_usb2_port_parse_dt()` sets up the role switch for the
+declared OTG port. |
+| 5.3 Callees | The STUSB probe gets the supplies and connector,
+registers the Type-C port, looks up the switch with
+`fwnode_usb_role_switch_get()`, and initializes the threaded IRQ. The
+lookup follows the firmware graph to the provider. |
+| 5.4 Reachability | A cable event reaches `stusb160x_irq_handler()`,
+then attach/detach handling, `stusb160x_set_data_role()`, and
+`usb_role_switch_set_role()`. Tegra’s callback schedules PHY
+notification work consumed by its host and gadget drivers. This is a
+physical connection event and requires no privileged userspace
+operation. |
+| 5.5 Similar patterns | The local Jetson AGX Xavier DTS uses reciprocal
+endpoints between a Type-C controller and a Tegra OTG port. The local
+STM32MP15 DK DTS also instantiates `st,stusb1600`. |
 
 ### Phase 6 — Local applicability
 
 | Step | Record: |
 |---|---|
-| 6.1 Target and defect | `git describe HEAD` returned `v7.3.6`, commit
-`1a0388846138e`. All six offending names and the binding that rejects
-them are present in this checkout. |
-| 6.2 Backport difficulty | `git apply --check` passed for the upstream
-diff. It also applied cleanly to isolated copies of the two files from
-`HEAD`. No context adjustment or prerequisite patch was needed. |
-| 6.3 Equivalent fix | The local file history and source show the
-original names. Testing the unmodified DTBs reproduced the diagnostics,
-ruling out an effective local fix. |
+| 6.1 Target and omission | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The compiled baseline contains the enabled OTG port and
+role-switch flag, but lacks the STUSB1600 node and both endpoint links.
+|
+| 6.2 Application and build | `git apply --check --verbose` passed. The
+last hunk moved seven lines because of unrelated key definitions. Both
+DTBs compiled with the same five pre-existing PCIe warnings. Targeted
+`dt-validate` reported the missing child before the patch and no
+diagnostics afterward. |
+| 6.3 Alternative fix | Path-limited history searches and inspection of
+the flattened baseline found no equivalent controller or graph
+connection. |
 
 ### Phase 7 — Subsystem
 
 | Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is NVIDIA
-Tegra210 platform descriptions, including the Jetson Nano Developer Kit.
-The patch changes no thermal-core code. |
-| 7.2 Activity | The last 20 local NVIDIA DT commits include PCIe and
-fan additions, interrupt corrections, and schema-related edits. The
-affected map definitions themselves date to the origin commits in step
-3.1. |
+| 7.1 Criticality | **PERIPHERAL** — ARM64 Tegra board description for
+the NVIDIA IGX Orin Development Kit. |
+| 7.2 Activity | The latest 20 local NVIDIA DTS commits include IRQ
+corrections, binding corrections, and board enablement. The IGX file
+history shows that this specific omission dates to the original board
+support. |
 
 ### Phase 8 — Impact and risk
 
 | Step | Record: |
 |---|---|
-| 8.1 Population | All seven Tegra210 DTBs listed by the local Makefile
-inherit the two DRAM maps. P3450 and P3541 also contain the four CPU
-maps. The before-and-after validation confirmed that distribution.
-[Board targets](/home/sasha/linux-
-cve/arch/arm64/boot/dts/nvidia/Makefile:20) |
-| 8.2 Trigger | Validating these DTBs against the local thermal-zone
-binding reproducibly emits one memory-zone diagnostic per board and one
-additional CPU-zone diagnostic on each of P3450 and P3541. The check ran
-unprivileged. |
-| 8.3 Severity | **LOW.** The verified failure is nine schema
-diagnostics. Both sets of DTBs compile, and the runtime parser accepts
-both naming schemes. The investigation found no evidence of lost fan
-control, incorrect memory cooling, or a crash. |
-| 8.4 Trade-off | The validation benefit is concrete and the backport
-risk is low. An external overlay targeting an old node by literal path
-would need updating. The kernel supports such `target-path` lookups. A
-scoped in-tree search found no reference to the affected paths. External
-overlay use is unverified. [Overlay target
-resolution](/home/sasha/linux-cve/drivers/of/overlay.c:694) |
+| 8.1 Affected users | Users booting this IGX Orin DTB. Runtime benefit
+requires the existing `CONFIG_TYPEC_STUSB160X` driver and USB role-
+switch support. The ARM64 defconfig does not explicitly enable the STUSB
+driver. |
+| 8.2 Trigger | Device discovery occurs at I²C adapter registration.
+With the driver enabled, normal cable attachment or removal exercises
+the role-notification path. The omission is deterministic in the
+baseline DTB. |
+| 8.3 Severity | **MEDIUM** — Linux lacks controller-driven host/device
+selection on this connector. The evidence establishes a board-function
+defect. No crash, corruption, or security impact was reported. |
+| 8.4 Trade-off | Meaningful benefit on the affected board and low
+regression risk. The patch supplies the missing hardware description to
+existing drivers. The residual uncertainty is operation on physical IGX
+hardware. |
 
 ### Phase 9 — Stable decision
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** reproducible binding violations on seven
-existing board targets, a standalone clean apply, and a before-and-after
-test showing only the intended name changes. **Against:** low
-operational severity and a change to six DT paths. **Unverified:**
-physical-board behavior and out-of-tree consumers of those paths. |
-| 9.2 Stable rules | **PASS** — correctness and testing, with nine
-thermal diagnostics reduced to zero. **PASS** — real defect affecting
-users who validate these DTBs. **FAIL** — the ordinary serious-runtime-
-issue criterion. **PASS** — small and contained at `+6/−6`. **PASS** —
-no new feature or API. **PASS** — clean applicability to the local tree.
-[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-kernel-rules.rst:9) |
-| 9.3 Exception | The review criteria supplied here explicitly allow DT
-corrections for existing hardware. This qualifies because it repairs a
-tested violation of the binding shipped in v7.3.6. |
-| 9.4 Decision | Include the standalone Tegra210 change for this
-checkout. The demonstrated benefit is sufficient under the DT exception,
-and the compiled output bounds the change to the intended node names. |
+**9.1 Record:** The strongest evidence for backporting is the
+reproducible binding failure, the verified driver path, the presence of
+all prerequisites, and the clean result on the target DTB. The
+limitations are the board-specific scope, configuration dependency, and
+lack of a hardware test or independent user report.
+
+**9.2 Record:**
+
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Before/after DTB build, targeted
+schema validation, and binary checks of the graph, supplies, and IRQ.
+Test coverage is structural. |
+| Fixes a real bug | PASS | The baseline DTB omits a fitted controller
+and violates the role-switch binding. |
+| Important issue | PASS | The omission prevents automatic role
+selection through that controller during ordinary use of the board’s
+Type-C connector. |
+| Small and contained | PASS | 36 added lines in one board DTS. |
+| No new feature or API | PASS | Uses existing hardware, drivers,
+bindings, and role-switch interfaces. |
+| Applies to this tree | PASS | The upstream diff applies and the
+patched 7.3.6 DTB builds. |
+
+**9.3 Record:** This qualifies under the requested exception for a
+device-tree correction to existing hardware. It also fixes an
+independently verifiable defect in the local DTB.
+
+**9.4 Record:** Backport the upstream patch unchanged to this checkout.
 
 ### Verification
 
-- **Phase 1.** Read the local commit object, message, trailers, and
-  binding. A path-limited search of local `master` missed the commit.
-  The same search on `v7.4-rc1` located `936029c7c1ccc`, whose subject,
-  message, and diff match the candidate.
-- **Phase 2.** Inspected `git show --stat --patch` and both local DT
-  definitions. Compared decompiled before-and-after DTBs for every
-  listed Tegra210 board. Every difference was one of the specified
-  renames.
-- **Phase 3.** Used bounded `git blame`, move-aware blame, path-limited
-  history and pickaxe searches, the originating diffs, release ancestry
-  checks, author history, and `MAINTAINERS`. These distinguished the
-  board-node move from its introduction and established the release
-  boundaries and sibling patch scope.
-- **Phase 4.** Ran `b4 dig` in default, `-a`, `-w`, and `-m` modes and
-  read all four recovered messages. Direct browser and raw archive
-  fetches failed, and mirror attempts did not supply the thread. The
-  `b4` mbox supplied it. The stable archive’s public-inbox search
-  endpoint returned no matches for either query.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection traced the Tegra probe, callback registration,
-  thermal-core caller, map iteration, and phandle parsing. Sibling DT
-  searches confirmed the naming patterns.
-- **Phase 6.** Checked `HEAD`, the Makefile version, the target files,
-  their recent history, `git apply --check`, and actual application to
-  isolated copies. The two repository files matched `HEAD` after
-  testing.
-- **Phase 7.** Examined the board model, DT include relationships, local
-  board Makefile, Tegra maintainer entry, and the last 20 NVIDIA DT
-  commits.
-- **Phase 8.** Compiled all seven DTBs before and after, including the
-  Makefile’s per-board symbol flags. Ran an isolated `dt-validate`
-  against the checkout’s `thermal-zones.yaml` and compared complete
-  decompilations. The validator reported nine diagnostics before and
-  none after. A separate P3450 compile showed the same two unrelated USB
-  unit-address warnings on both sides. Checked overlay target resolution
-  and searched in-tree for literal uses of the old map paths.
-- **Phase 9.** Compared the observed results with the local stable rules
-  and the requested existing-hardware DT exception. Testing covered
-  compilation and thermal-schema validation. Physical hardware and
-  third-party overlays were outside the verified evidence.
+- **Phase 1** — Read the upstream commit body and extracted its trailers
+  with `git show`. Matched the subject and diff blob IDs to the supplied
+  candidate.
+- **Phase 2** — Checked the full diff, `--numstat`, and `--check`.
+  Compared the three hunks with the local controller, connector,
+  regulator, and pad-controller bindings. [Tegra role-switch
+  binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/phy/nvidia,tegra194-xusb-
+  padctl.yaml:262)
+- **Phase 3** — Blamed both the current DTS and its predecessor. Used
+  path-limited board and author history, inspected the relevant commits,
+  and checked ancestry with `git merge-base --is-ancestor`. The original
+  board commit is absent from v6.4 and present in v6.5-rc1 and local
+  `HEAD`.
+- **Phase 4** — Ran `b4 dig` in match, revision, recipient, and mbox
+  modes and read both messages. Direct web fetches failed, but the mbox
+  supplied the full thread. Queried the Tegra and stable archives and
+  checked NVIDIA’s published connector specification. [Maintainer
+  reply](https://lore.kernel.org/linux-
+  tegra/178912284008.3590838.1903924603073103664.b4-ty@b4/)
+- **Phase 5** — Semcode was unavailable. Traced I²C enumeration, probe,
+  graph lookup, threaded IRQ handling, role updates, and Tegra PHY
+  notifications in the checkout. Compared the Xavier and STM32 device
+  trees. [STUSB probe](/home/sasha/linux-
+  cve/drivers/usb/typec/stusb160x.c:634) · [Tegra role-switch
+  registration](/home/sasha/linux-cve/drivers/phy/tegra/xusb.c:660)
+- **Phase 6** — Verified the tag and Makefile version, dry-applied the
+  diff, then applied it to a temporary copy of the local DTS. Compiled
+  both DTBs with the local includes, compared compiler warnings, and ran
+  targeted `dt-validate`. Two initial binary-inspection helpers failed
+  to build or load. `pylibfdt` successfully verified the address, IRQ,
+  supply voltages, and reciprocal phandles. The checkout’s board file
+  was untouched. [Local OTG declaration](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts:173)
+- **Phases 7–8** — Checked `MAINTAINERS`, NVIDIA DTS history, the board
+  build target, Kconfig, defconfig, and the host/gadget notification
+  consumers. Severity and regression risk are assessments based on that
+  scope and call path. [Driver configuration](/home/sasha/linux-
+  cve/drivers/usb/typec/Kconfig:91)
+- **Phase 9** — Compared those results with the checkout’s stable rules
+  and the requested DT exception. **Unverified:** physical cable
+  switching, independent runtime testing, affected-user count, and a
+  comprehensive history of stable-list discussion. [Local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
 
 **YES**
 
- arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts | 8 ++++----
- arch/arm64/boot/dts/nvidia/tegra210.dtsi           | 4 ++--
- 2 files changed, 6 insertions(+), 6 deletions(-)
+ .../nvidia/tegra234-p3740-0002+p3701-0008.dts | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts b/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
-index d78b9bd45df6c..6db23cc7ce7a7 100644
---- a/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
-+++ b/arch/arm64/boot/dts/nvidia/tegra210-p3450-0000.dts
-@@ -1968,22 +1968,22 @@ cpu_trip_passive: passive {
+diff --git a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
+index 97cede1fcb70a..a4ddffb16d85f 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
++++ b/arch/arm64/boot/dts/nvidia/tegra234-p3740-0002+p3701-0008.dts
+@@ -93,6 +93,29 @@ rt5640_ep: endpoint {
+ 				};
  			};
  
- 			cooling-maps {
--				cpu-critical {
-+				map-critical {
- 					cooling-device = <&fan 3 3>;
- 					trip = <&cpu_trip_critical>;
++			typec@28 {
++				compatible = "st,stusb1600";
++				reg = <0x28>;
++				interrupt-parent = <&gpio>;
++				interrupts = <TEGRA234_MAIN_GPIO(K, 6) IRQ_TYPE_LEVEL_LOW>;
++				vdd-supply = <&vdd_5v_sys>;
++				vsys-supply = <&vdd_3v3_sys>;
++
++				connector {
++					compatible = "usb-c-connector";
++					label = "USB-C";
++					data-role = "dual";
++					power-role = "dual";
++					typec-power-opmode = "default";
++
++					port {
++						typec_con_ep: endpoint {
++							remote-endpoint = <&usb_role_switch0>;
++						};
++					};
++				};
++			};
++
+ 			/* carrier board ID EEPROM */
+ 			eeprom@55 {
+ 				compatible = "atmel,24c02";
+@@ -173,6 +196,12 @@ usb2-0 {
+ 					mode = "otg";
+ 					usb-role-switch;
+ 					status = "okay";
++
++					port {
++						usb_role_switch0: endpoint {
++							remote-endpoint = <&typec_con_ep>;
++						};
++					};
  				};
  
--				cpu-hot {
-+				map-hot {
- 					cooling-device = <&fan 2 2>;
- 					trip = <&cpu_trip_hot>;
- 				};
- 
--				cpu-active {
-+				map-active {
- 					cooling-device = <&fan 1 1>;
- 					trip = <&cpu_trip_active>;
- 				};
- 
--				cpu-passive {
-+				map-passive {
- 					cooling-device = <&fan 0 0>;
- 					trip = <&cpu_trip_passive>;
- 				};
-diff --git a/arch/arm64/boot/dts/nvidia/tegra210.dtsi b/arch/arm64/boot/dts/nvidia/tegra210.dtsi
-index 67a70ac41114b..e044627d38614 100644
---- a/arch/arm64/boot/dts/nvidia/tegra210.dtsi
-+++ b/arch/arm64/boot/dts/nvidia/tegra210.dtsi
-@@ -2165,12 +2165,12 @@ mem-shutdown-trip {
- 			};
- 
- 			cooling-maps {
--				dram-passive {
-+				map-passive {
- 					cooling-device = <&emc 0 0>;
- 					trip = <&dram_nominal>;
- 				};
- 
--				dram-active {
-+				map-active {
- 					cooling-device = <&emc 1 1>;
- 					trip = <&dram_throttle>;
- 				};
+ 				usb2-1 {
+@@ -473,4 +502,11 @@ vdd_3v3_wifi: regulator-vdd-3v3-wifi {
+ 		regulator-boot-on;
+ 		enable-active-high;
+ 	};
++
++	vdd_5v_sys: regulator-vdd-5v-sys {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd-5v-sys";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++	};
+ };
 -- 
 2.53.0
 
