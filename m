@@ -1,60 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873397;
-	b=RCVsytHrySbNQht+O/GFqPQASD46Wc5hJi6o7rcBxLV2GNCojdMcjDbzkb+JxuKuDMIN
-	 PHbEaP7DSi+v+klNdt38H9BUj2AJ9+mA4LsY54NpveHABTAxTeG5XAILreuOFDOijJx3u
-	 gasn9V2KWO2ddbQqQ02B2CFga2IvRNlzW/whZ0W9hhiMCpjdMLXW/HNVn3dD/op2sO64S
-	 0oM6SZ2uso24YfV7KHKxY2e7o/nj3T17n34Y0iN87VrwN6cbY2/qOrgva+/WAWnqJfj4+
-	 jkeBvrtjBRNqsFbElvgyqrkntfSO+YtozMLVte1hFxz35AYTo1l4VcuKfQ3hiaqMEVg==
+	t=1797873440;
+	b=K/ms3LDljPfjLIFLUdfYHSo7TLJV8gIUxwKvBNqSAa8ydXvQRHTkvfSyNRmQKr2W5ofY
+	 NuC6ryKgecYGmPCUMJqN8kmJlBvHn1/0AIDmp4DY6qiezap5iNOgGexKiOMmPJughHSrV
+	 H9RKCHR6MzV6R2gU45y/jCN6hcZi/JebKFw5JDMeniUjJhTQKgxnrJS42Y1JFi3zyLo9P
+	 gwd6bFl00Lu9Herw4M4DyiW5hrZFp80ygd6JQHY52xQzq4QfjB0LL5FdVNlc1IrAjDJi5
+	 gj/Q/cWRN4UU8RrwJ3/DaXIsbSFl2HGd3WQLxqoar468Y52nVyElQ6BU/knCJmDXXaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873397;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873440;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
-	b=LodkxQOpAI1wCVlh/cRB1OwJgNQTzObrGryxgvbxNOZQrlw49P9ZYgFYG/qNkdeB24EV
-	 VaZVBYl2P03kanvpRYWk32yioruV+iSuwN/dvRG+ig10JLF0G27T70GNRWHU2SFQfBL34
-	 jOwp1Wez3qm2dlzxPpOn2SBCli0BgHHZGTL4JFFSBGEOkRDpFpn/9rc2hh1kWStjkWbkd
-	 OeyZQxXbhtSXMbZxqiWrwRMErypXtBO5ysxMdftoElJhQy3soo1rQa5K8fTqZ+crGjynw
-	 yyLHpyhQeVjB+9HOEEYDiMel+U7UsPzG99oeF51xR79X9DrfSE94hXItvUor4A6rWrw==
+	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
+	b=e3s5UD8+EIhjbtvmlbICCq/jbrj8IRHQZxSikUgvCeOCW6xhMemJ3je+2pHWoC14CQJl
+	 FLwrCZH4QeGvbp+oD8zG3+A4nEkRj5Ov8Wp3PqWZwZu/htOqUIrNQUzHfQYhUjHdLJLPK
+	 AYpylqup3QGdrXf2OaVqwWjUa8z4hllMmlLo5Z3b1Y4HRymJTYx3c7tnHAi4PvOJWPkJP
+	 dXNYORbfgoU6n2qMfNt/YXPnYHWSN6hnvt1iO7zcX0QhVsk10bq6TYwMejd7EvLTlTQ2U
+	 mwuVGFgn9zwlYHMNlAIScNBNmIstXrv7E8OohHga4dnF9SUodAnVzJP5yOeECNd5g1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D1DC606A653;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D8FE606F9CB;
+	Mon, 21 Dec 2026 17:17:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fib2mRPh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F1C1F000D9;
-	Mon, 21 Dec 2026 17:16:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PT8xCDXD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A8071F008B3;
+	Mon, 21 Dec 2026 17:17:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873397;
-	bh=X31cmGInE6NE1+cncavSvAMviYN9wiezp4M8PRH8O2U=;
+	s=k20260515; t=1797873439;
+	bh=mERD1mbyFw2Ahm4oGAsIID0O00oYCUFI6BjeHVSl7vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fib2mRPhiK2OoT4lyxwpslqbnshEBRSPZ1C7Nc8oBV5HkL8Ty/ynJ0R9/kAcPP8RZ
-	 jDW5RN+cRXVKz05glJD/q/5Fl+nM+bOzxeO6sIwMY4RmE8E6PhCJ465enNzV144x33
-	 ANcK0y7saymN9LgxKIjmE+MQiFv+cMn0nWf1tfmR9IgqbDPVf1muTA5MdbFBEJDLNd
-	 IMkucqfQDpyO8heljjldy61z9BEEPImc/nFoJ9z/GDCsZd0SKnL746nITublnyRXOy
-	 tvyXOmVuRy4WJ0310v8xyaYPE4h83iLmOIWx19zhDyYKaTI9y1x0NB14ILvvEvmLT1
-	 nV8MHrx9xOybA==
+	b=PT8xCDXDWlKB5st2NCaX8wrXyezZYe2XmRUdqJKaMCYktj+TXL2OmUPTrYcB7OGN1
+	 T0VgW7u82g4xaQIJdVXmdsBysjCu+Nzv4K8ha3FoS7HTfE/eanzDvTbFfS2v3icsAE
+	 OsPoaZqEKcC3AOE04At++tV1p9LbypZsulpuqGB1pAvQmcswDPEtqNJjVtMlV990EV
+	 a/67lRNSz+L9PCPn+3OVbUBdgvEGdIB4LEct5iNYGdEVsI7fP6zZf2cdMxDXSiVHR1
+	 Om3G9gF2YWFLTARWB/mFj62rJPTO7+ttdd4bx2YWn8ieXj+yxMyW1ODy9XFcLp0o8M
+	 VBhN/1qKWv8og==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Jiale Yao <yaojiale02@163.com>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: Manikanta Maddireddy <mmaddireddy@nvidia.com>,
+	Thierry Reding <treding@nvidia.com>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
+	robh+dt@kernel.org,
+	krzysztof.kozlowski+dt@linaro.org,
 	thierry.reding@gmail.com,
 	jonathanh@nvidia.com,
-	linux-gpio@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] pinctrl: tegra: xusb: free maps on DT map failure
-Date: Mon, 21 Dec 2026 11:50:23 -0500
-Message-ID: <20261221171316.1184659-108-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] arm64: tegra: Use iommus for PCIe endpoint controllers
+Date: Mon, 21 Dec 2026 11:50:44 -0500
+Message-ID: <20261221171316.1184659-129-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -73,305 +74,285 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Jiale Yao <yaojiale02@163.com>
+From: Manikanta Maddireddy <mmaddireddy@nvidia.com>
 
-[ Upstream commit efd9330bb69732868a0ecc83df0a00553096bc8f ]
+[ Upstream commit ee0dab4e823de3df0b7c3e1d2d5d7742fa376244 ]
 
-tegra_xusb_padctl_parse_subnode() can append mappings before a later
-child or configuration operation fails.  The top-level callback currently
-returns the error while retaining all mappings allocated for earlier
-children.
+Tegra PCIe endpoint controllers are platform devices and issue DMA as SoC
+masters. Attach them directly to the SMMU with an iommus property so the
+platform device gets an IOMMU fwspec and domain during probe.
 
-Free the accumulated map on failure.  The caller ignores the output
-parameters when the mapping callback returns an error, so they do not need
-to be reset after freeing the map.
+The endpoint controllers supported by the Tegra194/234 PCIe driver expose a
+single endpoint function. They do not need iommu-map or iommu-map-mask
+properties because there is no endpoint function/device ID mapping to
+express. Those properties also do not attach the endpoint controller
+platform device itself to the SMMU.
 
-Signed-off-by: Jiale Yao <yaojiale02@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Use direct iommus properties for the Tegra194 and Tegra234 PCIe endpoint
+nodes and remove the unnecessary iommu-map properties from those nodes.
+
+Signed-off-by: Manikanta Maddireddy <mmaddireddy@nvidia.com>
+Signed-off-by: Thierry Reding <treding@nvidia.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `efd9330bb6973` to the checked-out Linux v7.3.6 tree.** The
-legacy Tegra XUSB driver loses the map array and any configuration
-arrays it owns when device-tree parsing fails partway through. The
-pinctrl core returns before recording that map, so its later cleanup
-cannot recover it. The patch applies cleanly, preserves the original
-error, and passed an ARM driver build and six focused ownership tests.
+# Backport review: arm64: tegra: Use iommus for PCIe endpoint
+controllers (ee0dab4e823de)
 
-### Phase 1 — Commit message
+**Recommendation: YES.** On v7.3.6, a Tegra194 or Tegra234 PCIe
+controller run in endpoint mode is never attached to the SMMU. Its DMA
+has no stream mapping, and the default SMMU setting aborts such traffic.
+This seven-line DT change restores the attachment, and it only touches
+nodes that are disabled by default.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `pinctrl: tegra: xusb`. Action `free`. The stated
-intent is to release mappings accumulated before a DT parsing error. |
-| 1.2 | The complete trailer list is `Signed-off-by: Jiale Yao
-<yaojiale02@163.com>` and `Signed-off-by: Linus Walleij
-<linusw@kernel.org>`. |
-| 1.3 | The author describes a child or configuration operation failing
-after earlier entries have been appended. The callback returns the error
-and loses the allocations. The message gives no affected version, crash
-trace, field report, or test result. |
-| 1.4 | This is an explicit memory-leak fix. The commit identifies both
-the lost allocation and the caller behavior that makes cleanup the
-driver's responsibility. |
+## Phase 1: Commit message
+- **1.1 Record:** Subsystem `arm64: tegra:` (DT). The verb is "Use"; the
+  stated intent is to attach the PCIe endpoint controller platform
+  devices to the SMMU with `iommus`.
+- **1.2 Record:** The only tags are the author's SoB (Manikanta
+  Maddireddy, NVIDIA PCIe developer) and Thierry Reding's SoB (Tegra
+  maintainer). There is no Fixes:, Reported-by:, Reviewed-by:, Tested-
+  by: or Link:.
+- **1.3 Record:** The endpoint controllers are platform devices that
+  issue DMA as SoC masters. `iommu-map`/`iommu-map-mask` "do not attach
+  the endpoint controller platform device itself to the SMMU", so the
+  device never gets an IOMMU fwspec or domain. The message names no
+  symptom.
+- **1.4 Record:** This is a hidden bug fix. The DT has described these
+  devices wrongly since v5.17 (T194) and since the Tegra234 PCIe nodes
+  were added in ec142c44b0261 (T234), as Phase 3 shows.
 
-### Phase 2 — Diff and ownership
+## Phase 2: Diff
+- **2.1 Record:** Two files: `tegra194.dtsi` (+3/−6) and `tegra234.dtsi`
+  (+4/−8). It changes 7 `pcie-ep@*` nodes, 3 on T194 and 4 on T234. Each
+  node drops 2 lines and gains 1.
+- **2.2 Record:** Before: `iommu-map = <0x0 &smmu SID 0x1000>; iommu-
+  map-mask = <0x0>;`. After: `iommus = <&smmu SID>;` with the same SID
+  and SMMU instance.
+- **2.3 Record:** Hardware-description fix, a missing IOMMU binding for
+  a DMA master. In `drivers/iommu/of_iommu.c:136`, `iommu-map` is only
+  consulted for `dev_is_pci()` devices. Platform devices go through
+  `of_iommu_configure_device()`, which reads `iommus`. So the EP
+  platform device gets no fwspec.
+  - Without a fwspec, `tegra_dev_iommu_get_stream_id()` returns false.
+    `tegra186_mc_probe_device()` then never programs the MC stream-ID
+    override for the PCIEx clients, and the SMMU has no stream-match
+    entry for them.
+  - `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y, so that DMA is
+    aborted ("Blocked unknown Stream ID"). This covers host writes into
+    EPF BAR buffers and the EP's eDMA.
+- **2.4 Record:** The fix is obviously correct: same SIDs, same SMMU
+  instances, and the same pattern every other Tegra platform device
+  uses. It is minimal. The risk is confined to EP mode, which is off by
+  default.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/pinctrl/tegra/pinctrl-tegra-xusb.c`, with **5
-insertions and 1 deletion**. Only `tegra_xusb_padctl_dt_node_to_map()`
-changes. |
-| 2.2 | The single hunk redirects the negative parser return to a
-cleanup label. That label calls `pinctrl_utils_free_map(pinctrl, *maps,
-*num_maps)` and returns the original `err`. Successful parsing still
-returns zero and hands the map to the caller. |
-| 2.3 | `pinctrl_utils_reserve_map()` allocates the outer array.
-`pinctrl_utils_add_map_configs()` duplicates each configuration array
-and increments `num_maps` only after storing a complete entry. The child
-parser frees its temporary `configs` buffer. The outer array and its
-completed entries belong to the callback until it succeeds. |
-| 2.4 | The driver already uses this destructor as `.dt_free_map`. It
-frees configuration arrays in completed entries, then frees the outer
-allocation, including when capacity was reserved but the entry count is
-zero. An initial `NULL` map with count zero is also safe. The scoped
-child iterator releases its node reference on the jump. |
+## Phase 3: Git history
+- **3.1 Record:** On T194, ba02920c51deb (v5.14, which carried a
+  `Fixes:` tag) added `iommus` plus `iommu-map` to all PCIe nodes,
+  endpoint nodes included. Its message said that without them "by
+  default the ARM SMMU will fault". 1ff75059077c0 (v5.17) then removed
+  `iommus` from all 9 nodes, reasoning that "the iommus property is not
+  needed since we use iommu-map". That holds for the root-port nodes but
+  not for the endpoint nodes, so EP has been broken since v5.17. On
+  T234, the endpoint nodes never had `iommus` (ec142c44b0261 introduced
+  the `iommu-map` form).
+- **3.2 Record:** There is no Fixes: tag. The effective regressing
+  commit, 1ff75059077c0, is in this tree.
+- **3.3 Record:** It is a standalone single patch. There have been no
+  follow-ups or reverts in mainline up to v7.4-rc4+ (origin/master).
+- **3.4 Record:** The author is NVIDIA's active Tegra PCIe developer,
+  with many tegra194 EP and DWC commits in 7.1–7.3 (BAR rework, PERST#
+  handling and others), so EP mode is in active use.
+- **3.5 Record:** No prerequisites. The SID macros and SMMU labels all
+  exist in v7.3.6.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig` finds v1 only, at https://patch.msgid.link/20
+  260923071320.1131096-1-mmaddireddy@nvidia.com. The thread mbox has no
+  replies (no NAKs, no stable discussion), and the applied version
+  matches v1.
+- **4.2 Record:** It went to the DT binding maintainers (Rob, Krzysztof,
+  Conor), Thierry and Jon Hunter, and the devicetree and linux-tegra
+  lists. Thierry applied it.
+- **4.3–4.5 Record:** There is no bug report link. I did not search
+  lore/stable further. The commit is in v7.4-rc1.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame and the original source trace the leaking return to
-`dc0a393866870`, which introduced the driver. Ancestry checks place it
-after v3.16 and in v3.17-rc1, v3.17, and local `HEAD`. The first
-released kernel containing it was v3.17. |
-| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspection of
-`dc0a393866870` independently confirmed that the original implementation
-reserved maps and returned directly on a later error. |
-| 3.3 | `11eefc0ac884b` changed child-node reference cleanup.
-`160d686fbf8f9` simplified locking elsewhere in the driver. The map
-ownership error survived both. The candidate was submitted in a four-
-driver series. |
-| 3.4 | Jiale Yao also authored the analogous Spreadtrum fix,
-`e873c665e503e`. `MAINTAINERS` identifies Linus Walleij, the candidate's
-committer and second signatory, as the pinctrl maintainer. |
-| 3.5 | The existing helper, its signature, the map count, and the
-callback registration are all present locally. The Tegra patch has no
-prerequisite from the series. |
+## Phase 5: Code semantics
+- **5.1–5.4 Record:** The affected path is `of_dma_configure` →
+  `of_iommu_configure` → arm-smmu-nvidia `probe_finalize` →
+  `tegra_mc_probe_device`, run at platform-device probe. EPF drivers
+  allocate their BAR backing with `dma_alloc_coherent(epc->dev.parent)`,
+  which is this platform device, and program the inbound ATU with the
+  returned address. With an IOMMU domain, that address is an IOVA the
+  SMMU translates. Without one, the transactions are blocked.
+- **5.5 Record:** I found no code in v7.3.6 `drivers/pci/endpoint/` or
+  the DWC/Tegra EP drivers that uses `iommu-map`, so removing it loses
+  nothing.
 
-### Phase 4 — Mailing-list review
+## Phase 6: This tree
+- **6.1 Record:** The tree is v7.3.6. All 7 endpoint nodes carry the
+  exact `iommu-map` lines being replaced. Board files (p2972, p3509,
+  p3737, p3768) fully describe the endpoint nodes with `status =
+  "disabled"`; users enable them with an overlay.
+- **6.2 Record:** `git apply --check` applies cleanly (T194 hunks at
+  offset −4).
+- **6.3 Record:** No other fix for this is present.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the committed patch by patch ID to **v2, patch
-3/4**. It found v1 on September 24 and v2 on October 3. Geert
-Uytterhoeven questioned the output resets on the Renesas sibling.
-Thierry Reding explained that the same reasoning applied across the
-series. V2 dropped the resets. Linus described the first series as
-nonurgent and later confirmed applying the v2 Tegra patch upstream. No
-objection to the v2 Tegra cleanup or stable nomination appeared in the
-retrieved threads. [V1 discussion](https://lore.kernel.org/all/202609241
-11856.622898-1-yaojiale02@163.com/) · [Tegra v2 discussion](https://lore
-.kernel.org/all/20261003083200.459705-4-yaojiale02@163.com/) |
-| 4.2 | `b4 dig -w` listed Jiale Yao, Linus Walleij, Tegra maintainers
-Thierry Reding and Jonathan Hunter, Krzysztof Kozlowski, and the `linux-
-gpio`, `linux-tegra`, and `linux-kernel` lists. The Tegra commit carries
-no formal `Reviewed-by` or `Tested-by` trailer. |
-| 4.3 | The commit contains no `Link:` or `Reported-by:` trailer.
-Neither revision's thread supplied a field incident, sanitizer report,
-or affected-user count. |
-| 4.4 | The other patches address Spreadtrum, Renesas RZ/N1, and Samsung
-callbacks in separate files. The cover letter identifies the generic
-mapping fix `17007cd70060` as precedent. [V2 cover letter](https://lore.
-kernel.org/all/20261003083200.459705-1-yaojiale02@163.com/) |
-| 4.5 | Stable archive searches by patch subject and parser name both
-returned “No results found.” No stable-specific nomination or objection
-was verified. |
+## Phase 7: Subsystem
+- **7.1 Record:** arm64 DT, NVIDIA Tegra194/234 (Jetson AGX Xavier, Orin
+  and IGX). PERIPHERAL, platform-specific.
+- **7.2 Record:** Active; the PCIe EP code changed a lot in 7.1–7.3.
 
-### Phase 5 — Call paths
+## Phase 8: Impact and risk
+- **8.1 Record:** Affects only Tegra194/234 users who run a controller
+  in PCIe endpoint mode.
+- **8.2 Record:** It triggers on any DMA through the EP controller (BAR
+  accesses into EPF buffers, eDMA), with the SMMU enabled as it is by
+  default. That is deterministic, not a race.
+- **8.3 Record:** EP data transfer fails with SMMU aborts and faults.
+  The feature does not work: MEDIUM-HIGH.
+- **8.4 Record:** The benefit is a working EP mode on supported
+  hardware. The risk is very low: 7 lines of DT in disabled-by-default
+  nodes, and root-port mode is untouched.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The sole modified function is
-`tegra_xusb_padctl_dt_node_to_map()`. |
-| 5.2 | The legacy probe installs it in `tegra_xusb_padctl_pinctrl_ops`.
-The core dispatches to it from `dt_to_map_one_config()`. On a negative
-return, the core immediately propagates the error. Only a successful
-nonempty map reaches `dt_remember_or_free_map()`. |
-| 5.3 | The callback calls `tegra_xusb_padctl_parse_subnode()` for each
-child. Relevant callees reserve the map, append mux entries, and
-duplicate configuration entries. The new error branch calls the existing
-destructor. |
-| 5.4 | A consumer probe reaches the callback through
-`pinctrl_bind_pins()` → `devm_pinctrl_get()` → `pinctrl_get()` →
-`create_pinctrl()` → `pinctrl_dt_to_map()` → `dt_to_map_one_config()`.
-Controller registration can also reach it through `pinctrl_claim_hogs()`
-for the controller's own DT state. An owner-writable driver bind
-interface can initiate probing. Unprivileged triggerability is
-unverified. |
-| 5.5 | The sibling Tegra pinctrl driver already frees accumulated maps
-when a child fails, as does `pinconf_generic_dt_node_to_map()`. The
-generic fix does not cover this driver's private callback. |
+## Phase 9: Synthesis
+- **9.1 For:** It corrects a wrong hardware description with a concrete
+  fault mechanism, verified in the code (of_iommu, tegra186 MC, arm-smmu
+  bypass default). The defect dates to v5.17 and has been present ever
+  since, including in this tree. The patch is tiny, applies cleanly and
+  needs nothing else. Precedent: ba02920c51deb fixed the same SMMU-fault
+  class for these nodes with a `Fixes:` tag.
+- **9.1 Against:** No user report, no symptom in the message, no review
+  tags, and endpoint nodes are disabled by default.
+- **9.1 Unresolved:** I have no runtime confirmation of the SMMU fault
+  on v7.3.6. The mechanism is derived from reading the code.
+- **9.2 Stable rules:**
+  1. Correct: PASS
+  2. Real bug: PASS (EP DMA blocked)
+  3. Important: PASS (a hardware feature is non-functional)
+  4. Small: PASS (7 insertions, 14 deletions)
+  5. No new feature: PASS
+  6. Applies: PASS
+- **9.3 Exception category:** DT fix for an incorrect hardware
+  description of existing hardware.
+- **9.4 Decision:** YES.
 
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **v7.3.6**, at `1a0388846138e`. The
-unchecked cleanup obligation is visible at the direct error return in
-the [local callback](/home/sasha/linux-
-cve/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c:246). |
-| 6.2 | The local file's blob is `c6a51bb212152`, exactly the
-candidate's preimage. `git apply --check` succeeded. Applying the diff
-in a temporary source tree produced the expected `fb70f8aee56ba` blob.
-No backport adjustment is needed. |
-| 6.3 | File history, the local callback, and the core dispatch confirm
-that no equivalent XUSB cleanup is present. The core's general error
-cleanup walks previously recorded maps and cannot reach this unrecorded
-allocation. |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL** by exposure. The changed code is the legacy Tegra
-XUSB pinctrl implementation. The PHY probe selects it for the old DT
-layout without a `pads` child. |
-| 7.2 | Tegra pinctrl is actively maintained. Its local directory
-history includes 2026 pin-assignment, register-bank, and Kconfig
-changes. The latest local change to this particular file was the January
-2026 locking cleanup. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | Affected systems use `CONFIG_PINCTRL_TEGRA_XUSB` and the legacy
-Tegra124-compatible pad-controller binding. The binding documents a
-default state with multiple child configurations. |
-| 8.2 | The trigger is DT mapping failure after map storage has been
-allocated. Examples verified in code are a later child with an invalid
-lane list or a configuration-copy allocation failure. A new failed
-parsing attempt can lose another allocation. Field frequency is unknown.
-|
-| 8.3 | **MEDIUM severity.** The demonstrated consequence is unreclaimed
-kernel memory per affected mapping attempt. Parsing already returns an
-error. A crash, system-wide exhaustion, or security impact was not
-demonstrated. |
-| 8.4 | **Narrow, concrete benefit and very low regression risk.** The
-patch releases driver-owned memory on one error branch. The first-child,
-partially populated, and successful ownership cases all passed focused
-tests. |
-
-### Phase 9 — Stable decision
-
-| Step | Record: |
-|---|---|
-| 9.1 | **For:** a longstanding, demonstrable leak, exact preimage
-match, existing destructor, reviewed ownership semantics, successful ARM
-compilation, and passing focused tests. **Against:** exposure is
-confined to a deprecated binding and a failed setup operation.
-**Unverified:** field incidence, unprivileged triggerability, and
-behavior on physical Tegra hardware. |
-| 9.2 | The six requested stable checks are recorded below. |
-| 9.3 | No exception category is needed. This is an ordinary resource-
-leak fix. |
-| 9.4 | Take the upstream change as written for the checked-out tree. |
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **PASS** | Ownership traced through
-caller and destructor. Patched ARM objects built. Six isolated
-functional cases passed. |
-| 2. Fixes a real bug | **PASS** | The core discards the failed
-callback's outputs before map registration. |
-| 3. Important issue | **PASS** | A failed setup permanently loses
-kernel allocations. The consequence is concrete even though exposure is
-limited. |
-| 4. Small and contained | **PASS** | One function, one error branch,
-+5/−1 lines. |
-| 5. No new feature or API | **PASS** | The patch calls the driver's
-existing map destructor. |
-| 6. Applies to this tree | **PASS** | Exact preimage, clean
-application, expected postimage, successful build. |
-
-### Verification
-
-- **Phase 1.** Located the exact subject in path-limited mainline
-  history, read the full commit and trailers with `git show`, and
-  verified mainline ancestry.
-- **Phase 2.** Checked the hunk and `--numstat`. Read the parser, the
-  reserve/append/free implementations, the scoped iterator definition,
-  and `kfree()`'s null handling. [Map helpers](/home/sasha/linux-
-  cve/drivers/pinctrl/pinctrl-utils.c:20) · [Scoped
-  iterator](/home/sasha/linux-cve/include/linux/of.h:1556)
-- **Phase 3.** Ran line-range blame, inspected the introducing commit
-  and iterator conversion, checked release ancestry with `merge-base
-  --is-ancestor`, and searched file, function-name, and author history
-  with path limits.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`; read both revision
-  mailboxes and searched by author and subject. Direct web opens and
-  initial archive GET searches failed. The thread mailboxes and archive
-  POST searches succeeded and supplied the reported results.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  direct source reads to trace registration, both probe paths, core
-  error handling, and sibling destructors. [Core callback
-  dispatch](/home/sasha/linux-cve/drivers/pinctrl/devicetree.c:172) ·
-  [Recorded-map cleanup](/home/sasha/linux-
-  cve/drivers/pinctrl/devicetree.c:50) · [Sibling Tegra
-  cleanup](/home/sasha/linux-cve/drivers/pinctrl/tegra/pinctrl-
-  tegra.c:200)
-- **Phase 6.** Checked the release tag and Makefile, compared preimage
-  and postimage hashes, ran `git apply --check`, and searched local
-  history for an equivalent fix. The checkout's driver file remained
-  unchanged.
-- **Phase 7.** Checked `MAINTAINERS`, the latest 20 Tegra pinctrl
-  directory commits, the driver's match table, and the PHY probe's
-  legacy selection. [Legacy selection](/home/sasha/linux-
-  cve/drivers/phy/tegra/xusb.c:1183)
-- **Phase 8.** Checked Kconfig, the legacy DT example, and the driver-
-  bind path and permissions. Built the patched driver and pinctrl
-  utility objects using ARM `tegra_defconfig`. Ran the actual patched
-  callback, parser, and map helpers in a host harness with DT and
-  allocation stubs under AddressSanitizer and
-  UndefinedBehaviorSanitizer. All six cases passed with balanced
-  allocations: empty success, populated success, failure before
-  allocation, failure with reserved storage and zero entries, failure
-  after a mux entry, and failure after a completed child. This was an
-  isolated test, with no physical-board run. [Test harness](/tmp/tegra-
-  map-review.r6OiKnZ7/check.c)
-- **Phase 9.** Compared the verified scope, resource ownership, test
-  coverage, and local applicability against the [checked-out stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:11).
+## Verification
+- [Phase 1] `git show ee0dab4e823de`: only two SoBs; in v7.4-rc1 (`git
+  describe --contains`: v7.4-rc1~162^2^2~4).
+- [Phase 2] `drivers/iommu/of_iommu.c:92-96,136`: `iommu-map` is used
+  only for PCI devices; platform devices use `iommus`.
+- [Phase 2] `include/linux/iommu.h:1622` and
+  `drivers/memory/tegra/tegra186.c:126`: the MC SID override needs a
+  fwspec.
+- [Phase 2] `drivers/iommu/arm/Kconfig:30`:
+  `ARM_SMMU_DISABLE_BYPASS_BY_DEFAULT` defaults to y; `arm-smmu.c`
+  blocks unknown stream IDs.
+- [Phase 3] `git log -S`: ba02920c51deb added `iommus` to the T194 EP
+  nodes; 1ff75059077c0 (v5.17) removed `iommus` from all 9 T194 PCIe
+  nodes; T234's `iommu-map` came in with ec142c44b0261.
+- [Phase 3] No follow-ups or reverts to these files or bindings in
+  `ee0dab4e823de..origin/master`.
+- [Phase 4] `b4 dig -a` found a single v1. The `-m` mbox holds 1 message
+  and no replies.
+- [Phase 5] `grep` of `drivers/pci/endpoint`, `pcie-designware-ep.c` and
+  `pcie-tegra194.c`: none of them use `iommu-map` or `of_map_id`.
+- [Phase 6] `git describe HEAD` = v7.3.6. All 7 target nodes are
+  present. `git apply --check` is clean (offset −4 on T194).
+- [Phase 6] Board files keep the endpoint nodes `status = "disabled"`.
+  The SMMU nodes (`smmu`, `smmu_niso0`, `smmu_niso1`) have no `status`
+  line, so they are enabled.
+- UNVERIFIED: there is no runtime reproduction of the SMMU fault in EP
+  mode on v7.3.6, and I did not check whether dtbs_check accepts
+  `iommus` under the EP binding (the binding is unchanged upstream as
+  well).
 
 **YES**
 
- drivers/pinctrl/tegra/pinctrl-tegra-xusb.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/boot/dts/nvidia/tegra194.dtsi |  9 +++------
+ arch/arm64/boot/dts/nvidia/tegra234.dtsi | 12 ++++--------
+ 2 files changed, 7 insertions(+), 14 deletions(-)
 
-diff --git a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-index c6a51bb212152..fb70f8aee56ba 100644
---- a/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-+++ b/drivers/pinctrl/tegra/pinctrl-tegra-xusb.c
-@@ -248,10 +248,14 @@ static int tegra_xusb_padctl_dt_node_to_map(struct pinctrl_dev *pinctrl,
- 						      &reserved_maps,
- 						      num_maps);
- 		if (err < 0)
--			return err;
-+			goto err_free_map;
- 	}
+diff --git a/arch/arm64/boot/dts/nvidia/tegra194.dtsi b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+index d713d67f2611e..179865b4a03e1 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra194.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra194.dtsi
+@@ -2603,8 +2603,7 @@ pcie-ep@14160000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE4R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE4W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE4 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE4>;
+ 			dma-coherent;
+ 		};
  
- 	return 0;
-+
-+err_free_map:
-+	pinctrl_utils_free_map(pinctrl, *maps, *num_maps);
-+	return err;
- }
+@@ -2696,8 +2695,7 @@ pcie-ep@14180000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE0R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE0W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE0 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE0>;
+ 			dma-coherent;
+ 		};
  
- static const struct pinctrl_ops tegra_xusb_padctl_pinctrl_ops = {
+@@ -2795,8 +2793,7 @@ pcie-ep@141a0000 {
+ 			interconnects = <&mc TEGRA194_MEMORY_CLIENT_PCIE5R &emc>,
+ 					<&mc TEGRA194_MEMORY_CLIENT_PCIE5W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu TEGRA194_SID_PCIE5 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu TEGRA194_SID_PCIE5>;
+ 			dma-coherent;
+ 		};
+ 
+diff --git a/arch/arm64/boot/dts/nvidia/tegra234.dtsi b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
+index 5e29316a4d759..6fb2ff1253c41 100644
+--- a/arch/arm64/boot/dts/nvidia/tegra234.dtsi
++++ b/arch/arm64/boot/dts/nvidia/tegra234.dtsi
+@@ -4694,8 +4694,7 @@ pcie-ep@140e0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE10AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE10AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE10 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso1 TEGRA234_SID_PCIE10>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5099,8 +5098,7 @@ pcie-ep@141a0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE5R &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE5W &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE5 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso0 TEGRA234_SID_PCIE5>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5195,8 +5193,7 @@ pcie-ep@141c0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE6AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE6AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso0 TEGRA234_SID_PCIE6 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso0 TEGRA234_SID_PCIE6>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
+@@ -5291,8 +5288,7 @@ pcie-ep@141e0000 {
+ 			interconnects = <&mc TEGRA234_MEMORY_CLIENT_PCIE7AR &emc>,
+ 					<&mc TEGRA234_MEMORY_CLIENT_PCIE7AW &emc>;
+ 			interconnect-names = "dma-mem", "write";
+-			iommu-map = <0x0 &smmu_niso1 TEGRA234_SID_PCIE7 0x1000>;
+-			iommu-map-mask = <0x0>;
++			iommus = <&smmu_niso1 TEGRA234_SID_PCIE7>;
+ 			dma-coherent;
+ 
+ 			status = "disabled";
 -- 
 2.53.0
 
