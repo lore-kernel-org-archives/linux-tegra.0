@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797938241;
-	b=SaarTl2Jbu5ah5z1W+hE4KDKAoOdfZvOQqU3VTT8zotWbophq1zTNqJCGrzGmhMAraLm
-	 tC2qIOEHeKK1VpI0lzthAIgwTL3gH+9itMcwe49rlT/14HoXbYLeiscMjU17BchoX5ezx
-	 S2u5qY2JUiqkJmaNdDaKyBXdx6j+UQwGwexpYv7WvPK1F5Mi9eSDhh21ib44ru9ZAHcob
-	 TPKwjyk6Lx3+Md17Zj3c0+619KWFJaB8lBp5Mssp11Jo9ICdFeb6rwj/FwNQ/ysgh2EbG
-	 R9GzFstyo2bljttnVl4ZdMkS1juXWm0XFpMRt/8aBab8W8VR62gCfw6l0Hw1QDpDQTA==
+	t=1797989699;
+	b=sjRs/q40cnIXjPPNpZc0OI8I7D3odg0zFsalQKO7Rxwr3e7xaXZ6fzBHt1tHWR3rtTEn
+	 klhXM66v46pezeUlXkudYT/JR8BFsxRc2X/h/bF1suBKuiGiEc8JKqAiZzQ8PivgTOlBC
+	 Z3Z7INwG8Il3fupt7QToOSqZHLZdrZggN0t63TfG1o7EpDYOSI952JLxY7LFp41xBU8Jn
+	 IoMRANvs6NHOxm/RA9p4/6gNiGtjMC3iB4gR3bQUn356kii+/y6r5e1YnWwsM1Gf2H8D/
+	 cTLIdUDb1Z4IdopeCfmkeOJ9BIrDaMr+sRKE4f47JUJ3yENTtEVzQRBHecOSCq9epSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797938241;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
-	b=hJ47y26VMXTn54+Rd27kWHyBljsGJ/sXkgGm4LQWxldiXIbrzXdjk3MaTzBcfbgZuDBN
-	 l59To0omuMMHk4QcFLHU6kIpshTnaYYv4JZmofPP2qrqo3xAfyPDvN5OxG+DbR7a84Eg6
-	 KBYaqyJg1zFxMnoCP0JIWS4iIK7BkX7XjqNWf3HAy/h54/TWxvEO5XwW/pDno0HSi/FIa
-	 mUkzA3+YRpFZGYJ8keOK4uen0MHtc94HdxGTEgpIhyGedgzD6klrKyvstc7QeMGYsDGBe
-	 fuyCjnJEOesAhh8dzTBtteqODnzjVU2SOb2K9MW3ms5AsJBOTwTSyNfKbHwGcb6GziA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797989699;
+	h=Received:DKIM-Signature:Received:From:To:Cc:In-Reply-To:References:
+	 Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=Lz3A6/vywK8Ojtepf1HAdyZDJTKiNCT7N31DAKNsb6Y=;
+	b=0HhrT/kI7S/jDqWMND50v2fYuDbRD5Lh4z2MHLmhlzS6EcOO24xvEgSZDkOCmfBZOsBu
+	 o8tUGXlhW3OKolN3aYkRn6ZwjrwklwE6e7+2oAno2yfbflpQ6FS6bvIgZNN+6QYJSoCuA
+	 pJdMNmYcStcs6seejzWfzVqxrCVjvam1rVKB7n6aKloYyqu4Cxe8J8q4eEBr8t0cbXneq
+	 zdzpyaegGKZek2ba1ljzdVedvU608lA9WWNup8kn9MZkFW9AGw7nE+bS1qmiBzGlaX/bm
+	 ryttXpTfkjqYvTS5ASa+5HI1gkofcCMmr0O4du7WZNwa5Od1BaRqSXbQSLGwO1cwg0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gznSv4Et;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 112E3606A333
-	for <linux-tegra@vger.kernel.org>; Tue, 22 Dec 2026 11:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 112E3606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 098FC606A33A;
+	Wed, 23 Dec 2026 01:34:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kpRIfGiF
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261222111719euoutp025b04e96900339d24dcd8f2c0aa3f4ed4~zj02SF-MJ0414304143euoutp02F
-	for <linux-tegra@vger.kernel.org>; Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261222111719euoutp025b04e96900339d24dcd8f2c0aa3f4ed4~zj02SF-MJ0414304143euoutp02F
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797938239;
-	bh=E+vKtzFzNRzBbXEBaL+ViXb6AOJRe/Ch1uOBR4sYOlU=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=kpRIfGiF/HY3XXqKlylaT+6Bh4sQ0zQtOZ3BeUewBK81z4A3R/yRNjq2xOoRI7dSU
-	 xYOa6DW4RrRBZPXIq2xKF9CeLKLnePBSgsyt85oxsR+5/7y2tBCXMYyzcRcJKa0sAB
-	 lE6rM9cUbKImLe90/hIj98jWQ3DY+UGLDHZmF8Hk=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328~zj01411li1696416964eucas1p1K;
-	Tue, 22 Dec 2026 11:17:19 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261222111718eusmtip29a9af207826fcfc80db1452dbd9dd0b9~zj01RBNVJ0844508445eusmtip2t;
-	Tue, 22 Dec 2026 11:17:18 +0000 (GMT)
-Message-ID: <80a78ce7-784c-4e12-ac60-72ec628a2df6@samsung.com>
-Date: Tue, 22 Dec 2026 12:17:18 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gznSv4Et
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE6031F000DA;
+	Wed, 23 Dec 2026 01:34:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797989698;
+	bh=Lz3A6/vywK8Ojtepf1HAdyZDJTKiNCT7N31DAKNsb6Y=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=gznSv4EtkSMNy8bo05IW2gdKTXgxnWkyuxH026Po+uvH0zpFMc7e+Kv2z9BbCkpkP
+	 AZmom6KpKFbdiKQ2DNFa1h6h62Xp3iVMyE2dT/KGRW30mIdb3PoEHowzf8wnj3DC24
+	 EC1RSI6e0EwjkDv8NID/0zqSTiTsb8vPup+N2r4E6CzYzYhA6GlWTDjgEqhOlyTF7G
+	 ZPwgif+0EzUnAIZfAj4z/sgUa/nKgP3RG8yBG4/gDDK2HQg2TOmcnRVuYgHqIojLMP
+	 QrfqXcDeV5IKOhVkh53cV5I0xp+lU8j0UYL6Koh6iyCPnSDJHclId+FMUBQxAla4BU
+	 d+alsEaGR0cBA==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 1880B3AE1769;
+	Wed, 23 Dec 2026 01:34:57 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Stephan Gerhold <stephan@gerhold.net>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Alexandre Hamamdjian <azkali.limited@gmail.com>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261218-tfa9887-binding-v1-1-4f0f3c6c4096@gmail.com>
+References: <20261218-tfa9887-binding-v1-1-4f0f3c6c4096@gmail.com>
+Subject: Re: [PATCH] ASoC: dt-bindings: nxp,tfa989x: Add TFA9887
+Message-Id: <179794985587.962067.5421827924864276332.b4-ty@b4>
+Date: Tue, 22 Dec 2026 14:30:55 +0000
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -64,102 +66,46 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH v3 2/5] media: videobuf2-dma-contig: do not skip the
- first sync of a new buffer
-To: jerome.berclaz@proton.me, Dmitry Osipenko <digetx@gmail.com>, Mauro
-	Carvalho Chehab <mchehab@kernel.org>, Thierry Reding
-	<thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Hans Verkuil <hverkuil@kernel.org>, Sergey Senozhatsky
-	<senozhatsky@chromium.org>, Nicolas Dufresne
-	<nicolas.dufresne@collabora.com>, linux-media@vger.kernel.org,
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, Mauro Carvalho
-	Chehab <mchehab+huawei@kernel.org>
-Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
-Content-Transfer-Encoding: 7bit
-X-CMS-MailID: 20261222111719eucas1p1b5558bbb9f5c6a768ef410143a12c328
-X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
-X-EPHeader: CA
-X-CMS-RootMailID: 20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604
-References: <20261219-tegra-vde-fixes-v3-0-4ea951c0f2e2@proton.me>
-	<CGME20261219221824eucas1p1d46b83715c94ce21c30dcba65d088604@eucas1p1.samsung.com>
-	<20261219-tegra-vde-fixes-v3-2-4ea951c0f2e2@proton.me>
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1112; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=16427QqpPRw5yfbLjnk6fk9HWSI75OpdZ1UDKV8FDW8=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLK1VR3OGahZnW/eyBKjVHZ17+vTu417CyI1eCZ2bN30U
+ f239FrPjlIWBjEuBlkxRZa4LO6X9SWv1/AdXNgGM4eVCWQIAxenAEwk4j0jwyPxfu+eguoT7/Zt
+ 5Hy6a5OGRsAWn33nORyP1C2TcNHeEcDIcNbGSGuz+YcVXj3vWjgqolfLBUvscAltaXgXV1GnH6T
+ MAAA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On 19.12.2026 23:18, Jerome Berclaz via B4 Relay wrote:
-> From: Jerome Berclaz <jerome.berclaz@proton.me>
->
-> Non-coherent MMAP buffers come from dma_alloc_noncontiguous(), whose
-> memory has to be synced with dma_sync_sgtable_for_device() before the
-> device uses it (Documentation/core-api/dma-api.rst). The direct mapping
-> allocator zeroes the pages through the CPU cache with memset() and does
-> not sync them. vb2_dc_prepare() does that sync, but skips it when
-> userspace queues the buffer with V4L2_BUF_FLAG_NO_CACHE_CLEAN, so on the
-> first QBUF the dirty lines from the zeroing can be written back over the
-> data the device writes.
->
-> As for videobuf2-dma-sg, ignore the hint on the first ->prepare() after
-> the allocation. Coherent buffers, USERPTR and DMABUF are not affected.
->
-> Fixes: de27891f675e ("media: videobuf2: handle non-contiguous DMA allocations")
-> Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
+On Fri, 18 Dec 2026 22:31:05 +0700, Alexandre Hamamdjian wrote:
+> ASoC: dt-bindings: nxp,tfa989x: Add TFA9887
 
-Reviewed-by: Marek Szyprowski <m.szyprowski@samsung.com>
+Applied to
 
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-> ---
->  drivers/media/common/videobuf2/videobuf2-dma-contig.c | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/media/common/videobuf2/videobuf2-dma-contig.c b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> index 94e00e6bc0fb..3a546be7b328 100644
-> --- a/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> +++ b/drivers/media/common/videobuf2/videobuf2-dma-contig.c
-> @@ -44,6 +44,13 @@ struct vb2_dc_buf {
->  
->  	struct vb2_buffer		*vb;
->  	bool				non_coherent_mem;
-> +
-> +	/*
-> +	 * Set for new non-coherent MMAP buffers, which have not been synced
-> +	 * for the device yet: the first ->prepare() syncs them even if
-> +	 * userspace passed V4L2_BUF_FLAG_NO_CACHE_CLEAN.
-> +	 */
-> +	bool				needs_initial_sync;
->  };
->  
->  /*********************************************/
-> @@ -126,7 +133,7 @@ static void vb2_dc_prepare(void *buf_priv)
->  	struct sg_table *sgt = buf->dma_sgt;
->  
->  	/* This takes care of DMABUF and user-enforced cache sync hint */
-> -	if (buf->vb->skip_cache_sync_on_prepare)
-> +	if (buf->vb->skip_cache_sync_on_prepare && !buf->needs_initial_sync)
->  		return;
->  
->  	if (!buf->non_coherent_mem)
-> @@ -138,6 +145,7 @@ static void vb2_dc_prepare(void *buf_priv)
->  
->  	/* For both USERPTR and non-coherent MMAP */
->  	dma_sync_sgtable_for_device(buf->dev, sgt, buf->dma_dir);
-> +	buf->needs_initial_sync = false;
->  }
->  
->  static void vb2_dc_finish(void *buf_priv)
-> @@ -220,6 +228,7 @@ static int vb2_dc_alloc_non_coherent(struct vb2_dc_buf *buf)
->  		return -ENOMEM;
->  
->  	buf->dma_addr = sg_dma_address(buf->dma_sgt->sgl);
-> +	buf->needs_initial_sync = true;
->  
->  	/*
->  	 * For non-coherent buffers the kernel mapping is created on demand
->
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
+Thanks!
+
+[1/1] ASoC: dt-bindings: nxp,tfa989x: Add TFA9887
+      https://git.kernel.org/broonie/sound/c/06e606f47e88
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
