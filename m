@@ -1,91 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797996758;
-	b=JI+T9N6q0sf56WTlvWcTfA4n4QgFYgUxQOFhocjQ/+3Nc8DVxVeZfmHyCYZrPS0iM/GE
-	 WGDq2kaR/eI+V19d4P9GatjhdyTWG7/o77nmgTYN/KkAhyNkWgYUpqoL+UADM4cIp3huQ
-	 SFjz4cYyY1AnLIHiEq0vtW/pkQ8BAueHI0H+vO4N3wEbUr5h2vkx8LgfYAKkzw6vugFgV
-	 yg3j0/juGdXXcpa5DI97+rkixvycFao5JauN1zGabt1QHujYNbClovXBQfeCGa8eZfyGu
-	 X4MuGuvcSnjdpFjAo0O1CfL4cAIKys20MVl+SgTwmSIwgSVzSJn2TOHYcA37t+SUr7g==
+	t=1797999285;
+	b=Y13SRvUss81wvoiqFhXL8zSj7eFm6lfhuYbHLwm9u6Y/pO4kEVxOSmEJfwQ1Yce93EFZ
+	 owm9H3vNcdmd1TriN9hsT7NOC4wMahBEKYC6Fqny1E+wAEuhovq7OGmlsrCXP92EEQ5x8
+	 Wu6XCMKOms+ibsFr7tnuD2cXBE2jhVnAbw7fmjNhI6OHrHSSD00spCc6oUbzZVwBLqj28
+	 44KJmWa4B6TgQnk8TqyiofB9PcTAzJaAkP2jLPPXo1ZPMgYVUGj2G0EzNC25Arr6tVVBY
+	 yOllj5i0IimCewjZc8sLaLwwUn+9LeLsfoWUIb9fRlWBNwtNooaLDijuPFvdd9o8wUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797996758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=hbXaFvzh1o4zcSa3cSw9PqZJZ5Z9JoDJ0qzrGAGKsOw=;
-	b=Y96EAktJBF5y74lbRtc//ItUqsnglERk4xGjXu6lZ+orDg+YLYl5y0gqoyM9TKtVDEfb
-	 wOUkUkVqMvP2hb9aqe+m8rioJMwB9M0n3ZphBJ8HP4ZxitloqXqZ6CxcCUq1C9/rGG4wv
-	 PF+pXVBx+/qvi/MC7QGdTlYVt1cBgwUkaoQYVGlSJmtgRWLwRPlSLhE0oo3/nNW7dUh0d
-	 MqjlO5oezeWFGylpXbUDW9zbBl2niE0IqaHkAnfsbEIMlkVSEipFUZV8MeOBEGLff/t91
-	 cg0GRB+vklXxgz2RGULq/p3Xn4uUfEd9fk5QaKuwvneCRoYr2YgMnLRVsIceExsXNvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797999285;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=w+cebqQClFv3o2iarDcLZrVgkD+HnEC6RgpHSfmPK9Q=;
+	b=LNU+RAYYqJ1owDCU7pcgK0oYUqRdrpIZLTBP8PvFdCvhCr4MsNZOCjCgIB1lzgf4g9s3
+	 vNg/IEiTurkHwBcb/z6KVXyEVxDkjp8JlHjZ2nor6RKiv3HfrDtM4LIiKHhQMLu3/UoMH
+	 DE0enPSE/W6kOy60raK42mEmkfj+h+Pf6ZJwtLK/VyrdNPGZOw4vpLZjb6v9rwG8vUS9n
+	 LQNyfj2ejRUS0rVkhvVJfuAN8z+4luCho80CMrp+pYVm+8UxlkbM29blPIN7qLdo0sPlT
+	 SNY8vVmXiL1CnhJRZxTuTvZ7Z2ziLPMZvwuQmwifV+fQM/9z8/zSIbrZJ402SJ7N/vA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjJ1mEuD;
-	arc=none smtp.remote-ip=209.85.210.42
-Received: from mail-ot1-f42.google.com (mail-ot1-f42.google.com [209.85.210.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEXVJsng;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CDF7606B9C2
-	for <linux-tegra@vger.kernel.org>; Wed, 23 Dec 2026 03:32:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CDF7606B9C2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0E3606A31A;
+	Wed, 23 Dec 2026 04:14:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wjJ1mEuD
-Received: by mail-ot1-f42.google.com with SMTP id 46e09a7af769-86672d0af34so639372a34.3
-        for <linux-tegra@vger.kernel.org>; Tue, 22 Dec 2026 19:32:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996756; x=1798601556; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hbXaFvzh1o4zcSa3cSw9PqZJZ5Z9JoDJ0qzrGAGKsOw=;
-        b=wjJ1mEuDJYwydiNXBhE7c5nQRP2N+M8Uc6lbrdxBKNC0YOdcW382+tluMh3iI0jMrr
-         ojQPmQzBaBYBBM63PPKVC38Czu03Zvr0q9Tnc9ytdab2Wq8/tC/055jzqk6NySqMLcCG
-         vq622pbeo00xlCOrbMtWd0TnsBjiH3EzHGylMUnIVqhWBRmANDGij3aCtqX3Lx8TCiM4
-         cXMQJfj3h5TqsFbY+TR77ZIeGNT0qkgzsU3JYiK0tX7hwrg7Td75gEHf2LAitkZyt74o
-         /lY4SCGRTjBwNlkpAU8K9xfa6E7Q2EgXSFFTGT4Po3I/POza37G5TEQRMkgmPzJTe/iv
-         6nMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996756; x=1798601556;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hbXaFvzh1o4zcSa3cSw9PqZJZ5Z9JoDJ0qzrGAGKsOw=;
-        b=ZiwOnQv5d2/L4vGEmdJV2cBFswA1QVS628fdOOlMyOcM5SpYF0PmnhI7V80EAZvVJJ
-         PCX9MElQ8JSu61N5tETcndjQTj78KkopJVvC5utupYhUDBSBgrK6nm5jpDXudn8K4ba/
-         xriqdoD5fnYnTOc50c9Z8YlmosbvaHBP6/Kn2aqb2RZbPYOMaU81LprmamFlLHBVZENB
-         r2PlU9GiIjrf2xenwE92mhkATaADCoovqCsd6p3FAdIQnP3GA/y7NCmlMvQUicE94U7b
-         YSD/D/dp10i045ntZoULqfV+7XsnmGh0d/Az4rXO/8T5pM+enuHUawjP6nHSxVitzfOZ
-         z7Yg==
-X-Forwarded-Encrypted: i=1; AL+hErGoNDVB6ZfDgmNT29+B+/Mccyt/koAAEh52jKSD7GFXfWbJKUX6Hp/c9d/d2TJzAC4L3tcJyATAbwz4rA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uE+fOW7k8UrGUyy3GjE0gEpXI5BuAkHwrozZameH/2pnNmRu+Cr
-	hBjvk2fqlL6gC+AhDo768RoDfAu9j2uTZ0uuAbTEvp2/JYvILv8Ce0/Y
-X-Gm-Gg: AZFdTZdaXCgoTVQkG/d+H56UqnbbGpwdyF+LpEgJ+6EWmTnL6IUXa2/wBMgcYYD9t0M
-	6+cLENQm2LuXGbGlkd7fmxPKvO0SamLPcewgHMlFG9wCSM3lP/XS4tiN4Obs1R2k54VHHvIvj4N
-	NivAy9/UFbXDw47Aj4QhkiZs3SiFhS/f1wlLcApHuAJbA+zbzATeLoAVrVatns0jvr0OI0d62BN
-	jkdyrDGvqyUeaCCEOYviKKiZP8+XtHHUMvOR+LHSx4oI2e24peUwMt7IO24Oi/PeJk2504lRmso
-	esYRhkTXS8g7c8T0Fj+mY8m/0a2HWSF6P8A5sSKZ+gb87iSZbFk5VxCQ1NIMb5nN/HOZrvlt9Vc
-	s5l+gTKvRTkqrfImCdFaDLpjpJ/9hrG1YLunTbPzFBa6jknMoc3j43exVMqlql+58mnj+Pur3Lr
-	CseWkfrBoNfpf5VeJjRotRE9irWzkuO1a4GnCUa2oj8MyzPWpfVhSKeQeqtVQl+d9v6yP8qNFYj
-	bgN46n0XT72nYxHgvrMc1LR5U+jn6RY+zD4JZjaNDNWAHEKgM0Fc32FXbx/yrwPhZUqBloCZBpq
-	kPgpORKG300vKBJ0mZoq2ZWItfmDSBITlfk4tEWg0pm8EdtN/ZbypQmQ1bKVhPU9FETL+yLiTS7
-	Bd/kkQY1RsK8cJ2R7l1n3vCydKMgr/zcpHa7gddIgqj8Kl8Q6UVK2aONqDfc9+ImbhzKPmjZJqm
-	hZ9wufXbzWgz2ep/sbE+TTCKfwrp38BCxFG87o43kJE8hLZ3liP7hSCCaEIifQq5JUd2Stps0sP
-	bs=
-X-Received: by 2002:a05:6830:2646:b0:866:5e6a:95bc with SMTP id 46e09a7af769-8668408d43dmr3733297a34.22.1797996756436;
-        Tue, 22 Dec 2026 19:32:36 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:35 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:32:07 -0700
-Subject: [PATCH v19 25/26] serial: 8250: propagate suspend errors across
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEXVJsng
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE91C1F000D9;
+	Wed, 23 Dec 2026 04:14:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797999284;
+	bh=w+cebqQClFv3o2iarDcLZrVgkD+HnEC6RgpHSfmPK9Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=IEXVJsngQiJXcyfyg3mj5gi6euHWM4r7KmZR+N0hCJ0y6twyEGywU6gFkeV+exPk9
+	 zm8Z38KfWxBiWG5dDtSRUcrrFrVqD1MpA/QogKAgGNkPbdWaWQL4Smjxc6ozg5MbPz
+	 L8SsmIqchi6WVGmrzWaX3CT4Ok3XZL7mztQsgbxqwWs7bJIo6sQ4vhO85rPd6vko+Q
+	 CrnFlpMMUFw1HQRNMzHjNh2kv79edhx779lzSyI7Q7TobWxZWkO+2gf0CheObnD3T5
+	 P9yRJ0v96uUPt0WlI2E2vI+NQRDs2jybaizF7wiufIEPs8kkOp4v1OrHlZzVlM6P+p
+	 GFcxyMjb26VcA==
+Message-ID: <sashiko-outbox-285459@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v19 25/26] serial: 8250: propagate suspend errors across
  bus and platform drivers
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: linux-serial@vger.kernel.org, linux-tegra@vger.kernel.org
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-25-40097e38d7bc@gmail.com>
+References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+ <20261222-submit-serial-8250-dma-cancel-v1-v19-25-40097e38d7bc@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -95,774 +61,239 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-25-40097e38d7bc@gmail.com>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
- Al Cooper <alcooperx@gmail.com>, Thierry Reding <thierry.reding@gmail.com>, 
- Jonathan Hunter <jonathanh@nvidia.com>, 
- Kunihiko Hayashi <hayashi.kunihiko@socionext.com>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Kumaravel Thiagarajan <kumaravel.thiagarajan@microchip.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-rpi-kernel@lists.infradead.org, linux-tegra@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>
-X-Mailer: b4 0.17-dev
+Date: Wed, 23 Dec 2026 04:14:44 +0000
 
-serial8250_suspend_port() and pciserial_suspend_ports() currently
-discard the return value of uart_suspend_port(). If a port rejects
-suspend, multiport PCI, PCMCIA and 8250_platform drivers still suspend
-the remaining ports and tear down the device, and platform drivers
-still disable clocks and sleep pinctrl. In addition, a PCI, PNP,
-PCMCIA or 8250_platform slot reassigned after TIOCSSERIAL can be
-suspended or removed by its old driver.
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [Medium] parport_serial: parport_serial_pci_suspend() discards suspend
+  errors
+- [Medium] serial: 8250: serial8250_suspend_port() rollback uses stale
+  console flag
+- [Medium] serial: 8250_platform: unbounded nr_uarts loop bound causes
+  OOB access
+--
 
-Return the error from serial8250_suspend_port() (restoring console
-canary and modem-status irq_work on failure) and from
-pciserial_suspend_ports(). Add owned-port helpers for suspend, resume
-and unregister under serial8250_slot_mutex so PCI, Exar, PCI1xxxx,
-PNP, PCMCIA and 8250_platform verify slot ownership before acting on a
-port, resume earlier ports in reverse order and skip board teardown or
-wake-register updates if any port rejects suspend.
+commit cc42e5548af13e56f49b931c95b9bdd3abae1d60
+Author: James Hilliard <james.hilliard1@gmail.com>
 
-Propagate serial8250_suspend_port() errors in the 8250 platform
-drivers before disabling clocks or switching pinctrl states, and
-restore saved RTS state in 8250_bcm7271 on error.
+serial: 8250: propagate suspend errors across bus and platform drivers
 
-Cc: "Ilpo Järvinen" <ilpo.jarvinen@linux.intel.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Ray Jui <ray.jui@broadcom.com>
-Cc: Scott Branden <scott.branden@broadcom.com>
-Cc: Al Cooper <alcooperx@gmail.com>
-Cc: Thierry Reding <thierry.reding@gmail.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Kumaravel Thiagarajan <kumaravel.thiagarajan@microchip.com>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-rpi-kernel@lists.infradead.org
-Cc: linux-tegra@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mediatek@lists.infradead.org
-Cc: Tony Lindgren <tony@atomide.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/tty/serial/8250/8250.h            |  3 ++
- drivers/tty/serial/8250/8250_bcm2835aux.c |  5 ++-
- drivers/tty/serial/8250/8250_bcm7271.c    |  8 +++-
- drivers/tty/serial/8250/8250_core.c       | 65 +++++++++++++++++++++++--------
- drivers/tty/serial/8250/8250_dw.c         |  4 +-
- drivers/tty/serial/8250/8250_exar.c       | 15 +++++--
- drivers/tty/serial/8250/8250_loongson.c   |  5 ++-
- drivers/tty/serial/8250/8250_mtk.c        |  4 +-
- drivers/tty/serial/8250/8250_of.c         |  5 ++-
- drivers/tty/serial/8250/8250_omap.c       |  6 ++-
- drivers/tty/serial/8250/8250_pci.c        | 30 +++++++-------
- drivers/tty/serial/8250/8250_pci1xxxx.c   | 44 ++++++++++++++-------
- drivers/tty/serial/8250/8250_platform.c   | 35 ++++++++---------
- drivers/tty/serial/8250/8250_pnp.c        |  7 ++--
- drivers/tty/serial/8250/8250_pxa.c        |  4 +-
- drivers/tty/serial/8250/8250_tegra.c      |  5 ++-
- drivers/tty/serial/8250/8250_uniphier.c   |  5 ++-
- drivers/tty/serial/8250/serial_cs.c       | 19 ++++++---
- include/linux/8250_pci.h                  |  2 +-
- include/linux/serial_8250.h               |  4 +-
- 20 files changed, 182 insertions(+), 93 deletions(-)
+This commit returns errors from serial8250_suspend_port() and
+pciserial_suspend_ports() and propagates them across 8250 bus and
+platform drivers.  It also adds owned-port helpers under
+serial8250_slot_mutex so multiport and bus drivers verify slot ownership
+before suspending, resuming, or unregistering a port.
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 4b438dd06bd5..f6fec46cd1d8 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -368,6 +368,9 @@ static inline bool serial8250_clear_THRI(struct uart_8250_port *up)
- 
- struct uart_8250_port *serial8250_setup_port(int index);
- struct uart_8250_port *serial8250_get_port(int line);
-+int serial8250_suspend_owned_port(struct uart_8250_port *up, struct device *dev);
-+void serial8250_resume_owned_port(struct uart_8250_port *up, struct device *dev);
-+void serial8250_unregister_owned_port(struct uart_8250_port *up, struct device *dev);
- 
- int serial8250_em485_config(struct uart_port *port, struct ktermios *termios,
- 			    struct serial_rs485 *rs485);
-diff --git a/drivers/tty/serial/8250/8250_bcm2835aux.c b/drivers/tty/serial/8250/8250_bcm2835aux.c
-index 68701544093f..3ded3d38e8a7 100644
---- a/drivers/tty/serial/8250/8250_bcm2835aux.c
-+++ b/drivers/tty/serial/8250/8250_bcm2835aux.c
-@@ -392,8 +392,11 @@ static bool bcm2835aux_can_disable_clock(struct device *dev)
- static int bcm2835aux_suspend(struct device *dev)
- {
- 	struct bcm2835aux_data *data = dev_get_drvdata(dev);
-+	int ret;
- 
--	serial8250_suspend_port(data->uport);
-+	ret = serial8250_suspend_port(data->uport);
-+	if (ret)
-+		return ret;
- 
- 	if (!bcm2835aux_can_disable_clock(dev))
- 		return 0;
-diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
-index 65df87a65a46..05877f11454a 100644
---- a/drivers/tty/serial/8250/8250_bcm7271.c
-+++ b/drivers/tty/serial/8250/8250_bcm7271.c
-@@ -1130,6 +1130,7 @@ static int __maybe_unused brcmuart_suspend(struct device *dev)
- 	struct uart_8250_port *up = priv->uport;
- 	struct uart_port *port = &up->port;
- 	unsigned long flags;
-+	int ret;
- 
- 	/*
- 	 * This will prevent resume from enabling RTS before the
-@@ -1140,7 +1141,12 @@ static int __maybe_unused brcmuart_suspend(struct device *dev)
- 	port->mctrl &= ~TIOCM_RTS;
- 	uart_port_unlock_irqrestore(port, flags);
- 
--	serial8250_suspend_port(up);
-+	ret = serial8250_suspend_port(up);
-+	if (ret) {
-+		guard(uart_port_lock_irqsave)(port);
-+		port->mctrl |= priv->saved_mctrl & TIOCM_RTS;
-+		return ret;
-+	}
- 	clk_disable_unprepare(priv->baud_mux_clk);
- 
- 	return 0;
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 8fd786691a09..5cf90b0e67b4 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -697,6 +697,15 @@ int __init early_serial_setup(struct uart_port *port)
- 	return 0;
- }
- 
-+static void serial8250_resume_msr_work(struct uart_8250_port *up)
-+{
-+	guard(uart_port_lock_irq)(&up->port);
-+
-+	up->console_msr_work_allow = true;
-+	if (up->msr_saved_flags)
-+		serial8250_modem_status(up);
-+}
-+
- static void serial8250_retry_idle_console(struct uart_8250_port *up)
- {
- 	struct uart_port *port = &up->port;
-@@ -715,8 +724,10 @@ static void serial8250_retry_idle_console(struct uart_8250_port *up)
-  *	@up: serial port
-  *
-  *	Suspend one serial port.
-+ *
-+ *	Return: 0 on success or a negative error code on failure.
-  */
--void serial8250_suspend_port(struct uart_8250_port *up)
-+int serial8250_suspend_port(struct uart_8250_port *up)
- {
- 	struct uart_port *port = &up->port;
- 	bool console;
-@@ -748,8 +759,15 @@ void serial8250_suspend_port(struct uart_8250_port *up)
- 	serial8250_console_list_lock();
- 	up->console_suspending = false;
- 	serial8250_console_list_unlock();
--	if (ret && !console)
--		serial8250_retry_idle_console(up);
-+	if (ret) {
-+		if (console) {
-+			up->canary = 0;
-+			serial8250_resume_msr_work(up);
-+		} else {
-+			serial8250_retry_idle_console(up);
-+		}
-+	}
-+	return ret;
- }
- EXPORT_SYMBOL(serial8250_suspend_port);
- 
-@@ -778,19 +796,26 @@ void serial8250_resume_port(struct uart_8250_port *up)
- 
- 	serial8250_retry_idle_console(up);
- 
--	if (uart_console_registered(port)) {
--
--		guard(uart_port_lock_irq)(port);
-+	if (uart_console_registered(port))
-+		serial8250_resume_msr_work(up);
-+}
-+EXPORT_SYMBOL(serial8250_resume_port);
- 
--		/* irq_work allowed again */
--		up->console_msr_work_allow = true;
-+/* TIOCSSERIAL can make a slot reusable while its original bus is still bound. */
-+int serial8250_suspend_owned_port(struct uart_8250_port *up, struct device *dev)
-+{
-+	guard(mutex)(&serial8250_slot_mutex[up->port.line]);
-+	return up->port.dev == dev ? serial8250_suspend_port(up) : 0;
-+}
-+EXPORT_SYMBOL_NS_GPL(serial8250_suspend_owned_port, "SERIAL_8250_PCI");
- 
--		/* Handle any pending MSR changes */
--		if (up->msr_saved_flags)
--			serial8250_modem_status(up);
--	}
-+void serial8250_resume_owned_port(struct uart_8250_port *up, struct device *dev)
-+{
-+	guard(mutex)(&serial8250_slot_mutex[up->port.line]);
-+	if (up->port.dev == dev)
-+		serial8250_resume_port(up);
- }
--EXPORT_SYMBOL(serial8250_resume_port);
-+EXPORT_SYMBOL_NS_GPL(serial8250_resume_owned_port, "SERIAL_8250_PCI");
- 
- /**
-  * serial8250_match_port - are the two ports equivalent?
-@@ -1220,6 +1245,16 @@ static void __serial8250_unregister_port(struct uart_8250_port *uart)
- 	}
- }
- 
-+void serial8250_unregister_owned_port(struct uart_8250_port *up, struct device *dev)
-+{
-+	guard(mutex)(&serial_mutex);
-+	guard(mutex)(&serial8250_slot_mutex[up->port.line]);
-+	if (dev && up->port.dev != dev)
-+		return;
-+	__serial8250_unregister_port(up);
-+}
-+EXPORT_SYMBOL_NS_GPL(serial8250_unregister_owned_port, "SERIAL_8250_PCI");
-+
- /**
-  *	serial8250_unregister_port - remove a 16x50 serial port at runtime
-  *	@uart: port
-@@ -1229,9 +1264,7 @@ static void __serial8250_unregister_port(struct uart_8250_port *uart)
-  */
- void serial8250_unregister_port(struct uart_8250_port *uart)
- {
--	guard(mutex)(&serial_mutex);
--	guard(mutex)(&serial8250_slot_mutex[uart->port.line]);
--	__serial8250_unregister_port(uart);
-+	serial8250_unregister_owned_port(uart, NULL);
- }
- EXPORT_SYMBOL(serial8250_unregister_port);
- 
-diff --git a/drivers/tty/serial/8250/8250_dw.c b/drivers/tty/serial/8250/8250_dw.c
-index 1ea4b36f693b..489039d5588b 100644
---- a/drivers/tty/serial/8250/8250_dw.c
-+++ b/drivers/tty/serial/8250/8250_dw.c
-@@ -1262,9 +1262,7 @@ static int dw8250_suspend(struct device *dev)
- {
- 	struct dw8250_data *data = dev_get_drvdata(dev);
- 
--	serial8250_suspend_port(data->data.uport);
--
--	return 0;
-+	return serial8250_suspend_port(data->data.uport);
- }
- 
- static int dw8250_resume(struct device *dev)
-diff --git a/drivers/tty/serial/8250/8250_exar.c b/drivers/tty/serial/8250/8250_exar.c
-index 42e55a8f8c69..d1232c470622 100644
---- a/drivers/tty/serial/8250/8250_exar.c
-+++ b/drivers/tty/serial/8250/8250_exar.c
-@@ -1520,7 +1520,7 @@ static void exar_pci_remove(struct pci_dev *pcidev)
- 	unsigned int i;
- 
- 	for (i = 0; i < priv->nr; i++)
--		serial8250_unregister_port(priv->uport[i]);
-+		serial8250_unregister_owned_port(priv->uport[i], &pcidev->dev);
- 
- 	/* Ensure that every init quirk is properly torn down */
- 	if (priv->board->exit)
-@@ -1531,9 +1531,16 @@ static int exar_suspend(struct device *dev)
- {
- 	struct exar8250 *priv = dev_get_drvdata(dev);
- 	unsigned int i;
-+	int ret;
- 
--	for (i = 0; i < priv->nr; i++)
--		serial8250_suspend_port(priv->uport[i]);
-+	for (i = 0; i < priv->nr; i++) {
-+		ret = serial8250_suspend_owned_port(priv->uport[i], dev);
-+		if (ret) {
-+			while (i)
-+				serial8250_resume_owned_port(priv->uport[--i], dev);
-+			return ret;
-+		}
-+	}
- 
- 	return 0;
- }
-@@ -1546,7 +1553,7 @@ static int exar_resume(struct device *dev)
- 	exar_misc_clear(priv);
- 
- 	for (i = 0; i < priv->nr; i++)
--		serial8250_resume_port(priv->uport[i]);
-+		serial8250_resume_owned_port(priv->uport[i], dev);
- 
- 	return 0;
- }
-diff --git a/drivers/tty/serial/8250/8250_loongson.c b/drivers/tty/serial/8250/8250_loongson.c
-index b9ab8425dba6..a9631d9cb87d 100644
---- a/drivers/tty/serial/8250/8250_loongson.c
-+++ b/drivers/tty/serial/8250/8250_loongson.c
-@@ -190,8 +190,11 @@ static int loongson_uart_suspend(struct device *dev)
- {
- 	struct loongson_uart_priv *priv = dev_get_drvdata(dev);
- 	struct uart_8250_port *up = priv->uport;
-+	int ret;
- 
--	serial8250_suspend_port(up);
-+	ret = serial8250_suspend_port(up);
-+	if (ret)
-+		return ret;
- 
- 	if (!uart_console(&up->port) || console_suspend_enabled)
- 		clk_disable_unprepare(priv->clk);
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index 3997af4eecfd..75820746c467 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -764,7 +764,9 @@ static int __maybe_unused mtk8250_suspend(struct device *dev)
- 	int irq = data->rx_wakeup_irq;
- 	int err;
- 
--	serial8250_suspend_port(data->uport);
-+	err = serial8250_suspend_port(data->uport);
-+	if (err)
-+		return err;
- 
- 	pinctrl_pm_select_sleep_state(dev);
- 	if (irq >= 0) {
-diff --git a/drivers/tty/serial/8250/8250_of.c b/drivers/tty/serial/8250/8250_of.c
-index bcf42e391ef0..41dc76298f0c 100644
---- a/drivers/tty/serial/8250/8250_of.c
-+++ b/drivers/tty/serial/8250/8250_of.c
-@@ -367,8 +367,11 @@ static int of_serial_suspend(struct device *dev)
- 	struct of_serial_info *info = dev_get_drvdata(dev);
- 	struct uart_8250_port *port8250 = info->uport;
- 	struct uart_port *port = &port8250->port;
-+	int ret;
- 
--	serial8250_suspend_port(port8250);
-+	ret = serial8250_suspend_port(port8250);
-+	if (ret)
-+		return ret;
- 
- 	if (!uart_console(port) || console_suspend_enabled) {
- 		pm_runtime_put_sync(dev);
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index ce520c81ff47..5743094fd866 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -1998,7 +1998,11 @@ static int omap8250_suspend(struct device *dev)
- 		goto put;
- 	}
- 
--	serial8250_suspend_port(up);
-+	err = serial8250_suspend_port(up);
-+	if (err) {
-+		pinctrl_select_default_state(dev);
-+		goto put;
-+	}
- 
- 	wer = priv->wer;
- 	if (!device_may_wakeup(dev))
-diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250/8250_pci.c
-index c34eb2dd1716..bdabdd8cbe3a 100644
---- a/drivers/tty/serial/8250/8250_pci.c
-+++ b/drivers/tty/serial/8250/8250_pci.c
-@@ -4099,7 +4099,7 @@ static void pciserial_detach_ports(struct serial_private *priv)
- 	int i;
- 
- 	for (i = 0; i < priv->nr; i++)
--		serial8250_unregister_port(priv->uport[i]);
-+		serial8250_unregister_owned_port(priv->uport[i], &priv->dev->dev);
- 
- 	/*
- 	 * Find the exit quirks.
-@@ -4116,18 +4116,25 @@ void pciserial_remove_ports(struct serial_private *priv)
- }
- EXPORT_SYMBOL_GPL(pciserial_remove_ports);
- 
--void pciserial_suspend_ports(struct serial_private *priv)
-+int pciserial_suspend_ports(struct serial_private *priv)
- {
--	int i;
-+	int i, ret;
- 
--	for (i = 0; i < priv->nr; i++)
--		serial8250_suspend_port(priv->uport[i]);
-+	for (i = 0; i < priv->nr; i++) {
-+		ret = serial8250_suspend_owned_port(priv->uport[i], &priv->dev->dev);
-+		if (ret)
-+			goto resume;
-+	}
- 
--	/*
--	 * Ensure that every init quirk is properly torn down
--	 */
- 	if (priv->quirk->exit)
- 		priv->quirk->exit(priv->dev);
-+	return 0;
-+
-+resume:
-+	/* A failed device suspend has no matching resume callback. */
-+	while (i--)
-+		serial8250_resume_owned_port(priv->uport[i], &priv->dev->dev);
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(pciserial_suspend_ports);
- 
-@@ -4142,7 +4149,7 @@ void pciserial_resume_ports(struct serial_private *priv)
- 		priv->quirk->init(priv->dev);
- 
- 	for (i = 0; i < priv->nr; i++)
--		serial8250_resume_port(priv->uport[i]);
-+		serial8250_resume_owned_port(priv->uport[i], &priv->dev->dev);
- }
- EXPORT_SYMBOL_GPL(pciserial_resume_ports);
- 
-@@ -4236,10 +4243,7 @@ static int pciserial_suspend_one(struct device *dev)
- {
- 	struct serial_private *priv = dev_get_drvdata(dev);
- 
--	if (priv)
--		pciserial_suspend_ports(priv);
--
--	return 0;
-+	return priv ? pciserial_suspend_ports(priv) : 0;
- }
- 
- static int pciserial_resume_one(struct device *dev)
-diff --git a/drivers/tty/serial/8250/8250_pci1xxxx.c b/drivers/tty/serial/8250/8250_pci1xxxx.c
-index 00eb518c1020..ce59d04eae1b 100644
---- a/drivers/tty/serial/8250/8250_pci1xxxx.c
-+++ b/drivers/tty/serial/8250/8250_pci1xxxx.c
-@@ -548,7 +548,7 @@ static int pci1xxxx_handle_irq(struct uart_port *port)
- 	return 1;
- }
- 
--static bool pci1xxxx_port_suspend(struct uart_8250_port *up)
-+static bool pci1xxxx_port_suspend(struct uart_8250_port *up, struct device *dev)
- {
- 	struct uart_port *port = &up->port;
- 	struct tty_port *tport = &port->state->port;
-@@ -557,7 +557,10 @@ static bool pci1xxxx_port_suspend(struct uart_8250_port *up)
- 
- 	guard(mutex)(&tport->mutex);
- 
--	if (port->suspended == 0 && port->dev) {
-+	if (port->state->uart_port != port || port->dev != dev)
-+		return false;
-+
-+	if (port->suspended == 0) {
- 		wakeup_mask = readb(up->port.membase + UART_WAKE_MASK_REG);
- 
- 		scoped_guard(uart_port_lock_irqsave, port) {
-@@ -573,13 +576,16 @@ static bool pci1xxxx_port_suspend(struct uart_8250_port *up)
- 	return ret;
- }
- 
--static void pci1xxxx_port_resume(struct uart_8250_port *up)
-+static void pci1xxxx_port_resume(struct uart_8250_port *up, struct device *dev)
- {
- 	struct uart_port *port = &up->port;
- 	struct tty_port *tport = &port->state->port;
- 
- 	guard(mutex)(&tport->mutex);
- 
-+	if (port->state->uart_port != port || port->dev != dev)
-+		return;
-+
- 	writeb(UART_BLOCK_SET_ACTIVE, port->membase + UART_ACTV_REG);
- 	writeb(UART_WAKE_SRCS, port->membase + UART_WAKE_REG);
- 
-@@ -597,14 +603,7 @@ static int pci1xxxx_suspend(struct device *dev)
- 	bool wakeup = false;
- 	unsigned int data;
- 	void __iomem *p;
--	int i;
--
--	for (i = 0; i < priv->nr; i++) {
--		if (priv->uport[i]) {
--			serial8250_suspend_port(priv->uport[i]);
--			wakeup |= pci1xxxx_port_suspend(priv->uport[i]);
--		}
--	}
-+	int i, ret;
- 
- 	p = pci_ioremap_bar(pcidev, 0);
- 	if (!p) {
-@@ -612,6 +611,23 @@ static int pci1xxxx_suspend(struct device *dev)
- 		return -ENOMEM;
- 	}
- 
-+	/* Change wake registers only after every port accepts suspend. */
-+	for (i = 0; i < priv->nr; i++) {
-+		if (!priv->uport[i])
-+			continue;
-+		ret = serial8250_suspend_owned_port(priv->uport[i], dev);
-+		if (ret) {
-+			while (i--)
-+				if (priv->uport[i])
-+					serial8250_resume_owned_port(priv->uport[i], dev);
-+			iounmap(p);
-+			return ret;
-+		}
-+	}
-+	for (i = 0; i < priv->nr; i++)
-+		if (priv->uport[i])
-+			wakeup |= pci1xxxx_port_suspend(priv->uport[i], dev);
-+
- 	data = readl(p + UART_RESET_REG);
- 
- 	if (priv->dev_rev >= 0xC0)
-@@ -654,8 +670,8 @@ static int pci1xxxx_resume(struct device *dev)
- 
- 	for (i = 0; i < priv->nr; i++) {
- 		if (priv->uport[i]) {
--			pci1xxxx_port_resume(priv->uport[i]);
--			serial8250_resume_port(priv->uport[i]);
-+			pci1xxxx_port_resume(priv->uport[i], dev);
-+			serial8250_resume_owned_port(priv->uport[i], dev);
- 		}
- 	}
- 
-@@ -840,7 +856,7 @@ static void pci1xxxx_serial_remove(struct pci_dev *dev)
- 
- 	for (i = 0; i < priv->nr; i++) {
- 		if (priv->uport[i])
--			serial8250_unregister_port(priv->uport[i]);
-+			serial8250_unregister_owned_port(priv->uport[i], &dev->dev);
- 	}
- 
- 	pci_free_irq_vectors(dev);
-diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial/8250/8250_platform.c
-index 323a34b7568b..380b902a5e48 100644
---- a/drivers/tty/serial/8250/8250_platform.c
-+++ b/drivers/tty/serial/8250/8250_platform.c
-@@ -227,23 +227,23 @@ static void serial8250_remove(struct platform_device *dev)
- 	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
- 	unsigned int i, count = smp_load_acquire(&nr_uarts);
- 
--	for (i = 0; i < count; i++) {
--		struct uart_8250_port *up = serial8250_get_port(i);
--
--		if (up->port.dev == &dev->dev)
--			serial8250_unregister_port(up);
--	}
-+	for (i = 0; i < count; i++)
-+		serial8250_unregister_owned_port(serial8250_get_port(i), &dev->dev);
- }
- 
- static int serial8250_suspend(struct platform_device *dev, pm_message_t state)
- {
--	int i;
--
--	for (i = 0; i < UART_NR; i++) {
--		struct uart_8250_port *up = serial8250_get_port(i);
-+	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
-+	unsigned int i, count = smp_load_acquire(&nr_uarts);
-+	int ret;
- 
--		if (up->port.type != PORT_UNKNOWN && up->port.dev == &dev->dev)
--			uart_suspend_port(&serial8250_reg, &up->port);
-+	for (i = 0; i < count; i++) {
-+		ret = serial8250_suspend_owned_port(serial8250_get_port(i), &dev->dev);
-+		if (ret) {
-+			while (i--)
-+				serial8250_resume_owned_port(serial8250_get_port(i), &dev->dev);
-+			return ret;
-+		}
- 	}
- 
- 	return 0;
-@@ -251,14 +251,11 @@ static int serial8250_suspend(struct platform_device *dev, pm_message_t state)
- 
- static int serial8250_resume(struct platform_device *dev)
- {
--	int i;
--
--	for (i = 0; i < UART_NR; i++) {
--		struct uart_8250_port *up = serial8250_get_port(i);
-+	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
-+	unsigned int i, count = smp_load_acquire(&nr_uarts);
- 
--		if (up->port.type != PORT_UNKNOWN && up->port.dev == &dev->dev)
--			serial8250_resume_port(up);
--	}
-+	for (i = 0; i < count; i++)
-+		serial8250_resume_owned_port(serial8250_get_port(i), &dev->dev);
- 
- 	return 0;
- }
-diff --git a/drivers/tty/serial/8250/8250_pnp.c b/drivers/tty/serial/8250/8250_pnp.c
-index f9558df37108..2ba26b803613 100644
---- a/drivers/tty/serial/8250/8250_pnp.c
-+++ b/drivers/tty/serial/8250/8250_pnp.c
-@@ -493,22 +493,21 @@ static void serial_pnp_remove(struct pnp_dev *dev)
- 	struct uart_8250_port *uport = pnp_get_drvdata(dev);
- 
- 	dev->capabilities &= ~PNP_CONSOLE;
--	serial8250_unregister_port(uport);
-+	serial8250_unregister_owned_port(uport, &dev->dev);
- }
- 
- static int serial_pnp_suspend(struct device *dev)
- {
- 	struct uart_8250_port *uport = dev_get_drvdata(dev);
- 
--	serial8250_suspend_port(uport);
--	return 0;
-+	return serial8250_suspend_owned_port(uport, dev);
- }
- 
- static int serial_pnp_resume(struct device *dev)
- {
- 	struct uart_8250_port *uport = dev_get_drvdata(dev);
- 
--	serial8250_resume_port(uport);
-+	serial8250_resume_owned_port(uport, dev);
- 	return 0;
- }
- 
-diff --git a/drivers/tty/serial/8250/8250_pxa.c b/drivers/tty/serial/8250/8250_pxa.c
-index 0fca8ef2b3cf..d7cd05edf15d 100644
---- a/drivers/tty/serial/8250/8250_pxa.c
-+++ b/drivers/tty/serial/8250/8250_pxa.c
-@@ -35,9 +35,7 @@ static int __maybe_unused serial_pxa_suspend(struct device *dev)
- {
- 	struct pxa8250_data *data = dev_get_drvdata(dev);
- 
--	serial8250_suspend_port(data->uport);
--
--	return 0;
-+	return serial8250_suspend_port(data->uport);
- }
- 
- static int __maybe_unused serial_pxa_resume(struct device *dev)
-diff --git a/drivers/tty/serial/8250/8250_tegra.c b/drivers/tty/serial/8250/8250_tegra.c
-index 6657375c19c2..3e9b98647dcb 100644
---- a/drivers/tty/serial/8250/8250_tegra.c
-+++ b/drivers/tty/serial/8250/8250_tegra.c
-@@ -137,8 +137,11 @@ static int tegra_uart_suspend(struct device *dev)
- 	struct tegra_uart *uart = dev_get_drvdata(dev);
- 	struct uart_8250_port *port8250 = uart->uport;
- 	struct uart_port *port = &port8250->port;
-+	int ret;
- 
--	serial8250_suspend_port(port8250);
-+	ret = serial8250_suspend_port(port8250);
-+	if (ret)
-+		return ret;
- 
- 	if (!uart_console(port) || console_suspend_enabled)
- 		clk_disable_unprepare(uart->clk);
-diff --git a/drivers/tty/serial/8250/8250_uniphier.c b/drivers/tty/serial/8250/8250_uniphier.c
-index 4d131c323e44..7088b8cbd103 100644
---- a/drivers/tty/serial/8250/8250_uniphier.c
-+++ b/drivers/tty/serial/8250/8250_uniphier.c
-@@ -233,8 +233,11 @@ static int __maybe_unused uniphier_uart_suspend(struct device *dev)
- {
- 	struct uniphier8250_priv *priv = dev_get_drvdata(dev);
- 	struct uart_8250_port *up = priv->uport;
-+	int ret;
- 
--	serial8250_suspend_port(up);
-+	ret = serial8250_suspend_port(up);
-+	if (ret)
-+		return ret;
- 
- 	if (!uart_console(&up->port) || console_suspend_enabled)
- 		clk_disable_unprepare(priv->clk);
-diff --git a/drivers/tty/serial/8250/serial_cs.c b/drivers/tty/serial/8250/serial_cs.c
-index 5dcd1544e478..3149eb118310 100644
---- a/drivers/tty/serial/8250/serial_cs.c
-+++ b/drivers/tty/serial/8250/serial_cs.c
-@@ -267,7 +267,7 @@ static void serial_remove(struct pcmcia_device *link)
- 	 * Recheck to see if the device is still configured.
- 	 */
- 	for (i = 0; i < info->ndev; i++)
--		serial8250_unregister_port(info->uport[i]);
-+		serial8250_unregister_owned_port(info->uport[i], &link->dev);
- 
- 	if (!info->slave)
- 		pcmcia_disable_device(link);
-@@ -276,10 +276,16 @@ static void serial_remove(struct pcmcia_device *link)
- static int serial_suspend(struct pcmcia_device *link)
- {
- 	struct serial_info *info = link->priv;
--	int i;
--
--	for (i = 0; i < info->ndev; i++)
--		serial8250_suspend_port(info->uport[i]);
-+	int i, ret;
-+
-+	for (i = 0; i < info->ndev; i++) {
-+		ret = serial8250_suspend_owned_port(info->uport[i], &link->dev);
-+		if (ret) {
-+			while (i--)
-+				serial8250_resume_owned_port(info->uport[i], &link->dev);
-+			return ret;
-+		}
-+	}
- 
- 	return 0;
- }
-@@ -290,7 +296,7 @@ static int serial_resume(struct pcmcia_device *link)
- 	int i;
- 
- 	for (i = 0; i < info->ndev; i++)
--		serial8250_resume_port(info->uport[i]);
-+		serial8250_resume_owned_port(info->uport[i], &link->dev);
- 
- 	if (info->quirk && info->quirk->wakeup)
- 		info->quirk->wakeup(link);
-@@ -865,3 +871,4 @@ module_pcmcia_driver(serial_cs_driver);
- 
- MODULE_DESCRIPTION("driver for PCMCIA serial devices");
- MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("SERIAL_8250_PCI");
-diff --git a/include/linux/8250_pci.h b/include/linux/8250_pci.h
-index 9c777d2c98f5..278e4aa0b521 100644
---- a/include/linux/8250_pci.h
-+++ b/include/linux/8250_pci.h
-@@ -34,5 +34,5 @@ struct serial_private;
- struct serial_private *
- pciserial_init_ports(struct pci_dev *dev, const struct pciserial_board *board);
- void pciserial_remove_ports(struct serial_private *priv);
--void pciserial_suspend_ports(struct serial_private *priv);
-+int pciserial_suspend_ports(struct serial_private *priv);
- void pciserial_resume_ports(struct serial_private *priv);
-diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
-index e8be7501e5e0..a18e779ab7f5 100644
---- a/include/linux/serial_8250.h
-+++ b/include/linux/serial_8250.h
-@@ -194,8 +194,8 @@ static inline struct uart_8250_port *up_to_u8250p(struct uart_port *up)
- 
- struct uart_8250_port *serial8250_register_8250_port(const struct uart_8250_port *);
- void serial8250_unregister_port(struct uart_8250_port *);
--void serial8250_suspend_port(struct uart_8250_port *);
--void serial8250_resume_port(struct uart_8250_port *);
-+int serial8250_suspend_port(struct uart_8250_port *up);
-+void serial8250_resume_port(struct uart_8250_port *up);
- 
- int early_serial_setup(struct uart_port *port);
- int early_serial8250_setup(struct earlycon_device *device, const char *options);
+[ ... ]
 
--- 
-2.53.0
+> diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/825=
+0/8250_core.c
+> index 8fd786691a092..5cf90b0e67b48 100644
+> --- a/drivers/tty/serial/8250/8250_core.c
+> +++ b/drivers/tty/serial/8250/8250_core.c
 
+[ ... ]
+
+> @@ -748,8 +759,15 @@ void serial8250_suspend_port(struct uart_8250_port *=
+up)
+>  	serial8250_console_list_lock();
+>  	up->console_suspending =3D false;
+>  	serial8250_console_list_unlock();
+> -	if (ret && !console)
+> -		serial8250_retry_idle_console(up);
+> +	if (ret) {
+> +		if (console) {
+> +			up->canary =3D 0;
+> +			serial8250_resume_msr_work(up);
+> +		} else {
+> +			serial8250_retry_idle_console(up);
+> +		}
+> +	}
+> +	return ret;
+>  }
+>  EXPORT_SYMBOL(serial8250_suspend_port);
+
+[Severity: Medium]
+Can this error rollback read UART_MSR on a detached, powered-off port if
+the console was unregistered concurrently?
+
+Because console is snapshotted before uart_suspend_port(), it can be
+stale by the time rollback runs:
+
+CPU0                              CPU1
+serial8250_suspend_port()
+  console =3D true
+  up->console_msr_work_allow =3D false
+  ... (atomic console write sets
+       up->msr_saved_flags)
+                                  unregister_console()
+                                    serial8250_console_exit()
+                                      pm_runtime_put_sync()
+  uart_suspend_port() -> error
+  if (console)
+    serial8250_resume_msr_work()
+      serial8250_modem_status()
+        serial_in(up, UART_MSR)   <-- unclocked MMIO read
+
+On SoCs where runtime PM gates the UART clock, that MMIO read can cause
+an external abort.  Branching on the stale console flag also skips
+serial8250_retry_idle_console(up) if a console retry was queued after
+detachment.
+
+Always clearing up->canary, calling serial8250_retry_idle_console(up),
+and re-checking uart_console_registered(port) before calling
+serial8250_resume_msr_work(up) (as serial8250_resume_port() does) would
+avoid both issues.
+
+[ ... ]
+
+> diff --git a/drivers/tty/serial/8250/8250_pci.c b/drivers/tty/serial/8250=
+/8250_pci.c
+> index c34eb2dd17168..bdabdd8cbe3ad 100644
+> --- a/drivers/tty/serial/8250/8250_pci.c
+> +++ b/drivers/tty/serial/8250/8250_pci.c
+
+[ ... ]
+
+> @@ -4116,18 +4116,25 @@ void pciserial_remove_ports(struct serial_private=
+ *priv)
+>  }
+>  EXPORT_SYMBOL_GPL(pciserial_remove_ports);
+> =20
+> -void pciserial_suspend_ports(struct serial_private *priv)
+> +int pciserial_suspend_ports(struct serial_private *priv)
+>  {
+> -	int i;
+> +	int i, ret;
+> =20
+> -	for (i =3D 0; i < priv->nr; i++)
+> -		serial8250_suspend_port(priv->uport[i]);
+> +	for (i =3D 0; i < priv->nr; i++) {
+> +		ret =3D serial8250_suspend_owned_port(priv->uport[i], &priv->dev->dev);
+> +		if (ret)
+> +			goto resume;
+> +	}
+> =20
+> -	/*
+> -	 * Ensure that every init quirk is properly torn down
+> -	 */
+>  	if (priv->quirk->exit)
+>  		priv->quirk->exit(priv->dev);
+> +	return 0;
+> +
+> +resume:
+> +	/* A failed device suspend has no matching resume callback. */
+> +	while (i--)
+> +		serial8250_resume_owned_port(priv->uport[i], &priv->dev->dev);
+> +	return ret;
+>  }
+>  EXPORT_SYMBOL_GPL(pciserial_suspend_ports);
+
+[Severity: Medium]
+Does parport_serial_pci_suspend() also need to propagate the error
+returned by pciserial_suspend_ports()?
+
+drivers/parport/parport_serial.c:parport_serial_pci_suspend() {
+    ...
+	if (priv->serial)
+		pciserial_suspend_ports(priv->serial);
+
+	/* FIXME: What about parport? */
+	return 0;
+}
+
+If a port on a parport_serial card rejects suspend,
+pciserial_suspend_ports() resumes earlier ports and returns an error,
+but parport_serial_pci_suspend() still returns 0.  The PCI PM core then
+transitions the device to D3 while its serial ports remain active.
+
+[ ... ]
+
+> diff --git a/drivers/tty/serial/8250/8250_platform.c b/drivers/tty/serial=
+/8250/8250_platform.c
+> index 323a34b7568b5..380b902a5e483 100644
+> --- a/drivers/tty/serial/8250/8250_platform.c
+> +++ b/drivers/tty/serial/8250/8250_platform.c
+> @@ -227,23 +227,23 @@ static void serial8250_remove(struct platform_devic=
+e *dev)
+>  	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
+>  	unsigned int i, count =3D smp_load_acquire(&nr_uarts);
+> =20
+> -	for (i =3D 0; i < count; i++) {
+> -		struct uart_8250_port *up =3D serial8250_get_port(i);
+> -
+> -		if (up->port.dev =3D=3D &dev->dev)
+> -			serial8250_unregister_port(up);
+> -	}
+> +	for (i =3D 0; i < count; i++)
+> +		serial8250_unregister_owned_port(serial8250_get_port(i), &dev->dev);
+>  }
+> =20
+>  static int serial8250_suspend(struct platform_device *dev, pm_message_t =
+state)
+>  {
+> -	int i;
+> -
+> -	for (i =3D 0; i < UART_NR; i++) {
+> -		struct uart_8250_port *up =3D serial8250_get_port(i);
+> +	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
+> +	unsigned int i, count =3D smp_load_acquire(&nr_uarts);
+> +	int ret;
+> =20
+> -		if (up->port.type !=3D PORT_UNKNOWN && up->port.dev =3D=3D &dev->dev)
+> -			uart_suspend_port(&serial8250_reg, &up->port);
+> +	for (i =3D 0; i < count; i++) {
+> +		ret =3D serial8250_suspend_owned_port(serial8250_get_port(i), &dev->de=
+v);
+> +		if (ret) {
+> +			while (i--)
+> +				serial8250_resume_owned_port(serial8250_get_port(i), &dev->dev);
+> +			return ret;
+> +		}
+>  	}
+> =20
+>  	return 0;
+> @@ -251,14 +251,11 @@ static int serial8250_suspend(struct platform_devic=
+e *dev, pm_message_t state)
+> =20
+>  static int serial8250_resume(struct platform_device *dev)
+>  {
+> -	int i;
+> -
+> -	for (i =3D 0; i < UART_NR; i++) {
+> -		struct uart_8250_port *up =3D serial8250_get_port(i);
+> +	/* Pair with smp_store_release(&nr_uarts, ...) in slot expansion. */
+> +	unsigned int i, count =3D smp_load_acquire(&nr_uarts);
+> =20
+> -		if (up->port.type !=3D PORT_UNKNOWN && up->port.dev =3D=3D &dev->dev)
+> -			serial8250_resume_port(up);
+> -	}
+> +	for (i =3D 0; i < count; i++)
+> +		serial8250_resume_owned_port(serial8250_get_port(i), &dev->dev);
+> =20
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can looping up to nr_uarts access serial8250_ports[] and
+serial8250_slot_mutex[] out of bounds?
+
+nr_uarts is exposed as a writable module parameter (0644) via
+module_param(nr_uarts, uint, 0644) and is only clamped to UART_NR during
+__init.  If root raises nr_uarts above UART_NR via sysfs,
+serial8250_get_port(i) returns an out-of-bounds pointer at i =3D=3D UART_NR
+and the owned-port helpers read up->port.line and lock
+serial8250_slot_mutex[up->port.line] before checking ownership, risking
+memory corruption or a crash.
+
+Lowering nr_uarts below the highest owned slot also causes
+serial8250_suspend(), serial8250_resume(), and serial8250_remove() to
+skip owned platform ports, leaving dangling port.dev pointers on device
+removal.
+
+Bounding these loops by UART_NR (or clamping nr_uarts via a custom
+kernel_param_ops setter) would avoid both problems.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261222-submit-ser=
+ial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com?part=3D25
