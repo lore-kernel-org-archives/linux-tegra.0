@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798030017;
-	b=MmXhumuI5w4A7Lr1kFumJH1nNKj8EuXGeavFwUyiP80c5d6C/spAxbLT5JI4794d9Xk1
-	 0aAx7y+jrWMU+3ak2bZOzgcthOPU4Ypo9VD0bv0oavTz3r30QqhGkbFMAZ82ZPt+nMA+1
-	 IWub/yqZA/Jjgu2IUPlVBKQYHtXh3F8kequcMORwu3ECCHLnI5zzNUPdT84PvWU3gy+fD
-	 8FXWNCWrVzZhXWSJvUnyBDaGCn6Ia263mlzPNRZT+3i/wj52Tl+SYjrvyoS2/xXbnqFN2
-	 /VZeobIE/XUA+ASmW/5/MkyaNOF0J4xJlfh901IJWGIlUh+Q6UdrRE8SLNUApiE6qhA==
+	t=1798034990;
+	b=PShjyM8l3tHT9Lo8StdxpRWbBlfu/eG55j43S/haHtnrA6g3INw6sbpISMljFIsWjApx
+	 fQdPoD2XUqPEji12z2pFX5tmLvE9RW2RN6+LF9c3U2O5gqplxSN0DasiaIrGRXmoiP/hs
+	 P4WqGcG7sngdI6XNjsKEs0k/Q4DXhmAwCatypf0rG7sbZ8zfYYI1IXKyJbNoSOqydKM5t
+	 WQXTfvYmj7CgFc4Ik63N7UP04QuBPTAsD+ux8qeRHZ5xKZ+YXkygjjFHoIiZdiIw6YIlP
+	 jKOYOYZngpxfKqD2Oafk9xyfA+6fX5UbwSQKH16jbCGguoGDwtCNx5KJKq6vb8XDb6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798030017;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798034990;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=dBWI6t1yc51z1syIDP72kKaSz39nJiaMvzMPYPT06nw=;
-	b=yfzoLJ3zolf0VG2bi/Y3hm7122WSk4puK7qGPkTt3wucGkk1gKulETfZdgtc3fibivEV
-	 vmo595/OJ09b8C/zTS7KTfYmoelvaxl2fGWxwyVIRfmMhnWmiM99+Zpnh4rL2yB24Sd7t
-	 JRGF6O3GmCV3CDtdwk39FRWl1eK6UvkrKom/nc6OPcTo9NsPdpohM8UCWZy3c9bmQ0rja
-	 nUzYJLapd4hVb64/iCXMOqneKoA+fl5p86B1pWp7EHr5iyJcb2oF7C8rDTeLSnc63ZAY0
-	 I2vFg/RdEx47c119EAK208sn+K9X4rckmoTrDPCXOQd52JUEWTLrqryHH8Ip+LFbysQ==
+	bh=CDS0tvK/CUhpCa22S0s8tHP9y//WeUnlsKWoiI0NT3Y=;
+	b=5cFcS329x2j2Rjy/iYEQnx/gwEyhvM1lQvPjtZxtlRBDm8yrC6PQToBr+/JNZrG8FM/7
+	 MsS/47vv+LCmzIHV5E1x4h1M39E6ozWmsnHbLDEwvO4y663x5RCV0kn3lp0zTsGmN0yvy
+	 OdYafaOUdn8JUr70RxE1ZJpUg7UIND9mJMrgYt+ho6cm6XcRB48YciRrXg9dkIt7sj/r7
+	 H9w+yYRx3BWjJ4Mlys7HTGyLB2wqOA6aVup/Ly4CZIaVW646H8bBsH4Ga2S8w51z4kvLp
+	 lyG1qRyh008CSKbUNYGKMqVVIRhLYfijlGQ+T5tCLb6qmA//gVoBy3EGgKGA4pGa12A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2OnMjRZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Foc2R4Ij;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F33B606A31A;
-	Wed, 23 Dec 2026 12:46:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C08606A31A;
+	Wed, 23 Dec 2026 14:09:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O2OnMjRZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9C8F1F000D9;
-	Wed, 23 Dec 2026 12:46:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Foc2R4Ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68A81F000D9;
+	Wed, 23 Dec 2026 14:09:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030017;
-	bh=dBWI6t1yc51z1syIDP72kKaSz39nJiaMvzMPYPT06nw=;
+	s=k20260515; t=1798034990;
+	bh=CDS0tvK/CUhpCa22S0s8tHP9y//WeUnlsKWoiI0NT3Y=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=O2OnMjRZHLSXGzpyzdXhgGQlfPdHdXmYWUYRFI7XXjdD76HP+X14OyS4xYMZluz55
-	 d8H860QFEa1QwiATVqIn/N2wAx6zQv2ralryUeZ8oAZWur9OeBKus7fTX2mfnNj/Gc
-	 FQdhrn1cxZkJqp/04DU2SbsZXoz7u3LpRYGZZRtstwWluw9EK7zQZwXoaCMtY18u/q
-	 P8CDKMR0B33kASW7MUrJAX6WYGjzr3o96ghcJB9JmSZD5VmpGROR8HNGRWjqu3pCvh
-	 RELvb/gryOuCGvZnFhA/D7PqHbOOuWfosJWjrn4VBCVOEvZpFL8RzwD1f6C/Y4mm8j
-	 NW0crD6X37q1g==
-Date: Wed, 23 Dec 2026 18:16:49 +0530
+	b=Foc2R4Ij4zXqS+9vo+b5TXQ9cet6+M+uX/AlZfTo4trqLruqjHweiF5SgIWKzmp8p
+	 pFqYgaf8IkQAdFhbk11i8apyXYp1/JKMibDmMiOurheaj89QNJKUBOAcqLT8fx7jfH
+	 hTAzmBAVslp6gRV108oWXzbKasZAq0t1UF837GFEqhB9Nfn5QFFgKHqxPnRdhaL62h
+	 F7bzXv/8/DWzQRTFiQahB+4+wpYLRj86Kg8urxcpxYVaC8Yz+VGYytPUaA+seCS0aD
+	 6Iip1ieQaCZwc1QwJBVfeBOMCNxwaNEekAsP2HJvMczaQVbI6HF4mWFPG3udKq70Yf
+	 TACQe47PKYs3Q==
+Date: Wed, 23 Dec 2026 19:39:43 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: Yige Jiang <yigejiang86@gmail.com>
-Cc: JC Kuo <jckuo@nvidia.com>, Vinod Koul <vkoul@kernel.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-phy@lists.infradead.org, linux-tegra@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] phy: tegra: xusb: Fix OF node reference leaks in enabled
- pad setup
-Message-ID: <ayvCfbVfMOZa7bGD@debian>
-References: <rc-b1-20261126-vc-166-f94c6693453a@gmail.com>
+To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
+Cc: Vinod Koul <vkoul@kernel.org>, linux-phy@lists.infradead.org, 
+	Thierry Reding <thierry.reding@gmail.com>, linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] phy: tegra: xusb: fix OF node leak on lane probe
+ failure
+Message-ID: <ayvV3TQQtrPDr5Nv@debian>
+References: <20261109074711.1751-1-zhaofeng2@cmss.chinamobile.com>
+ <20261130021449.537-1-zhaofeng2@cmss.chinamobile.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -63,32 +62,28 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <rc-b1-20261126-vc-166-f94c6693453a@gmail.com>
+In-Reply-To: <20261130021449.537-1-zhaofeng2@cmss.chinamobile.com>
 
-On Thu, Nov 26, 2026 at 11:59:07PM +0800, Yige Jiang wrote:
-> tegra_xusb_pad_create() looks up the node for an enabled pad and passes
-> it to the SoC probe. The pad device stores that pointer in dev.of_node.
-> Neither the probe caller nor the pad release callback drops the lookup
-> reference.
+On Mon, Nov 30, 2026 at 10:14:48AM +0800, zhaofeng2 wrote:
+> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
 > 
-> Give the pad device its own node reference before device_add() and drop
-> it in tegra_xusb_pad_release(). The caller can then put its lookup
-> reference as soon as the SoC probe returns, including on error.
+> tegra_xusb_pad_register() obtains a reference to each lane node via
+> tegra_xusb_pad_find_phy_node().  On success the reference is
+> transferred into the lane (lane->np), and the disabled-lane and
+> phy_create() failure paths drop it, but the pad->ops->probe()
+> failure path (e.g. tegra_xusb_lane_parse_dt() rejecting the
+> "nvidia,function" property) jumps to remove without dropping it,
+> leaking one node reference per failed lane.
 > 
-> tegra_xusb_pad_register() also looks up the "lanes" child. The PHY
-> provider takes its own reference to that node. Drop the local reference
-> after successful registration, as the error paths already do.
+> Drop the reference on that path, mirroring the phy_create() failure
+> path right above.
 > 
-> I used an AI coding assistant to trace the node references and prepare
-> the diff and commit message.
-> 
-
-This sentence belongs to the comment section (after ---).
-
 > Fixes: 53d2a715c240 ("phy: Add Tegra XUSB pad controller support")
-> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+> Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+This one seems like a better fix:
+https://patchwork.kernel.org/project/linux-phy/patch/rc-b1-20261126-vc-166-f94c6693453a@gmail.com/
 
 - Mani
 
