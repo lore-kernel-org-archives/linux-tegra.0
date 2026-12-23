@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798034990;
-	b=PShjyM8l3tHT9Lo8StdxpRWbBlfu/eG55j43S/haHtnrA6g3INw6sbpISMljFIsWjApx
-	 fQdPoD2XUqPEji12z2pFX5tmLvE9RW2RN6+LF9c3U2O5gqplxSN0DasiaIrGRXmoiP/hs
-	 P4WqGcG7sngdI6XNjsKEs0k/Q4DXhmAwCatypf0rG7sbZ8zfYYI1IXKyJbNoSOqydKM5t
-	 WQXTfvYmj7CgFc4Ik63N7UP04QuBPTAsD+ux8qeRHZ5xKZ+YXkygjjFHoIiZdiIw6YIlP
-	 jKOYOYZngpxfKqD2Oafk9xyfA+6fX5UbwSQKH16jbCGguoGDwtCNx5KJKq6vb8XDb6g==
+	t=1798043048;
+	b=JOilz8Zrs8qsy527TLp/QsLpxfTRp5WCoWLU52CNXPtB7UMP1+UYuQrKDN/RbQwkZPw3
+	 tw2TYouaZlYdujwhFGJsd3ReTLBj4vcbrJ1oA6JhXdL3racTCrP1YQDUYReLU4zt6Mf6x
+	 opyH8Jrd6grgxudrAiz4ezpBSwpPCj1PGqIqGxv64MMQOmwRhiI2hSiqimx3f1V0XpoXx
+	 i8Xed78H9nAygwk5ISN58iFo8aMQS57QXcrUVWHPwIcit8V01BDUFOvQSCwsvIeXFivgQ
+	 tijgvOc+BfJbo8g70yT+EGCqUlWmEvltJ5SJBwTXjjAbXrM8eo6IoDR9XDJiSnFBzjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798034990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798043048;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:
 	 Content-Transfer-Encoding:In-Reply-To;
-	bh=CDS0tvK/CUhpCa22S0s8tHP9y//WeUnlsKWoiI0NT3Y=;
-	b=5cFcS329x2j2Rjy/iYEQnx/gwEyhvM1lQvPjtZxtlRBDm8yrC6PQToBr+/JNZrG8FM/7
-	 MsS/47vv+LCmzIHV5E1x4h1M39E6ozWmsnHbLDEwvO4y663x5RCV0kn3lp0zTsGmN0yvy
-	 OdYafaOUdn8JUr70RxE1ZJpUg7UIND9mJMrgYt+ho6cm6XcRB48YciRrXg9dkIt7sj/r7
-	 H9w+yYRx3BWjJ4Mlys7HTGyLB2wqOA6aVup/Ly4CZIaVW646H8bBsH4Ga2S8w51z4kvLp
-	 lyG1qRyh008CSKbUNYGKMqVVIRhLYfijlGQ+T5tCLb6qmA//gVoBy3EGgKGA4pGa12A==
+	bh=pZ2fDL62Cd9+DeVUoW3H68+lgPYu+p9Vtq/dHpOimj4=;
+	b=RF3srZOwrocskqY+o4hDkLooO/gXPprowSESBfCWBw14lTcHnOAOaUqtZnpOndFb4bg/
+	 8HknbPwQ76VKlg8MZR3jRd5q1eGkiJ2+Jw2nS9tXe0XW6BSXPtSBZaKSOrVht3rnoUM61
+	 7XdTdLQQI9/4zlH+kWWXMtrZ4+iv800YAPYplgilEIOjh4ZIsI4fmbqtfat/pRdCkaokb
+	 ciJt5kK4oPdeG+gay2Nm8R9JWOU3W3bdzhkGmuBc+Ns4vpKq6jVs0ZnTlN3BfLyfhZAAh
+	 /rOO56CrbHj8LXhoFyhdTzpFaFOQ+svvBxQPG7qlPcYEPjo27WQpfOm69BaLooKD51Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Foc2R4Ij;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoH00BGr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C08606A31A;
-	Wed, 23 Dec 2026 14:09:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB6B4606A31A
+	for <linux-tegra@vger.kernel.org>; Wed, 23 Dec 2026 16:24:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Foc2R4Ij
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B68A81F000D9;
-	Wed, 23 Dec 2026 14:09:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoH00BGr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 523931F000D9;
+	Wed, 23 Dec 2026 16:24:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798034990;
-	bh=CDS0tvK/CUhpCa22S0s8tHP9y//WeUnlsKWoiI0NT3Y=;
+	s=k20260515; t=1798043048;
+	bh=pZ2fDL62Cd9+DeVUoW3H68+lgPYu+p9Vtq/dHpOimj4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Foc2R4Ij4zXqS+9vo+b5TXQ9cet6+M+uX/AlZfTo4trqLruqjHweiF5SgIWKzmp8p
-	 pFqYgaf8IkQAdFhbk11i8apyXYp1/JKMibDmMiOurheaj89QNJKUBOAcqLT8fx7jfH
-	 hTAzmBAVslp6gRV108oWXzbKasZAq0t1UF837GFEqhB9Nfn5QFFgKHqxPnRdhaL62h
-	 F7bzXv/8/DWzQRTFiQahB+4+wpYLRj86Kg8urxcpxYVaC8Yz+VGYytPUaA+seCS0aD
-	 6Iip1ieQaCZwc1QwJBVfeBOMCNxwaNEekAsP2HJvMczaQVbI6HF4mWFPG3udKq70Yf
-	 TACQe47PKYs3Q==
-Date: Wed, 23 Dec 2026 19:39:43 +0530
+	b=QoH00BGrPx7iE6kaQ+LcYAj3E5e3oIyVuQZ2AnjwfC/glpArnVKQsBqwZ1uT1TOpB
+	 4EriURwie0L9aqIsECFPp4l1Yg8UFjYeyumdcN3Ps24vlizI5EVEmJ0dOJiNwr2U65
+	 r723J9VjWNDNmMN0UA/288FUSceCAGh/neRfGN8G0pJjcswcI9NHMpJf9hohoWYc1G
+	 7dbND9GykH9NQ5mNZrGCcoW/yLcxGXfONYpCrXw2jFxjbom5aq7LFWAZgOg+zvdijV
+	 hCo6UeyV526o4lWByQZxl1+n+c0ajtAJeqtY3zHRwogBhMDxfjHhogMO+vxOYDsloo
+	 /oYzTGODauZxA==
+Date: Wed, 23 Dec 2026 21:54:01 +0530
 From: Manivannan Sadhasivam <mani@kernel.org>
-To: zhaofeng2 <zhaofeng2@cmss.chinamobile.com>
-Cc: Vinod Koul <vkoul@kernel.org>, linux-phy@lists.infradead.org, 
-	Thierry Reding <thierry.reding@gmail.com>, linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] phy: tegra: xusb: fix OF node leak on lane probe
- failure
-Message-ID: <ayvV3TQQtrPDr5Nv@debian>
-References: <20261109074711.1751-1-zhaofeng2@cmss.chinamobile.com>
- <20261130021449.537-1-zhaofeng2@cmss.chinamobile.com>
+To: Jon Hunter <jonathanh@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, JC Kuo <jckuo@nvidia.com>, 
+	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	linux-tegra@vger.kernel.org, linux-phy@lists.infradead.org, Wayne Chang <waynec@nvidia.com>
+Subject: Re: [PATCH v2 0/2] Update USB PHY fuse calibration for Tegra264
+Message-ID: <ayv1jPiKUkmijigB@debian>
+References: <20261202-tegra-phy-tegra264-v2-0-2ef15ed73f2c@nvidia.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -62,28 +61,19 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261130021449.537-1-zhaofeng2@cmss.chinamobile.com>
+In-Reply-To: <20261202-tegra-phy-tegra264-v2-0-2ef15ed73f2c@nvidia.com>
 
-On Mon, Nov 30, 2026 at 10:14:48AM +0800, zhaofeng2 wrote:
-> From: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
+On Wed, Dec 02, 2026 at 02:52:16PM +0000, Jon Hunter wrote:
+> This series adds additional fuse calibration for the USB PHY on
+> Tegra264. The first patch simply adds the definitions for the
+> additional fuse registers and the second patch updates the Tegra USB PHY
+> driver to use these registers. Given that the first patch is trivial and
+> there are multiple subsystems touched by this series, it is probably
+> simpler to merge both via the PHY subsystem with Thierry's ACK.
 > 
-> tegra_xusb_pad_register() obtains a reference to each lane node via
-> tegra_xusb_pad_find_phy_node().  On success the reference is
-> transferred into the lane (lane->np), and the disabled-lane and
-> phy_create() failure paths drop it, but the pad->ops->probe()
-> failure path (e.g. tegra_xusb_lane_parse_dt() rejecting the
-> "nvidia,function" property) jumps to remove without dropping it,
-> leaking one node reference per failed lane.
-> 
-> Drop the reference on that path, mirroring the phy_create() failure
-> path right above.
-> 
-> Fixes: 53d2a715c240 ("phy: Add Tegra XUSB pad controller support")
-> Signed-off-by: Zhao Feng <zhaofeng2@cmss.chinamobile.com>
-> Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> Signed-off-by: Jon Hunter <jonathanh@nvidia.com>
 
-This one seems like a better fix:
-https://patchwork.kernel.org/project/linux-phy/patch/rc-b1-20261126-vc-166-f94c6693453a@gmail.com/
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 
 - Mani
 
