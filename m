@@ -1,79 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798082969;
-	b=B6BuSxpR4GdnAp8cvikkIVjpTSZ1VbM5mf2xL1l2nhY7aWnBM0boZ3Zxf22Hf8/o+b6R
-	 m+bO9q7YXrDdloUQYupn8dtIAsstrwgGFsdbbkcT+kFJY/FRZBupbmd6XytajqE4IihzG
-	 VxpjB8CVI2XeuVd/fKkxBNFAQZvy/umNvVrIZZlC9BiitpKyfx9tx7cnZp/bQeaUw/I8w
-	 ISig34HZ4TcLfuosnwaAKxcib8+dEh2swSMzsO4tvpTjvRSl02Ooy7QebMn5CEtSZHu1h
-	 +5yZeCETF8BB1Q8vl+QOBipsSEKjZ+50Uxs+6RpLOUqcPUBT3h3v6X696HYqqWpdYbw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798082969;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	b=P/cw5RfkOl0mW0b125e9rwpSFfhYRUd6/eOe0WFuY3M4Tbd0rAhOs45PDxzfUc0gZ2DF
-	 Fj7ghNlt7szUkubx8KvjDo4JyBaVxrJoybn/mK8tjFgnSEnfQGfxG0D0aMq8xbjUT0XJl
-	 KbUVBo1mO7n6OJ+HU7JKKKZe3NfjI1yHJJ4E/yK/MvfVuQ/ljs3mwrFpTug8Jtf7Y7UOj
-	 M2Wzua1hstNQxASuaAsJU9m4xUmwYf1L+2X1aOrzkefc17NlhLbDG12tt767cM8X8pZ8/
-	 Od5uzCPqNH0GOkywQgEAfm/YQUuj/McTA6kvFYRrrMXv72ebQH6F13BP/RWjQmXORoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798114357;
+	b=eIP6emVrlQwGl77nSl4QZM4sT+HiaTpBKK3pNhfvosR3BvJZzEYbBWgDHFu/GEHzJnfd
+	 MXBjAoYr8Q/Uekiw59Cz1zqg2phCi8UDHIhW8myIYDrq2ocR5GMoyCSsP07sleCQTn4rt
+	 akUiq87ZkXlpUCnlcvRDaM9ngG7QqQAhuFdyhrPaKnTyk+KVsoZMFE2hr2H44xsN8N3fI
+	 hlcK2jgHlOkRoypbYTJhIjybck6jR0cXRBiKOCkG8oIzf8iPM+r3rkpD+jzANB5Zmn6ug
+	 eH3qx6ZoVwK/ShuSXLUIiYBuQKXU3U593d08dYRuC/7yppe525ZfQt4pHOGt/2RvDGQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798114357;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OlOsVEHgnLWqSnFtF6SnZUt0AkH4PdaLOOXJbjW2NNA=;
+	b=n7ErOIKWRCOy2cbnUKn3ZJQ/AYRr+JAad8xAWQv0siysZia1mM4XQEkfWkwPNCPH68f8
+	 9yHZc/W47ftyZRPe3H9ypcLEJC6mHUGqQA2TwfYt93YoZOUw6PFE4Ezow3vt2Hje28Hw/
+	 +DKNtlv5HM1aF3eczQXXELBYLNfPDJFjpNUHYYOczUBD6uJPTaqgmADMkWrUnGOH8C24P
+	 pbXT2WYH8nfdlr4n/HyKaDFdlY2t9kbJTLb1dbVCcMUBo/OTAhe2tbvd4LBl45+vVTyVg
+	 9RTjulozeNC3A3v8kfLNu6rRHPTmGCdrPrJ+fhsoKkHhlh7SvoTICucAnnyNVWdiXKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8u63njp;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA4D606A31F;
-	Thu, 24 Dec 2026 03:29:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F9C0606A31A;
+	Thu, 24 Dec 2026 12:12:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=StZOe9Eb
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798082969;
-	b=cQM8rXghNDuMudnI1kwqGsocPa8cTW1jF1Xl3d8dSvtisAu3e+5hkP2eW1+PmWxymQ9d
-	 u5oVM/bsAXaxIpVBz+TJJ6JiO7A/YfqMHpeLIAbybdG4R1329CY1ZquUGET6nuXthxxMS
-	 OMwJMTclgw6+Zxjl4TEBY+FTCmrL6l5W6pJAQaNQ0tKVJ+hbKq6wGsD/aeYhUJ07UqEBf
-	 5Oc6TVimIoXVnrvuuxUAXlUwgIgp9MMFIqIymbdBAzzGEzp3LFVst/DGERdDGKIJKyJ3x
-	 thy7OLPwlZ/ON2wRQPOX7ynmTzzXubNgbBgdd1QXGElODuM9nPGPDvfn5ryyL7+miRw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798082969;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	b=Jc1wqr1ffJaGpFVCDdn+xYwiW52BYE+QsrLbMS0V9Itb1ibv1rvPWGwCvY+ctG2hcN1G
-	 l8aTXqUE5at88ptzUFBTHF9UtwPIgKcsy2m+4MjPToO7+Km1kkSLeYeESwv6uUU2Sc92D
-	 JkTEm2pDf3G20GuB8SBVSasMcNR9A54wLq/pgR0NT08HYzOhwRGgbOYkkhBeZyL/xhjTz
-	 qn01B8JhJeO8UycAWAOWNtN59ZHLFPn6wE/bDbtwZxFxCLEJ+2nMmr+PGx/O1RYxhGPj3
-	 RzBjNdr/b8pKcAt8p7IEvt5Gq+x7Oj/xZNosGfo9+oof6SNKGcEwHLmfTjkh8J7RvmA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id F29C11F000D9;
-	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8u63njp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 292591F000D9;
+	Thu, 24 Dec 2026 12:12:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798082969;
-	bh=+YBWrnrJzHzu0xxlmgk5Vt7fmCi5oFLBPP6CTgWX9Hc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=StZOe9Eb6XxsT+pg144ONmSzmkyepj8aNCQiMVyZJ1+yD/MNCxb8OIr1LzOz2InLh
-	 Py1CHgnFnmaWcN4bKyvxYMBit6bP6x6sQT9SSUHtKOXEMlLj412HB4aa46OTsmP1r8
-	 g7XxekbKcWwtjoMMEOODGEpmoxr+nWzJux58HFhGLqNKB2YB/WC/ZjXU4qFHT7YYOT
-	 K0F7E2M12johAxsQVOVOzRuKDolNvnxf+x/66+zRu/r618wGYULBKVR+h2n3g7z2de
-	 myVESZ3DCusYxuIZf6fUHy5cvIEqE64WFfDay+t3VjhZoXg8aYg3jiql1BB2YjDIun
-	 tgjkeA2qEOnNQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 82E24572E9;
-	Thu, 24 Dec 2026 03:29:28 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Thu, 24 Dec 2026 03:29:15 +0000
-Subject: [PATCH v2] drm/tegra: dc: Drop the bandwidth of planes detached
- along with the CRTC
+	s=k20260515; t=1798114357;
+	bh=OlOsVEHgnLWqSnFtF6SnZUt0AkH4PdaLOOXJbjW2NNA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=U8u63njpN9nU0vhgaHOLm3xlfY/Da5RQfTm7r3u+zkwVMRfjkaiQEG0bi7Z6dpmeE
+	 m8tN9gJIA15UquvG7kVUdgmMNafBQJQQ9l40A6zCiRD6DYAopSCLsNmkAfdgi4LoEI
+	 cdvXGegibckQxtMiz959iUMNnjiMCsoqh4g8UxLBkFwC6o5UeFmwOPPMa7RUxp1eTk
+	 guMamLacsyMudDuqZkbU1iOi7tHi+bLyZuqKh62aB9YUb4IDSMQ3BjTAdxL8Hqy+kA
+	 WupVLQw52GbRggQolW9cLgjVf7lmZdyXEYtsZGIfQ/t6kWTGjMWQ574KDVOirSSSyP
+	 0LYYjOF1i4jIw==
+Date: Thu, 24 Dec 2026 13:12:32 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Cc: ldewangan@nvidia.com, digetx@gmail.com, thierry.reding@kernel.org, 
+	jonathanh@nvidia.com, akhilrajeev@nvidia.com, kkartik@nvidia.com, 
+	linux-i2c@vger.kernel.org, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v2] i2c: tegra: Fix HS mode clock calculations
+Message-ID: <ay0IFWs-WAvxpvJ5@zenone.zhora.eu>
+References: <20261126051207.3099199-1-jiangtianfeng@linux.alibaba.com>
+ <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -83,92 +58,110 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261224-b4-tegra-dc-bw-detached-planes-v2-1-5696cf072d10@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42PQQ6CMBBFr0K6dpRpUYkr72FYtNMRakwhbUUM4
- e5SvIDLN/l5/88sIgfHUVyKWQQeXXS9X0HuCkGd9i2DsysLWcoTopRgKkjcBg2WwLzBctLUsYX
- hqT1HOJ6VrrWqbClJrJIh8N1NW8Gt+XF8mQdTytacMDoymKA9dfmU8eB5SrBVSok51LmY+vDZZ
- o6YZX8vGhEQuEYmUkilwiv79em960WzLMsXNjg9SwIBAAA=
-X-Change-ID: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
-To: Thierry Reding <thierry.reding@kernel.org>, 
- Mikko Perttunen <mperttunen@nvidia.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Jonathan Hunter <jonathanh@nvidia.com>, Dmitry Osipenko <digetx@gmail.com>, 
- dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798082968; l=2595;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=uhfiSJJkXw9rJ5r4ifX9JkNjafiU7BcijiCKvV+1jVg=;
- b=oX9QRxiIpAsM+eHVpyC6CJlIvtEoYZVrhZY37c2ZOnTchMW2KphRIKexp+qYEkeab5XgqnRf5
- MHb2wTqfmRSBd+BIrwJTb24xcLbnFAYzwgiriwHzI5X8b9be/5wutAQ
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Reply-To: emcp@enser.io
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127014842.412581-1-jiangtianfeng@linux.alibaba.com>
 
-From: Erik Peterson <emcp@enser.io>
+Hi Jiangtian,
 
-When a CRTC is disabled, tegra_crtc_update_memory_bandwidth() removes
-the bandwidth requests of the planes in the new CRTC state's plane_mask
-and returns early. That covers DPMS off, which leaves the planes
-attached. Userspace may instead disable the CRTC and detach its planes
-in the same commit, as wlroots-based compositors do when they turn an
-output off. The new plane_mask is then empty, nothing is removed, and
-the planes keep their requests while nothing is scanned out.
+Sorry for the late reply and thanks for the changelog you sent in
+your next reply.
 
-On a Tegra Note 7 (Tegra114) under sway with the output off, dc0 still
-requests 245760 kB/s average and 1098832 kB/s peak from the memory
-controller, and the EMC does not go below 102 MHz.
+First of all, please don't send subsequent versions using
+--in-reply-to to reference the previous version. Otherwise, there
+is a good chance the patch will be missed.
 
-Walk the planes in the old CRTC state's plane_mask instead. For DPMS
-off the old and new masks are the same.
-
-Fixes: 04d5d5df9df7 ("drm/tegra: dc: Support memory bandwidth management")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on a Tegra Note 7 (Tegra114) under sway with next-20261218 plus
-pending Tegra114 patches and other Tegra Note 7 fixes, with and without
-this patch. With it, the request is 0 while the output is off and
-returns when the output is turned on, and the EMC goes down to 12 MHz.
-Other Tegra generations were not tested.
----
-Changes in v2:
-- Code comment no longer names a compositor
-- Changelog: figures measured on linux-next
-- Tested on linux-next; the test notes are below the --- line
-- Link to v1: https://lore.kernel.org/r/20261122-b4-tegra-dc-bw-detached-planes-v1-1-e81ecc31c031@enser.io
----
- drivers/gpu/drm/tegra/dc.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/tegra/dc.c b/drivers/gpu/drm/tegra/dc.c
-index c9df14544ced..80e04c51f478 100644
---- a/drivers/gpu/drm/tegra/dc.c
-+++ b/drivers/gpu/drm/tegra/dc.c
-@@ -2127,9 +2127,11 @@ tegra_crtc_update_memory_bandwidth(struct drm_crtc *crtc,
- 		/*
- 		 * When CRTC is disabled on DPMS, the state of attached planes
- 		 * is kept unchanged. Hence we need to enforce removal of the
--		 * bandwidths from the ICC paths.
-+		 * bandwidths from the ICC paths. Planes may also be detached
-+		 * in the same commit, so walk the old state's plane mask.
- 		 */
--		drm_atomic_crtc_for_each_plane(plane, crtc) {
-+		drm_for_each_plane_mask(plane, crtc->dev,
-+					old_crtc_state->plane_mask) {
- 			tegra = to_tegra_plane(plane);
- 
- 			icc_set_bw(tegra->icc_mem, 0, 0);
-
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261122-b4-tegra-dc-bw-detached-planes-573a8a34d02c
-
-Best regards,
---  
-Erik Peterson <emcp@enser.io>
+On Fri, Nov 27, 2026 at 09:48:33AM +0800, Jiangtian Feng wrote:
+> The HS mode support overwrites the selected non-HS tlow/thigh values with
+> HS timing before calculating clk_multiplier. This makes Standard, Fast and
+> Fast+ modes use HS timing with a non-HS divisor, while HS mode still uses
+> the non-HS divisor. The resulting div-clk is incorrect and can produce an
+> out-of-spec SCL frequency or make clk_set_rate() fail.
+> 
+> Calculate the non-HS multiplier before writing the HS registers. For an
+> actual HS request, use the HS timing and clk_divisor_hs_mode; other modes
+> retain their calibrated timing and divisors.
+> 
+> Keep non_hs_mode unchanged. Akhil provided the intended clock
+> configurations which keep the master code within the Fast-mode limit:
+> Tegra256 uses a fixed 208MHz clock, resulting in 400kHz with the default
+> Fast divisor, and Tegra264 uses 202.5MHz/3 = 50.625MHz, resulting in
+> about 383.5kHz. These are platform configuration values, not measurements
+> from this submission.
 
 
+Please just write something like:
+
+Keep the non_hs_mode divisor unchanged, as it is calibrated to
+ensure that the master code is transmitted within the Fast-mode
+frequency limit.
+
+> Suggested-by: Akhil R <akhilrajeev@nvidia.com>
+> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
+> and arithmetic model, and draft this description.
+> Fixes: 978b3ccbbac3 ("i2c: tegra: Add HS mode support")
+> Link: https://lore.kernel.org/linux-i2c/20261126121713.57082-1-akhilrajeev@nvidia.com/
+> 
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+
+The tag section is a bit messy. Let's get it right:
+
+1. Don't leave blank lines between tags.
+2. Remove the Link: tag. It points to a reply. If there is
+   anything relevant in that reply, mention it in the commit log
+   instead.
+3. Don't credit AI in the tag section anymore.
+
+On top of that, I need an Ack from Akhil, considering that this
+patch supersedes his original submission[*].
+
+[*] https://patchwork.ozlabs.org/project/linux-i2c/patch/20261110162300.3834584-1-akhilrajeev@nvidia.com/
+
+> ---
+>  drivers/i2c/busses/i2c-tegra.c | 10 +++++++---
+>  1 file changed, 7 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-tegra.c b/drivers/i2c/busses/i2c-tegra.c
+> index a81ff2c339f2..a63beb06fa10 100644
+> --- a/drivers/i2c/busses/i2c-tegra.c
+> +++ b/drivers/i2c/busses/i2c-tegra.c
+> @@ -976,8 +976,11 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
+>  	if (i2c_dev->hw->has_interface_timing_reg && tsu_thd)
+>  		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->interface_timing_1);
+>  
+> +	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
+> +
+>  	/* Write HS mode registers. These will get used only for HS mode*/
+> -	if (i2c_dev->hw->enable_hs_mode_support) {
+> +	if (i2c_dev->hw->enable_hs_mode_support &&
+> +	    t->bus_freq_hz > I2C_MAX_FAST_MODE_PLUS_FREQ) {
+
+With this second condition, the first one becomes redundant,
+because t->bus_freq_hz can only exceed
+I2C_MAX_FAST_MODE_PLUS_FREQ when
+i2c_dev->hw->enable_hs_mode_support is true.
+
+Perhaps you could clarify this in a comment above the condition.
+
+Thanks,
+Andi
+
+>  		tlow = i2c_dev->hw->tlow_hs_mode;
+>  		thigh = i2c_dev->hw->thigh_hs_mode;
+>  		tsu_thd = i2c_dev->hw->setup_hold_time_hs_mode;
+> @@ -986,9 +989,10 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
+>  			FIELD_PREP(I2C_HS_INTERFACE_TIMING_TLOW, tlow);
+>  		i2c_writel(i2c_dev, val, i2c_dev->hw->regs->hs_interface_timing_0);
+>  		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->hs_interface_timing_1);
+> -	}
+>  
+> -	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
+> +		clk_multiplier = (tlow + thigh + 2) *
+> +				 (i2c_dev->hw->clk_divisor_hs_mode + 1);
+> +	}
+>  
+>  	err = clk_set_rate(i2c_dev->div_clk,
+>  			   t->bus_freq_hz * clk_multiplier);
+> -- 
+> 2.47.3
+> 
