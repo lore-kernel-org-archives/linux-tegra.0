@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183811;
-	b=GTtA3tFJwafUPuf0Z/o5Dfd8hh46lVybLOgwUOmONcbjrZJqqXt2tCsiE70WN+mibLtj
-	 xIoUTgm07UruL0MTU/8pBrneNVkYsToWIEr1jrQQRGT0ybJMhTxAj94hSAkepaR8rRVrF
-	 KUGL5M6CavYmOpUQdx1vEfJwBcJYpmU4Knj6c3FSkt/yT3iLOuL57jkkS9RMsW6LzvDx7
-	 XBp8aUZctfgO3Oim5Zb30D7r8eWOSwEMmhG3gz4QoH+ybq/auDf5xGPYIjxNKzR/3YU+P
-	 XSc5Z09hSH5gyJYMq5miyCXqXK0JmY+Am4V0oMgtjiPNB4INtaIdgg4zHlyg8BnCBYw==
+	t=1798184049;
+	b=3u8sXzY4EsPmH47bnG65a0oFnUGujVXtKZNxAjPOD3ImL3JH6USH3/oHadLoFZkfvEgI
+	 atTgjhY30A+6mQouYlgvNPoav3wgPc18X0MO2GqsdY4kbck1PzR6pr1fSrctinmwRbJB5
+	 DSk82G6CH8GXULYupfzC6mHBy3lvwB2pMnD11QDJ73qCGDNBV9J/dOCIG64CkNOuo+sSB
+	 qt8Ldte7DWYmjes3zmbKL96aJcqYdPdmDB8Hs6kKRezrwpeybJOO7F6JpW2/C3sdaqUuL
+	 0ojGGZffqjkUdyNnwUE2XfBtvzVhUBuLa2Sb1TZ0y1PozpVK4soSZeRm3LI9jOVSwNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798184049;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=wywnpu0RMbv7zviq+07qZKOpIVFMuzvdUV+HNJi+8iE=;
-	b=T53hZtrGiQ0QBrhGcE8mybbU80nuY6sMwxxltY7aR9qR8B5OlvvQuZ5dNOmvZz49ABIe
-	 nvNXW3ilJB3bWs86t9+XMeYANswm/UBB6PXPg3+cTHzK/2eIUF7eNqa/HjgC9jvJ6NmGx
-	 H+ok1OTyzs8Pan2eYk6BkfuJg4LaEkhtNxNQIAuZt1BUZqYV3hdZlxqfGffsoO8l0wfed
-	 j1FgBGXoG1UoQ5UEW7vzm5iOqDf/navYNByPx5pTX1LP9IMzSrYtJPL3K0GFWkbeJsyVG
-	 86b/UqGJEAmd1PDRmt+KFuJ5JT2Gxm+rGD9ULvt3fW6IvTkor9Y2lMBqv7wPVTIKduw==
+	bh=CVfSs1WFQNJfnEDOg3gkyRG6wwtaAqG7AIAtl9HdwLc=;
+	b=0CAu/tsorSLtaGl29gUsJ8pwlL+LFd7KXKh+viq0+iTL4WhOZBrGU9gk2vIxdMCm0y2d
+	 SduyGAATzd5hpAKbGgmrx5GgeCkm1yfle9mgYHf7c6VHUppKHixhVqSoY2011bPhTpyqD
+	 u9cGbaLg9Kjw7hx7wpp5pya3zgNkm2eZgOS5bzAbDX+jdxG2J9oUxB5vEgIoYUIL0yLwx
+	 7XFInXLp7/KAU9eAUmhmK9uka8gfmBl4qmLvfOlpTDju2oSo2pQJM47emtwXekf54AoEf
+	 4a1+7v2h0kw8u642mZcYEMNMwhGXpIJnkynPJB8uu+5I04SzCdhPXr5g+6YoJdGjMqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSM42D6b;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jxv/A1OH";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF9C606A321;
-	Fri, 25 Dec 2026 07:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71104606A31A;
+	Fri, 25 Dec 2026 07:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSM42D6b
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA961F000DA;
-	Fri, 25 Dec 2026 07:30:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jxv/A1OH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CBE9B1F000D9;
+	Fri, 25 Dec 2026 07:34:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183811;
-	bh=wywnpu0RMbv7zviq+07qZKOpIVFMuzvdUV+HNJi+8iE=;
+	s=k20260515; t=1798184049;
+	bh=CVfSs1WFQNJfnEDOg3gkyRG6wwtaAqG7AIAtl9HdwLc=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bSM42D6bd6K+mYzWO9ohxwpyFgOAg5OK9WEiiQ77XgHQziMICyURfZp7o9GLTO/sK
-	 X4YCNjEM7b8DAcSnOG6ucC6vLi5m/7ENWGw/50eVjzGKlnPAh3Jkc78WZ/hgeo+x2I
-	 GMBh/l4xtQuLEJMGD+ktsLolFIu5LWJz81Pth4fTGt07T7V+1qt4prB6IcbPpJKW2O
-	 uSFLz+MMGGAl8KHbLy+B8GQlZmGCuHuXK/80i9JsyvrCknIx8HGGWuirEhG5X8erdK
-	 rsQSDz/Mu05V36olPIvGkJZ7lbhuQMEYq4nf66t8HtxNPhc1R79phHgi69hEXLUBrN
-	 80Dll6esyElHQ==
-Message-ID: <sashiko-outbox-287982@kernel.org>
+	b=Jxv/A1OHML59EQO4AQLLwdLKLd3r36IaGxBsMdQAMBNegAIs+9eqfBnIvO9wjp+Vb
+	 2GV6TT+pAt3cZqkis8x70r3x8DPvZHyYN3RG0cnSTYMtmEipfPx7vA1hIGRfd1X3Fk
+	 xvqv2977ELHOYLO4c/vOhJ34JBvUzVC+iHuD1xk56ZhwWrckT34Q687dYFSKYGDYNx
+	 S2PnlN4/JDKbm5CGDfuiT2mUe7dp34n56XkvEvMcaenj95aXy4e8cTdUMeTNo9dSZR
+	 80Yl7H5/OsCPv63H9ZCrKpzVRXtwZWFyMDyQqbWoXgowYnhCQJs+a0E3eVwvt7W+/V
+	 bO8QIzk/iE7EQ==
+Message-ID: <sashiko-outbox-287997@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/4] dt-bindings: display: panel: Document LG
- LH500WX1-SD03 properly
+Subject: Re: [PATCH v3 4/4] ARM: tegra: roth: Add simple-framebuffer node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
 Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
-In-Reply-To: <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
+In-Reply-To: <20261225-lg-lh500wx1-panel-v3-4-bba2e4f7432e@gmail.com>
 References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
- <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
+ <20261225-lg-lh500wx1-panel-v3-4-bba2e4f7432e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
@@ -61,48 +60,101 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:30:10 +0000
+Date: Fri, 25 Dec 2026 07:34:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dt-bindings: display: panel: missing reg in required for
-  lg,lh500wx1-sd03
+Thank you for your contribution! Sashiko AI review found 3 potential
+issues to consider:
+- [High] clk: tegra114: init_table reparents DISP1 to PLL_P before
+  simpledrm probes
+- [Medium] ARM: tegra: roth: chosen/framebuffer pd_core blocks
+  tegra_pmc_sync_state()
+- [Medium] ARM: tegra: roth: backlight shut off during simpledrm early
+  boot
 --
 
-commit e93b1e9f645ebdd1fb22927ff1744c63cf68543a
+commit 4ac35ef161611539b5a442e5a4b7971fe059b03e
 Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+ARM: tegra: roth: Add simple-framebuffer node
 
-This commit moves the LG LH500WX1-SD03 DSI panel out of
-panel-simple-dsi.yaml into its own DT binding schema with separate
-vdd-supply and vcc-supply regulators and an optional reset-gpios
-property.
+This commit adds a simple-framebuffer node under /chosen and a matching
+no-map reserved-memory region for the bootloader-initialized 720x1280
+display on NVIDIA SHIELD (tegra114-roth).
 
-> diff --git a/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-=
-sd03.yaml b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd0=
-3.yaml
-> new file mode 100644
-> index 0000000000000..ab56fbab63665
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.ya=
-ml
+> diff --git a/arch/arm/boot/dts/nvidia/tegra114-roth.dts b/arch/arm/boot/d=
+ts/nvidia/tegra114-roth.dts
+> index dcae5bc66911c..e936a2782dfa6 100644
+> --- a/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> +++ b/arch/arm/boot/dts/nvidia/tegra114-roth.dts
+> @@ -14,6 +14,23 @@ chosen {
+>  		/* SHIELD's bootloader will place initrd at this address */
+>  		linux,initrd-start =3D <0x82000000>;
+>  		linux,initrd-end =3D <0x82800000>;
+> +
+> +		framebuffer {
+> +			compatible =3D "simple-framebuffer";
+> +			memory-region =3D <&framebuffer_reserved>;
+> +			width =3D <720>;
+> +			height =3D <1280>;
+> +			stride =3D <(720 * 4)>;
+> +			format =3D "a8r8g8b8";
+> +			clocks =3D <&tegra_car TEGRA114_CLK_DISP1>,
+> +				 <&tegra_car TEGRA114_CLK_DSIA>,
+> +				 <&tegra_car TEGRA114_CLK_DSIALP>,
+> +				 <&tegra_car TEGRA114_CLK_PLL_D_OUT0>;
 
-[ ... ]
+[Severity: High]
+Does clk-tegra114.c reparent TEGRA114_CLK_DISP1 away from PLL_D_OUT0 before
+simpledrm even probes?
 
-> +required:
-> +  - compatible
-> +  - vdd-supply
-> +  - vcc-supply
+drivers/clk/tegra/clk-tegra114.c still lists TEGRA114_CLK_DISP1 (reparented
+to TEGRA114_CLK_PLL_P) and TEGRA114_CLK_DSIALP in init_table:
 
-[Severity: Low]
-Should reg be listed in required right after compatible?
+drivers/clk/tegra/clk-tegra114.c:init_table {
+	{ TEGRA114_CLK_DISP1, TEGRA114_CLK_PLL_P, 0, 0 },
+	{ TEGRA114_CLK_DISP2, TEGRA114_CLK_PLL_P, 0, 0 },
+	...
+	{ TEGRA114_CLK_DSIALP, TEGRA114_CLK_PLL_P, 68000000, 0 },
+}
 
-panel-simple-dsi.yaml previously required reg for lg,lh500wx1-sd03, and
-mipi_dsi_host_register() skips DSI child nodes that lack a reg property.
-Omitting reg from required lets an invalid panel node without a DSI virtual
-channel pass schema validation.
+tegra_clocks_apply_init_table() runs at arch_initcall and switches disp1
+immediately to the 408 MHz PLL_P during active scanout, desynchronizing the
+DC0 pixel clock from the DSI bit clock and breaking simpledrm output until
+tegra-drm takes over.
+
+Tegra20/30 dropped these entries in cb98598e68aa ("clk: tegra20/30: Don't
+pre-initialize displays parent clock"); should Tegra114 do the same before
+enabling simple-framebuffer?
+
+[Severity: Medium]
+Will the LCD backlight stay on while simpledrm is active?
+
+Under tegra_defconfig, tegra_pwm_ops lacks .get_state and tegra_pwm_probe()
+runtime-suspends its clock.  pwm_backlight_probe() then sees pwm_is_enabled=
+()
+as false and pwm_backlight_initial_power_state() drives TEGRA_GPIO(H, 2) lo=
+w,
+leaving the panel dark until tegra-drm and the panel driver take over.
+
+If CONFIG_PWM_TEGRA is disabled or modular, omitting TEGRA114_CLK_PWM from
+clocks also lets clk_disable_unused() gate the PWM clock during simpledrm.
+
+> +			power-domains =3D <&pd_core>;
+
+[Severity: Medium]
+Can this power-domains property block tegra_pmc_sync_state() when neither
+CONFIG_DRM_SIMPLEDRM nor CONFIG_FB_SIMPLE is enabled?
+
+of_platform_default_populate_init() creates the chosen/framebuffer platform
+device unconditionally, and fw_devlink adds a managed consumer link from
+pmc@7000e400 via pd_core.  Under tegra_defconfig neither simple-framebuffer
+driver is enabled, so that link never reaches DL_STATE_ACTIVE.
+
+With strict sync_state enabled by default, __device_links_queue_sync_state()
+then never invokes tegra_pmc_sync_state(), leaving PMC powergates unsynced
+and preventing dev_pm_opp_sync_regulators() from releasing boot-time voltage
+floor constraints on vdd_core.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-lg-lh500wx=
-1-panel-v3-0-bba2e4f7432e@gmail.com?part=3D1
+1-panel-v3-0-bba2e4f7432e@gmail.com?part=3D4
