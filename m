@@ -1,56 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798174585;
-	b=pH3LqDBoLFPxMzoYWv4UjVw9G1ztW8hMMGhzjr4LxjdmEmAFuyOJuqN6qa//YyoByivk
-	 PBFV9oRmXsdWcIKkvBVrK5FGf0ojo6vfZ3nYD+OUQADmss3QxDXYbOy1turCud4htR9+L
-	 8e2i7X47qCV3Ea5lAwB3oIxoUDT7Q5H4GDd3lqKVFwCtx1BpzVeJjI9Sq2DfxjSujNnFy
-	 BXE9mkYbUixvdzTrnoE0iFmJi7lem7gVc9EfJZczOXXPE9Uez64O/u+2s9f6axPfW2A9m
-	 hk9hczpQqVabu0x8WngaFXb6vB5jdvTq2CjDENkY6P8XEOckkt5rPBbxiBuk6LL3JRA==
+	t=1798179677;
+	b=bX6sakFxkqnPjzUrrDMejRlg1kRrkfA6+2O6Zq/ABSS0Qws3qicnw9a5DmTusAEK/2FB
+	 3A1aw1iFqbvzXue6PFXodJXAA8J5Lz0qJlfpjcHnMT//6e5OBJRWm6vE7U9VSuumihc5+
+	 Q1YcNcIPiU73z3knlTwvIifJULHzHzqlVrYeytqWw4XSty57hEHclSMh9N97vktQKhstF
+	 t1ApI/1RGMhbDtLLzuAPiiV3PjKAryrObWLNLJAe7z+Dc7IAU0MBP2kL0Qs3KXl+OMOEY
+	 YazgUo0qOdgbNHFHted6MSyWkxwdgHfwzVmnJSQRJBIuAhQ+7dDTsEvj1VeZA/4Ka8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798174585;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=TTFy8CDx/oJKOT3PCM+owKlrSR6Bi//32Mj4m0DPZos=;
-	b=RCYuoa3xPUT1ov04+IABmmHI373/i22tmCb9IO9IROlvZl4vzgCMjMco2rM4hkuVW9mg
-	 MWXGRmTeuZYWcOi6g24rrz+V1V3KnXQoVmsRtAp7mc1mO3UzckE4uasHTKEJerIPzHKxF
-	 513P/RejXWTBfh8MhQrx8SMmAdLutnyoEQLkjuJCa5H+rjt4fwe5FleNEbR7UbsRXQXUl
-	 13QTUZ64Ydx6dWH5AgKkLfN6dJ9TTUHlDL0CQfmfT1izTXP0FTeQZtTBslLaFCfTS3KCg
-	 vT7JWhyBGiCTJmtayaNhOBhH1O5s7cWnpzXwY0pf9F5E3TjQAVGo4/KBW3oKOK8u58A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798179677;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fhNLbyQPpMYK4PqsMmFK2FL2FEfkAMx468NtBjrBAc0=;
+	b=EzPJ8NZrjvukB7duM0N3XeBboE6nk9JeFFjJwWXcXoZcj7BsUasc5Yy/g0sEryKgH1gO
+	 VZ5J8C1E5XRzr0rWNKIxC97PIBnyyOBo+tTt8p7wfkDq6kzerqS4sgrYylvF01srAhMf/
+	 Us3LGURlOEu2uRxxW5d4zQPvirMQufYowXiZdHCSM6YIR8/eWiHpZj17vpfl3Sfe0L4F+
+	 CEKq0snayDpQyxtQ39N/sqZahplzcbvHIM+0+qJ8HDq0lNFpSBH5Qpj1v6VamUFPKlcUK
+	 0dpNOBRd0kunPhOAz3k8+m5/MWYTDK2dAemA+XBMOSZKywfXJtog2JrlVOsDZucS+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3kE61eu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Bvj0EBa+;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07491606A31A;
-	Fri, 25 Dec 2026 04:56:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D62D606A31A;
+	Fri, 25 Dec 2026 06:21:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D62D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y3kE61eu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24BE81F000D9;
-	Fri, 25 Dec 2026 04:56:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798174584;
-	bh=TTFy8CDx/oJKOT3PCM+owKlrSR6Bi//32Mj4m0DPZos=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Y3kE61eui/mWLIKthEzDdjdyeNqS1ZqV4EbKzXEIaCyHpgjzrmkNeUuJdErt2Q207
-	 6NBNIVhoB+XORx24nrlQVAcpqUbH2bS3EVvChoODhQSevR7CCk4Tp17TcajmyPzCIZ
-	 OlYfd8k3RD096dkn4fn66WGX8ZBS76Be6YSvpTPUGcu39ak/0DQHQncoPcK/yduaJ5
-	 +IRqfAyHyfNW6vLkgnIIgdR2WpeoqVzOTz1wLwYOCHEfJqR3tDowc+mxsrGRhQnofg
-	 0e1i7/FODr9BXD8672lzvXBtpIDu1fXcIYAq3RLFspC5NT7SO0xfYfq6m6z9ywK6Sf
-	 BBoDM33bCLwVA==
-Message-ID: <sashiko-outbox-287904@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 08/16] drm/bridge: add the connector_init callback
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Dmitry Baryshkov" <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
-In-Reply-To: <20261225-drm-panel-orientation-v3-8-48775405e7c5@oss.qualcomm.com>
-References: <20261225-drm-panel-orientation-v3-0-48775405e7c5@oss.qualcomm.com>
- <20261225-drm-panel-orientation-v3-8-48775405e7c5@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Bvj0EBa+
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798179666; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=fhNLbyQPpMYK4PqsMmFK2FL2FEfkAMx468NtBjrBAc0=;
+	b=Bvj0EBa+bYs3WIKziqg/M5KqzQZq+E4jvmqMMDZmby2ROFdXv/55StM/YDZS2UdY4M3oKwvX181WlVVyyl6Ry2Ek97i6YL68yWD+/q4BWWkko97Un7EVc8+vg1hPwLQKNoudHikcLlCpwP/N8Jz2CCUNyB2k0nglJlM6I0VFsLU=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R541e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065140142;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XIagi3Z_1798179655;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIagi3Z_1798179655 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 14:21:05 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Laxman Dewangan <ldewangan@nvidia.com>
+Cc: Dmitry Osipenko <digetx@gmail.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Akhil R <akhilrajeev@nvidia.com>,
+	Kartik Rajput <kkartik@nvidia.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	linux-i2c@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3] i2c: tegra: Fix HS mode clock calculations
+Date: Fri, 25 Dec 2026 14:20:52 +0800
+Message-ID: <20261225062052.112463-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -60,115 +67,98 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 04:56:22 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] drm/bridge: connector_init() API lacks cleanup and lifecycle
-  documentation
---
+The HS mode support overwrites the selected non-HS tlow/thigh values with
+HS timing before calculating clk_multiplier. This makes Standard, Fast and
+Fast+ modes use HS timing with a non-HS divisor, while HS mode still uses
+the non-HS divisor. The resulting div-clk is incorrect and can produce an
+out-of-spec SCL frequency or make clk_set_rate() fail.
 
-commit b82524923565f456e965f248985c102f368d1086
-Author: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Calculate the non-HS multiplier before writing the HS registers. For an
+actual HS request, use the HS timing and clk_divisor_hs_mode; other modes
+retain their calibrated timing and divisors.
 
-drm/bridge: add the connector_init callback
+Keep the non_hs_mode divisor unchanged, as it is calibrated to ensure
+that the master code is transmitted within the Fast-mode frequency limit.
 
-This commit adds an optional connector_init callback to drm_bridge_funcs
-and exports drm_bridge_chain_connector_init() to invoke it across all
-bridges in an encoder chain when a connector is created.
+Qoder, an AI coding assistant, helped analyze the issue and develop the
+fix; the author reviewed the final change.
 
-> diff --git a/drivers/gpu/drm/drm_bridge.c b/drivers/gpu/drm/drm_bridge.c
-> index b6cdbc172f689..3d145059439f8 100644
-> --- a/drivers/gpu/drm/drm_bridge.c
-> +++ b/drivers/gpu/drm/drm_bridge.c
-> @@ -874,6 +874,37 @@ void drm_bridge_chain_mode_set(struct drm_bridge *fi=
-rst_bridge,
->  }
->  EXPORT_SYMBOL(drm_bridge_chain_mode_set);
-> =20
-> +/**
-> + * drm_bridge_chain_connector_init - let the bridges set up a connector
-> + * @encoder: encoder the connector has been created for
-> + * @connector: the connector
-> + *
-> + * Calls &drm_bridge_funcs.connector_init for all the bridges in the enc=
-oder
-> + * chain, starting from the first bridge to the last. It should be calle=
-d by
-> + * the code creating a connector for the chain, after the connector has =
-been
-> + * initialized and before it is registered.
-> + *
-> + * RETURNS:
-> + * 0 on success, a negative error code on failure
-> + */
-> +int drm_bridge_chain_connector_init(struct drm_encoder *encoder,
-> +				    struct drm_connector *connector)
-> +{
-> +	drm_for_each_bridge_in_chain(encoder, bridge) {
-> +		int ret;
-> +
-> +		if (!bridge->funcs->connector_init)
-> +			continue;
-> +
-> +		ret =3D bridge->funcs->connector_init(bridge, connector);
-> +		if (ret)
-> +			return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +EXPORT_SYMBOL(drm_bridge_chain_connector_init);
-> +
->  /**
->   * drm_atomic_bridge_chain_disable - disables all bridges in the encoder=
- chain
->   * @bridge: bridge control structure
-> diff --git a/include/drm/drm_bridge.h b/include/drm/drm_bridge.h
-> index a22a0bdf32515..8e29961e20ef5 100644
-> --- a/include/drm/drm_bridge.h
-> +++ b/include/drm/drm_bridge.h
-> @@ -881,6 +881,27 @@ struct drm_bridge_funcs {
->  				    struct drm_connector *connector,
->  				    bool enable, int direction);
-> =20
-> +	/**
-> +	 * @connector_init:
-> +	 *
-> +	 * Called when a connector is created for the encoder chain containing
-> +	 * this bridge, before the connector is registered. This lets the bridge
-> +	 * set up the parts of the connector it knows about, e.g. attach
-> +	 * properties.
-> +	 *
-> +	 * The callback is invoked through drm_bridge_chain_connector_init(),
-> +	 * it is not tied to the bridge being the last one in the chain or to
-> +	 * the &drm_bridge.ops of the bridge. The bridge chain is locked while
-> +	 * it runs, so it must not attach or detach bridges.
-> +	 *
-> +	 * This callback is optional.
-> +	 *
-> +	 * Returns:
-> +	 * 0 on success, a negative error code otherwise
-> +	 */
-> +	int (*connector_init)(struct drm_bridge *bridge,
-> +			      struct drm_connector *connector);
+Suggested-by: Akhil R <akhilrajeev@nvidia.com>
+Fixes: 978b3ccbbac3 ("i2c: tegra: Add HS mode support")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+Changes in v3:
+- Drop the redundant enable_hs_mode_support check in the HS register
+  condition and document why bus_freq_hz above I2C_MAX_FAST_MODE_PLUS_FREQ
+  already implies HS mode support, as suggested by Andi.
+- Use Andi's suggested wording for keeping the calibrated non_hs_mode
+  divisor unchanged.
+- Remove the Link: tag and move the AI assistance note out of the tag
+  block so that all tags stay contiguous.
 
-[Severity: Low]
-Should the kernel-doc for connector_init and
-drm_bridge_chain_connector_init() spell out the cleanup, lifetime, and
-locking contract?
+Links:
+- v2: https://lore.kernel.org/linux-i2c/20261127014842.412581-1-jiangtianfeng@linux.alibaba.com/
+- Akhil's earlier standalone patch:
+  https://lore.kernel.org/linux-i2c/20261110162300.3834584-1-akhilrajeev@nvidia.com/
 
-drm_bridge_chain_connector_init() returns on error without rolling back
-earlier bridges, and there is no teardown callback in drm_connector_cleanup=
-().
-A bridge driver could therefore allocate unmanaged resources or keep a raw
-connector pointer that leaks on failure or dangles after teardown.
+Akhil, Andi noted that this patch supersedes your earlier standalone fix
+above because it also uses clk_divisor_hs_mode for the HS clock
+multiplier (following your 2026-11-26 suggestion). Could you review v3
+and give your Acked-by if you agree?
 
-Documenting that callbacks must limit themselves to connector- or
-drmm-managed setup, and that drm_bridge_chain_connector_init() locks
-encoder->bridge_chain_mutex, would make the contract clear to callers and
-implementations.
+base-commit: cf3cc1e3da3a03aed56b09fc91d9667aad103e89
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-drm-panel-=
-orientation-v3-0-48775405e7c5@oss.qualcomm.com?part=3D8
+Validation:
+- checkpatch.pl: 0 errors, 0 warnings (with author DCO Signed-off-by).
+- ARM64 defconfig W=1 build of drivers/i2c/busses/i2c-tegra.o and complete
+  Image build both passed (identical code tree).
+- Exhaustive/boundary control-flow model (140268 combinations) confirmed
+  the simplified branch condition matches v2 behavior in all cases.
+
+NOT_RUN:
+- No Tegra hardware measurement of div-clk or SCL, no oscilloscope
+  timing, HS protocol, PIO/DMA, peripheral access, error recovery or
+  long-duration testing.
+
+ drivers/i2c/busses/i2c-tegra.c | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/i2c/busses/i2c-tegra.c b/drivers/i2c/busses/i2c-tegra.c
+index eb58dcc2cd93..084d551cc05f 100644
+--- a/drivers/i2c/busses/i2c-tegra.c
++++ b/drivers/i2c/busses/i2c-tegra.c
+@@ -975,8 +975,14 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
+ 	if (i2c_dev->hw->has_interface_timing_reg && tsu_thd)
+ 		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->interface_timing_1);
+ 
+-	/* Write HS mode registers. These will get used only for HS mode*/
+-	if (i2c_dev->hw->enable_hs_mode_support) {
++	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
++
++	/*
++	 * Write HS mode registers. These will get used only for HS mode.
++	 * On non-HS controllers bus_freq_hz is clamped to
++	 * I2C_MAX_FAST_MODE_PLUS_FREQ above.
++	 */
++	if (t->bus_freq_hz > I2C_MAX_FAST_MODE_PLUS_FREQ) {
+ 		tlow = i2c_dev->hw->tlow_hs_mode;
+ 		thigh = i2c_dev->hw->thigh_hs_mode;
+ 		tsu_thd = i2c_dev->hw->setup_hold_time_hs_mode;
+@@ -985,9 +991,10 @@ static int tegra_i2c_init(struct tegra_i2c_dev *i2c_dev)
+ 			FIELD_PREP(I2C_HS_INTERFACE_TIMING_TLOW, tlow);
+ 		i2c_writel(i2c_dev, val, i2c_dev->hw->regs->hs_interface_timing_0);
+ 		i2c_writel(i2c_dev, tsu_thd, i2c_dev->hw->regs->hs_interface_timing_1);
+-	}
+ 
+-	clk_multiplier = (tlow + thigh + 2) * (non_hs_mode + 1);
++		clk_multiplier = (tlow + thigh + 2) *
++				 (i2c_dev->hw->clk_divisor_hs_mode + 1);
++	}
+ 
+ 	err = clk_set_rate(i2c_dev->div_clk,
+ 			   t->bus_freq_hz * clk_multiplier);
+-- 
+2.47.3
+
