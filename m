@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798195857;
-	b=w89koqg0N1CJa4FbXy5cVZYjLZXeOIzVcODFJMgDTNpra4AjH0pmHV2voBUdISExloQl
-	 hexmPKrRRyS7t7vK4S0DnOsWFhKckK/wH4tPzy7pFtxRu7YorXb/Z9631mI+M10FcgMpy
-	 Mw804+fkd9tiOiQ8XBpIrK2dSndewfY7v2ejfuegG+Xd0vB/GTATRR5ftWGkRjKmQLpur
-	 XHoNXSOw+nkFk6cpWhkb6X9gxihZmy2C8WBuqWJLKsXs4SVLMmvWoVU+ZErR1NEOBwRL5
-	 mjVdEq+Rq/4Jv7MM/JLvuHwxAT0/7Hm/CCU793Zm9wsJnYaWfcw4Rtk2JFWtRhKLTZA==
+	t=1798195892;
+	b=w+DYfO/k4DSI6J9zevEEGHU0SV2rZbqcw4hF1siiybkt9BzUaoBUE9RvUxnGcGb8WZZv
+	 Bb1EINa9qieKhxRQ1u/1uEjSt2TGd4JNQqy2cEKmr9wuVZt0ttkFWTUhXcLw+0gjhoP4n
+	 XWLMD30TUsLZojIb9NB19ObQu4Ob4hkWhvmjL5NGCuGDF3cXzSlqSLuPs07n2nNP90Z6b
+	 g+xEot2gIDorssaHyeYO4WuyZuLl08KGSFRG/OQngNT0x1/Xg8nUVE/QgoQe2IndiKZOt
+	 dzZlFCUOQMlyKJ/Gj6a8ByP7RqMuJ87j0Gz1DzNmIqAKpWr/lQtB5ONsy2R0sl70z+A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798195857;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798195892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
 	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
-	b=ldpEpsJklpbMw3U5alpkr0BUjWGdB8kE/ESWbAUt3rKGLvdoY0aMhIxImRef1UYNCPM/
-	 9W9NZVQxoJyH4WYvQv0SHBJnKjQKmKsgV1weIN0cU92+6g5UbgdUkKw/CFbx+dcssgME3
-	 ovpXAYw9Rrc67gut1jzVE7euNzTzpljMBHFYVvcgqMo8vec86/beMtwN8sV3duniXOA/f
-	 0qwFN6a6N6/N7p7kEWmAQh8LBUQl+dMMYu+zhjcKYysEcSJEx7/u/7zrjzEw0ja1W7CI6
-	 zX8LMMutQM+s0z0fUr8UYj0XfQseETS8yfmU0OlALAoBmTSEp2HE3UnT5vbvjAcDI8A==
+	bh=nq64RbJ/3t1+EkokL37z6Adx4YWqZeVBOe7TSQ+IuHg=;
+	b=3N2ONoa5J0pBjtoHciv3PIhHOEpRvw3RPPh8bX0suTaLXV297iXexNi16u3KLNVQ9Exh
+	 aFopQTD1AH+D30IvXHJy7Zpe8ZD4kFY1o/rBvatfof8We2rwEz8TcimYYcnoEUsYYLqXI
+	 pix9wLfoB2kSFbLpqTWeLJOIqmJweFMAxnq734urXmD55W2OS81CJusL0gLv0AVkDB171
+	 AgiwvePYbsATFToDfpZ6OmPpHPrr1Bkpk1DSXJ5+V5x8IVotROb8OLZvQYHn0u/FjSZK3
+	 a6xXTuKoFM8dEPF1FhuI71EiwhKHqZX8X0CVvlLiXNcppRuBdFIuYJdyIl1X0SLoUxw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHXLJ20k;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBL4i0dk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27ECE606A31F
-	for <linux-tegra@vger.kernel.org>; Fri, 25 Dec 2026 10:50:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27ECE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D27606A31A
+	for <linux-tegra@vger.kernel.org>; Fri, 25 Dec 2026 10:51:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03D27606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gHXLJ20k
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38abd922fc3so5354799eec.0
-        for <linux-tegra@vger.kernel.org>; Fri, 25 Dec 2026 02:50:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798195856; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xBL4i0dk
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38d1f92f073so917809eec.1
+        for <linux-tegra@vger.kernel.org>; Fri, 25 Dec 2026 02:51:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798195891; cv=none;
         d=google.com; s=arc-20260327;
-        b=O0Jlm7ApFPF7TM3SwnAK4sIc3tjYOpjEK9O1NQ1L9XnKjSUoGeseaGBT0deU8uW0vS
-         G+xlLdzbTJrJ23qvr5nufJpntnSWD9vSHc4hf5fYT9n4EFGWPdyTtwEMxvm6e9Jwr3NB
-         +bTHBU7P32cDHVoPf18qtyFh/sF7DceYlTzols68TV8Gk8sq5wEdqquqtpLGTllcu3Rn
-         9CdJhlK/nb3RrW7ZK6kZ2xhE415WH12ic4uAQFV2NImxTnjs4mBjiU25cgUYYQrvC5DK
-         nUxGMxGEtg2rZLMVysckKhIcHJN0n1buZZQ0Zz2cT+jcb3VpA7vmszay+Q6VJwL/z89U
-         9xpg==
+        b=mZXsGHg9dQncjIZMpN166EY4PazL6DN4c+pHfokn+kQPGXWpskQHxQU5Z9NMS69iLq
+         J5sAP/6x7NHFa0Vhak4BOzTY15fqYVCWZJb504NUTVX/Rounuh6KspbDXeEOqi1BfGUA
+         wK3PMbcS7QDryY99wXUtETU4ZwHjvG9eccPKfIFY2a9dzg+l/S7wP5L9fVpuEubbl1wg
+         6eVaXqmRB0IuyzhtMJOdtvkKaQNCZKAqHuv3fVxNfjgCHVKFRkdVEaiwcIBBVHer27yB
+         geZFwebedIn3sg+D6FlhbZdigz5+GPlwdc3MCXUYv2n4k5PWN4XGwiQnwr8YNw91XErw
+         kaVg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
-        fh=P/hYbrSvo+kKQqLvI5Pf/BdS0MzRHaf2LBE/QxTEjbA=;
-        b=NJHX6Acf9QK41e5I4oSXujNblnoU1FwPbhb15n9fWmBHHuj78IMDbgV6PGM7gaNSE4
-         NrvWXmiZz5c141JbDrDXAA4LNiZyKiNEBdHNhU+5Tel3BGsmfX0UlqcWUQ8wKcW5da/7
-         Vt/EdEvrAfz0625QsdLcii3QsPkjSXDB+fo/LvpBozevtx3pLgvoDfyIfd91j8cra8iM
-         Wl+79xsz6Jgjl6fNnogGlFc5bYDUHsfMZpjlpAb/9l7yGm6ajcYvo3ItnlcKJwTmr6Tu
-         F4SbI2w6mpOD8O/rehiSQnz7uvA3V2Mp+14fQ0kvSffV2hHqi2+wb5r9WLmaJ9VwvCoF
-         37Yg==;
+        bh=nq64RbJ/3t1+EkokL37z6Adx4YWqZeVBOe7TSQ+IuHg=;
+        fh=LiVIKQ55FI+79Qrewn+DUT6u0zV4g/7V5/dCk5DUnik=;
+        b=D0TbPPxzDt5Gjlo2Ir5KD3bPs1sH6l26zzZK2eQ3PdS7Mtenk5exnfyXRXyyiFklkC
+         mBDeFmZwBjFepEUitup2uQFFJGji4Q1keE4/zWrXyrEd9sOZhm39spuq7SHnQd+/sbXX
+         ZBABv3zlPDJc+plX2beZuRb6pNlQMiB1Jzv0gme6r+qjZa8cxNTh23coh6ZOfoLAYr8j
+         1tXfS/y2JTfohTtgCIjXHpQZcv7zMzQZmRrcNXESfs+ThDYm4IwdHeehHRK3pfQEXrGk
+         ABX3AbgZcnlWRXojKsRBUpJ0uh65AWFgoHmJ9Rew0GR7l/mFRBgDKPPaH0/g42NrHVRY
+         fs8g==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798195856; x=1798800656; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798195891; x=1798800691; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
-        b=gHXLJ20kh/sD6eBevQ0RdxldbA3C4TpNLIS9IU8rAdcRimsuRggOb79HkpHXSNDiq1
-         IwU02c4WMau0YiCafB5mI3at+UESnI+vFjxSXTPNQDPiNfC50pCNetcrGdpFkbCI9eAH
-         AhqnirrzC+skH3u83/Kd0EgWwzlGBDQul+kiD59mdDn9lejqS6vNu6tuY14qjhKXLHlv
-         pp3stQ2vPuC+/J4nomKJrlMeBLbxPrCnUBOitEm0xtq12aLcM9v6aSsbVc+DX889VZOM
-         dz11aXtcK3XQquqbbBjvPPF2MIRYCgnQ7PQIdB0oWOHPw/KuL3BcDtz+4+xEEIBeKHNf
-         sbfg==
+        bh=nq64RbJ/3t1+EkokL37z6Adx4YWqZeVBOe7TSQ+IuHg=;
+        b=xBL4i0dkQVfHZXPaZGSXjMEby/D3MCLt0SsFup2dMjOO2Tfovoa8aG0oWz6yRthm5E
+         Z3gsVHTSGxLLqmfNgBtyvrqfM8n3Hg/fwEe/aOzx+m81je+pQ1r1BakexIxQcNGiDjQ5
+         lJCSPrb8u0d+LokYUgXrUjJQVR8fUVUbLeUOPtCk2k18EQVergb4GeA+Lrxs20p5OeM1
+         dIKkmzocHjzsI/q9zO6dY9x67tyZVf+oBSJDUrKhv47z5RBS1kyE46HWUny8raDevmXj
+         VcGlvEC984UIXohgxtNEa3sWwg07ASLOyIq1FKKuE3gioOdpBtc70XpNfgThxsAMp1lY
+         4pgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798195856; x=1798800656;
+        d=1e100.net; s=20260707; t=1798195891; x=1798800691;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LAh7Sz7dJJCuRcrOYLN7eYUDL/6WTSqxfyAOwGRJQjY=;
-        b=RG6hGkJWcD0DGsUNnA6hbHq5iJXniNp8/CuHTiKMRHZSzddJ1x7h8YNp3SzhGu6mJL
-         RMvM1ULWNnOCvARSN1umBd6B7/w7ddKkqi2vYLkxQA7D2pnzaiVKTeyEJzYHN/qD9r6l
-         YFy61I1t4XHGsclRDhq3QqVoXQHghkkAEoCnws94lubJzvcQncaGcfKwfUq+duE64n1k
-         M+4z/TbN2Q5fc5V0bUYcK3DvCaLyZDvkukkLnmBjIwROIj7ogboJpxwg0lcphpxQ6Fxj
-         RRWhTvdXfrKK1NSYcmM86PGvtUOQm2ApwHsHuvWSnungEppGW6XUcS71NhnhvoRt+iYv
-         RISA==
-X-Forwarded-Encrypted: i=1; AL+hErFE+pzsRDit0XAtDRm82ygoCgJwzL70Qmd1TIe7Q36N8sBjdY1mNGnOsqdzWmgDdw6ONzJ6IWW31pp+fw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxZxZp+H5Jl6nCJz8E6dOafwQw8CqUoD1amtE7q6QE+ZQ/sdyC
-	zcw95yEzCgGljIWoncf9BNOp7C4i2HbDgdTtfJePB7y8bOkZpIWFF4TwpzrB+7gIH2WQzitC0wg
-	/pgWPIDlLT0zw5iNstPG5myoEBkl84rE=
-X-Gm-Gg: AZFdTZcJlkxWqOUVPCcogOxO9D/p6PXlmDb75d/5gIsOQzYvYKsYO1VilRUV/N9+dFN
-	CtltCA+Mcw6Z+gBYzxwsn6mned1aKdF6oVrpjLhiXdsgtTS7Dw9WMUd5zsd81N9MIUCDb1nphcv
-	YXr/QQshsww7P9LxYWSg6uVYNB2o7HXh2FdZVHfRPoTq+Azl7IRZXruGRchfDMePm6lGEkUstUX
-	mVeYZlelxbFtGN9ih5F7QFMp0TWii/bC60h42WxWe+KFvJmpcxBKb5jtUYyIdX5t6fvnGeI75Pl
-	y8i2C8DcfnmJUqn3Fe87DFqzbcYkWH7tuXeBrLVDwDsJ4YCWfLwmzpS5ouNLhDMBA7hdeFB3zMV
-	cW1Js4ibPVO0+Rd3GnjvfA6d1A366UDdgO4iSlxMrwT0e50ZvLzieHD4CBG95lJ2SnZ50W5m6BN
-	xpASeDPHTYh7dIFJxcPvdMVJiw/cfvTqaZDS3l2/lLdg+KCYuHKL1T3HwuifYM3Jic8t1zn7NV
-X-Received: by 2002:a05:7300:181f:b0:386:3e56:d039 with SMTP id
- 5a478bee46e88-38b2783ccdfmr16843450eec.9.1798195856164; Fri, 25 Dec 2026
- 02:50:56 -0800 (PST)
+        bh=nq64RbJ/3t1+EkokL37z6Adx4YWqZeVBOe7TSQ+IuHg=;
+        b=EByztA9EZgGcTGgwULktg9N6DJqhUwN6ZNt+nPslQemkhymrNLy2QxE2Qyk8S4obF0
+         h4YXr4maugUSn4qkK5NKPirxf2VMdb8Ap/fQ1meN5GrXw31lTL3ZFYuuYWnipL7k54kX
+         r5RhcOQwsITnhaEGLEEdVQ1/sqpuHvgEAUBIkhy8w5Wf1Ool9hZWR03nFMj6687n8bAH
+         8qYs8Nhefk5xwtQ0gK3U/EOhIOrsFPUU5GBIthw1MZLUYctaPM72z8eTBXKUT2ETYG0b
+         hu5bKEyJw+HAlbiuurT+JVaYbRyCEtTtJkxPTSKKb2IXb49NADtiPEGHWY76hRecgqQo
+         DI/g==
+X-Forwarded-Encrypted: i=1; AL+hErH2jVMY4I9HuQH4HR98NZ64cF7nnoURqpsnr1JQ0PSdYMAg3QX8UoX/5wMTh+sX+DEAdWL1Q+ymLU7SXQ==@vger.kernel.org
+X-Gm-Message-State: AB4q+uGU+3YKOgu8DCtef2KoeqScrNPyGK+s3H7ePyyUFQu7S4+36IJb
+	bjmffDPdb9bsMTGwoWE1k9vIjO1qGaGAsuXZu0EPzAYlua9LS1pffePtxO6dD1BREKHPnvg0eCh
+	rM98gpHW3qltyYIioYgNCcajZpKs2KpE=
+X-Gm-Gg: AZFdTZcOaPT6QQ0ioMtJ0RzIXFeT4nZP6SEZnnfE1/HG60cN5bk8qokutQPw8RX1g6f
+	SHsZ7LxnnYcddwHmLFEVON4FS+bmIlNWm0Ga2eHgUg8Sq/ncVPgCqmG8V06/nlUOwdxLm69NupR
+	uflssaYiwysnMqP4UenUw1GS4YnlQGzS/rSuC3wsE0H3ZZCLSsOLWt9sGOtUXhU+gv3ZUzYcPxd
+	iQ7/6xgKxzJA5a6ElKHknK5qa/BfI87d4wNKTf3lIkIvYPFjPfGuCJLhKgkTbK1GhMf2E++736Y
+	W98kJhJv8ZBuEPZsy45F2LPxcJgoVjpAFGW3vp5XrgCpMkz+Oh+nOdcFi5fyTaqF869itfjLOMH
+	9j1W3DzFZQW1QrKJVFlVA6N8YWzvs20tX6eZZl3KvmFppGLkNazJbHXAQPXNuAzKZGavWVUHkrB
+	oiV1y9FXNgNM3YaC1nkwYJNECVeQtTaMSmJLZ4y6ObQCeuaSbt8vJhSwjwRIORDu5Nat9NslsP
+X-Received: by 2002:a05:7300:7b8a:b0:386:9e9c:867 with SMTP id
+ 5a478bee46e88-38b2795e64dmr18774536eec.10.1798195890986; Fri, 25 Dec 2026
+ 02:51:30 -0800 (PST)
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -105,81 +105,73 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
-In-Reply-To: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+References: <20261225-tegra-dsi-dphy-ps-v2-1-548eba43e97f@gmail.com>
+In-Reply-To: <20261225-tegra-dsi-dphy-ps-v2-1-548eba43e97f@gmail.com>
 From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 25 Dec 2026 12:50:44 +0200
-X-Gm-Features: Aa3M54rZ8JuivHuCqxgZH6T6dHgDfyyngQIg3e13JLPVi4ZxI-9PPFclx19nVz8
-Message-ID: <CAPVz0n3wPR1u90Fu5Pp1SM+fOcf82wKR41zBMhVkyk-rj0oZPg@mail.gmail.com>
-Subject: Re: [PATCH] clk: tegra114: Do not pre-initialize display clocks parent
+Date: Fri, 25 Dec 2026 12:51:19 +0200
+X-Gm-Features: Aa3M54pPqxG-TqvS5E2iK_75UCoAzUEXof9ATJLt7srigiiIPl9nUhxE_7A2IsA
+Message-ID: <CAPVz0n1u2vWv-KOqYGUni2StSc2DT9e+cv4JQ_UYJ9qYSa0dCw@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/tegra: dsi: Compute D-PHY timings in picoseconds
+ and fix T_CLK-PRE
 To: azkali.limited@gmail.com
-Cc: Prashant Gaikwad <pgaikwad@nvidia.com>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
+Cc: Thierry Reding <thierry.reding@kernel.org>, Mikko Perttunen <mperttunen@nvidia.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jonathan Hunter <jonathanh@nvidia.com>, Thierry Reding <treding@nvidia.com>, 
+	dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-=D0=BF=D1=82, 25 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 09:1=
-4 Alexandre Hamamdjian via B4 Relay
+=D0=BF=D1=82, 25 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 08:3=
+3 Alexandre Hamamdjian via B4 Relay
 <devnull+azkali.limited.gmail.com@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
 >
 > From: Alexandre Hamamdjian <azkali.limited@gmail.com>
 >
-> init_table[] in clk-tegra114.c still reparents TEGRA114_CLK_DISP1 and
-> TEGRA114_CLK_DISP2 to TEGRA114_CLK_PLL_P at arch_initcall.
+> tegra_dsi_encoder_atomic_check() computes state->period in integer
+> nanoseconds via DIV_ROUND_CLOSEST(NSEC_PER_SEC, plld), which introduces
+> a 50% quantization jump from 2 ns to 3 ns at plld =3D 400 MHz. In
+> addition, mipi_dphy_timing_get_default() hardcodes timing->clkpre to 8
+> (ns) instead of 8 * period (8 UI per MIPI D-PHY spec v1.2, Section 6.9,
+> Table 14).
 >
-> Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
-> immediately switches CLK_SOURCE_DISP1 away from PLL_D_OUT0 while the
-> bootloader display is scanning out, desynchronizing the pixel clock from
-> the DSI bit clock when simple-framebuffer/simpledrm is used.
+> Whenever the byte clock period exceeds 16 ns (plld < 400 MHz),
+> DSI_TIMING_FIELD(timing->clkpre, byte_period, 1) evaluates
+> DIV_ROUND_CLOSEST(8, byte_period) - 1 =3D 0 - 1, wrapping & 0xff to 0xff
+> (255 byte clocks) in DSI_PHY_TIMING_2 and causing DSI command transfers
+> to time out (-ETIMEDOUT).
 >
-> As in commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize
-> displays parent clock"), pre-setting the parent is unnecessary because
-> tegra-drm explicitly selects the proper parent in tegra_dc_commit_state()=
-.
-> Tegra20, Tegra30, Tegra124, and Tegra210 already omit DISP1/DISP2 from
-> init_table[].
+> Convert state->period (using DIV64_U64_ROUND_CLOSEST(PICO, plld)) and
+> the Tegra-private mipi-phy timing table/validator to picoseconds, and
+> express clkpre as 8 * period.
 >
-> This is a complementary fix for the simple-framebuffer node in the LG
-> LH500WX1-SD03 panel series (v3). Tested on an NVIDIA SHIELD Portable
-> (tegra114-roth) with simpledrm and tegra-drm across boot and DPMS cycles.
+> This is a complementary fix for the LG LH500WX1-SD03 panel driver series
+> (v3), whose 60 Hz mode (66347 kHz, plld =3D 399 MHz) triggers the bug.
+> Tested on an NVIDIA SHIELD Portable (tegra114-roth) across boot and
+> DPMS off/on cycles.
 >
+> Fixes: dec727399a4b ("drm/tegra: Add DSI support")
 > Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 > ---
-> I reviewed and tested this change on the NVIDIA SHIELD Portable.
-> An AI assistant helped identify the init_table[] reparenting, drafted
+> I wrote the timing conversion and T_CLK-PRE changes. An AI assistant
+> helped diagnose the integer-ns rounding and T_CLK-PRE underflow, drafted
 > this commit message, and ran the builds and on-device tests.
 > ---
->  drivers/clk/tegra/clk-tegra114.c | 2 --
->  1 file changed, 2 deletions(-)
->
-> diff --git a/drivers/clk/tegra/clk-tegra114.c b/drivers/clk/tegra/clk-teg=
-ra114.c
-> index 392eacf91e35..bace0c657eac 100644
-> --- a/drivers/clk/tegra/clk-tegra114.c
-> +++ b/drivers/clk/tegra/clk-tegra114.c
-> @@ -1151,8 +1151,6 @@ static struct tegra_clk_init_table init_table[] __i=
-nitdata =3D {
->         { TEGRA114_CLK_HOST1X, TEGRA114_CLK_PLL_P, 136000000, 0 },
->         { TEGRA114_CLK_DFLL_SOC, TEGRA114_CLK_PLL_P, 51000000, 1 },
->         { TEGRA114_CLK_DFLL_REF, TEGRA114_CLK_PLL_P, 51000000, 1 },
-> -       { TEGRA114_CLK_DISP1, TEGRA114_CLK_PLL_P, 0, 0 },
-> -       { TEGRA114_CLK_DISP2, TEGRA114_CLK_PLL_P, 0, 0 },
->         { TEGRA114_CLK_GR2D, TEGRA114_CLK_PLL_C2, 300000000, 0 },
->         { TEGRA114_CLK_GR3D, TEGRA114_CLK_PLL_C2, 300000000, 0 },
->         { TEGRA114_CLK_DSIALP, TEGRA114_CLK_PLL_P, 68000000, 0 },
->
+> Changes in v2:
+> - Drop accidental revert of commit c5c0e4821938 ("drm/tegra: Convert to
+>   atomic_create_state") in dsi.c.
+> - Use DIV64_U64_ROUND_CLOSEST(PICO, plld) with <linux/units.h> and
+>   <linux/math64.h> to avoid truncating 64-bit plld on arm64.
+> - Link to v1: https://patch.msgid.link/20261222-tegra-dsi-dphy-ps-v1-1-8b=
+21cb036ae1@gmail.com
 > ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261225-tegra114-disp-clk-init-9ed28b63bac5
->
-> Best regards,
-> --
-> Alexandre Hamamdjian <azkali.limited@gmail.com>
+>  drivers/gpu/drm/tegra/dsi.c      |  4 ++-
+>  drivers/gpu/drm/tegra/mipi-phy.c | 72 ++++++++++++++++++++--------------=
+------
+>  drivers/gpu/drm/tegra/mipi-phy.h |  2 +-
+>  3 files changed, 40 insertions(+), 38 deletions(-)
 >
 
-This one is valid. If bootloader sets TEGRA114_CLK_DISP1 parent to
-PLLD, switching back to PLLP will cause hang.
+LGTM
 
 Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
