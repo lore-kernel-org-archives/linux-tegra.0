@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798183345;
-	b=KsdkP6sKYHuWvO4R5+NMCWXp/ZFW9Dteix/LWbJRJX2sd/zl4TNusdS3dfi6eqHyWw9W
-	 B97qzvcew9/2Cx5y1bRwXeA1fRxPyO/OykAhKFmUyODf9Mv6636v5oEbYOAhSrgVVKB0o
-	 aJ6ymuZj1r6uW6K7WhNZS8oQbQ9nljofisfjrHyLZiW3Hs3g7B6Vs91CojW+pqnIW7RH5
-	 3iRV6A9UJT03gEHjvy7j9W1gvLZzrZc0IRoRFlsHJq+3QQd/RHhjbMaPQp3dUYtiko2G3
-	 IExU3jW2FX581otyztYGhvTqCWLDfqfjFNSN1xZMW9jao8Kn46OldNSSSyV6o+ORBsg==
+	t=1798183811;
+	b=GTtA3tFJwafUPuf0Z/o5Dfd8hh46lVybLOgwUOmONcbjrZJqqXt2tCsiE70WN+mibLtj
+	 xIoUTgm07UruL0MTU/8pBrneNVkYsToWIEr1jrQQRGT0ybJMhTxAj94hSAkepaR8rRVrF
+	 KUGL5M6CavYmOpUQdx1vEfJwBcJYpmU4Knj6c3FSkt/yT3iLOuL57jkkS9RMsW6LzvDx7
+	 XBp8aUZctfgO3Oim5Zb30D7r8eWOSwEMmhG3gz4QoH+ybq/auDf5xGPYIjxNKzR/3YU+P
+	 XSc5Z09hSH5gyJYMq5miyCXqXK0JmY+Am4V0oMgtjiPNB4INtaIdgg4zHlyg8BnCBYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798183345;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183811;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
-	b=nPxZd7bzmaMvMg9xRLeRkuGo2TrUgWKqhsCm41S3Ot1901sqTA6bcY4ajxaqN/LqE2iJ
-	 tTvThc8yzzuFJG81uutFMIBzkpyK3bmACtL5KOTNCiyJHFeuo7HVlBodhSw6kWypSj1tX
-	 Ktyff2Dhm2/X1ZFXmHLMA/lBUKxMBsnF8vG+SIlx6lr+gblpyzTZfO0mhvdcQnw5sHzCM
-	 jp+UrQ0ip1IC3nsbS1+mqa4o/1eGTnGW4ACox0JLhO9ACXoNr2N7SPT8gqK691rYPvL9d
-	 IdzVj6PInKjf+syLNaJw5aEYmmVHT2hGsvi7aRatuL2OOKaElNapywh0Ov1Fdlr8lHg==
+	bh=wywnpu0RMbv7zviq+07qZKOpIVFMuzvdUV+HNJi+8iE=;
+	b=T53hZtrGiQ0QBrhGcE8mybbU80nuY6sMwxxltY7aR9qR8B5OlvvQuZ5dNOmvZz49ABIe
+	 nvNXW3ilJB3bWs86t9+XMeYANswm/UBB6PXPg3+cTHzK/2eIUF7eNqa/HjgC9jvJ6NmGx
+	 H+ok1OTyzs8Pan2eYk6BkfuJg4LaEkhtNxNQIAuZt1BUZqYV3hdZlxqfGffsoO8l0wfed
+	 j1FgBGXoG1UoQ5UEW7vzm5iOqDf/navYNByPx5pTX1LP9IMzSrYtJPL3K0GFWkbeJsyVG
+	 86b/UqGJEAmd1PDRmt+KFuJ5JT2Gxm+rGD9ULvt3fW6IvTkor9Y2lMBqv7wPVTIKduw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSM42D6b;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DC9606A31A;
-	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CF9C606A321;
+	Fri, 25 Dec 2026 07:30:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D171F000D9;
-	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSM42D6b
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA961F000DA;
+	Fri, 25 Dec 2026 07:30:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798183345;
-	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
+	s=k20260515; t=1798183811;
+	bh=wywnpu0RMbv7zviq+07qZKOpIVFMuzvdUV+HNJi+8iE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=j+94iBgG7HjmyBUdMKfFEhX2obizwSKA3lunMA0e1fJcdcv+b+z4hTKNp5InQyytH
-	 4DMOJXd7o4tC81pfNHWVF41jEyTuKGvP0j7lE2cNpg7bvsqwR5wOUabIykKAoT233q
-	 gKquOU8DibHAj4Pd/tIuJqE9iu8ia8jGtv40l5GbtR0qehBcRhUXGpwPtrCn5ssOaq
-	 +IhpBQWLjdWM9kKWpmRFEW+FMliMGipRcNaaJO0SSEA8Chk1GHFbOHn8+BFirPtjbb
-	 PFZWhMAGZX2XuR8ds56d+/7zTqyZarGNmjned8HUwYfLTDw+H3fekegaT5+RcP1DjJ
-	 jGp1KTlpESXUg==
-Message-ID: <sashiko-outbox-287972@kernel.org>
+	b=bSM42D6bd6K+mYzWO9ohxwpyFgOAg5OK9WEiiQ77XgHQziMICyURfZp7o9GLTO/sK
+	 X4YCNjEM7b8DAcSnOG6ucC6vLi5m/7ENWGw/50eVjzGKlnPAh3Jkc78WZ/hgeo+x2I
+	 GMBh/l4xtQuLEJMGD+ktsLolFIu5LWJz81Pth4fTGt07T7V+1qt4prB6IcbPpJKW2O
+	 uSFLz+MMGGAl8KHbLy+B8GQlZmGCuHuXK/80i9JsyvrCknIx8HGGWuirEhG5X8erdK
+	 rsQSDz/Mu05V36olPIvGkJZ7lbhuQMEYq4nf66t8HtxNPhc1R79phHgi69hEXLUBrN
+	 80Dll6esyElHQ==
+Message-ID: <sashiko-outbox-287982@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] clk: tegra114: Do not pre-initialize display clocks
- parent
+Subject: Re: [PATCH v3 1/4] dt-bindings: display: panel: Document LG
+ LH500WX1-SD03 properly
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
-Cc: linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
-In-Reply-To: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
-References: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org
+In-Reply-To: <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
+References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
+ <20261225-lg-lh500wx1-panel-v3-1-bba2e4f7432e@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
@@ -60,51 +61,48 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 07:22:24 +0000
+Date: Fri, 25 Dec 2026 07:30:10 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] clk: tegra114: commit message references non-existent
-  tegra_dc_commit_state()
-- [Low] clk: tegra114: missing Fixes trailer for commit 77f71730341e
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dt-bindings: display: panel: missing reg in required for
+  lg,lh500wx1-sd03
 --
 
-commit 68ff5e0e99fe1a4ba4a98280a27cfd9baebe8744
+commit e93b1e9f645ebdd1fb22927ff1744c63cf68543a
 Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-> clk: tegra114: Do not pre-initialize display clocks parent
->
-> init_table[] in clk-tegra114.c still reparents TEGRA114_CLK_DISP1 and
-> TEGRA114_CLK_DISP2 to TEGRA114_CLK_PLL_P at arch_initcall.
->
-> Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
-> immediately switches CLK_SOURCE_DISP1 away from PLL_D_OUT0 while the
-> bootloader display is scanning out, desynchronizing the pixel clock from
-> the DSI bit clock when simple-framebuffer/simpledrm is used.
->
-> As in commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize
-> displays parent clock"), pre-setting the parent is unnecessary because
-> tegra-drm explicitly selects the proper parent in tegra_dc_commit_state().
-> Tegra20, Tegra30, Tegra124, and Tegra210 already omit DISP1/DISP2 from
-> init_table[].
+dt-bindings: display: panel: Document LG LH500WX1-SD03 properly
+
+This commit moves the LG LH500WX1-SD03 DSI panel out of
+panel-simple-dsi.yaml into its own DT binding schema with separate
+vdd-supply and vcc-supply regulators and an optional reset-gpios
+property.
+
+> diff --git a/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-=
+sd03.yaml b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd0=
+3.yaml
+> new file mode 100644
+> index 0000000000000..ab56fbab63665
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/panel/lg,lh500wx1-sd03.ya=
+ml
+
+[ ... ]
+
+> +required:
+> +  - compatible
+> +  - vdd-supply
+> +  - vcc-supply
 
 [Severity: Low]
-Does tegra_dc_commit_state() exist?  In drivers/gpu/drm/tegra/dc.c,
-tegra-drm sets the display controller parent clock via clk_set_parent() in
-tegra_dc_set_clock_rate(), called from tegra_crtc_atomic_enable().
+Should reg be listed in required right after compatible?
 
-> This is a complementary fix for the simple-framebuffer node in the LG
-> LH500WX1-SD03 panel series (v3). Tested on an NVIDIA SHIELD Portable
-> (tegra114-roth) with simpledrm and tegra-drm across boot and DPMS cycles.
->
-> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
-
-[Severity: Low]
-This fixes display clock reparenting breaking simple-framebuffer/simpledrm
-boot display.  Should it include:
-
-  Fixes: 77f71730341e ("clk: tegra114: Initialize clocks needed for HDMI")
+panel-simple-dsi.yaml previously required reg for lg,lh500wx1-sd03, and
+mipi_dsi_host_register() skips DSI child nodes that lack a reg property.
+Omitting reg from required lets an invalid panel node without a DSI virtual
+channel pass schema validation.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-tegra114-d=
-isp-clk-init-v1-1-4b676e0531b1@gmail.com?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-lg-lh500wx=
+1-panel-v3-0-bba2e4f7432e@gmail.com?part=3D1
