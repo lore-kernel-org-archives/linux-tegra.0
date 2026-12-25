@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798182906;
-	b=4joCGThJgPtAPL+3dl3GEf3Nj5jK3eyJqLbYkjqkR0VJZK4Gr4mXY/li9edl4cF13cvX
-	 uW4CT/siQ3DJ7R2gQp5q84hEAhXpC0YqyA6xSczDUu8h7xzi4G+tRAqDxu4c1JGWhky2R
-	 eB5QK7huOSvGPzCIM5jiK+gDT8OIazhW2CnHpWytf9ZfdABDD8slmC2uh0TDzh/40PyOf
-	 ldASb8Ek5ZrSQ/Qh0PAvh/+kfhDUPElDqbZ6NoAfOtwIjWFk3+qfmLHpKkTHSPpHTfdNC
-	 HuBqr3pw5BI/i5L7xG2gj65r3Vd+wJ8wgtuQ1AARtySvQsTu79lCthFlQkRRzc4Fzzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798182906;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	b=h+pXvPyYYPhIIn6JtfrG00MFeEGaJ0OQB/HIL+Ni8ncgk4sXSxlMe39ccOIhD9MVxjAS
-	 j3Vv75a06or8mRo8iXCI2JrpqCbD9VTaQo57DVQVZffNDfpGw84HpzfD/Z6vva7Awqhat
-	 1+db59rjOwwDSh6wmETnLGwIQ5Tv09m6mughD0b7DunFXou1KY2TIMzkHUgZl/cu+Y4Uw
-	 T6OVADRXc1Elh0W6bS/cz7Iom0QvmJDMvFJ4tOk+B7c5lHmquc2XBbNHs3fpUSoUQm0IO
-	 T+Q/LtWzhNu8g641LP747myzpwGSvLSQ0qOkxBGRvaOh3FPw8MWPmG1xwLmePPP/DKw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vlODHs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798183345;
+	b=KsdkP6sKYHuWvO4R5+NMCWXp/ZFW9Dteix/LWbJRJX2sd/zl4TNusdS3dfi6eqHyWw9W
+	 B97qzvcew9/2Cx5y1bRwXeA1fRxPyO/OykAhKFmUyODf9Mv6636v5oEbYOAhSrgVVKB0o
+	 aJ6ymuZj1r6uW6K7WhNZS8oQbQ9nljofisfjrHyLZiW3Hs3g7B6Vs91CojW+pqnIW7RH5
+	 3iRV6A9UJT03gEHjvy7j9W1gvLZzrZc0IRoRFlsHJq+3QQd/RHhjbMaPQp3dUYtiko2G3
+	 IExU3jW2FX581otyztYGhvTqCWLDfqfjFNSN1xZMW9jao8Kn46OldNSSSyV6o+ORBsg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798183345;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
+	b=nPxZd7bzmaMvMg9xRLeRkuGo2TrUgWKqhsCm41S3Ot1901sqTA6bcY4ajxaqN/LqE2iJ
+	 tTvThc8yzzuFJG81uutFMIBzkpyK3bmACtL5KOTNCiyJHFeuo7HVlBodhSw6kWypSj1tX
+	 Ktyff2Dhm2/X1ZFXmHLMA/lBUKxMBsnF8vG+SIlx6lr+gblpyzTZfO0mhvdcQnw5sHzCM
+	 jp+UrQ0ip1IC3nsbS1+mqa4o/1eGTnGW4ACox0JLhO9ACXoNr2N7SPT8gqK691rYPvL9d
+	 IdzVj6PInKjf+syLNaJw5aEYmmVHT2hGsvi7aRatuL2OOKaElNapywh0Ov1Fdlr8lHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D8E606A696;
-	Fri, 25 Dec 2026 07:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4DC9606A31A;
+	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F6vlODHs
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798182905;
-	b=j2xK3YwP3ZdSsETOWwcI14yNeAZjn3LxL+4iwFTZCcpbTQtuADkEkBjsLJ96Ljle5W6X
-	 fhVaPL1ksVN0mNTUNLYUWGUbyKBW4OkV6PQ5kZGYuAsLiZTivwzUXNHzPByiL+UmOgxkf
-	 fqfWhvqbMzMMkdUYX+Tl5KyavjDOpMBhvlKN9uuii99RC58x6zqFqVgSEDyoJlj2Xw3zx
-	 fO0DSP2VZC1cggpGrm0hOa/1eM5PDojU9IolZx4DLA2nm8MpdPlm0A7u9JybBr1OMaB1t
-	 hawnvg/LH5VafpCiF17wAAFmU6sxsL3f+2Gad1SU6qq98lO33dJOVASS92fZahD2tRg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798182905;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	b=E5Gf4seJu1Taz8qFqyU9AyEI8QC+iUgu7sdH9twLmPjSTq2DvoJajr9wMgKldk5/lWto
-	 A79DOURGgDUbHYP9FnJBwKB/rJ2ZRMg75mpxlG1Z54B68qDqSmVbtrq5lJwSKaRRnRGvm
-	 TXwBxAFdyNWOzkqhk9xJrkamrEEIAWoTn4PJIXFy+J+7cDezGf59Hex1JlCvst0laWJyR
-	 FsWvxp10bMHi9Vn4P+w9ehikOOYpJ6l0FkEtL8uD3dEhSivXp8cuhAKv5tOK5EJNkuO6o
-	 e2S3rebCyOhOzWDriyOP3VOI4tjge5ahOFkF9g04oBYsdLD69+Z/PBU/epBz0CqSXqg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1EF271F000DB;
-	Fri, 25 Dec 2026 07:15:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j+94iBgG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35D171F000D9;
+	Fri, 25 Dec 2026 07:22:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798182905;
-	bh=D9lwsoDoUnRVNTxp1m5D2/3KoJVrK6vqM7igIxlMYeQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F6vlODHs+p5apBunU+oIsm+ZWEE1fMU6+xbcCnFD8LFGy8pNk9pCuRwfr44vlnXpp
-	 YMDwqSTJy/Xupw2a0RpMSHPq9lUL0/0zNDhcKETyjobAcYgxIoRUtTpT+SGjy16uUC
-	 aNscdk2FQQjIFv8J5vjLp9v9J47h0srMZFXtUqOTx6pZP2hnx3sgbRn5dAj54qwii+
-	 hMK0obhac6JZfYbrOKEVFOUoGC3ZyMe1V77aqxFMhDZ5EvgD+OcbTeBWXuv8xGKc1R
-	 HsuPrRoGbqIpxlks3Jho7K6GIEf1CowiJsHLuG3CYMoPkJ1FB07Gj2ECVORg4bc685
-	 2MuyqxK6MWutg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9F2AC5789B;
-	Fri, 25 Dec 2026 07:15:03 +0000 (UTC)
-From: Alexandre Hamamdjian via B4 Relay <devnull+azkali.limited.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 14:15:02 +0700
-Subject: [PATCH v3 2/4] drm/panel: Add LG LH500WX1-SD03 panel driver
+	s=k20260515; t=1798183345;
+	bh=WCNuBo7L7mYMXvFPbqhEQhYCOjJQc3XbOOefl04T4/o=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=j+94iBgG7HjmyBUdMKfFEhX2obizwSKA3lunMA0e1fJcdcv+b+z4hTKNp5InQyytH
+	 4DMOJXd7o4tC81pfNHWVF41jEyTuKGvP0j7lE2cNpg7bvsqwR5wOUabIykKAoT233q
+	 gKquOU8DibHAj4Pd/tIuJqE9iu8ia8jGtv40l5GbtR0qehBcRhUXGpwPtrCn5ssOaq
+	 +IhpBQWLjdWM9kKWpmRFEW+FMliMGipRcNaaJO0SSEA8Chk1GHFbOHn8+BFirPtjbb
+	 PFZWhMAGZX2XuR8ds56d+/7zTqyZarGNmjned8HUwYfLTDw+H3fekegaT5+RcP1DjJ
+	 jGp1KTlpESXUg==
+Message-ID: <sashiko-outbox-287972@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] clk: tegra114: Do not pre-initialize display clocks
+ parent
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Alexandre Hamamdjian" <azkali.limited@gmail.com>
+Cc: linux-clk@vger.kernel.org, linux-tegra@vger.kernel.org
+In-Reply-To: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+References: <20261225-tegra114-disp-clk-init-v1-1-4b676e0531b1@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -82,375 +60,51 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-lg-lh500wx1-panel-v3-2-bba2e4f7432e@gmail.com>
-References: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
-In-Reply-To: <20261225-lg-lh500wx1-panel-v3-0-bba2e4f7432e@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Thierry Reding <thierry.reding@gmail.com>, Sam Ravnborg <sam@ravnborg.org>, 
- Thierry Reding <thierry.reding@kernel.org>, 
- Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-tegra@vger.kernel.org, 
- Alexandre Hamamdjian <azkali.limited@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798182901; l=11142;
- i=azkali.limited@gmail.com; s=20260510; h=from:subject:message-id;
- bh=g3ATmWTnvE6hyCqyh9LybC4MwamHQbzEADURueMM9XA=;
- b=eAQ1JTaS93ILnbnkOK7vDKR50ARO6lJ04U6Z4kmRRQG1KeFpe0Emh0uEZLBKKLgcAk60Qzvcc
- wAi+mK+hTzgDoc6RIgpGL/Nj9mXHkilwEiddyncQNr35ezeHKm+wtLB
-X-Developer-Key: i=azkali.limited@gmail.com; a=ed25519;
- pk=I0Z0IdCdQJqNGX+FQUnXhrHg950u3cM6Xzz3YT6JOyQ=
-X-Endpoint-Received: by B4 Relay for azkali.limited@gmail.com/20260510 with
- auth_id=774
-X-Original-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
-Reply-To: azkali.limited@gmail.com
-Content-Transfer-Encoding: 7bit
+Date: Fri, 25 Dec 2026 07:22:24 +0000
 
-From: Alexandre Hamamdjian <azkali.limited@gmail.com>
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] clk: tegra114: commit message references non-existent
+  tegra_dc_commit_state()
+- [Low] clk: tegra114: missing Fixes trailer for commit 77f71730341e
+--
 
-The LG LH500WX1-SD03 is the 5" 720x1280 DSI panel of the NVIDIA SHIELD
-Portable. panel-simple only powers it up and relies on the bootloader
-setup, so the picture is smeared after a reset or power cycle.
+commit 68ff5e0e99fe1a4ba4a98280a27cfd9baebe8744
+Author: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-Add a dedicated MIPI-DSI driver with the init sequence from the NVIDIA
-downstream kernel, both supplies, and the reset line (requested as
-GPIOD_OUT_LOW in probe and pulsed in prepare).
+> clk: tegra114: Do not pre-initialize display clocks parent
+>
+> init_table[] in clk-tegra114.c still reparents TEGRA114_CLK_DISP1 and
+> TEGRA114_CLK_DISP2 to TEGRA114_CLK_PLL_P at arch_initcall.
+>
+> Because tegra_clk_disp1 has no CLK_SET_PARENT_GATE, clk_set_parent()
+> immediately switches CLK_SOURCE_DISP1 away from PLL_D_OUT0 while the
+> bootloader display is scanning out, desynchronizing the pixel clock from
+> the DSI bit clock when simple-framebuffer/simpledrm is used.
+>
+> As in commit cb98598e68aa ("clk: tegra20/30: Don't pre-initialize
+> displays parent clock"), pre-setting the parent is unnecessary because
+> tegra-drm explicitly selects the proper parent in tegra_dc_commit_state().
+> Tegra20, Tegra30, Tegra124, and Tegra210 already omit DISP1/DISP2 from
+> init_table[].
 
-Remove the panel-simple entry, as the SHIELD Portable is its only user.
+[Severity: Low]
+Does tegra_dc_commit_state() exist?  In drivers/gpu/drm/tegra/dc.c,
+tegra-drm sets the display controller parent clock via clk_set_parent() in
+tegra_dc_set_clock_rate(), called from tegra_crtc_atomic_enable().
 
-Reviewed-by: Svyatoslav Ryhel <clamor95@gmail.com>
-Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
----
- drivers/gpu/drm/panel/Kconfig                  |  12 ++
- drivers/gpu/drm/panel/Makefile                 |   1 +
- drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c | 223 +++++++++++++++++++++++++
- drivers/gpu/drm/panel/panel-simple.c           |  31 ----
- 4 files changed, 236 insertions(+), 31 deletions(-)
+> This is a complementary fix for the simple-framebuffer node in the LG
+> LH500WX1-SD03 panel series (v3). Tested on an NVIDIA SHIELD Portable
+> (tegra114-roth) with simpledrm and tegra-drm across boot and DPMS cycles.
+>
+> Signed-off-by: Alexandre Hamamdjian <azkali.limited@gmail.com>
 
-diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-index 40d186d41eae..30e62f70ff15 100644
---- a/drivers/gpu/drm/panel/Kconfig
-+++ b/drivers/gpu/drm/panel/Kconfig
-@@ -598,6 +598,18 @@ config DRM_PANEL_LG_LH400WV3
- 	  To compile this driver as a module, choose M here: the module will
- 	  be called panel-lg-lh400wv3.
- 
-+config DRM_PANEL_LG_LH500WX1_SD03
-+	tristate "LG LH500WX1-SD03 DSI panel"
-+	depends on OF
-+	depends on DRM_MIPI_DSI
-+	depends on BACKLIGHT_CLASS_DEVICE
-+	help
-+	  Say Y here if you want to enable support for the LG LH500WX1-SD03
-+	  5.0" 720x1280 MIPI DSI panel found in the NVIDIA SHIELD Portable.
-+
-+	  To compile this driver as a module, choose M here: the module will
-+	  be called panel-lg-lh500wx1-sd03.
-+
- config DRM_PANEL_LG_SW43408
- 	tristate "LG SW43408 panel"
- 	depends on GPIOLIB
-diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-index 964d7c889c63..a73fe18cb7f9 100644
---- a/drivers/gpu/drm/panel/Makefile
-+++ b/drivers/gpu/drm/panel/Makefile
-@@ -57,6 +57,7 @@ obj-$(CONFIG_DRM_PANEL_LG_LB035Q02) += panel-lg-lb035q02.o
- obj-$(CONFIG_DRM_PANEL_LG_LD070WX3) += panel-lg-ld070wx3.o
- obj-$(CONFIG_DRM_PANEL_LG_LG4573) += panel-lg-lg4573.o
- obj-$(CONFIG_DRM_PANEL_LG_LH400WV3) += panel-lg-lh400wv3.o
-+obj-$(CONFIG_DRM_PANEL_LG_LH500WX1_SD03) += panel-lg-lh500wx1-sd03.o
- obj-$(CONFIG_DRM_PANEL_LG_SW43408) += panel-lg-sw43408.o
- obj-$(CONFIG_DRM_PANEL_LXD_M9189A) += panel-lxd-m9189a.o
- obj-$(CONFIG_DRM_PANEL_MAGNACHIP_D53E6EA8966) += panel-magnachip-d53e6ea8966.o
-diff --git a/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-new file mode 100644
-index 000000000000..fbe5cef78407
---- /dev/null
-+++ b/drivers/gpu/drm/panel/panel-lg-lh500wx1-sd03.c
-@@ -0,0 +1,223 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/delay.h>
-+#include <linux/gpio/consumer.h>
-+#include <linux/module.h>
-+#include <linux/regulator/consumer.h>
-+
-+#include <video/mipi_display.h>
-+
-+#include <drm/drm_mipi_dsi.h>
-+#include <drm/drm_modes.h>
-+#include <drm/drm_panel.h>
-+#include <drm/drm_probe_helper.h>
-+
-+static const struct regulator_bulk_data lg_lh500wx1_supplies[] = {
-+	{ .supply = "vdd" }, { .supply = "vcc" },
-+};
-+
-+struct lg_lh500wx1 {
-+	struct drm_panel panel;
-+	struct mipi_dsi_device *dsi;
-+	struct gpio_desc *reset_gpio;
-+	struct regulator_bulk_data *supplies;
-+};
-+
-+static inline struct lg_lh500wx1 *to_lg_lh500wx1(struct drm_panel *panel)
-+{
-+	return container_of(panel, struct lg_lh500wx1, panel);
-+}
-+
-+static int lg_lh500wx1_init(struct lg_lh500wx1 *priv)
-+{
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	/* DSI interface configuration */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xe0, 0x43, 0x00, 0x80, 0x00, 0x00);
-+
-+	/* display control 1 and 2 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xb5, 0x34, 0x20, 0x40, 0x00, 0x20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xb6, 0x04, 0x74, 0x0f, 0x16, 0x13);
-+
-+	/* internal clock */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc0, 0x01, 0x08);
-+
-+	/* power control 1, 3 and 4 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc1, 0x00);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc3, 0x00, 0x09, 0x10, 0x02, 0x00,
-+					 0x66, 0x00, 0x13, 0x00);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc4, 0x23, 0x24, 0x12, 0x12, 0x60);
-+
-+	/* positive and negative gamma for red, green and blue */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd0, 0x21, 0x25, 0x67, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd1, 0x31, 0x25, 0x66, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd2, 0x41, 0x26, 0x56, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd3, 0x51, 0x26, 0x55, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd4, 0x41, 0x26, 0x56, 0x36, 0x0a,
-+					 0x06, 0x61, 0x23, 0x03);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xd5, 0x51, 0x26, 0x55, 0x36, 0x05,
-+					 0x06, 0x61, 0x23, 0x03);
-+
-+	/* horizontal and vertical flip, BGR order */
-+	mipi_dsi_dcs_write_seq_multi(&ctx, MIPI_DCS_SET_ADDRESS_MODE, 0x0b);
-+
-+	/* OTP 2 */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xf9, 0x00);
-+
-+	/* power control 2, stepped up */
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x02);
-+	mipi_dsi_msleep(&ctx, 20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x06);
-+	mipi_dsi_msleep(&ctx, 20);
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xc2, 0x4e);
-+	mipi_dsi_msleep(&ctx, 100);
-+
-+	mipi_dsi_dcs_exit_sleep_mode_multi(&ctx);
-+	mipi_dsi_msleep(&ctx, 140);
-+
-+	mipi_dsi_generic_write_seq_multi(&ctx, 0xf9, 0x80);
-+	mipi_dsi_msleep(&ctx, 20);
-+
-+	mipi_dsi_dcs_set_display_on_multi(&ctx);
-+
-+	return ctx.accum_err;
-+}
-+
-+static int lg_lh500wx1_prepare(struct drm_panel *panel)
-+{
-+	struct lg_lh500wx1 *priv = to_lg_lh500wx1(panel);
-+	int ret;
-+	struct device *dev = panel->dev;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+	if (ret < 0) {
-+		dev_err(dev, "failed to enable power supplies: %d\n", ret);
-+		return ret;
-+	}
-+
-+	msleep(20);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+	msleep(20);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 0);
-+	msleep(20);
-+
-+	ret = lg_lh500wx1_init(priv);
-+	if (ret) {
-+		gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+		regulator_bulk_disable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int lg_lh500wx1_unprepare(struct drm_panel *panel)
-+{
-+	struct lg_lh500wx1 *priv = to_lg_lh500wx1(panel);
-+	struct mipi_dsi_multi_context ctx = { .dsi = priv->dsi };
-+
-+	mipi_dsi_dcs_set_display_off_multi(&ctx);
-+	mipi_dsi_dcs_enter_sleep_mode_multi(&ctx);
-+	msleep(100);
-+
-+	gpiod_set_value_cansleep(priv->reset_gpio, 1);
-+	regulator_bulk_disable(ARRAY_SIZE(lg_lh500wx1_supplies), priv->supplies);
-+
-+	return 0;
-+}
-+
-+static const struct drm_display_mode lg_lh500wx1_mode = {
-+	.clock = (720 + 12 + 4 + 112) * (1280 + 8 + 4 + 12) * 60 / 1000,
-+	.hdisplay = 720,
-+	.hsync_start = 720 + 12,
-+	.hsync_end = 720 + 12 + 4,
-+	.htotal = 720 + 12 + 4 + 112,
-+	.vdisplay = 1280,
-+	.vsync_start = 1280 + 8,
-+	.vsync_end = 1280 + 8 + 4,
-+	.vtotal = 1280 + 8 + 4 + 12,
-+	.width_mm = 62,
-+	.height_mm = 110,
-+	.type = DRM_MODE_TYPE_DRIVER | DRM_MODE_TYPE_PREFERRED,
-+};
-+
-+static int lg_lh500wx1_get_modes(struct drm_panel *panel,
-+				 struct drm_connector *connector)
-+{
-+	return drm_connector_helper_get_modes_fixed(connector, &lg_lh500wx1_mode);
-+}
-+
-+static const struct drm_panel_funcs lg_lh500wx1_panel_funcs = {
-+	.prepare = lg_lh500wx1_prepare,
-+	.unprepare = lg_lh500wx1_unprepare,
-+	.get_modes = lg_lh500wx1_get_modes,
-+};
-+
-+static int lg_lh500wx1_probe(struct mipi_dsi_device *dsi)
-+{
-+	struct device *dev = &dsi->dev;
-+	struct lg_lh500wx1 *priv;
-+	int ret;
-+
-+	priv = devm_drm_panel_alloc(dev, struct lg_lh500wx1, panel,
-+				    &lg_lh500wx1_panel_funcs,
-+				    DRM_MODE_CONNECTOR_DSI);
-+	if (IS_ERR(priv))
-+		return PTR_ERR(priv);
-+
-+	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(lg_lh500wx1_supplies),
-+					    lg_lh500wx1_supplies, &priv->supplies);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to get supplies\n");
-+
-+	ret = drm_panel_of_backlight(&priv->panel);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get backlight\n");
-+
-+	/* keep the panel the bootloader left running until prepare() */
-+	priv->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_LOW);
-+	if (IS_ERR(priv->reset_gpio))
-+		return dev_err_probe(dev, PTR_ERR(priv->reset_gpio),
-+				     "failed to get reset gpio\n");
-+
-+	priv->dsi = dsi;
-+
-+	dsi->lanes = 4;
-+	dsi->format = MIPI_DSI_FMT_RGB888;
-+	dsi->mode_flags = MIPI_DSI_MODE_VIDEO;
-+
-+	ret = devm_drm_panel_add(dev, &priv->panel);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to register panel\n");
-+
-+	ret = devm_mipi_dsi_attach(dev, dsi);
-+	if (ret < 0)
-+		return dev_err_probe(dev, ret, "failed to attach to DSI host\n");
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id lg_lh500wx1_of_match[] = {
-+	{ .compatible = "lg,lh500wx1-sd03" },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, lg_lh500wx1_of_match);
-+
-+static struct mipi_dsi_driver lg_lh500wx1_driver = {
-+	.probe = lg_lh500wx1_probe,
-+	.driver = {
-+		.name = "panel-lg-lh500wx1",
-+		.of_match_table = lg_lh500wx1_of_match,
-+	},
-+};
-+module_mipi_dsi_driver(lg_lh500wx1_driver);
-+
-+MODULE_AUTHOR("Alexandre Hamamdjian <azkali.limited@gmail.com>");
-+MODULE_DESCRIPTION("LG LH500WX1-SD03 DSI panel driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 4455de340c34..00a8d51e888d 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -6424,34 +6424,6 @@ static const struct panel_desc_dsi boe_tv080wum_nl0 = {
- 	.lanes = 4,
- };
- 
--static const struct drm_display_mode lg_lh500wx1_sd03_mode = {
--	.clock = 67000,
--	.hdisplay = 720,
--	.hsync_start = 720 + 12,
--	.hsync_end = 720 + 12 + 4,
--	.htotal = 720 + 12 + 4 + 112,
--	.vdisplay = 1280,
--	.vsync_start = 1280 + 8,
--	.vsync_end = 1280 + 8 + 4,
--	.vtotal = 1280 + 8 + 4 + 12,
--};
--
--static const struct panel_desc_dsi lg_lh500wx1_sd03 = {
--	.desc = {
--		.modes = &lg_lh500wx1_sd03_mode,
--		.num_modes = 1,
--		.bpc = 8,
--		.size = {
--			.width = 62,
--			.height = 110,
--		},
--		.connector_type = DRM_MODE_CONNECTOR_DSI,
--	},
--	.flags = MIPI_DSI_MODE_VIDEO,
--	.format = MIPI_DSI_FMT_RGB888,
--	.lanes = 4,
--};
--
- static const struct drm_display_mode panasonic_vvx10f004b00_mode = {
- 	.clock = 157200,
- 	.hdisplay = 1920,
-@@ -6583,9 +6555,6 @@ static const struct of_device_id dsi_of_match[] = {
- 	}, {
- 		.compatible = "boe,tv080wum-nl0",
- 		.data = &boe_tv080wum_nl0
--	}, {
--		.compatible = "lg,lh500wx1-sd03",
--		.data = &lg_lh500wx1_sd03
- 	}, {
- 		.compatible = "panasonic,vvx10f004b00",
- 		.data = &panasonic_vvx10f004b00
+[Severity: Low]
+This fixes display clock reparenting breaking simple-framebuffer/simpledrm
+boot display.  Should it include:
 
--- 
-2.56.1
+  Fixes: 77f71730341e ("clk: tegra114: Initialize clocks needed for HDMI")
 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261225-tegra114-d=
+isp-clk-init-v1-1-4b676e0531b1@gmail.com?part=3D1
