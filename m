@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798172530;
-	b=rkNAvnDfqGdSJ9FNzrQQtUPJoUx4Z/HPBocr7JuoDeBcyY+53+n0slM0bAISFms7/1gM
-	 DOC3zyCgVM3XkAtIiEXAL0xbkI2lmv11wlGJqw/auXVqWjEic8o8lhoeZPgq4U0ZY/Ujr
-	 bvB9h6TkHtSinnaNk2VqffcITdWBhEMaTUvktxvkxmyXb0UBtyzbEXM2yRJCIk7Y+964i
-	 cGLzd1XZIU+ZxOWg756zjW+rx5gy/OAkMVT326fqwetYKiPVwHqCeNodCvZU4Tw+fP7vw
-	 PPskjhe1gpiFxAbnyZm1MrG/b1nCHkXS76dNTEK7Q/XFMMHqpKRGhssSY0DXyJi2e3w==
+	b=J8rUXFFuzXW6ZdhXR1I2RctT1Lxa27lj7+XKivq2Q0N4ah7Zf2SiuH6c705qMuWp7x5t
+	 4rAovu2v4KEmbcVtonVZuHCSzhRBvaH40wUR/SY0RZZLd9l62kB7ZVvTuyZPXcALiBNCi
+	 yzGB4qF9lSqB5nUjSXoaD7NOT5sH4b9UbTog3ykX2b9qBz8GK1DUqig7hHrLzudMCYqE/
+	 3DCQKQBVgDiafxRfelxsYI9sQnL4gJ78XR0zpIrSoCSzz+lFkc3H2fFfY2zTGdPO91vH4
+	 y2xY1M6JPORu6bfpK+WJ7gPBqS+KXF65kG8hMRUTbluCkzaOTK1XqWHMzayi9lATgqg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798172530;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9cmFSBIKHomm2rFni5q3HMGms/O02wo9XT7zWJVBcLE=;
-	b=PNgxak2dJf7bLQRyFUasKMEiKiEaU8xBUrHSib9TRIFTGLHn6g3cCTgm7Vo9kzQVkGns
-	 X1TL1udUcEEnTVcmC7dpY0JOTX18UM3dRKtGMmBh8aDYneArDJKwrbLmeGs69/HUp9Mp7
-	 xEWLbszdsSctMGq2HY/NV2WLEmut94iYtRQvJQXHzk4vzzzPrRiLFqu/0fyp0xCsqA1Ul
-	 s46GGPANgdZlJvO0rtXH8AtgYN8YJEOEBgT464IpRqO/o3NGlAvFrc0AtvlYjQ+jD21XV
-	 qszfBGNt7jGxzBCCLq83n5H0HAHsGXpgxyl2cdg/n/WsOC3u+05vLAxJcFGKplyLizA==
+	bh=kypSUk/l4ujdwE8i4UZSlzTvqAj2y1mTfHEyPgxJ8+E=;
+	b=VNV/U+F3oXt7gli0V+WngYLszXSFY5AWgmcPf6eUDn/PhFawxakXpRg5r8vk3ZLUbSW4
+	 SoGhiWNgkGTrKnJLKN1SF37UJ2hLEHS/EdgnC3YRUUKSMIuZugh20iqrI4awtu36i0re1
+	 Mef/aKTuN9tEGeDYbPjo281UtBQ7/cyqbhv9EmmlJ3e/4HGaW3joZRuWNsThjlsm9evQ3
+	 GnUS7G5H++eTkM5qwJENAnM0zeBrVwbdoKx7Eoe4wYxLgSRbyLaoNg+csLk1D9R9rHGvM
+	 QfB9MBsbMOAJOjteQ04PrQlaZQ5sXrBGjmgP3UJOVDkH/B4JJ11H5ziPV2LsZnfh89Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1TumBN4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTa22PkB;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 438D6606A6BE;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510CA606A6BC;
 	Fri, 25 Dec 2026 04:22:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1TumBN4
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTa22PkB
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798172530;
-	b=dqRz1qB+Ol78WQU620niIjb0jLtaYnVgDl536yWC03IlPN2rmx0wTq8HofwILwHqI/xy
-	 pGFDo+x+bNHeRfBSFb9tdp2ONVdRAR43S5pMmpgMebcWylf215suag/vFXy9PJhyk3JIY
-	 snkxVpNwQ9tHQrUeEaukVn6rm/G6f3fvHhDV7FYf0KAdIZROtssHZEio5FEGzZVJ59m5S
-	 pcS7VKMTCGgmYaisLJxBYg8d3Y5VclGUjHx39HJm9UxHNLOUPdiwuxoBS55Jni0GphuYv
-	 ophEEde+cLo5dJpEJ/QSt45dTkp37x3zq9W2xwWSbaYabejeYozweucZQEDgBPot+Ig==
+	b=a/qgIEi8H6kP3XQjX1LqY7LQIe/jgSTcEbO8c9VX1ce+LHC/22z8C1jIpZvLEXmuzIS7
+	 rLkpTyiAozxrlhEAcO/W6fvbAbTHRZ9ExQXZjdPAe17P9XX5rEgG2QpJ6dWpEXF5Fheqc
+	 LJjB4TKZ6LWd5qGyJ2fKaN5r2BiLKEy8HJkTA8txzIIjIaokCRt86Ea2C3bn4xvGn5GAt
+	 ovYwyAH2S4GDETRFtw/OkZtkwgdP9Gf7gqt2hbHi0vwuRvBPRc/qIXydHxOI3l3pCKfVn
+	 /6ZBWpJqPeMNE99yefQ8gD+L+enKD5NEll5cAa5wNBjHtZZxtIGt+nQcfHlcjJcuanw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798172530;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9cmFSBIKHomm2rFni5q3HMGms/O02wo9XT7zWJVBcLE=;
-	b=le9HPpKUlsXiucO0nTSRz0/hwjIiTDCw5rmCGJtJS7fcomLuptltehxE4RQDtPZ1rMiQ
-	 IbK6V03JKCruzyhuSq+ggUMyaVLz8PTCW+5P0KFCYga2FKE+9X/56MKmSjtcqFk/MPWpD
-	 341GZDpm6yYuk8InAutZYflC1jOHE/GqCXTQ+exZnlkv8n/02b33TOlZNfK/fbgUBdkqb
-	 701o/HNS58nZhJr/5zj5cISwqv4NES89cQspWNE8TwzGRPmpRFY87GwXjk3/oLGr7js5D
-	 fCAcnPKBaAUArf68pbcMVrhx8EQFAXv37fNbA60NE6X78IePk21ZNENjuV1NLQxrWTQ==
+	bh=kypSUk/l4ujdwE8i4UZSlzTvqAj2y1mTfHEyPgxJ8+E=;
+	b=2auTSkkMqgc7PQqIVRrD3c201jI5LepIK8q0PBaKNoKp/njPpdv3iwC2bvErhCatwCcf
+	 C5E9HScjEa905e125hN9mVSEwNE9sKVAq6dzXnbX9UV815xd+5c/GFxLvywePPgIHi7Co
+	 tJaQu2U1cc1q813dSHRjn3uVUHgsGrdm5EFixKJM8iQG9EPHroXnjd6eMtXc5SzAK+OI9
+	 inGSKkHmDyjieT+Zz7jrmdCTuzgYsARHU5kHvLSz5rQtDRk90x9j7QFUwOeyJ/uH+aSJT
+	 yF3pqiQcV/1tyX9vdscpxLqyGc0RzZv8KthyfJFUrbdqJ2qbdvrv2a9qEbd6fNLoKKw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id ACB0E1F00AE7;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4A45C1F000DB;
 	Fri, 25 Dec 2026 04:22:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798172530;
-	bh=9cmFSBIKHomm2rFni5q3HMGms/O02wo9XT7zWJVBcLE=;
+	bh=kypSUk/l4ujdwE8i4UZSlzTvqAj2y1mTfHEyPgxJ8+E=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=H1TumBN4NpzJ/Wu93zWFfTjgRpyOdRhHoukrZwS1k4m/esTogR9HIn76MhuOhFrKy
-	 3QUYdoZVbyqP/dOOqEyGjIA8iUvFrs4QCSdH0SpqtdnGfXLfhSAkzaawf/BXKRsR8O
-	 UjFhXgBIqsspsf28CcOQ9K6cDDFqIalRHdUEHDtmKCDkgDQHgdxNa5AHhxt2PZtIPf
-	 JmChxcTIHgGcY6rr8eBQfmgM38LvcoRppvqdiJvanV+Y8qVoZgabjJHuSfqzp36Fvc
-	 c+jQTCxGQCUHL79Z5hORCAvJfCNO77v0jZphaSJxAYq+ODgPbHYpovmbTnxGzbqr6n
-	 oRCRcQeCOuzrw==
+	b=BTa22PkBI7p2usb9CiAc/yrcDUJKbTLpHoxZ+qE2g+pBU/XM5VZIA9/TF+ny/khIX
+	 4EUa3y+HY5/6SR76uhe6mDPh4NtHIfQaxi1ajKh1GajdXekqrHpLJx/KByL8T8hRRM
+	 Nwo/TYU1CRlMUlETNSLwoEQCNUccdDh3tBYXYZHtSpUZGhlU/AqfZbV9nypF6FCY7Z
+	 6Ma0jdf6L3xsl8dnuFUrjmWPPmVbj0CaVfDb9q4QyxlfC5z0dI+XE5Y/NUgmn2VG67
+	 saA/x7s+A0NQ61VRoQdqH/DTFnPWVUv2v9YzTelu5caQantIEp/EHdXh1CU01uUNya
+	 HJXVywjJ5mjGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2EF9657807;
-	Fri, 25 Dec 2026 04:22:05 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A4AC8577FF;
+	Fri, 25 Dec 2026 04:22:04 +0000 (UTC)
 From: Dmitry Baryshkov via B4 Relay <devnull+dmitry.baryshkov.oss.qualcomm.com@kernel.org>
-Date: Fri, 25 Dec 2026 06:21:46 +0200
-Subject: [PATCH v3 09/16] drm/bridge-connector: let the bridges set up the
+Date: Fri, 25 Dec 2026 06:21:44 +0200
+Subject: [PATCH v3 07/16] drm/tegra: sor: set the panel orientation on the
  connector
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-drm-panel-orientation-v3-9-48775405e7c5@oss.qualcomm.com>
+Message-Id: <20261225-drm-panel-orientation-v3-7-48775405e7c5@oss.qualcomm.com>
 References: <20261225-drm-panel-orientation-v3-0-48775405e7c5@oss.qualcomm.com>
 In-Reply-To: <20261225-drm-panel-orientation-v3-0-48775405e7c5@oss.qualcomm.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -124,16 +124,16 @@ Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com, linux-sunxi@lists.linux.dev, 
  linux-tegra@vger.kernel.org, Romain TISSERAND <romain.tisserand@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1156;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1319;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=ZqNLQOypfD97eQ4xHWw+IpQ8jnt/9fa8GFLH+ULGUws=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLe9jY3/20/B66C/w6deXUJtQHATsDaEpTWdzf
- diUaUdWDLmJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay3vYwAKCRCLPIo+Aiko
- 1WhoB/9iBeCs2+kg45AixF9r+6Eky6FVanUzzHE0PE9uHskDQhMgQMWP+2VO9iXy/ENsX/4DhQJ
- pzMe4ucdJ0lmQlY5W5fiPPCccLH/V9fzjdhDN+fTewE16CN8bF4aEE9Stsmm+6/kJQsvIw2HU4x
- Gq/wWcXUpzPzq7cEpy1wmMU8jUsshPZipQKE8Gkqbujk+U9HRjWj5DAfwKgU5VjgKbtOMbnavAO
- NVYdT8piZztNJFFnmvjx4YnlO7ySXthsfH/RFCpWjYePRvMt6CuIdoa9nthY+j3MB7xQbzAdM6/
- op3IMVn9bic83qqJdzOAA3X0Q4fB9sebUwsJ7aCTHJZrHnMR
+ bh=kzhwdxCG9twj1+FVIrQCEBSSg6rmK/vcTU0xexTMpkA=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrLe9hpv0IyDAz9hyzyDZShyR7oVBJ0H9gO88OY
+ noLO1+ylNiJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCay3vYQAKCRCLPIo+Aiko
+ 1VJLB/9ws3RzkzyyBg2cTSqPl1iclDh4a3qWcVcV4ClYR44hGx5embleA2ovx0evWpvcy3ADbr4
+ 0rArO71Do7NdxLp3vhZuYH3w73/L9svTlrqzIPYnccZI8nwnfAIKGYrsV5Z/tPBvwelNROBY8oe
+ rhbj8IA/urCHOvV3sRKo+yAtAs7Wf2JFR7gpzQZT0ASL0FpfJb+lCTxC+Zfjv3m5e6ZES3x/0n6
+ 0qa6OqZd+2XnI45gwWnO0HdC4Ft9YGBG7X/b56sXVbpnk+oFrwcs9oQ/KoEye0ofqj9db4wu19b
+ /Ftav8cpKSQbZTVtk7hyBz4moX1zp+kNyTrSZC5m4gOpjFjU
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
 X-Endpoint-Received: by B4 Relay for
@@ -144,34 +144,37 @@ Content-Transfer-Encoding: 7bit
 
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-Call drm_bridge_chain_connector_init() once the connector is initialized,
-so that the bridges implementing the connector_init callback get to set
-up their part of it.
+The panel is used directly, without the panel bridge, so nothing sets
+its orientation on the connector apart from the workaround in the
+get_modes() of some panel drivers, which runs too late.
 
-The panel bridge is the first user: it is going to set the panel
-orientation from connector_init, replacing the panel-specific code in
-drm_bridge_connector.
+The error path does not clean up the connector, like the other error
+paths after drm_connector_init() in this function: struct tegra_sor
+outlives the bind and drm_mode_config_cleanup() destroys the connector.
 
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/gpu/drm/display/drm_bridge_connector.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/gpu/drm/tegra/sor.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/display/drm_bridge_connector.c b/drivers/gpu/drm/display/drm_bridge_connector.c
-index 2202e6044444..924a25d1f460 100644
---- a/drivers/gpu/drm/display/drm_bridge_connector.c
-+++ b/drivers/gpu/drm/display/drm_bridge_connector.c
-@@ -1141,6 +1141,10 @@ struct drm_connector *drm_bridge_connector_init(struct drm_device *drm,
- 		connector->polled = DRM_CONNECTOR_POLL_CONNECT
- 				  | DRM_CONNECTOR_POLL_DISCONNECT;
+diff --git a/drivers/gpu/drm/tegra/sor.c b/drivers/gpu/drm/tegra/sor.c
+index 061c5dbb738b..284cad3fc5de 100644
+--- a/drivers/gpu/drm/tegra/sor.c
++++ b/drivers/gpu/drm/tegra/sor.c
+@@ -3110,6 +3110,13 @@ static int tegra_sor_init(struct host1x_client *client)
+ 				 &tegra_sor_connector_helper_funcs);
+ 	sor->output.connector.dpms = DRM_MODE_DPMS_OFF;
  
-+	ret = drm_bridge_chain_connector_init(encoder, connector);
-+	if (ret)
-+		return ERR_PTR(ret);
++	err = drm_connector_set_orientation_from_panel(&sor->output.connector,
++						       sor->output.panel);
++	if (err < 0) {
++		dev_err(sor->dev, "failed to set panel orientation: %d\n", err);
++		return err;
++	}
 +
- 	if (panel_bridge)
- 		drm_panel_bridge_set_orientation(connector, panel_bridge);
- 
+ 	drm_encoder_init(drm, &sor->output.encoder,
+ 			 &tegra_sor_encoder_funcs_cleanup, encoder, NULL);
+ 	drm_encoder_helper_add(&sor->output.encoder, helpers);
 
 -- 
 2.47.3
