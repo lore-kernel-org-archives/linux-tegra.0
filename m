@@ -1,57 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557808;
-	b=e0O5Z06E1Y4P5cvyltyObOowAQIcTg2OYX0ZBTRXK0dXwJy6ky/dCaut5L9mcGclhEtY
-	 f81a6j+iXKvTKpZD/PXQ+LJaZgrJ4xJdaVpptYXW2JtOqHo+JZn0iVTeOLH81X+Wgynhz
-	 ZFtzWQ4T5IBrb3nhE0iaS/bJFN6SeBC22tznyBZXtKLUCD1FMwk+rVbq+8iqy7+cZ8UK8
-	 iNsYbulKYMPyABD/aZMdXEXHVp5rjIV8zOcJI0G2Bupp5zgKhjUUHWU57F6RI8LRW8vjR
-	 oIjLF7Wvaw8c8NCZP6WoE3F+p/P9jWJUEiduG4sk5JGtvcziqWHYssOKVf4XmjD2gQQ==
+	t=1798597023;
+	b=rYLuKqWyiOtXIWUXHPvftLLwHYAtxn9KpxNjvRSDB1Gh4FNVAuEw6cbeTjlrNOJqUUuY
+	 xK/F9x/jGCOEPfJwOyzCYqsg9KW+sht8IJa+y7q1nb3L2xtYnAnB3RP8zLUYKnCw3JFjX
+	 IbdiGumJ+HCQgfIWwxPOqmYTcF9qyn7e6s7xAHIzEGMnHjc2dF4PvniijNo758gvQb40n
+	 TOlIHmtkhUbZKvAjcIWnKb0P0SGQUZ3GDnS0fL+RrZFuE5k0k0ktIQJ2yiwbv2gKUksk8
+	 dJCxtPDyPh6q0eR69v/1dmnUJdtFq4nzMiF9QodwgRpRHSF7u8tZP56xD4+lNyzX/Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557808;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=XQzKLjGCNrQ0WuuS2X8/n/ihnsclk9KIvRT7XD61f6M=;
-	b=Zu15cdmnimtTgPfeJou6Q5yAglvePvCdu7B+kEI1aOPRAgwcHgSzIKggMs2KCUEQU0wO
-	 ACwAJL6b9NOsL7BcM9WB4OoCdHXjiGv+jaNqH/rw5WGIpjC3NigpUQKTKhqrICUa2PEy7
-	 u86l9mZcVALMerNwKG1e1UewR3CgrsG24b45oXmTW8rg9cHvbbdf6q4HIuAOXbUyX62d7
-	 8GCN6GELYm6JtUiqEgb7Ul6umm4QhgQNYZqxdn6xxLaEobdN96/ic/Ule/KVmfbGakHwd
-	 dILLGRkF9vp6wVPCmWcBGCBIXQqZS+gbk6nVjmpRRdQJ9CKVJRdtTpu3H9Hfzy6hwbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798597023;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4i02GsqTreUCc/v7UvZJQoLs1kcU6TyaG//iVdZnLC8=;
+	b=oyIB2zs3lHs+3/BLlvWIMov1BVFuQj06QsFZaCUkfZ5LlSdFl53AQvRpBr/zc99J+sgO
+	 hvy1B06yzs+qZzV6UfOboALXSwUfxupBHhoxNkQmSiXwiqvMdx/ytVk4Ng/O53k6fmJtH
+	 liZfMBmC2ZK0h73iChGYVhADBik5z71MRuFs9oHM/0Vov37h+ZQaIFR4ki2QL94g3nJjx
+	 Wcp4JWAedog6DhEDzhcDTySOoxpto+Aru27UIdfVNfJbYHHecO67/YeMsUs15yQxfJfSy
+	 oA5og2/f5GG6c8VfVomC3bZInkuHuXFKz9so1OrNBUFEYnlXJ1DX3+KcGf/RPNCRvlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IymOgo1h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ydW2khkp;
+	arc=none smtp.remote-ip=115.124.30.119
+Received: from out30-119.freemail.mail.aliyun.com (out30-119.freemail.mail.aliyun.com [115.124.30.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C0D0606A31F;
-	Tue, 29 Dec 2026 15:23:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 363EE606A31F;
+	Wed, 30 Dec 2026 02:17:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 363EE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IymOgo1h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DA0E1F000D9;
-	Tue, 29 Dec 2026 15:23:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798557807;
-	bh=XQzKLjGCNrQ0WuuS2X8/n/ihnsclk9KIvRT7XD61f6M=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IymOgo1h2f+aW0KGKZee+lr2nPrn6zHCR/LGNtWDdYkvziAb1E858dKHkFUj7dc3W
-	 jQNMl82VtrHHSjDyCLByi6+GIlM7xh+4vT575P8MuKlghkeHEWX2UN9st7uKKiywdR
-	 R3VoUTn2GqbuKmIhR3ONhrQDHeUHiPf1vE5UiozAwVaisruOStMzRLxSP0G1JyOVFo
-	 MmZqncd+qJ231Q0xUnhdzQc6JqiyJuytB7y7SGQV9VrT+R3Um9RXbdeGKqUDfoG/Hh
-	 z239quHEKVReyV3Lo2zP5gVIwBAJgboob1CZbBICqNJNu1pi2XTO4nBv0oBRt/KbM/
-	 Y1A1MT/ETO56w==
-Message-ID: <sashiko-outbox-291719@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 01/29] dmaengine: add tasklet-backed channel BH
- helpers
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Allen Pais" <allen.lkml@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-amlogic@lists.infradead.org, imx@lists.linux.dev, linux-arm-msm@vger.kernel.org, linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <597cef7c85ab46983cafdf311b9684727d5de66c.1798555165.git.allen.lkml@gmail.com>
-References: <cover.1798555165.git.allen.lkml@gmail.com>
- <597cef7c85ab46983cafdf311b9684727d5de66c.1798555165.git.allen.lkml@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=ydW2khkp
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1798597019; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=4i02GsqTreUCc/v7UvZJQoLs1kcU6TyaG//iVdZnLC8=;
+	b=ydW2khkp04whuv2bHpdHXFKgmw2M6NnInJOrsp1P6eolDjfexI/eMkxs9jlQt7LZijMCpKZ/orqNAmAAnxd5HDPmKq93+hvUYRxs7TtS6kPh/+r5Ss06I9qOrHep2+Y3Bqt4TprjTnHmkCjl/sd+wvy+zTDFtCRr2v17EYeZ1gg=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R791e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=11;SR=0;TI=SMTPD_---0XJ3rkfY_1798597008;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XJ3rkfY_1798597008 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 30 Dec 2026 10:16:59 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: Andi Shyti <andi.shyti@kernel.org>,
+	Laxman Dewangan <ldewangan@nvidia.com>
+Cc: Dmitry Osipenko <digetx@gmail.com>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>,
+	Akhil R <akhilrajeev@nvidia.com>,
+	Kartik Rajput <kkartik@nvidia.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>,
+	linux-i2c@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: Re: [PATCH v3] i2c: tegra: Fix HS mode clock calculations
+Date: Wed, 30 Dec 2026 10:16:46 +0800
+Message-ID: <20261230021646.95692-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-287952@kernel.org>
+References: <sashiko-outbox-287952@kernel.org>
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -61,55 +69,38 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:23:26 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: k3-udma: udma_probe() mutates internal dma_chan
-  bh_work_fn
---
+Hi Andi, Akhil,
 
-commit 74c0c61dfe531124b75b98992873c8e6785dc7ed
-Author: Allen Pais <allen.lkml@gmail.com>
+Regarding the Medium raised in this thread about HS master-code SCL:
+the 457.7 kHz and 412.1 kHz figures are nominal values computed from the
+requested clk_rate, not the actual post-rounding div_clk. clk_set_rate()
+does not guarantee an exact rate, or rounding down, so those numbers alone
+do not show that the master code exceeds 400 kHz on real hardware.
 
-dmaengine: add tasklet-backed channel BH helpers
+For Tegra256, Akhil confirmed that the controller uses a fixed 208 MHz
+clock. The HS request for 238 MHz therefore cannot raise div_clk above
+208 MHz, and with the Fast-mode factor of 520 the master code is 400 kHz,
+not 457.7 kHz.
 
-This commit introduces tasklet-backed channel bottom-half helpers
-(dmaengine_init_bh(), dmaengine_schedule_bh(), and dmaengine_kill_bh())
-and converts virt-dma and its direct callers from the private virt-dma
-tasklet to the new API.
+For Tegra264, Akhil's actual configuration is PLLP_OUT0 = 202.5 MHz with
+clock-divisor field 3, i.e. divide-by-4, giving 50.625 MHz. Both the Fast
+request (52.8 MHz) and the HS request (54.4 MHz) round to that same
+50.625 MHz controller clock, which gives about 383.5 kHz with the default
+Fast divisor, again within the Fast-mode limit.
 
-> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> index 78a67cb9d6e00..14cf34dbe279c 100644
-> --- a/drivers/dma/ti/k3-udma.c
-> +++ b/drivers/dma/ti/k3-udma.c
+Capping non_hs_mode would change the calibrated non-HS divisor and still
+could not guarantee the limit if the actual clock rounds up. The relevant
+quantity is the post-rounding controller clock, which is what Akhil's
+configurations describe; that is why non_hs_mode is intentionally left
+unchanged.
 
-[ ... ]
+Akhil, could you confirm these clock configurations and, if you agree
+with v3, give your Acked-by as Andi requested?
 
-> @@ -5627,8 +5627,8 @@ static int udma_probe(struct platform_device *pdev)
->  		if (!uc->name)
->  			return -ENOMEM;
->  		vchan_init(&uc->vc, &ud->ddev);
-> -		/* Use custom vchan completion handling */
-> -		tasklet_setup(&uc->vc.task, udma_vchan_complete);
-> +		/* Override the default vchan completion handler */
-> +		uc->vc.chan.bh_work_fn =3D udma_vchan_complete;
->  		init_completion(&uc->teardown_completed);
->  		INIT_DELAYED_WORK(&uc->tx_drain.work, udma_check_tx_completion);
->  	}
+Reference (Akhil's configurations):
+https://lore.kernel.org/linux-i2c/20261126121713.57082-1-akhilrajeev@nvidia.com/
 
-[Severity: Low]
-Should udma_probe() avoid writing directly to the internal
-struct dma_chan bh_work_fn field?
-
-vchan_init() hardcodes vchan_complete via dmaengine_init_bh(), which
-rejects a second call with WARN_ON(chan->bh_work_initialized). Directly
-assigning bh_work_fn bypasses that API, skips WRITE_ONCE() pairing with
-READ_ONCE(chan->bh_work_fn), and couples k3-udma to the internal BH layout.
-
-A vchan_init() variant accepting a custom callback, or a dmaengine helper
-to override it, would keep callers on the public API.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798555165.gi=
-t.allen.lkml@gmail.com?part=3D1
+Best regards,
+Jiangtian
