@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798731637;
-	b=pVtj04f0CBfwOXmUtlmoscs203NrrjQn0xig01EgQc93izmhDziLA9Q4wgb/rLO3CLmK
-	 4VyNP+13yUqdReZ9D20oJceyaTm+Jd/TjUW3aLIA4+BtT15DfilzRxYA9wHPhdZK6HNQ6
-	 UbVyI4P0ED+Rqhs9jWucFCVJ9kJtT+61hzezD/pQqs+jo/XqIrXPmgA3Opchs0dmI68UZ
-	 VLSioaNQbJ+i5um7uSg0zdmoeraH8aPW4ut1DlQlBhtSovTkiRKtOW5IBusJSGDduTQ43
-	 CsSmcgX7zY11hfwGg4AY91a8EHCELg/pQb4VG6+5LuKMHHTgYE95CY4wCEf6EwS0Pxg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798731637;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=5//i3ol8CLYjP5i58ZqZ81tDRvBWjGHx7C0Te84H7hY=;
-	b=J8hcr0hdam9d/Uc3XjTOfUrf8lH7ACu76u5Lnm4ayKc2Y1rtmslLmLRpeqXAXF4kVs1D
-	 RuSLwCzp7KHNzJWSJFuhA0ymEHcQfmrmrPnRWqO4KBkGMGAbdQnrqypDpyNHc4FazIe+g
-	 OWJdsqs16yXJeW7LS61/gmeiKYbSPCub2j2sqDBa8QSNS2sh0QjV7g+KFPu3UknATXfxo
-	 z2unWjWnA7yAvXehRGC7ITMVXYEi29Lo5tG0/UIEfLZCMbRNCcY3GGUfDOx6uCiVtUx2R
-	 7XjpAeeD9RQBNM2AuNfbWqmtSgcJlEh+4d24qwFRpS0Ja/wuUom/7wx+RTb4qmHF9QQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yDKqXXvK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (unknown [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798732476;
+	b=r+bxieGW4dgsIbzp+uaNTmzdZDZfX3zgfNF58UJgegJu/O16PKmZRPiMjfYxQKI2UTSm
+	 nYG+Mm9aHcGLyqLmJCBXg6vrCuPMavUsiss4QSiheVrGr8yUtK2govW2oDSDlWtJppm+q
+	 kl3fxIEZZllV2Rue2K7/wzM8NXY3cDiNSm3Au18hEu8HM1O+wcqFIsQLbzkiRAw7OqpKI
+	 2fbMOcYfxJOAopdXleg+5ksXzemwYmXuhOJkTwECm4o5R+ST8HM+y6AOh4104HrTkI2aW
+	 8QILdCJoRPaJ81mW+HAtYoa/X/ZWRdPBpaaRlgX335RwmkfDaJbjse/aH+f5Pj0xzrg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798732476;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=g4hhzMoCO2rqJL3qDvfh2Q5eqGNEabmPy0xRaHqeh0g=;
+	b=fBJPn4F1Ta1O7w0jAhAdb+wsyzx18VlnUjn/fVWJln5wF9thAFoLHaUQsufgKZiR8L4D
+	 03efteh9NBx6rtre1ddGvOxdGGySH7P85LpgprdR1t1sa7H5pRmstk4PRFgP/XNk2NPgC
+	 +RZrcW38od6+CHUKLM/9cYiyuXUdM4ZrEcZSV3OXMQUm5GZp7ItZnKjIqhZDyZI0No4kS
+	 +MWSaDiaRWFtzLydlrEiKSrvJqsg/4jx6XtQf/I6SXmPlYZdDPiaBSFSXq1DujKRbAa2J
+	 tFXLG6LS2vgXydb2aVlFHC8Vkp3bxUmuYSq015cjcbqtccK7AqD6j+iZh6wE4zT+QBQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eo8L82Ai;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84A64606A688
-	for <linux-tegra@vger.kernel.org>; Thu, 31 Dec 2026 15:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84A64606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F857606A31F
+	for <linux-tegra@vger.kernel.org>; Thu, 31 Dec 2026 15:54:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yDKqXXvK
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bf49fea8a8so3646365e9.0
-        for <linux-tegra@vger.kernel.org>; Thu, 31 Dec 2026 07:40:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798731635; cv=none;
-        d=google.com; s=arc-20260327;
-        b=anxDJwrpHN5nVmd0K80+F2Zfd2a75d2hrofuXBrxciFKxh+LCdf16L0NEGsrLzGgbK
-         HQYRpz4IexxnuE5TmUs3ePTI+FvQnb0n3HBiECPMviSoHP1HPzAGmPw92Kv961pbWGPL
-         CoxJDmSsNmUiCIPHVpGvTOvAGhcqspfw/R1gNEKIjLVlE/YnyTN65n7DcE4oksEoGT43
-         sU3KVO/dzDS7cYMOu6+rhq3jVl0aQoxMbmClvcMDPIfJwxBS4aExDRagLZalKIKTQrZ1
-         2IcmHSKl4tciWF82bcPG/FpN9Jd5gD4Fm6Fj//aK26N9yuPbPoG4+kxQy1CED+BsKFmZ
-         Zu7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=5//i3ol8CLYjP5i58ZqZ81tDRvBWjGHx7C0Te84H7hY=;
-        fh=JmFjrEgrenxECzvUyTNT6DfTVKaK4QBcV0fR4EI5I84=;
-        b=PaqRWKJx709z/epwZ81jJ1O/bmgf4ltZoOwU+CvVg6uvwbu7FdEK7rWUPLYyVTDzvl
-         cl80FcsXZptYOn1uymugi4vto89jCcQFtyBoYBdwxlLmpVTj1xZj7/wLUBUHJIV180bb
-         i1iekFWYCR1JOTlKmJ/VuJpK2xp1S8S6iYwdF2RhSK9Ejxdo5B9PP6vKvkUrvIG8/S/Y
-         mYGCVd/nv4q/szDq1xZqMPUCoTseJF+QXReFblqe22iGxawMXLQgDzwi2Bl9sOn0b8FZ
-         nm7ExlZnhh6jAhQEWkxnYBaghNsq2MYRk5gtubGhT1dTmlobkUHZbAVy04Tnq08kQWpQ
-         EcaA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798731635; x=1799336435; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5//i3ol8CLYjP5i58ZqZ81tDRvBWjGHx7C0Te84H7hY=;
-        b=yDKqXXvKVZ1eyPjIoC4+qwcq06rZ2jq3jCG43iU4RICuD5RAgTAIkdhNJxgit6L7GF
-         LLUp0REA86M8Wo0ymqnvqjRxEecDX8XHrj2C6nxkHaTCU2+NvSvsjh5MoCgWD0qXF0L0
-         r8aeumSqSUzu9vOo2rmfXl1KhasNFIFQWjYLC3UiTgQ2jsqHUWEsSPTkshjc1QcaIMPu
-         3ey7iu9GThyk2PQnMqFUDFgvJ7yuTPf+MQxEumCDkAqTC2/HXTLtiXEFeMBcrSC6hk74
-         XSBa04rKemfu6qwB7FldOoyIodTmHCUbQOtghmggAoHE6raNEK/7C3iuUJOy8NQZVi6u
-         yrFQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798731635; x=1799336435;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5//i3ol8CLYjP5i58ZqZ81tDRvBWjGHx7C0Te84H7hY=;
-        b=PscmNrJgZb3l475iPl/Aow7HoHK1jLseVlJCEQVj5VgjUAojF/69/28aJLrkefYfzX
-         HGau4RzVmtDTzNy7KqjTmxmaEGk8xv+cCtR/jULdBUIrBd9degn1DWfoU20jXIbDHfSJ
-         FPmKHnq7dxjNeA94CWoNJsJ9uSU8/a8FSF169W5mTU2X6IuHidnjJVLdKLmUX9OnWOhl
-         3Y0JpfXsxTVRrYp7MyKv/p5phaemx8EADcMDT+7womvJIgtIH/wsRCdde+ZBZsPWJLpf
-         ohRa0q+FFZGXfjRTuLh2tNXsCqIFxWly1LeKoAwZtEcdJM2QLwXn2QBrBw+YsmlhCPAC
-         FAYg==
-X-Forwarded-Encrypted: i=1; AL+hErHGIPw9pjkXuJ+M84paQXHEUZot1V8pduaof01VVDn3UaYZ5q4ZQvAJRLTWknSz6RznVPHrwWNwEqQjXw==@vger.kernel.org
-X-Gm-Message-State: AB4q+uFacy5l857/zHzqKE13friuTO+4PNaI4ip07o+Edp1oQwlmnQGs
-	1rNTM+sn26kZoLoU5ikkuas6puRdaIEXNRhjsenvnUhbXQpPuE6RxHWRReZSseGItO66Gj8k+WE
-	YGDlRqKJ6z1Vkkd394OFd07rRB/GvtVk=
-X-Gm-Gg: AZFdTZfofqZe+ZATv6d3bHya0ZOyWQRMbPeiUlrPODAbUWLapwTDeCuHHfvqjrYmxtm
-	cOIhtzDVciM6av7a2aafVX+j9ZHRjov2zht6i3j98K52gVNSxVoaML7bqjFJDyH2K6Woe9E10/h
-	6ueLjpt/se0mr2prHK0H403XsdpiPzm51adU9BZKbnZZXHL9cNaFIitvcVxz/RDR24Z6fwykKeU
-	/yJBatCwEdvCQsQQO4nBdtOGAQxLvT5CaemJ3g8peqLzvGh4aFw8Je5MUCvOomWB0ywbcdAV5rN
-	MrPLLkMOkF21e8tNTh8yYlw3y3Fdec4pICErBhuQOVTTBAOm6P1sEyzP8PgWo7Jpsu07LxP3rYS
-	H0L5zUk+DTJmnbhCNTM8Mwjj/d2fN+YQIEFmvROsGMI1UPi/Mg7uE6m6X0gUvyh9fleK/TWU8yC
-	QiclMEGD0W2yuVQSAq
-X-Received: by 2002:a05:600c:a0a:b0:4bd:a2c5:1baa with SMTP id
- 5b1f17b1804b1-4bdcf8abc58mr485326255e9.14.1798731634969; Thu, 31 Dec 2026
- 07:40:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Eo8L82Ai
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFB851F000C4;
+	Thu, 31 Dec 2026 15:54:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798732475;
+	bh=g4hhzMoCO2rqJL3qDvfh2Q5eqGNEabmPy0xRaHqeh0g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Eo8L82AintJ7sH+DJzNV8HjBfbFktKPu5JPPavac3nJEhM1GOTyWkgl67wlbLTEHj
+	 2hUotnc45YAoSH/a+HlNIARzZQHEv5ZK05d4Gmhxyxm9bSzK5NW6zvTWnBGx6wQekQ
+	 jWbgjZ3MhCOOIiejjA/av5Xjwbuua6K8DxPrwnSZ3Z3ogJhldkR4r6BmungiQUgy+X
+	 20FG05ME1v54JMm5arByI/81+ix+LT3hpUF9rHEfX3H+qW4gu+1DN/oA9Sq/9nJ3Us
+	 em9nvQHd0DuoNdhPU7JPiFKBoHvajtw2r4blOAMUoIs+HpLzcm23OOqfRbPJG9+Ue4
+	 iiHzIYGWjszZg==
+Message-ID: <sashiko-outbox-294082@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] staging: nvec: balance I2C slave clock and IRQ teardown
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Akshat Tiwari" <tiwariakshat578@gmail.com>
+Cc: linux-tegra@vger.kernel.org
+In-Reply-To: <CAMXf-7=q1ekbuY4Su1K5um1Fwqqjuenhx-dG1=xyBeQKNjJFCg@mail.gmail.com>
+References: <CAMXf-7=q1ekbuY4Su1K5um1Fwqqjuenhx-dG1=xyBeQKNjJFCg@mail.gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -102,357 +59,316 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Akshat Tiwari <tiwariakshat578@gmail.com>
-Date: Thu, 31 Dec 2026 21:10:22 +0530
-X-Gm-Features: Aa3M54rVL7ZAP_H-YR9emQ-g61BrEhU5-S5ZPaOkEQ_zgwnlhpOvguww7U4dIQY
-Message-ID: <CAMXf-7=q1ekbuY4Su1K5um1Fwqqjuenhx-dG1=xyBeQKNjJFCg@mail.gmail.com>
-Subject: [PATCH] staging: nvec: balance I2C slave clock and IRQ teardown
-To: marvin24@gmx.de
-Cc: ac100@lists.launchpad.net, linux-tegra@vger.kernel.org, 
-	gregkh@linuxfoundation.org, linux-staging@lists.linux.dev
-Content-Type: multipart/mixed; boundary="000000000000263e1b0663efd8d1"
+Date: Thu, 31 Dec 2026 15:54:35 +0000
 
---000000000000263e1b0663efd8d1
-Content-Type: text/plain; charset="UTF-8"
+Thank you for your contribution! Sashiko AI review found 7 potential
+issues to consider:
+- [High] staging: nvec: malformed Signed-off-by trailer missing angle
+  brackets
+- [Medium] staging: nvec: unused nvec_reset_transfer_state() when
+  PM_SLEEP is disabled
+- [Medium] staging: nvec: nvec_write_sync() leaks last_sync_msg on async
+  write failure
+- [Medium] staging: nvec: premature free of active TX msg on remove
+  while IRQ enabled
+- [Medium] staging: nvec: TOCTOU lost rx_work wakeup in
+  nvec_rx_completed()
+- [Medium] staging: nvec: up to 5s suspend stall in nvec_suspend()
+- [Low] staging: nvec: unnecessary sync_write_lock on input events in
+  nvec_dispatch()
+--
 
-Hi,
+commit d47ebf8e81cef40b347fc30855a9d2bd7b7739c9
+Author: Akshat Tiwari <tiwariakshat578@gmail.com>
 
-Please find attached my patch for the NVIDIA NVEC driver.
+> staging: nvec: balance I2C slave clock and IRQ teardown
+>
+> Hi,
+>
+> Please find attached my patch for the NVIDIA NVEC driver.
+>
+> The patch improves I2C slave clock and IRQ handling during
+> initialization, suspend, resume, and device removal. It also handles
+> pending write operations and cleans up queued messages during
+> shutdown.
+>
+> The patch is also available on my GitHub fork:
+>
+> https://github.com/akshatsmokesweed/linux/tree/nvec-remove-teardown
+>
+> The branch is based on upstream commit:
+> f69035c81d74357401522b7e4275fa6d7f482a85
+>
+> Signed-off-by: Akshat Tiwari tiwariakshat578@gmail.com
+>
+> Regards,
+> Akshat Tiwari
 
-The patch improves I2C slave clock and IRQ handling during
-initialization, suspend, resume, and device removal. It also handles
-pending write operations and cleans up queued messages during
-shutdown.
+[Severity: High]
+The Signed-off-by trailer is missing angle brackets around the email
+address.  It should be:
 
-The patch is also available on my GitHub fork:
+  Signed-off-by: Akshat Tiwari <tiwariakshat578@gmail.com>
 
-https://github.com/akshatsmokesweed/linux/tree/nvec-remove-teardown
+> diff --git a/drivers/staging/nvec/nvec.c b/drivers/staging/nvec/nvec.c
+> index 7f3b39e7a5895..b3f3f6a886b6c 100644
+> --- a/drivers/staging/nvec/nvec.c
+> +++ b/drivers/staging/nvec/nvec.c
 
-The branch is based on upstream commit:
-f69035c81d74357401522b7e4275fa6d7f482a85
+[ ... ]
 
-Signed-off-by: Akshat Tiwari tiwariakshat578@gmail.com
+> @@ -298,38 +330,79 @@ int nvec_write_sync(struct nvec_chip *nvec,
+>  		    const unsigned char *data, short size,
+>  		    struct nvec_msg **msg)
+>  {
 
-Regards,
-Akshat Tiwari
+[ ... ]
 
---000000000000263e1b0663efd8d1
-Content-Type: application/octet-stream; name="nvec-teardown-fix.patch"
-Content-Disposition: attachment; filename="nvec-teardown-fix.patch"
-Content-Transfer-Encoding: base64
-Content-ID: <f_mybqcg220>
-X-Attachment-Id: f_mybqcg220
+> +	spin_lock_irqsave(&nvec->sync_write_lock, flags);
+> +	reinit_completion(&nvec->sync_write);
+> +	pending =3D (data[1] << 8) + data[0];
+> +	nvec->sync_write_pending =3D pending;
+> +	nvec->sync_write_status =3D -EINPROGRESS;
+> +	nvec->last_sync_msg =3D NULL;
+> +	spin_unlock_irqrestore(&nvec->sync_write_lock, flags);
+> +
+> +	ret =3D nvec_write_async(nvec, data, size);
+> +	if (ret) {
+> +		spin_lock_irqsave(&nvec->sync_write_lock, flags);
+> +		if (nvec->sync_write_status =3D=3D -EINPROGRESS) {
+> +			nvec->sync_write_pending =3D 0;
+> +			nvec->sync_write_status =3D ret;
+> +		}
+> +		spin_unlock_irqrestore(&nvec->sync_write_lock, flags);
+> +		goto out_unlock;
+>  	}
 
-ZGlmZiAtLWdpdCBhL2RyaXZlcnMvc3RhZ2luZy9udmVjL252ZWMuYyBiL2RyaXZlcnMvc3RhZ2lu
-Zy9udmVjL252ZWMuYwppbmRleCA3ZjNiMzllN2E1ODkuLmIzZjNmNmE4ODZiNiAxMDA2NDQKLS0t
-IGEvZHJpdmVycy9zdGFnaW5nL252ZWMvbnZlYy5jCisrKyBiL2RyaXZlcnMvc3RhZ2luZy9udmVj
-L252ZWMuYwpAQCAtMjQwLDYgKzI0MCwyNiBAQCBzdGF0aWMgdm9pZCBudmVjX2dwaW9fc2V0X3Zh
-bHVlKHN0cnVjdCBudmVjX2NoaXAgKm52ZWMsIGludCB2YWx1ZSkKIAlncGlvZF9zZXRfdmFsdWUo
-bnZlYy0+Z3Bpb2QsIHZhbHVlKTsKIH0KIAorc3RhdGljIHZvaWQgbnZlY19hcGlfcHV0KHN0cnVj
-dCBudmVjX2NoaXAgKm52ZWMpCit7CisJaWYgKGF0b21pY19kZWNfYW5kX3Rlc3QoJm52ZWMtPmFw
-aV91c2VycykpCisJCXdha2VfdXBfYWxsKCZudmVjLT5hcGlfd2FpdCk7Cit9CisKK3N0YXRpYyBi
-b29sIG52ZWNfYXBpX2dldChzdHJ1Y3QgbnZlY19jaGlwICpudmVjKQoreworCXVuc2lnbmVkIGxv
-bmcgZmxhZ3M7CisJYm9vbCBhY3RpdmU7CisKKwlzcGluX2xvY2tfaXJxc2F2ZSgmbnZlYy0+dHhf
-bG9jaywgZmxhZ3MpOworCWFjdGl2ZSA9IGF0b21pY19yZWFkKCZudmVjLT5pMmNfc3RhdGUpID09
-IE5WRUNfSTJDX0FDVElWRTsKKwlpZiAoYWN0aXZlKQorCQlhdG9taWNfaW5jKCZudmVjLT5hcGlf
-dXNlcnMpOworCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsK
-KworCXJldHVybiBhY3RpdmU7Cit9CisKIC8qKgogICogbnZlY193cml0ZV9hc3luYyAtIEFzeW5j
-aHJvbm91c2x5IHdyaXRlIGEgbWVzc2FnZSB0byBOVkVDCiAgKiBAbnZlYzogQW4gbnZlY19jaGlw
-IGluc3RhbmNlCkBAIC0yNTgsMjAgKzI3OCwzMiBAQCBpbnQgbnZlY193cml0ZV9hc3luYyhzdHJ1
-Y3QgbnZlY19jaGlwICpudmVjLCBjb25zdCB1bnNpZ25lZCBjaGFyICpkYXRhLAogCXN0cnVjdCBu
-dmVjX21zZyAqbXNnOwogCXVuc2lnbmVkIGxvbmcgZmxhZ3M7CiAKKwlpZiAoIW52ZWNfYXBpX2dl
-dChudmVjKSkKKwkJcmV0dXJuIC1FU0hVVERPV047CisKIAltc2cgPSBudmVjX21zZ19hbGxvYyhu
-dmVjLCBOVkVDX01TR19UWCk7CiAKLQlpZiAoIW1zZykKKwlpZiAoIW1zZykgeworCQludmVjX2Fw
-aV9wdXQobnZlYyk7CiAJCXJldHVybiAtRU5PTUVNOworCX0KIAogCW1zZy0+ZGF0YVswXSA9IHNp
-emU7CiAJbWVtY3B5KG1zZy0+ZGF0YSArIDEsIGRhdGEsIHNpemUpOwogCW1zZy0+c2l6ZSA9IHNp
-emUgKyAxOwogCiAJc3Bpbl9sb2NrX2lycXNhdmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsKKwlp
-ZiAoYXRvbWljX3JlYWQoJm52ZWMtPmkyY19zdGF0ZSkgIT0gTlZFQ19JMkNfQUNUSVZFKSB7CisJ
-CXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsKKwkJbnZlY19t
-c2dfZnJlZShudmVjLCBtc2cpOworCQludmVjX2FwaV9wdXQobnZlYyk7CisJCXJldHVybiAtRVNI
-VVRET1dOOworCX0KIAlsaXN0X2FkZF90YWlsKCZtc2ctPm5vZGUsICZudmVjLT50eF9kYXRhKTsK
-IAlzcGluX3VubG9ja19pcnFyZXN0b3JlKCZudmVjLT50eF9sb2NrLCBmbGFncyk7CiAKIAlzY2hl
-ZHVsZV93b3JrKCZudmVjLT50eF93b3JrKTsKKwludmVjX2FwaV9wdXQobnZlYyk7CiAKIAlyZXR1
-cm4gMDsKIH0KQEAgLTI5OCwzOCArMzMwLDc5IEBAIGludCBudmVjX3dyaXRlX3N5bmMoc3RydWN0
-IG52ZWNfY2hpcCAqbnZlYywKIAkJICAgIGNvbnN0IHVuc2lnbmVkIGNoYXIgKmRhdGEsIHNob3J0
-IHNpemUsCiAJCSAgICBzdHJ1Y3QgbnZlY19tc2cgKiptc2cpCiB7CisJc3RydWN0IG52ZWNfbXNn
-ICpyZXNwb25zZTsKKwl1bnNpZ25lZCBsb25nIGZsYWdzLCB3YWl0ZWQ7CisJdTE2IHBlbmRpbmc7
-CisJaW50IHJldDsKKworCWlmICghbnZlY19hcGlfZ2V0KG52ZWMpKQorCQlyZXR1cm4gLUVTSFVU
-RE9XTjsKIAltdXRleF9sb2NrKCZudmVjLT5zeW5jX3dyaXRlX211dGV4KTsKIAorCWlmIChhdG9t
-aWNfcmVhZCgmbnZlYy0+aTJjX3N0YXRlKSAhPSBOVkVDX0kyQ19BQ1RJVkUpIHsKKwkJcmV0ID0g
-LUVTSFVURE9XTjsKKwkJZ290byBvdXRfdW5sb2NrOworCX0KKwogCWlmIChtc2cpCiAJCSptc2cg
-PSBOVUxMOwogCi0JbnZlYy0+c3luY193cml0ZV9wZW5kaW5nID0gKGRhdGFbMV0gPDwgOCkgKyBk
-YXRhWzBdOwotCi0JaWYgKG52ZWNfd3JpdGVfYXN5bmMobnZlYywgZGF0YSwgc2l6ZSkgPCAwKSB7
-Ci0JCW11dGV4X3VubG9jaygmbnZlYy0+c3luY193cml0ZV9tdXRleCk7Ci0JCXJldHVybiAtRU5P
-TUVNOworCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5zeW5jX3dyaXRlX2xvY2ssIGZsYWdzKTsK
-KwlyZWluaXRfY29tcGxldGlvbigmbnZlYy0+c3luY193cml0ZSk7CisJcGVuZGluZyA9IChkYXRh
-WzFdIDw8IDgpICsgZGF0YVswXTsKKwludmVjLT5zeW5jX3dyaXRlX3BlbmRpbmcgPSBwZW5kaW5n
-OworCW52ZWMtPnN5bmNfd3JpdGVfc3RhdHVzID0gLUVJTlBST0dSRVNTOworCW52ZWMtPmxhc3Rf
-c3luY19tc2cgPSBOVUxMOworCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnN5bmNfd3Jp
-dGVfbG9jaywgZmxhZ3MpOworCisJcmV0ID0gbnZlY193cml0ZV9hc3luYyhudmVjLCBkYXRhLCBz
-aXplKTsKKwlpZiAocmV0KSB7CisJCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5zeW5jX3dyaXRl
-X2xvY2ssIGZsYWdzKTsKKwkJaWYgKG52ZWMtPnN5bmNfd3JpdGVfc3RhdHVzID09IC1FSU5QUk9H
-UkVTUykgeworCQkJbnZlYy0+c3luY193cml0ZV9wZW5kaW5nID0gMDsKKwkJCW52ZWMtPnN5bmNf
-d3JpdGVfc3RhdHVzID0gcmV0OworCQl9CisJCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMt
-PnN5bmNfd3JpdGVfbG9jaywgZmxhZ3MpOworCQlnb3RvIG91dF91bmxvY2s7CiAJfQogCiAJZGV2
-X2RiZyhudmVjLT5kZXYsICJudmVjX3N5bmNfd3JpdGU6IDB4JTA0eFxuIiwKLQkJbnZlYy0+c3lu
-Y193cml0ZV9wZW5kaW5nKTsKLQlpZiAoISh3YWl0X2Zvcl9jb21wbGV0aW9uX3RpbWVvdXQoJm52
-ZWMtPnN5bmNfd3JpdGUsCi0JCQkJCSAgbXNlY3NfdG9famlmZmllcygyMDAwKSkpKSB7Ci0JCWRl
-dl93YXJuKG52ZWMtPmRldiwKLQkJCSAiVGltZW91dCB3YWl0aW5nIGZvciBzeW5jIHdyaXRlIHRv
-IGNvbXBsZXRlXG4iKTsKLQkJbXV0ZXhfdW5sb2NrKCZudmVjLT5zeW5jX3dyaXRlX211dGV4KTsK
-LQkJcmV0dXJuIC1FVElNRURPVVQ7CisJCXBlbmRpbmcpOworCXdhaXRlZCA9IHdhaXRfZm9yX2Nv
-bXBsZXRpb25fdGltZW91dCgmbnZlYy0+c3luY193cml0ZSwKKwkJCQkJICAgICBtc2Vjc190b19q
-aWZmaWVzKDIwMDApKTsKKworCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5zeW5jX3dyaXRlX2xv
-Y2ssIGZsYWdzKTsKKwlpZiAoIXdhaXRlZCAmJiBudmVjLT5zeW5jX3dyaXRlX3N0YXR1cyA9PSAt
-RUlOUFJPR1JFU1MpIHsKKwkJbnZlYy0+c3luY193cml0ZV9wZW5kaW5nID0gMDsKKwkJbnZlYy0+
-c3luY193cml0ZV9zdGF0dXMgPSAtRVRJTUVET1VUOworCX0KKwlyZXQgPSBudmVjLT5zeW5jX3dy
-aXRlX3N0YXR1czsKKwlyZXNwb25zZSA9IE5VTEw7CisJaWYgKCFyZXQpIHsKKwkJcmVzcG9uc2Ug
-PSBudmVjLT5sYXN0X3N5bmNfbXNnOworCQludmVjLT5sYXN0X3N5bmNfbXNnID0gTlVMTDsKKwl9
-CisJc3Bpbl91bmxvY2tfaXJxcmVzdG9yZSgmbnZlYy0+c3luY193cml0ZV9sb2NrLCBmbGFncyk7
-CisKKwlpZiAocmV0KSB7CisJCWlmIChyZXQgPT0gLUVUSU1FRE9VVCkKKwkJCWRldl93YXJuKG52
-ZWMtPmRldiwKKwkJCQkgIlRpbWVvdXQgd2FpdGluZyBmb3Igc3luYyB3cml0ZSB0byBjb21wbGV0
-ZVxuIik7CisJCWdvdG8gb3V0X3VubG9jazsKIAl9CiAKIAlkZXZfZGJnKG52ZWMtPmRldiwgIm52
-ZWNfc3luY193cml0ZTogcG9uZyFcbiIpOwogCiAJaWYgKG1zZykKLQkJKm1zZyA9IG52ZWMtPmxh
-c3Rfc3luY19tc2c7CisJCSptc2cgPSByZXNwb25zZTsKIAllbHNlCi0JCW52ZWNfbXNnX2ZyZWUo
-bnZlYywgbnZlYy0+bGFzdF9zeW5jX21zZyk7CisJCW52ZWNfbXNnX2ZyZWUobnZlYywgcmVzcG9u
-c2UpOwogCitvdXRfdW5sb2NrOgogCW11dGV4X3VubG9jaygmbnZlYy0+c3luY193cml0ZV9tdXRl
-eCk7CisJbnZlY19hcGlfcHV0KG52ZWMpOwogCi0JcmV0dXJuIDA7CisJcmV0dXJuIHJldDsKIH0K
-IEVYUE9SVF9TWU1CT0wobnZlY193cml0ZV9zeW5jKTsKIApAQCAtMzg0LDcgKzQ1Nyw4IEBAIHN0
-YXRpYyB2b2lkIG52ZWNfcmVxdWVzdF9tYXN0ZXIoc3RydWN0IHdvcmtfc3RydWN0ICp3b3JrKQog
-CXN0cnVjdCBudmVjX21zZyAqbXNnOwogCiAJc3Bpbl9sb2NrX2lycXNhdmUoJm52ZWMtPnR4X2xv
-Y2ssIGZsYWdzKTsKLQl3aGlsZSAoIWxpc3RfZW1wdHkoJm52ZWMtPnR4X2RhdGEpKSB7CisJd2hp
-bGUgKGF0b21pY19yZWFkKCZudmVjLT5pMmNfc3RhdGUpID09IE5WRUNfSTJDX0FDVElWRSAmJgor
-CSAgICAgICAhbGlzdF9lbXB0eSgmbnZlYy0+dHhfZGF0YSkpIHsKIAkJbXNnID0gbGlzdF9maXJz
-dF9lbnRyeSgmbnZlYy0+dHhfZGF0YSwgc3RydWN0IG52ZWNfbXNnLCBub2RlKTsKIAkJc3Bpbl91
-bmxvY2tfaXJxcmVzdG9yZSgmbnZlYy0+dHhfbG9jaywgZmxhZ3MpOwogCQludmVjX2dwaW9fc2V0
-X3ZhbHVlKG52ZWMsIDApOwpAQCAtMzk5LDEwICs0NzMsMTkgQEAgc3RhdGljIHZvaWQgbnZlY19y
-ZXF1ZXN0X21hc3RlcihzdHJ1Y3Qgd29ya19zdHJ1Y3QgKndvcmspCiAKIAkJc3Bpbl9sb2NrX2ly
-cXNhdmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsKIAorCQlpZiAoYXRvbWljX3JlYWQoJm52ZWMt
-PmkyY19zdGF0ZSkgPT0gTlZFQ19JMkNfUkVNT1ZFRCkgeworCQkJbGlzdF9kZWxfaW5pdCgmbXNn
-LT5ub2RlKTsKKwkJCW52ZWNfbXNnX2ZyZWUobnZlYywgbXNnKTsKKwkJCWJyZWFrOworCQl9CisK
-IAkJaWYgKGVyciA+IDApIHsKIAkJCWxpc3RfZGVsX2luaXQoJm1zZy0+bm9kZSk7CiAJCQludmVj
-X21zZ19mcmVlKG52ZWMsIG1zZyk7CiAJCX0KKworCQlpZiAoYXRvbWljX3JlYWQoJm52ZWMtPmky
-Y19zdGF0ZSkgPT0gTlZFQ19JMkNfU1VTUEVOREVEKQorCQkJYnJlYWs7CiAJfQogCXNwaW5fdW5s
-b2NrX2lycXJlc3RvcmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsKIH0KQEAgLTQ1MiwxNSArNTM1
-LDI2IEBAIHN0YXRpYyB2b2lkIG52ZWNfZGlzcGF0Y2goc3RydWN0IHdvcmtfc3RydWN0ICp3b3Jr
-KQogCQlsaXN0X2RlbF9pbml0KCZtc2ctPm5vZGUpOwogCQlzcGluX3VubG9ja19pcnFyZXN0b3Jl
-KCZudmVjLT5yeF9sb2NrLCBmbGFncyk7CiAKLQkJaWYgKG52ZWMtPnN5bmNfd3JpdGVfcGVuZGlu
-ZyA9PQotCQkgICAgICAobXNnLT5kYXRhWzJdIDw8IDgpICsgbXNnLT5kYXRhWzBdKSB7Ci0JCQlk
-ZXZfZGJnKG52ZWMtPmRldiwgIlN5bmMgd3JpdGUgY29tcGxldGVkIVxuIik7Ci0JCQludmVjLT5z
-eW5jX3dyaXRlX3BlbmRpbmcgPSAwOwotCQkJbnZlYy0+bGFzdF9zeW5jX21zZyA9IG1zZzsKLQkJ
-CWNvbXBsZXRlKCZudmVjLT5zeW5jX3dyaXRlKTsKLQkJfSBlbHNlIHsKLQkJCXBhcnNlX21zZyhu
-dmVjLCBtc2cpOworCQlpZiAoYXRvbWljX3JlYWQoJm52ZWMtPmkyY19zdGF0ZSkgPT0gTlZFQ19J
-MkNfUkVNT1ZFRCkgewogCQkJbnZlY19tc2dfZnJlZShudmVjLCBtc2cpOworCQl9IGVsc2Ugewor
-CQkJc3Bpbl9sb2NrX2lycXNhdmUoJm52ZWMtPnN5bmNfd3JpdGVfbG9jaywgZmxhZ3MpOworCQkJ
-aWYgKG52ZWMtPnN5bmNfd3JpdGVfc3RhdHVzID09IC1FSU5QUk9HUkVTUyAmJgorCQkJICAgIG52
-ZWMtPnN5bmNfd3JpdGVfcGVuZGluZyA9PQorCQkJICAgIChtc2ctPmRhdGFbMl0gPDwgOCkgKyBt
-c2ctPmRhdGFbMF0pIHsKKwkJCQlkZXZfZGJnKG52ZWMtPmRldiwgIlN5bmMgd3JpdGUgY29tcGxl
-dGVkIVxuIik7CisJCQkJbnZlYy0+c3luY193cml0ZV9wZW5kaW5nID0gMDsKKwkJCQludmVjLT5z
-eW5jX3dyaXRlX3N0YXR1cyA9IDA7CisJCQkJbnZlYy0+bGFzdF9zeW5jX21zZyA9IG1zZzsKKwkJ
-CQljb21wbGV0ZSgmbnZlYy0+c3luY193cml0ZSk7CisJCQkJbXNnID0gTlVMTDsKKwkJCX0KKwkJ
-CXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnN5bmNfd3JpdGVfbG9jaywgZmxhZ3MpOwor
-CisJCQlpZiAobXNnKSB7CisJCQkJcGFyc2VfbXNnKG52ZWMsIG1zZyk7CisJCQkJbnZlY19tc2df
-ZnJlZShudmVjLCBtc2cpOworCQkJfQogCQl9CiAJCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5y
-eF9sb2NrLCBmbGFncyk7CiAJfQpAQCAtNDkzLDE0ICs1ODcsMTYgQEAgc3RhdGljIHZvaWQgbnZl
-Y190eF9jb21wbGV0ZWQoc3RydWN0IG52ZWNfY2hpcCAqbnZlYykKICAqLwogc3RhdGljIHZvaWQg
-bnZlY19yeF9jb21wbGV0ZWQoc3RydWN0IG52ZWNfY2hpcCAqbnZlYykKIHsKKwlzdHJ1Y3QgbnZl
-Y19tc2cgKm1zZyA9IG52ZWMtPnJ4OworCiAJaWYgKG52ZWMtPnJ4LT5wb3MgIT0gbnZlY19tc2df
-c2l6ZShudmVjLT5yeCkpIHsKLQkJdW5zaWduZWQgY2hhciBtc2dfdHlwZSA9IG52ZWMtPnJ4LT5k
-YXRhWzBdOworCQl1bnNpZ25lZCBjaGFyIG1zZ190eXBlID0gbXNnLT5kYXRhWzBdOwogCiAJCWRl
-dl9lcnIobnZlYy0+ZGV2LCAiUlggaW5jb21wbGV0ZTogRXhwZWN0ZWQgJXUgYnl0ZXMsIGdvdCAl
-dVxuIiwKLQkJCSh1aW50KW52ZWNfbXNnX3NpemUobnZlYy0+cngpLAotCQkJKHVpbnQpbnZlYy0+
-cngtPnBvcyk7CisJCQkodWludCludmVjX21zZ19zaXplKG1zZyksICh1aW50KW1zZy0+cG9zKTsK
-IAotCQludmVjX21zZ19mcmVlKG52ZWMsIG52ZWMtPnJ4KTsKKwkJbnZlYy0+cnggPSBOVUxMOwor
-CQludmVjX21zZ19mcmVlKG52ZWMsIG1zZyk7CiAJCW52ZWMtPnN0YXRlID0gMDsKIAogCQkvKiBC
-YXR0ZXJ5IHF1aXJrIC0gT2Z0ZW4gaW5jb21wbGV0ZSwgYW5kIGxpa2VzIHRvIGNyYXNoICovCkBA
-IC01MTYsMTYgKzYxMiwxOSBAQCBzdGF0aWMgdm9pZCBudmVjX3J4X2NvbXBsZXRlZChzdHJ1Y3Qg
-bnZlY19jaGlwICpudmVjKQogCSAqIEFkZCB0aGUgcmVjZWl2ZWQgZGF0YSB0byB0aGUgd29yayBs
-aXN0IGFuZCBtb3ZlIHRoZSByaW5nIGJ1ZmZlcgogCSAqIHBvaW50ZXIgdG8gdGhlIG5leHQgZW50
-cnkuCiAJICovCi0JbGlzdF9hZGRfdGFpbCgmbnZlYy0+cngtPm5vZGUsICZudmVjLT5yeF9kYXRh
-KTsKKwlsaXN0X2FkZF90YWlsKCZtc2ctPm5vZGUsICZudmVjLT5yeF9kYXRhKTsKIAogCXNwaW5f
-dW5sb2NrKCZudmVjLT5yeF9sb2NrKTsKIAorCW52ZWMtPnJ4ID0gTlVMTDsKIAludmVjLT5zdGF0
-ZSA9IDA7CiAKLQlpZiAoIW52ZWNfbXNnX2lzX2V2ZW50KG52ZWMtPnJ4KSkKKwlpZiAoIW52ZWNf
-bXNnX2lzX2V2ZW50KG1zZykpCiAJCWNvbXBsZXRlKCZudmVjLT5lY190cmFuc2Zlcik7CiAKLQlz
-Y2hlZHVsZV93b3JrKCZudmVjLT5yeF93b3JrKTsKKwlpZiAoYXRvbWljX3JlYWQoJm52ZWMtPmky
-Y19zdGF0ZSkgPT0gTlZFQ19JMkNfQUNUSVZFIHx8CisJICAgIGF0b21pY19yZWFkKCZudmVjLT5p
-MmNfc3RhdGUpID09IE5WRUNfSTJDX1NUQVJUSU5HKQorCQlzY2hlZHVsZV93b3JrKCZudmVjLT5y
-eF93b3JrKTsKIH0KIAogLyoqCkBAIC01MzksOCArNjM4LDEzIEBAIHN0YXRpYyB2b2lkIG52ZWNf
-aW52YWxpZF9mbGFncyhzdHJ1Y3QgbnZlY19jaGlwICpudmVjLCB1bnNpZ25lZCBpbnQgc3RhdHVz
-LAogewogCWRldl9lcnIobnZlYy0+ZGV2LCAidW5leHBlY3RlZCBzdGF0dXMgZmxhZ3MgMHglMDJ4
-IGR1cmluZyBzdGF0ZSAlaVxuIiwKIAkJc3RhdHVzLCBudmVjLT5zdGF0ZSk7Ci0JaWYgKHJlc2V0
-KQorCWlmIChyZXNldCkgeworCQlpZiAoKG52ZWMtPnN0YXRlID09IDIgfHwgbnZlYy0+c3RhdGUg
-PT0gNCkgJiYgbnZlYy0+cngpIHsKKwkJCW52ZWNfbXNnX2ZyZWUobnZlYywgbnZlYy0+cngpOwor
-CQkJbnZlYy0+cnggPSBOVUxMOworCQl9CiAJCW52ZWMtPnN0YXRlID0gMDsKKwl9CiB9CiAKIC8q
-KgpAQCAtNjUzLDEwICs3NTcsMTMgQEAgc3RhdGljIGlycXJldHVybl90IG52ZWNfaW50ZXJydXB0
-KGludCBpcnEsIHZvaWQgKmRldikKIAkJCWlmIChudmVjLT5yeC0+ZGF0YVswXSAhPSAweDAxKSB7
-CiAJCQkJZGV2X2VycihudmVjLT5kZXYsCiAJCQkJCSJSZWFkIHdpdGhvdXQgcHJpb3IgcmVhZCBj
-b21tYW5kXG4iKTsKKwkJCQludmVjX21zZ19mcmVlKG52ZWMsIG52ZWMtPnJ4KTsKKwkJCQludmVj
-LT5yeCA9IE5VTEw7CiAJCQkJbnZlYy0+c3RhdGUgPSAwOwogCQkJCWJyZWFrOwogCQkJfQogCQkJ
-bnZlY19tc2dfZnJlZShudmVjLCBudmVjLT5yeCk7CisJCQludmVjLT5yeCA9IE5VTEw7CiAJCQlu
-dmVjLT5zdGF0ZSA9IDM7CiAJCQludmVjX3R4X3NldChudmVjKTsKIAkJCXRvX3NlbmQgPSBudmVj
-LT50eC0+ZGF0YVswXTsKQEAgLTY5NywxMSArODA0LDE2IEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBu
-dmVjX2ludGVycnVwdChpbnQgaXJxLCB2b2lkICpkZXYpCiAJCQludmVjX2ludmFsaWRfZmxhZ3Mo
-bnZlYywgc3RhdHVzLCB0cnVlKTsKIAkJZWxzZSBpZiAobnZlYy0+cnggJiYgbnZlYy0+cngtPnBv
-cyA8IE5WRUNfTVNHX1NJWkUpCiAJCQludmVjLT5yeC0+ZGF0YVtudmVjLT5yeC0+cG9zKytdID0g
-cmVjZWl2ZWQ7Ci0JCWVsc2UKKwkJZWxzZSB7CiAJCQlkZXZfZXJyKG52ZWMtPmRldiwKIAkJCQki
-UlggYnVmZmVyIG92ZXJmbG93IG9uICVwOiBUcnlpbmcgdG8gd3JpdGUgYnl0ZSAldSBvZiAldVxu
-IiwKIAkJCQludmVjLT5yeCwgbnZlYy0+cnggPyBudmVjLT5yeC0+cG9zIDogMCwKIAkJCQlOVkVD
-X01TR19TSVpFKTsKKwkJCWlmIChudmVjLT5yeCkKKwkJCQludmVjX21zZ19mcmVlKG52ZWMsIG52
-ZWMtPnJ4KTsKKwkJCW52ZWMtPnJ4ID0gTlVMTDsKKwkJCW52ZWMtPnN0YXRlID0gMDsKKwkJfQog
-CQlicmVhazsKIAlkZWZhdWx0OgogCQludmVjLT5zdGF0ZSA9IDA7CkBAIC03MzgsMjEgKzg1MCw0
-MSBAQCBzdGF0aWMgaXJxcmV0dXJuX3QgbnZlY19pbnRlcnJ1cHQoaW50IGlycSwgdm9pZCAqZGV2
-KQogCXJldHVybiBJUlFfSEFORExFRDsKIH0KIAotc3RhdGljIHZvaWQgdGVncmFfaW5pdF9pMmNf
-c2xhdmUoc3RydWN0IG52ZWNfY2hpcCAqbnZlYykKK3N0YXRpYyB2b2lkIG52ZWNfc2V0X2kyY19z
-dGF0ZShzdHJ1Y3QgbnZlY19jaGlwICpudmVjLAorCQkJICAgICAgIGVudW0gbnZlY19pMmNfc3Rh
-dGUgc3RhdGUpCit7CisJdW5zaWduZWQgbG9uZyBmbGFnczsKKworCXNwaW5fbG9ja19pcnFzYXZl
-KCZudmVjLT50eF9sb2NrLCBmbGFncyk7CisJYXRvbWljX3NldCgmbnZlYy0+aTJjX3N0YXRlLCBz
-dGF0ZSk7CisJc3Bpbl91bmxvY2tfaXJxcmVzdG9yZSgmbnZlYy0+dHhfbG9jaywgZmxhZ3MpOwor
-fQorCitzdGF0aWMgaW50IHRlZ3JhX2luaXRfaTJjX3NsYXZlKHN0cnVjdCBudmVjX2NoaXAgKm52
-ZWMpCiB7CiAJdTMyIHZhbDsKKwlpbnQgZXJyOwogCi0JY2xrX3ByZXBhcmVfZW5hYmxlKG52ZWMt
-PmkyY19jbGspOworCWVyciA9IGNsa19wcmVwYXJlX2VuYWJsZShudmVjLT5pMmNfY2xrKTsKKwlp
-ZiAoZXJyKQorCQlyZXR1cm4gZXJyOworCW52ZWMtPmkyY19jbGtfZW5hYmxlZCA9IHRydWU7CiAK
-LQlyZXNldF9jb250cm9sX2Fzc2VydChudmVjLT5yc3QpOworCWVyciA9IHJlc2V0X2NvbnRyb2xf
-YXNzZXJ0KG52ZWMtPnJzdCk7CisJaWYgKGVycikKKwkJZ290byBlcnJfZGlzYWJsZV9jbGs7CiAJ
-dWRlbGF5KDIpOwotCXJlc2V0X2NvbnRyb2xfZGVhc3NlcnQobnZlYy0+cnN0KTsKKwllcnIgPSBy
-ZXNldF9jb250cm9sX2RlYXNzZXJ0KG52ZWMtPnJzdCk7CisJaWYgKGVycikKKwkJZ290byBlcnJf
-ZGlzYWJsZV9jbGs7CiAKIAl2YWwgPSBJMkNfQ05GR19ORVdfTUFTVEVSX1NGTSB8IEkyQ19DTkZH
-X1BBQ0tFVF9NT0RFX0VOIHwKIAkgICAgKDB4MiA8PCBJMkNfQ05GR19ERUJPVU5DRV9DTlRfU0hJ
-RlQpOwogCXRlZ3JhX2kyY193cml0ZWwodmFsLCBudmVjLT5iYXNlICsgSTJDX0NORkcpOwogCi0J
-Y2xrX3NldF9yYXRlKG52ZWMtPmkyY19jbGssIDggKiA4MDAwMCk7CisJZXJyID0gY2xrX3NldF9y
-YXRlKG52ZWMtPmkyY19jbGssIDggKiA4MDAwMCk7CisJaWYgKGVycikKKwkJZ290byBlcnJfZGlz
-YWJsZV9jbGs7CiAKIAl0ZWdyYV9pMmNfd3JpdGVsKEkyQ19TTF9ORVdTTCwgbnZlYy0+YmFzZSAr
-IEkyQ19TTF9DTkZHKTsKIAl0ZWdyYV9pMmNfd3JpdGVsKDB4MUUsIG52ZWMtPmJhc2UgKyBJMkNf
-U0xfREVMQVlfQ09VTlQpOwpAQCAtNzYwLDE3ICs4OTIsOTEgQEAgc3RhdGljIHZvaWQgdGVncmFf
-aW5pdF9pMmNfc2xhdmUoc3RydWN0IG52ZWNfY2hpcCAqbnZlYykKIAl0ZWdyYV9pMmNfd3JpdGVs
-KG52ZWMtPmkyY19hZGRyID4+IDEsIG52ZWMtPmJhc2UgKyBJMkNfU0xfQUREUjEpOwogCXRlZ3Jh
-X2kyY193cml0ZWwoMCwgbnZlYy0+YmFzZSArIEkyQ19TTF9BRERSMik7CiAKKwludmVjX3NldF9p
-MmNfc3RhdGUobnZlYywgTlZFQ19JMkNfU1RBUlRJTkcpOwogCWVuYWJsZV9pcnEobnZlYy0+aXJx
-KTsKKwludmVjLT5pcnFfZW5hYmxlZCA9IHRydWU7CisJbnZlY19zZXRfaTJjX3N0YXRlKG52ZWMs
-IE5WRUNfSTJDX0FDVElWRSk7CisKKwlyZXR1cm4gMDsKKworZXJyX2Rpc2FibGVfY2xrOgorCWNs
-a19kaXNhYmxlX3VucHJlcGFyZShudmVjLT5pMmNfY2xrKTsKKwludmVjLT5pMmNfY2xrX2VuYWJs
-ZWQgPSBmYWxzZTsKKwlyZXR1cm4gZXJyOwogfQogCi0jaWZkZWYgQ09ORklHX1BNX1NMRUVQCi1z
-dGF0aWMgdm9pZCBudmVjX2Rpc2FibGVfaTJjX3NsYXZlKHN0cnVjdCBudmVjX2NoaXAgKm52ZWMp
-CitzdGF0aWMgdm9pZCBudmVjX2Rpc2FibGVfaTJjX3NsYXZlKHN0cnVjdCBudmVjX2NoaXAgKm52
-ZWMsCisJCQkJICAgZW51bSBudmVjX2kyY19zdGF0ZSBzdGF0ZSkKIHsKLQlkaXNhYmxlX2lycShu
-dmVjLT5pcnEpOwotCXRlZ3JhX2kyY193cml0ZWwoSTJDX1NMX05FV1NMIHwgSTJDX1NMX05BQ0ss
-IG52ZWMtPmJhc2UgKyBJMkNfU0xfQ05GRyk7Ci0JY2xrX2Rpc2FibGVfdW5wcmVwYXJlKG52ZWMt
-PmkyY19jbGspOworCWlmIChudmVjLT5pcnFfZW5hYmxlZCkgeworCQlkaXNhYmxlX2lycShudmVj
-LT5pcnEpOworCQludmVjLT5pcnFfZW5hYmxlZCA9IGZhbHNlOworCX0KKwlpZiAobnZlYy0+aTJj
-X2Nsa19lbmFibGVkKSB7CisJCXRlZ3JhX2kyY193cml0ZWwoSTJDX1NMX05FV1NMIHwgSTJDX1NM
-X05BQ0ssCisJCQkJIG52ZWMtPmJhc2UgKyBJMkNfU0xfQ05GRyk7CisJCWNsa19kaXNhYmxlX3Vu
-cHJlcGFyZShudmVjLT5pMmNfY2xrKTsKKwkJbnZlYy0+aTJjX2Nsa19lbmFibGVkID0gZmFsc2U7
-CisJfQorCW52ZWNfc2V0X2kyY19zdGF0ZShudmVjLCBzdGF0ZSk7Cit9CisKK3N0YXRpYyB2b2lk
-IG52ZWNfYWJvcnRfc3luY193cml0ZShzdHJ1Y3QgbnZlY19jaGlwICpudmVjKQoreworCXVuc2ln
-bmVkIGxvbmcgZmxhZ3M7CisKKwlzcGluX2xvY2tfaXJxc2F2ZSgmbnZlYy0+c3luY193cml0ZV9s
-b2NrLCBmbGFncyk7CisJaWYgKG52ZWMtPnN5bmNfd3JpdGVfc3RhdHVzID09IC1FSU5QUk9HUkVT
-UykgeworCQludmVjLT5zeW5jX3dyaXRlX3BlbmRpbmcgPSAwOworCQludmVjLT5zeW5jX3dyaXRl
-X3N0YXR1cyA9IC1FU0hVVERPV047CisJCWNvbXBsZXRlKCZudmVjLT5zeW5jX3dyaXRlKTsKKwl9
-CisJc3Bpbl91bmxvY2tfaXJxcmVzdG9yZSgmbnZlYy0+c3luY193cml0ZV9sb2NrLCBmbGFncyk7
-Cit9CisKK3N0YXRpYyB2b2lkIG52ZWNfZHJhaW5fbWVzc2FnZXMoc3RydWN0IG52ZWNfY2hpcCAq
-bnZlYykKK3sKKwlzdHJ1Y3QgbnZlY19tc2cgKm1zZywgKnRtcDsKKwl1bnNpZ25lZCBsb25nIGZs
-YWdzOworCisJc3Bpbl9sb2NrX2lycXNhdmUoJm52ZWMtPnR4X2xvY2ssIGZsYWdzKTsKKwlsaXN0
-X2Zvcl9lYWNoX2VudHJ5X3NhZmUobXNnLCB0bXAsICZudmVjLT50eF9kYXRhLCBub2RlKSB7CisJ
-CWxpc3RfZGVsX2luaXQoJm1zZy0+bm9kZSk7CisJCW52ZWNfbXNnX2ZyZWUobnZlYywgbXNnKTsK
-Kwl9CisJbnZlYy0+dHggPSBOVUxMOworCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnR4
-X2xvY2ssIGZsYWdzKTsKKworCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5yeF9sb2NrLCBmbGFn
-cyk7CisJbGlzdF9mb3JfZWFjaF9lbnRyeV9zYWZlKG1zZywgdG1wLCAmbnZlYy0+cnhfZGF0YSwg
-bm9kZSkgeworCQlsaXN0X2RlbF9pbml0KCZtc2ctPm5vZGUpOworCQludmVjX21zZ19mcmVlKG52
-ZWMsIG1zZyk7CisJfQorCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMtPnJ4X2xvY2ssIGZs
-YWdzKTsKKworCWlmIChudmVjLT5yeCkgeworCQludmVjX21zZ19mcmVlKG52ZWMsIG52ZWMtPnJ4
-KTsKKwkJbnZlYy0+cnggPSBOVUxMOworCX0KKworCXNwaW5fbG9ja19pcnFzYXZlKCZudmVjLT5z
-eW5jX3dyaXRlX2xvY2ssIGZsYWdzKTsKKwltc2cgPSBudmVjLT5sYXN0X3N5bmNfbXNnOworCW52
-ZWMtPmxhc3Rfc3luY19tc2cgPSBOVUxMOworCXNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJm52ZWMt
-PnN5bmNfd3JpdGVfbG9jaywgZmxhZ3MpOworCWlmIChtc2cpCisJCW52ZWNfbXNnX2ZyZWUobnZl
-YywgbXNnKTsKK30KKworc3RhdGljIHZvaWQgbnZlY19yZXNldF90cmFuc2Zlcl9zdGF0ZShzdHJ1
-Y3QgbnZlY19jaGlwICpudmVjKQoreworCWlmIChudmVjLT5yeCkgeworCQludmVjX21zZ19mcmVl
-KG52ZWMsIG52ZWMtPnJ4KTsKKwkJbnZlYy0+cnggPSBOVUxMOworCX0KKworCW52ZWMtPnR4ID0g
-TlVMTDsKKwludmVjLT5zdGF0ZSA9IDA7CiB9Ci0jZW5kaWYKIAogc3RhdGljIHZvaWQgbnZlY19w
-b3dlcl9vZmYodm9pZCkKIHsKQEAgLTgyOSwxNSArMTAzNSwyMCBAQCBzdGF0aWMgaW50IHRlZ3Jh
-X252ZWNfcHJvYmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKIAogCW52ZWMtPmJhc2Ug
-PSBiYXNlOwogCW52ZWMtPmkyY19jbGsgPSBpMmNfY2xrOwotCW52ZWMtPnJ4ID0gJm52ZWMtPm1z
-Z19wb29sWzBdOworCW52ZWMtPnJ4ID0gTlVMTDsKIAogCUFUT01JQ19JTklUX05PVElGSUVSX0hF
-QUQoJm52ZWMtPm5vdGlmaWVyX2xpc3QpOwogCiAJaW5pdF9jb21wbGV0aW9uKCZudmVjLT5zeW5j
-X3dyaXRlKTsKIAlpbml0X2NvbXBsZXRpb24oJm52ZWMtPmVjX3RyYW5zZmVyKTsKIAltdXRleF9p
-bml0KCZudmVjLT5zeW5jX3dyaXRlX211dGV4KTsKKwlzcGluX2xvY2tfaW5pdCgmbnZlYy0+c3lu
-Y193cml0ZV9sb2NrKTsKIAlzcGluX2xvY2tfaW5pdCgmbnZlYy0+dHhfbG9jayk7CiAJc3Bpbl9s
-b2NrX2luaXQoJm52ZWMtPnJ4X2xvY2spOworCWF0b21pY19zZXQoJm52ZWMtPmkyY19zdGF0ZSwg
-TlZFQ19JMkNfU1VTUEVOREVEKTsKKwludmVjLT5zeW5jX3dyaXRlX3N0YXR1cyA9IDA7CisJYXRv
-bWljX3NldCgmbnZlYy0+YXBpX3VzZXJzLCAwKTsKKwlpbml0X3dhaXRxdWV1ZV9oZWFkKCZudmVj
-LT5hcGlfd2FpdCk7CiAJSU5JVF9MSVNUX0hFQUQoJm52ZWMtPnJ4X2RhdGEpOwogCUlOSVRfTElT
-VF9IRUFEKCZudmVjLT50eF9kYXRhKTsKIAlJTklUX1dPUksoJm52ZWMtPnJ4X3dvcmssIG52ZWNf
-ZGlzcGF0Y2gpOwpAQCAtODU0LDcgKzEwNjUsMTAgQEAgc3RhdGljIGludCB0ZWdyYV9udmVjX3By
-b2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCiAJaWYgKGVycikKIAkJcmV0dXJuIGRl
-dl9lcnJfcHJvYmUoZGV2LCBlcnIsICJjb3VsZG4ndCByZXF1ZXN0IGlycVxuIik7CiAKLQl0ZWdy
-YV9pbml0X2kyY19zbGF2ZShudmVjKTsKKwllcnIgPSB0ZWdyYV9pbml0X2kyY19zbGF2ZShudmVj
-KTsKKwlpZiAoZXJyKQorCQlyZXR1cm4gZGV2X2Vycl9wcm9iZShkZXYsIGVyciwKKwkJCQkgICAg
-ICJmYWlsZWQgdG8gaW5pdGlhbGl6ZSBpMmMgc2xhdmVcbiIpOwogCiAJLyogZW5hYmxlIGV2ZW50
-IHJlcG9ydGluZyAqLwogCW52ZWNfdG9nZ2xlX2dsb2JhbF9ldmVudHMobnZlYywgdHJ1ZSk7CkBA
-IC05MDAsMTEgKzExMTQsMzEgQEAgc3RhdGljIHZvaWQgdGVncmFfbnZlY19yZW1vdmUoc3RydWN0
-IHBsYXRmb3JtX2RldmljZSAqcGRldikKIHsKIAlzdHJ1Y3QgbnZlY19jaGlwICpudmVjID0gcGxh
-dGZvcm1fZ2V0X2RydmRhdGEocGRldik7CiAKKwlpZiAoYXRvbWljX3JlYWQoJm52ZWMtPmkyY19z
-dGF0ZSkgPT0gTlZFQ19JMkNfU1VTUEVOREVEKSB7CisJCWludCBlcnIgPSB0ZWdyYV9pbml0X2ky
-Y19zbGF2ZShudmVjKTsKKworCQlpZiAoZXJyKQorCQkJZGV2X3dhcm4obnZlYy0+ZGV2LAorCQkJ
-CSAiZmFpbGVkIHRvIHJlaW5pdGlhbGl6ZSBpMmMgc2xhdmUgb24gcmVtb3ZlOiAlZFxuIiwKKwkJ
-CQkgZXJyKTsKKwl9CisKIAludmVjX3RvZ2dsZV9nbG9iYWxfZXZlbnRzKG52ZWMsIGZhbHNlKTsK
-IAltZmRfcmVtb3ZlX2RldmljZXMobnZlYy0+ZGV2KTsKIAludmVjX3VucmVnaXN0ZXJfbm90aWZp
-ZXIobnZlYywgJm52ZWMtPm52ZWNfc3RhdHVzX25vdGlmaWVyKTsKLQljYW5jZWxfd29ya19zeW5j
-KCZudmVjLT5yeF93b3JrKTsKLQljYW5jZWxfd29ya19zeW5jKCZudmVjLT50eF93b3JrKTsKKwor
-CS8qCisJICogU2VyaWFsaXplIHNodXRkb3duIHdpdGggc3VibWlzc2lvbnMuIFRYIHdvcmsgbWF5
-IHN0aWxsIG5lZWQgdGhlIElSUQorCSAqIHRvIGNvbXBsZXRlIGl0cyBjdXJyZW50IHRyYW5zZmVy
-LCBzbyBrZWVwIGl0IGVuYWJsZWQgdW50aWwgdGhlIHdvcmtlcgorCSAqIGhhcyBzdG9wcGVkLgor
-CSAqLworCW52ZWNfc2V0X2kyY19zdGF0ZShudmVjLCBOVkVDX0kyQ19SRU1PVkVEKTsKKwludmVj
-X2Fib3J0X3N5bmNfd3JpdGUobnZlYyk7CisJd2FpdF9ldmVudChudmVjLT5hcGlfd2FpdCwgIWF0
-b21pY19yZWFkKCZudmVjLT5hcGlfdXNlcnMpKTsKKwlkaXNhYmxlX3dvcmtfc3luYygmbnZlYy0+
-dHhfd29yayk7CisJZGlzYWJsZV93b3JrX3N5bmMoJm52ZWMtPnJ4X3dvcmspOworCW52ZWNfZGlz
-YWJsZV9pMmNfc2xhdmUobnZlYywgTlZFQ19JMkNfUkVNT1ZFRCk7CisJbnZlY19kcmFpbl9tZXNz
-YWdlcyhudmVjKTsKIAlpZiAocG1fcG93ZXJfb2ZmID09IG52ZWNfcG93ZXJfb2ZmKQogCQlwbV9w
-b3dlcl9vZmYgPSBOVUxMOwogfQpAQCAtOTI2LDcgKzExNjAsMTIgQEAgc3RhdGljIGludCBudmVj
-X3N1c3BlbmQoc3RydWN0IGRldmljZSAqZGV2KQogCWlmICghZXJyKQogCQludmVjX21zZ19mcmVl
-KG52ZWMsIG1zZyk7CiAKLQludmVjX2Rpc2FibGVfaTJjX3NsYXZlKG52ZWMpOworCW52ZWNfc2V0
-X2kyY19zdGF0ZShudmVjLCBOVkVDX0kyQ19TVVNQRU5ERUQpOworCW52ZWNfYWJvcnRfc3luY193
-cml0ZShudmVjKTsKKwl3YWl0X2V2ZW50KG52ZWMtPmFwaV93YWl0LCAhYXRvbWljX3JlYWQoJm52
-ZWMtPmFwaV91c2VycykpOworCWZsdXNoX3dvcmsoJm52ZWMtPnR4X3dvcmspOworCW52ZWNfZGlz
-YWJsZV9pMmNfc2xhdmUobnZlYywgTlZFQ19JMkNfU1VTUEVOREVEKTsKKwludmVjX3Jlc2V0X3Ry
-YW5zZmVyX3N0YXRlKG52ZWMpOwogCiAJcmV0dXJuIDA7CiB9CkBAIC05MzQsOSArMTE3MywxNCBA
-QCBzdGF0aWMgaW50IG52ZWNfc3VzcGVuZChzdHJ1Y3QgZGV2aWNlICpkZXYpCiBzdGF0aWMgaW50
-IG52ZWNfcmVzdW1lKHN0cnVjdCBkZXZpY2UgKmRldikKIHsKIAlzdHJ1Y3QgbnZlY19jaGlwICpu
-dmVjID0gZGV2X2dldF9kcnZkYXRhKGRldik7CisJaW50IGVycjsKIAogCWRldl9kYmcobnZlYy0+
-ZGV2LCAicmVzdW1pbmdcbiIpOwotCXRlZ3JhX2luaXRfaTJjX3NsYXZlKG52ZWMpOworCWVyciA9
-IHRlZ3JhX2luaXRfaTJjX3NsYXZlKG52ZWMpOworCWlmIChlcnIpCisJCXJldHVybiBlcnI7CisJ
-c2NoZWR1bGVfd29yaygmbnZlYy0+dHhfd29yayk7CisJc2NoZWR1bGVfd29yaygmbnZlYy0+cnhf
-d29yayk7CiAJbnZlY190b2dnbGVfZ2xvYmFsX2V2ZW50cyhudmVjLCB0cnVlKTsKIAogCXJldHVy
-biAwOwpkaWZmIC0tZ2l0IGEvZHJpdmVycy9zdGFnaW5nL252ZWMvbnZlYy5oIGIvZHJpdmVycy9z
-dGFnaW5nL252ZWMvbnZlYy5oCmluZGV4IDVlZjk1OTM1MjMzOC4uNGJjYmQ4NzRkNjk3IDEwMDY0
-NAotLS0gYS9kcml2ZXJzL3N0YWdpbmcvbnZlYy9udmVjLmgKKysrIGIvZHJpdmVycy9zdGFnaW5n
-L252ZWMvbnZlYy5oCkBAIC0yMSw2ICsyMSw3IEBACiAjaW5jbHVkZSA8bGludXgvbm90aWZpZXIu
-aD4KICNpbmNsdWRlIDxsaW51eC9yZXNldC5oPgogI2luY2x1ZGUgPGxpbnV4L3NwaW5sb2NrLmg+
-CisjaW5jbHVkZSA8bGludXgvd2FpdC5oPgogI2luY2x1ZGUgPGxpbnV4L3dvcmtxdWV1ZS5oPgog
-CiAvKiBOVkVDX1BPT0xfU0laRSAtIFNpemUgb2YgdGhlIHBvb2wgaW4gJnN0cnVjdCBudmVjX21z
-ZyAqLwpAQCAtOTksNiArMTAwLDEzIEBAIHN0cnVjdCBudmVjX21zZyB7CiAJYXRvbWljX3QgdXNl
-ZDsKIH07CiAKK2VudW0gbnZlY19pMmNfc3RhdGUgeworCU5WRUNfSTJDX1NVU1BFTkRFRCwKKwlO
-VkVDX0kyQ19TVEFSVElORywKKwlOVkVDX0kyQ19BQ1RJVkUsCisJTlZFQ19JMkNfUkVNT1ZFRCwK
-K307CisKIC8qKgogICogc3RydWN0IG52ZWNfY2hpcCAtIEEgc2luZ2xlIGNvbm5lY3Rpb24gdG8g
-YW4gTlZJRElBIEVtYmVkZGVkIGNvbnRyb2xsZXIKICAqIEBkZXY6IFRoZSBkZXZpY2UKQEAgLTEy
-Nyw4ICsxMzUsMTUgQEAgc3RydWN0IG52ZWNfbXNnIHsKICAqIEBzeW5jX3dyaXRlX211dGV4OiBB
-IG11dGV4IGZvciBudmVjX3dyaXRlX3N5bmMoKQogICogQHN5bmNfd3JpdGU6IEEgY29tcGxldGlv
-biB0byBzaWduYWwgdGhhdCBhIHN5bmNocm9ub3VzIG1lc3NhZ2UgaXMgY29tcGxldGUKICAqIEBz
-eW5jX3dyaXRlX3BlbmRpbmc6IFRoZSBmaXJzdCB0d28gYnl0ZXMgb2YgdGhlIHJlcXVlc3QgKHR5
-cGUgYW5kIHN1YnR5cGUpCisgKiBAc3luY193cml0ZV9sb2NrOiBQcm90ZWN0cyBzeW5jaHJvbm91
-cyB3cml0ZSBzdGF0ZSBzaGFyZWQgd2l0aCBSWCB3b3JrCisgKiBAc3luY193cml0ZV9zdGF0dXM6
-IFJlc3VsdCBvZiB0aGUgY3VycmVudCBzeW5jaHJvbm91cyB3cml0ZQogICogQGxhc3Rfc3luY19t
-c2c6IFRoZSBsYXN0IHN5bmNocm9ub3VzIG1lc3NhZ2UuCiAgKiBAc3RhdGU6IFN0YXRlIG9mIG91
-ciBmaW5pdGUgc3RhdGUgbWFjaGluZSB1c2VkIGluIG52ZWNfaW50ZXJydXB0KCkKKyAqIEBpMmNf
-c3RhdGU6IFN0YXRlIG9mIHRoZSBJMkMgc2xhdmUgY2xvY2sgYW5kIElSUQorICogQGkyY19jbGtf
-ZW5hYmxlZDogVHJ1ZSB3aGlsZSBAaTJjX2NsayBpcyBwcmVwYXJlZCBhbmQgZW5hYmxlZAorICog
-QGlycV9lbmFibGVkOiBUcnVlIHdoaWxlIEBpcnEgaXMgZW5hYmxlZAorICogQGFwaV91c2Vyczog
-TnVtYmVyIG9mIHB1YmxpYyB3cml0ZSBvcGVyYXRpb25zIGluIHByb2dyZXNzCisgKiBAYXBpX3dh
-aXQ6IFdhaXQgcXVldWUgZm9yIHB1YmxpYyB3cml0ZSBvcGVyYXRpb25zIHRvIGZpbmlzaAogICov
-CiBzdHJ1Y3QgbnZlY19jaGlwIHsKIAlzdHJ1Y3QgZGV2aWNlICpkZXY7CkBAIC0xNTUsMTAgKzE3
-MCwxNyBAQCBzdHJ1Y3QgbnZlY19jaGlwIHsKIAkvKiBzeW5jIHdyaXRlIHN0dWZmICovCiAJc3Ry
-dWN0IG11dGV4IHN5bmNfd3JpdGVfbXV0ZXg7CiAJc3RydWN0IGNvbXBsZXRpb24gc3luY193cml0
-ZTsKKwlzcGlubG9ja190IHN5bmNfd3JpdGVfbG9jazsKIAl1MTYgc3luY193cml0ZV9wZW5kaW5n
-OworCWludCBzeW5jX3dyaXRlX3N0YXR1czsKIAlzdHJ1Y3QgbnZlY19tc2cgKmxhc3Rfc3luY19t
-c2c7CiAKIAlpbnQgc3RhdGU7CisJYXRvbWljX3QgaTJjX3N0YXRlOworCWJvb2wgaTJjX2Nsa19l
-bmFibGVkOworCWJvb2wgaXJxX2VuYWJsZWQ7CisJYXRvbWljX3QgYXBpX3VzZXJzOworCXdhaXRf
-cXVldWVfaGVhZF90IGFwaV93YWl0OwogfTsKIAogaW50IG52ZWNfd3JpdGVfYXN5bmMoc3RydWN0
-IG52ZWNfY2hpcCAqbnZlYywgY29uc3QgdW5zaWduZWQgY2hhciAqZGF0YSwK
---000000000000263e1b0663efd8d1--
+[Severity: Medium]
+Can this error path leak nvec->last_sync_msg from nvec->msg_pool?
+
+Because sync_write_pending and sync_write_status are published before
+nvec_write_async(), a delayed RX response matching the same command can
+complete the sync write while nvec_write_async() is failing (for example
+with -ESHUTDOWN during suspend):
+
+CPU0 (nvec_write_sync)            CPU1 (nvec_dispatch)
+sync_write_status =3D -EINPROGRESS
+nvec_write_async()
+  ... fails with -ESHUTDOWN ...
+                                  matches sync_write_pending
+                                  sync_write_status =3D 0
+                                  last_sync_msg =3D msg
+                                  msg =3D NULL  (not freed)
+if (ret)
+  sync_write_status !=3D -EINPROGRESS
+  goto out_unlock  <-- last_sync_msg stranded
+
+The next nvec_write_sync() overwrites nvec->last_sync_msg with NULL
+without freeing the previous message, permanently leaking that slot from
+the 64-entry msg_pool.  Detaching and freeing nvec->last_sync_msg in this
+error path when sync_write_status is already 0 avoids the leak.
+
+[ ... ]
+
+> @@ -399,10 +473,19 @@ static void nvec_request_master(struct work_struct =
+*work)
+> =20
+>  		spin_lock_irqsave(&nvec->tx_lock, flags);
+> =20
+> +		if (atomic_read(&nvec->i2c_state) =3D=3D NVEC_I2C_REMOVED) {
+> +			list_del_init(&msg->node);
+> +			nvec_msg_free(nvec, msg);
+> +			break;
+> +		}
+> +
+>  		if (err > 0) {
+>  			list_del_init(&msg->node);
+>  			nvec_msg_free(nvec, msg);
+>  		}
+> +
+> +		if (atomic_read(&nvec->i2c_state) =3D=3D NVEC_I2C_SUSPENDED)
+> +			break;
+>  	}
+>  	spin_unlock_irqrestore(&nvec->tx_lock, flags);
+>  }
+
+[Severity: Medium]
+Can freeing msg here cause a use-after-free on nvec->tx while the IRQ is
+still enabled?
+
+tegra_nvec_remove() keeps nvec->irq enabled across
+disable_work_sync(&nvec->tx_work).  If ec_transfer times out (err =3D=3D 0)
+while the EC is actively reading in state 3, nvec->tx still points to msg
+when this branch returns the slot to msg_pool:
+
+kworker (nvec_request_master)     <hardirq> (nvec_interrupt)
+wait_for_completion...()          state 2 -> nvec_tx_set()
+                                    nvec->tx =3D msg; state =3D 3
+  times out (err =3D=3D 0)
+i2c_state =3D=3D NVEC_I2C_REMOVED
+  list_del_init(&msg->node)
+  nvec_msg_free(nvec, msg)
+                                  nvec_msg_alloc() reuses slot
+                                  state 3: nvec->tx->data[pos++]
+                                    <-- use-after-free / corruption
+
+An incoming RX interrupt or an in-flight nvec_write_async() can
+reallocate the freed pool slot while nvec_interrupt() still reads
+nvec->tx->data and updates nvec->tx->pos.  Because tegra_nvec_remove()
+already calls nvec_drain_messages() after nvec_disable_i2c_slave(),
+breaking out without freeing msg when err <=3D 0 avoids the race.
+
+[ ... ]
+
+> @@ -452,15 +535,26 @@ static void nvec_dispatch(struct work_struct *work)
+>  		list_del_init(&msg->node);
+>  		spin_unlock_irqrestore(&nvec->rx_lock, flags);
+> =20
+> -		if (nvec->sync_write_pending =3D=3D
+> -		      (msg->data[2] << 8) + msg->data[0]) {
+> -			dev_dbg(nvec->dev, "Sync write completed!\n");
+> -			nvec->sync_write_pending =3D 0;
+> -			nvec->last_sync_msg =3D msg;
+> -			complete(&nvec->sync_write);
+> -		} else {
+> -			parse_msg(nvec, msg);
+> +		if (atomic_read(&nvec->i2c_state) =3D=3D NVEC_I2C_REMOVED) {
+>  			nvec_msg_free(nvec, msg);
+> +		} else {
+> +			spin_lock_irqsave(&nvec->sync_write_lock, flags);
+> +			if (nvec->sync_write_status =3D=3D -EINPROGRESS &&
+> +			    nvec->sync_write_pending =3D=3D
+> +			    (msg->data[2] << 8) + msg->data[0]) {
+> +				dev_dbg(nvec->dev, "Sync write completed!\n");
+> +				nvec->sync_write_pending =3D 0;
+> +				nvec->sync_write_status =3D 0;
+> +				nvec->last_sync_msg =3D msg;
+> +				complete(&nvec->sync_write);
+> +				msg =3D NULL;
+> +			}
+> +			spin_unlock_irqrestore(&nvec->sync_write_lock, flags);
+> +
+> +			if (msg) {
+> +				parse_msg(nvec, msg);
+> +				nvec_msg_free(nvec, msg);
+> +			}
+>  		}
+>  		spin_lock_irqsave(&nvec->rx_lock, flags);
+>  	}
+
+[Severity: Low]
+Does sync_write_lock need to be taken for asynchronous event packets?
+
+Keyboard and PS/2 input events have bit 7 set in msg->data[0] and can
+never match a synchronous command response.  Guarding this block with
+if (!nvec_msg_is_event(msg)) avoids taking an IRQ-disabling spinlock on
+every input event.
+
+[ ... ]
+
+> @@ -516,16 +612,19 @@ static void nvec_rx_completed(struct nvec_chip *nve=
+c)
+>  	 * Add the received data to the work list and move the ring buffer
+>  	 * pointer to the next entry.
+>  	 */
+> -	list_add_tail(&nvec->rx->node, &nvec->rx_data);
+> +	list_add_tail(&msg->node, &nvec->rx_data);
+> =20
+>  	spin_unlock(&nvec->rx_lock);
+> =20
+> +	nvec->rx =3D NULL;
+>  	nvec->state =3D 0;
+> =20
+> -	if (!nvec_msg_is_event(nvec->rx))
+> +	if (!nvec_msg_is_event(msg))
+>  		complete(&nvec->ec_transfer);
+> =20
+> -	schedule_work(&nvec->rx_work);
+> +	if (atomic_read(&nvec->i2c_state) =3D=3D NVEC_I2C_ACTIVE ||
+> +	    atomic_read(&nvec->i2c_state) =3D=3D NVEC_I2C_STARTING)
+> +		schedule_work(&nvec->rx_work);
+>  }
+
+[Severity: Medium]
+Can reading nvec->i2c_state twice here miss scheduling rx_work during
+tegra_init_i2c_slave()?
+
+tegra_init_i2c_slave() enables the IRQ in NVEC_I2C_STARTING and then
+transitions to NVEC_I2C_ACTIVE:
+
+CPU0 (tegra_init_i2c_slave)       CPU1 (nvec_rx_completed)
+i2c_state =3D NVEC_I2C_STARTING
+enable_irq(nvec->irq)
+                                  1st atomic_read() -> STARTING (false)
+i2c_state =3D NVEC_I2C_ACTIVE
+                                  2nd atomic_read() -> ACTIVE (false)
+                                  schedule_work(&nvec->rx_work) skipped
+                                    <-- message stranded on rx_data
+
+During tegra_nvec_probe() or tegra_nvec_remove(), nothing else schedules
+rx_work afterward, leaving the message queued until another RX arrives.
+Reading nvec->i2c_state once into a local variable fixes the race.
+
+[ ... ]
+
+> @@ -760,17 +892,91 @@ static void tegra_init_i2c_slave(struct nvec_chip *=
+nvec)
+
+[ ... ]
+
+> +static void nvec_reset_transfer_state(struct nvec_chip *nvec)
+> +{
+> +	if (nvec->rx) {
+> +		nvec_msg_free(nvec, nvec->rx);
+> +		nvec->rx =3D NULL;
+> +	}
+> +
+> +	nvec->tx =3D NULL;
+> +	nvec->state =3D 0;
+>  }
+> -#endif
+
+[Severity: Medium]
+Does nvec_reset_transfer_state() trigger a -Wunused-function warning
+(and build failure with CONFIG_WERROR=3Dy) when CONFIG_PM_SLEEP is
+disabled?
+
+Its only caller is nvec_suspend() under #ifdef CONFIG_PM_SLEEP, and
+MFD_NVEC does not depend on PM_SLEEP.  Moving it inside #ifdef
+CONFIG_PM_SLEEP or marking it __maybe_unused avoids the warning.
+
+[ ... ]
+
+> @@ -926,7 +1160,12 @@ static int nvec_suspend(struct device *dev)
+>  	if (!err)
+>  		nvec_msg_free(nvec, msg);
+> =20
+> -	nvec_disable_i2c_slave(nvec);
+> +	nvec_set_i2c_state(nvec, NVEC_I2C_SUSPENDED);
+> +	nvec_abort_sync_write(nvec);
+> +	wait_event(nvec->api_wait, !atomic_read(&nvec->api_users));
+> +	flush_work(&nvec->tx_work);
+> +	nvec_disable_i2c_slave(nvec, NVEC_I2C_SUSPENDED);
+> +	nvec_reset_transfer_state(nvec);
+> =20
+>  	return 0;
+>  }
+
+[Severity: Medium]
+Can flush_work(&nvec->tx_work) stall suspend for up to 5 seconds?
+
+nvec_abort_sync_write() only completes nvec->sync_write and never wakes
+nvec->ec_transfer, which nvec_request_master() waits on with a 5000 ms
+timeout.  Because nvec_power_driver has no suspend callback and its
+nvec_power_poll() runs on unfreezable system_wq, it can queue a TX
+message while i2c_state is still NVEC_I2C_ACTIVE; once ap_suspend
+completes, nvec_request_master() transmits to the already-suspended EC
+and blocks for the full 5 seconds.
+
+Note that completing ec_transfer on suspend also requires checking
+NVEC_I2C_SUSPENDED before if (err > 0) in nvec_request_master(), so the
+unsent message stays queued for resume instead of being freed.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/CAMXf-7=3Dq1ekbuY4S=
+u1K5um1Fwqqjuenhx-dG1=3DxyBeQKNjJFCg@mail.gmail.com?part=3D1
