@@ -1,96 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798790191;
-	b=yGEMrMM2SZ7fvfdvCmTjNlCoifIa9buWJvIL81ButQRtca7TeJLMJZ/E+wW98G/Lku9F
-	 iFCX/efoEVhrToo1lp3WWY14nUTu9INNmDuowZWAkWCtlISzkD6navZJcZ8Osj0e7Fgup
-	 U4S1YWDwspfSKQwSNFN+/Ib85axoMDkVv+cRBMBzMagoP6kmyzRJWOwBIplm9uLHrt6tR
-	 4Hu+xShcIuNJ02vNc0zSPQ1ItkWwudLFj6L3wzRzwVEmiOu4pgqz2hbCEtNHktNOeVl7k
-	 oqQUnkYSlEcKZfqTbixfzI9vUijPFuD4LyucYi5gQMOXk/mc7Gcs980JtCNXRuSLVhQ==
+	t=1798791970;
+	b=yzRk3Akll1C2eDKA3QNq9iVliNgur0e7GxoYt7d4oVc0pyP2s9JvwbPIE5ohH26jxsC7
+	 /M3i6aw+HteJUjJjo3gCLNAEnHu3x9AjU8qzuwkBUkhveYOZKBPWigAL27GOiquLNbTfK
+	 Zl9vJWT0hO4oZ9NHFYbS+J3emgExRLfrq9wlwM4ERUabQpXIDxirN6hT+HJsf9pWULGAU
+	 4dN+SJnQ7GdY2LUAPWJtxQaStaEPeFPVZsYhKDZe2VzrHM8/miyATWH7eX/9YKcQfdLSy
+	 ddvdgmaweF3swqUnCrHJQBuxkCkLXu/seFFQL5nd0dh1kdwre4gWXFhG+7LcHaPk/eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798790191;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=LRSw36xwb5rQlfC3BEdj+ATx4EgGwjJyUAcwU8q2CbI=;
-	b=uTcAYn3HPBK2dRN14wPK/I2QSexmB36jgPGn7BBwGS/ggmPaZLbKTj1VXYw/ZZJ8PPWo
-	 rFySKeKv7IhViNkgTsANW0576jY9+6liRcgk0kk4fwXV2uL3YmwRfKgLAF8Ew4tzODX51
-	 x1YCb3PXtSJ7RrIlPDhI5+jtZ5dtl3qlykyfKmEVAWLv+sA53OKQmTF+Yo/FZskiYjV8B
-	 SYJ5I9FdaDF6dnO8ZMpCDTlI3JloZneVEP2/3LNMwFVoo3qpUx5EIkQg0FDv9bEiz5rVL
-	 g+bILlQhyY4iwGlWmrfpE7cdmhsil+FzZmj6u8aLWNOti6+MJGwtXFBw4iKjTYcJnzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798791970;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=CmnTuc8/+woP2Y4KNhaceg5pPeuiGduvpdiBj8EgENc=;
+	b=Il/rKaebPEUDHTHIHUq8G843XOpX5hqxykcBmfqY4CiyOcnKn5zNgMszLZNdW84xYZuA
+	 CB0CVHcIse2Hai5FQA/CaGOXNMZGdFEHI5QGRzznvK92V74qhm+0JWWZEh5OeSgzeidrM
+	 dU8hMMRLKlA2x5O0zk4DfH3gswXF6zLmpotrMMf58vpVa1TiHkPXxkDWfvcG18XID3pD/
+	 835G+cRt2KVpGsCeyMejmtA+l+I7unM8RFc/+IOvA2UbbjYOpnm5nFCgRwQE39SWFdC0T
+	 T8s3vYhqJLInIHPiXjngHYv7bRCl5qHDia1tp3QGWGWYyVq4dBtPgmVeb5yqciBuOjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ccg1UoDA;
-	arc=none smtp.remote-ip=209.85.208.181
-Received: from mail-lj1-f181.google.com (mail-lj1-f181.google.com [209.85.208.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZFSTwfZ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 080DF606A31F
-	for <linux-tegra@vger.kernel.org>; Fri,  1 Jan 2027 07:56:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 080DF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134D4606A31F
+	for <linux-tegra@vger.kernel.org>; Fri,  1 Jan 2027 08:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ccg1UoDA
-Received: by mail-lj1-f181.google.com with SMTP id 38308e7fff4ca-3c3a4fd22deso66624521fa.3
-        for <linux-tegra@vger.kernel.org>; Thu, 31 Dec 2026 23:56:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798790189; x=1799394989; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=LRSw36xwb5rQlfC3BEdj+ATx4EgGwjJyUAcwU8q2CbI=;
-        b=Ccg1UoDA2BBG2YXrh5NVgwK8N6oXdB9PyC70c377WxaRIXuEmMTuuJCTGFnFWygsYA
-         A4+TRL66ZEj6NfC94DRxkjJma4fvD210417+CCy5N/gYqhy7wyPEFn56XAaC214gz9z4
-         LeDg71KP7yNdfmwp4GP3BRcFf7yzUxAzh4h9sh2fxKrsR9aqi7LHypu1iIJ6+a2GnSeh
-         fLq7U/TtDKVxsiDwSEQ0xYNJ1oq0yR7/quvJXZ9R6+5t3L0ztSit9XdBs6WBB8wnHpL/
-         ryICGh+lyW2IWXZnIeE5lxH9FH/sfouvB105Tzrsn8oYKgnueA1axkdBU23Bew0vAuD0
-         TqqA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798790189; x=1799394989;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LRSw36xwb5rQlfC3BEdj+ATx4EgGwjJyUAcwU8q2CbI=;
-        b=yzkuoRK7HnBygNIVInNpJdM2VXzqn15hj8mQb41RsBB7m7nGn6We/nL3/vFyBcjHh0
-         7jdhcNeErLR71qf8GxHUxW9gmygfjqT9eSWMXJ/O1ARaPFy0D1902NqKL3/7mAiSG7Yg
-         dXr2xcuPXs6ldeOjB2uIZg0sPpa9iUABwO+JN33i5wfBkSdk6phx9uN9fKP5DC80ZG+T
-         ZZIVM1ns01URB3hxOYN72CYlSCBfraulDWadcWbzGzI9M4asQggX0Mj7M02E0k9WIPgv
-         mXUCTEXz5/+Rd9UcaxgwRaJidc7UvTaUjohapqSqWCXDM4WY7qrLUOJ7j+Hxm8zFCPuz
-         W8mg==
-X-Forwarded-Encrypted: i=1; AL+hErHkAoxhrIdmLbhi0lCrosQAkS5r/Xr2KkBl44RHsaLNnrZrqIxEFEBrf9G9MJ9q50bgdDFNheCLDT3RcA==@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUZ5ItVHFjavTOJgsYSfL03uDKU3VwNJiM2we00nYebW0LJfA8
-	PMhybcPe7s5nM208jGbPFszAPdQ65+D6++JzpbOwCVIQN1fz1EXxUOb/
-X-Gm-Gg: AZFdTZcDsswuY3ilvrlluACwIJuZdTb35YqJ68wll/cEr1EsnYfuilPolg/Efzx5Nun
-	Z/k/00WQ0Ax9PwVxHnS2Ud/nsG2r1vQuobxGHS1N9dveq8iZ2UkOBp5rRIjCbaBzXoQblXKa9E8
-	TQ86EIFQRdOt1LFJ/S84nBqU7yYYvRtbG4vN3WKuy3Iv8nObfY/9tkGyyvhGoZXOVehWwo2yOHK
-	vNa0mGJ52GYZZXGV7+3qcQi5TLcAFAL9doDa0DvcDoZQMN/UD1ZDSwkSFQGNxRnNCKpt50T3HQ1
-	z8iKALXFbqakzRHRiS+aIx9vHtJEmZGJToLt5EaODmnVNRFkZ4/kHbpYf7jo9mDDvGGMcPuMYit
-	RRZYh2M9k88ewm9iqHqknpXPFg175/JhvY/1ma8Nezk66pfgGphbh5F9h4X0MS1PKvgOkpcU44n
-	R4Q8UGC7gj98amMjOvcavBjJy2M5L/BfxwZvWvtQm/Gwh+yo7L0vYA4fCedN1VVtzxrbH1ZL0X8
-	ZTj7nCG1fEoqnr2MvPZvWTG9WdYV3czfqYByorYYFZwSqP+TrZn/JinBLZFBj9An+u4PwSrbOic
-	4aR9jPTnq9E+grDvAipXrFXvwmi7iEFD+p1ilCClvZak433CaOw=
-X-Received: by 2002:a05:651c:1543:b0:3ae:6455:68e2 with SMTP id 38308e7fff4ca-3c24ebfcc9emr65355851fa.0.1798790189119;
-        Thu, 31 Dec 2026 23:56:29 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.145])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.56.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 23:56:27 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Thierry Reding <thierry.reding@kernel.org>,
-	Mikko Perttunen <mperttunen@nvidia.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-tegra@vger.kernel.org
-Subject: [PATCH 2/2] drm/tegra: dpaux: stop probe on runtime resume failure
-Date: Fri,  1 Jan 2027 11:45:55 +0400
-Message-Id: <20270101074555.132-3-liu1298662399@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20270101074555.132-1-liu1298662399@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZFSTwfZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F81C1F000CA;
+	Fri,  1 Jan 2027 08:26:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798791969;
+	bh=CmnTuc8/+woP2Y4KNhaceg5pPeuiGduvpdiBj8EgENc=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DZFSTwfZLGyVzg+V3eyXJd+FADx4uoe8KsZ+ay83shi1eIcZ19JCR+qCQboDUjPzU
+	 OQp6HK/vSatWJSEXZfXNgjiXOL0Zg6FloOh8gH7FzaTaNtuMeL7Ff/oYMrMaWdDZL3
+	 gD3OeOjD5oFNrWG6XqGc/t0ju8lA8VfQjF4JgfX2mpNHkOupTEHxBq6FxqVk4xT+gW
+	 tFZ4oGXM0q/Awc5BZOBJRffU1ocZnpzl9XIH4UKTa4FjFDaxNddJo6Ww3kyHrxIeQU
+	 QBaFrV0t8h66Su+duSzmCZbRk0eU/wVce6Ec9KCksEh9ZlkrXO7HXfaz9ylTL6cYb5
+	 XLofyz4wOTaHA==
+Message-ID: <sashiko-outbox-294576@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] drm/tegra: dpaux: stop probe on runtime resume
+ failure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiawen Liu" <liu1298662399@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
+In-Reply-To: <20270101074555.132-3-liu1298662399@gmail.com>
 References: <20270101074555.132-1-liu1298662399@gmail.com>
+ <20270101074555.132-3-liu1298662399@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -100,76 +61,63 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Date: Fri, 01 Jan 2027 08:26:09 +0000
 
-tegra_dpaux_probe() ignores a failed runtime resume before it requests
-the IRQ and configures AUX/I2C pads. A clock or reset setup failure can
-therefore leave probe accessing a DPAUX controller whose resume did not
-complete.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] drm/tegra: dpaux: missed err_pm_put conversion leaks PM ref
+  on probe failure
+--
 
-Use pm_runtime_resume_and_get() and return its error. Keep cleanup for
-a failed resume separate from paths that acquired a PM reference.
+commit e053a7077dcaa93593866701dc7a432f35ae81ee
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-AI helped review and draft the changes. QEMU/KUnit supplied a test clock
-failure to resume and probe.
+drm/tegra: dpaux: stop probe on runtime resume failure
 
-Fixes: 82b81b3ec1a7 ("drm/tegra: dpaux: Implement runtime PM")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
-Validation: ARM64 DPAUX object and Tegra210 Smaug DTB; QEMU/KUnit test
-clock failure through PM core. No Tegra board test.
+This commit checks the return value of pm_runtime_resume_and_get() in
+tegra_dpaux_probe() and splits the error teardown into err_pm_put and
+err_pm_disable so a failed resume skips pm_runtime_put_sync().
 
-diff --git a/drivers/gpu/drm/tegra/dpaux.c b/drivers/gpu/drm/tegra/dpaux.c
-index 6050850ca9f2..ab6dd510bc35 100644
---- a/drivers/gpu/drm/tegra/dpaux.c
-+++ b/drivers/gpu/drm/tegra/dpaux.c
-@@ -510,14 +510,16 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, dpaux);
- 	pm_runtime_enable(&pdev->dev);
--	pm_runtime_get_sync(&pdev->dev);
-+	err = pm_runtime_resume_and_get(&pdev->dev);
-+	if (err < 0)
-+		goto err_pm_disable;
- 
- 	err = devm_request_irq(dpaux->dev, dpaux->irq, tegra_dpaux_irq, 0,
- 			       dev_name(dpaux->dev), dpaux);
- 	if (err < 0) {
- 		dev_err(dpaux->dev, "failed to request IRQ#%u: %d\n",
- 			dpaux->irq, err);
--		goto err_pm_disable;
-+		goto err_pm_put;
- 	}
- 
- 	disable_irq(dpaux->irq);
-@@ -537,7 +539,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
- 	 */
- 	err = tegra_dpaux_pad_config(dpaux, DPAUX_PADCTL_FUNC_I2C);
- 	if (err < 0)
--		goto err_pm_disable;
-+		goto err_pm_put;
- 
- #ifdef CONFIG_GENERIC_PINCONF
- 	dpaux->desc.name = dev_name(&pdev->dev);
-@@ -551,7 +553,7 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
- 	if (IS_ERR(dpaux->pinctrl)) {
- 		dev_err(&pdev->dev, "failed to register pincontrol\n");
- 		err = PTR_ERR(dpaux->pinctrl);
--		goto err_pm_disable;
-+		goto err_pm_put;
- 	}
- #endif
- 	/* enable and clear all interrupts */
-@@ -572,8 +574,9 @@ static int tegra_dpaux_probe(struct platform_device *pdev)
- 
- 	return 0;
- 
--err_pm_disable:
-+err_pm_put:
- 	pm_runtime_put_sync(&pdev->dev);
-+err_pm_disable:
- 	pm_runtime_disable(&pdev->dev);
- 	return err;
- }
+> diff --git a/drivers/gpu/drm/tegra/dpaux.c b/drivers/gpu/drm/tegra/dpaux.c
+> index 6050850ca9f20..ab6dd510bc356 100644
+> --- a/drivers/gpu/drm/tegra/dpaux.c
+> +++ b/drivers/gpu/drm/tegra/dpaux.c
 
+[ ... ]
+
+> @@ -572,8 +574,9 @@ static int tegra_dpaux_probe(struct platform_device *=
+pdev)
+> =20
+>  	return 0;
+> =20
+> -err_pm_disable:
+> +err_pm_put:
+>  	pm_runtime_put_sync(&pdev->dev);
+> +err_pm_disable:
+>  	pm_runtime_disable(&pdev->dev);
+>  	return err;
+>  }
+
+[Severity: Medium]
+Does splitting err_pm_disable here leave the
+devm_of_dp_aux_populate_ep_devices() error path leaking the runtime PM
+reference?
+
+drivers/gpu/drm/tegra/dpaux.c:tegra_dpaux_probe() {
+    ...
+	err =3D devm_of_dp_aux_populate_ep_devices(&dpaux->aux);
+	if (err < 0) {
+		dev_err(dpaux->dev, "failed to populate AUX bus: %d\n", err);
+		goto err_pm_disable;
+	}
+    ...
+}
+
+When devm_of_dp_aux_populate_ep_devices() fails, jumping to err_pm_disable
+skips pm_runtime_put_sync(), so tegra_dpaux_suspend() never runs and the
+clocks stay enabled.  device_unbind_cleanup() -> pm_runtime_reinit() then
+forces RPM_SUSPENDED without resetting usage_count, leaking the PM ref.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.132-=
+1-liu1298662399@gmail.com?part=3D2
