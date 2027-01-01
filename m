@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798791970;
-	b=yzRk3Akll1C2eDKA3QNq9iVliNgur0e7GxoYt7d4oVc0pyP2s9JvwbPIE5ohH26jxsC7
-	 /M3i6aw+HteJUjJjo3gCLNAEnHu3x9AjU8qzuwkBUkhveYOZKBPWigAL27GOiquLNbTfK
-	 Zl9vJWT0hO4oZ9NHFYbS+J3emgExRLfrq9wlwM4ERUabQpXIDxirN6hT+HJsf9pWULGAU
-	 4dN+SJnQ7GdY2LUAPWJtxQaStaEPeFPVZsYhKDZe2VzrHM8/miyATWH7eX/9YKcQfdLSy
-	 ddvdgmaweF3swqUnCrHJQBuxkCkLXu/seFFQL5nd0dh1kdwre4gWXFhG+7LcHaPk/eQ==
+	t=1798818506;
+	b=fAVSQyYMWVqmtRmUOF+YxKKU49ii4vX8xeQGL7pjQfCzgUQr8sdyxCACeWMQWAKChHTk
+	 08HtSdvJK9l8u16ruXg5d0LxeQeTDXrttY1187T35CYx7sQGc+7LZ+PGfonW0PZ2WhGYG
+	 r/j9S+bFEuz8AbsC6h5TacnzPhch4BVe3CVMufprNrFrRuy3SRoNsnXdRktN46eUtl6gv
+	 quVp/Od8vbpm0Mlgobit7a+k6kk7aVH3P1HmCGViShLrbexwsT5XnU82iB1WTW5lVF7vI
+	 EeyJTCp7Wv7DL/JVdsU+7jReWA4kpPzwmediX7ROvHEl/HB2jLKRYvE5GRkn++2M2gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798791970;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=CmnTuc8/+woP2Y4KNhaceg5pPeuiGduvpdiBj8EgENc=;
-	b=Il/rKaebPEUDHTHIHUq8G843XOpX5hqxykcBmfqY4CiyOcnKn5zNgMszLZNdW84xYZuA
-	 CB0CVHcIse2Hai5FQA/CaGOXNMZGdFEHI5QGRzznvK92V74qhm+0JWWZEh5OeSgzeidrM
-	 dU8hMMRLKlA2x5O0zk4DfH3gswXF6zLmpotrMMf58vpVa1TiHkPXxkDWfvcG18XID3pD/
-	 835G+cRt2KVpGsCeyMejmtA+l+I7unM8RFc/+IOvA2UbbjYOpnm5nFCgRwQE39SWFdC0T
-	 T8s3vYhqJLInIHPiXjngHYv7bRCl5qHDia1tp3QGWGWYyVq4dBtPgmVeb5yqciBuOjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798818506;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=yL34+E7DDSBbJ5qkpvAtK8kOXFiJRjUvX/eayUYJvQQ=;
+	b=UpWnLua6mxSt/xZhmHTdtp0l4CndaeRJv3bPDXvHFCWwgMddkNtkQQf/I5CVFB5rsZS3
+	 4f76tOBmp2FyUiOGvZ1/mGA983L3Aft61G4HfuaS9JlPCFeGUMIDrULD27Y3+MXw13iol
+	 Ql0DzeLYskeh2AUJKP1Q342c9VyuRQtc2FjbKLzHLpT7PsOmSlky/wlb4qgtroXakoDjx
+	 pQA7+AbnV5zpLeJLd00LlI9KKr68R0M+UbmsFAi59UjnKbZfbXXFp08UoOOkFJIjLsUwQ
+	 dG2eP8E0nVVs1E5g9khS8Q/17EYwncPKr4jz6rUKUzWEvihs0q0CeEqGEFtU4yyBXqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZFSTwfZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134D4606A31F
-	for <linux-tegra@vger.kernel.org>; Fri,  1 Jan 2027 08:26:09 +0000 (UTC)
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SI+Qnz7m;
+	arc=none smtp.remote-ip=46.101.248.176
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id F2E04606A31F;
+	Fri,  1 Jan 2027 15:48:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2E04606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DZFSTwfZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F81C1F000CA;
-	Fri,  1 Jan 2027 08:26:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798791969;
-	bh=CmnTuc8/+woP2Y4KNhaceg5pPeuiGduvpdiBj8EgENc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DZFSTwfZLGyVzg+V3eyXJd+FADx4uoe8KsZ+ay83shi1eIcZ19JCR+qCQboDUjPzU
-	 OQp6HK/vSatWJSEXZfXNgjiXOL0Zg6FloOh8gH7FzaTaNtuMeL7Ff/oYMrMaWdDZL3
-	 gD3OeOjD5oFNrWG6XqGc/t0ju8lA8VfQjF4JgfX2mpNHkOupTEHxBq6FxqVk4xT+gW
-	 tFZ4oGXM0q/Awc5BZOBJRffU1ocZnpzl9XIH4UKTa4FjFDaxNddJo6Ww3kyHrxIeQU
-	 QBaFrV0t8h66Su+duSzmCZbRk0eU/wVce6Ec9KCksEh9ZlkrXO7HXfaz9ylTL6cYb5
-	 XLofyz4wOTaHA==
-Message-ID: <sashiko-outbox-294576@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] drm/tegra: dpaux: stop probe on runtime resume
- failure
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-tegra@vger.kernel.org
-In-Reply-To: <20270101074555.132-3-liu1298662399@gmail.com>
-References: <20270101074555.132-1-liu1298662399@gmail.com>
- <20270101074555.132-3-liu1298662399@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SI+Qnz7m
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=yL34+
+	E7DDSBbJ5qkpvAtK8kOXFiJRjUvX/eayUYJvQQ=; b=SI+Qnz7mXJ6ixxVQmB74t
+	hikxv3lDi8Ji3mnN4EEzieeuAbNjT8QW4TzCYa+2VFLKRBhGjOdAigTBZp/g35ku
+	3hW9jgRNETZfeoYDu9NEiBkTz+mgwtm44rc/9KRV9TYL+s8Gu37hbIzm9lQ/Y5N/
+	rH+jBTlUMO+1vbQHB/NspI=
+Received: from localhost.localdomain (unknown [59.66.217.214])
+	by web3 (Coremail) with UTF8SMTPA id ygQGZQAH6vW@yjdrqTUWAA--.7054S2;
+	Fri, 01 Jan 2027 23:48:14 +0800 (CST)
+From: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thierry Reding <thierry.reding@kernel.org>,
+	Jonathan Hunter <jonathanh@nvidia.com>
+Cc: Zhang Rui <rui.zhang@intel.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-pm@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] thermal: tegra: soctherm: fix tz->lock self-deadlock on HOT trip update
+Date: Fri,  1 Jan 2027 23:48:13 +0800
+Message-ID: <20270101154813.6013-1-wang-p23@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-tegra@vger.kernel.org
 List-Id: <linux-tegra.vger.kernel.org>
 List-Post: <mailto:linux-tegra@vger.kernel.org>
@@ -61,63 +64,130 @@ List-Unsubscribe: <mailto:linux-tegra+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-tegra+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 01 Jan 2027 08:26:09 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ygQGZQAH6vW@yjdrqTUWAA--.7054S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxGrW3Kr13ZF4rur1kZF45Awb_yoWrKFyDpa
+	yUGayUArWkGr48Xa4xAw48ArsIyw4rta4UZw1rK343urs8AFyaqFyYyFy5JFyrGF97GFyY
+	vF1YyrZ8Cr1DArJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	FIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6ryrMx
+	AIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_
+	Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwI
+	xGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWx
+	JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcV
+	C2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU8K0P3UUUUU==
+X-CM-SenderInfo: 5zdqwgrsstqzpdlo2hxwvl0wxkxdhvlgxou0/1tbiAgITCWs21LB0lwADsD
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] drm/tegra: dpaux: missed err_pm_put conversion leaks PM ref
-  on probe failure
---
+trip_point_temp_store() holds tz->lock via guard(thermal_zone)(tz)
+across tz->ops.set_trip_temp(), which calls
+tegra_thermctl_set_trip_temp() in the Tegra SOCTHERM driver when writing
+a changed temperature to a writable trip point.
 
-commit e053a7077dcaa93593866701dc7a432f35ae81ee
-Author: Jiawen Liu <liu1298662399@gmail.com>
+When updating a THERMAL_TRIP_HOT trip point and at least one throttle
+configuration slot in ts->throt_cfgs[] is initialized,
+tegra_thermctl_set_trip_temp() calls thermal_trip_is_bound_to_cdev(),
+which unconditionally acquires guard(thermal_zone)(tz) on the same
+non-recursive mutex and deterministically self-deadlocks.
 
-drm/tegra: dpaux: stop probe on runtime resume failure
+Add thermal_trip_is_bound_to_cdev_locked() in the thermal core helpers
+that asserts tz->lock is already held, handles NULL cooling device
+pointers (such as unbound overcurrent throttle entries), and queries
+thermal_instance_present() under guard(cooling_dev)(cdev). Use it in
+tegra_thermctl_set_trip_temp() while keeping
+thermal_trip_is_bound_to_cdev() in tegra_soctherm_set_hwtrips(), which
+runs during probe and resume without holding tz->lock.
 
-This commit checks the return value of pm_runtime_resume_and_get() in
-tegra_dpaux_probe() and splits the error teardown into err_pm_put and
-err_pm_disable so a failed resume skips pm_runtime_put_sync().
+A static concurrency/deadlock analysis tool flagged this issue. I
+confirmed the locking dependency by inspecting the code.
 
-> diff --git a/drivers/gpu/drm/tegra/dpaux.c b/drivers/gpu/drm/tegra/dpaux.c
-> index 6050850ca9f20..ab6dd510bc356 100644
-> --- a/drivers/gpu/drm/tegra/dpaux.c
-> +++ b/drivers/gpu/drm/tegra/dpaux.c
+Fixes: 05eeee2b51b4 ("thermal/core: Protect sysfs accesses to thermal operations with thermal zone mutex")
+Signed-off-by: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
+---
+An out-of-tree module reproduced the self-deadlock in a 5-vCPU SMP QEMU
+VM (CONFIG_PROVE_LOCKING=y) by invoking trip_point_temp_store() on a
+THERMAL_TRIP_HOT trip backed by tegra_thermctl_set_trip_temp(),
+triggering a lockdep recursive locking warning and a task hang. With
+the fix applied, trip_point_temp_store() on a HOT trip with an
+initialized NULL-cdev overcurrent slot and an unbound HEAVY cooling
+device slot completed without warnings or hangs (without hardware MMIO
+writes), and thermal_trip_is_bound_to_cdev() was verified separately on
+a bound cooling device and a NULL pointer. No physical NVIDIA Tegra
+hardware was tested.
 
-[ ... ]
+ drivers/thermal/tegra/soctherm.c  |  3 ++-
+ drivers/thermal/thermal_helpers.c | 18 ++++++++++++++++--
+ include/linux/thermal.h           |  3 +++
+ 3 files changed, 21 insertions(+), 3 deletions(-)
 
-> @@ -572,8 +574,9 @@ static int tegra_dpaux_probe(struct platform_device *=
-pdev)
-> =20
->  	return 0;
-> =20
-> -err_pm_disable:
-> +err_pm_put:
->  	pm_runtime_put_sync(&pdev->dev);
-> +err_pm_disable:
->  	pm_runtime_disable(&pdev->dev);
->  	return err;
->  }
+diff --git a/drivers/thermal/tegra/soctherm.c b/drivers/thermal/tegra/soctherm.c
+index 851fd287a2be..6d0ae6e13bb9 100644
+--- a/drivers/thermal/tegra/soctherm.c
++++ b/drivers/thermal/tegra/soctherm.c
+@@ -625,7 +625,8 @@ static int tegra_thermctl_set_trip_temp(struct thermal_zone_device *tz,
+ 				continue;
+ 
+ 			cdev = ts->throt_cfgs[i].cdev;
+-			if (thermal_trip_is_bound_to_cdev(tz, trip, cdev))
++			if (thermal_trip_is_bound_to_cdev_locked(tz, trip,
++								 cdev))
+ 				stc = find_throttle_cfg_by_name(ts, cdev->type);
+ 			else
+ 				continue;
+diff --git a/drivers/thermal/thermal_helpers.c b/drivers/thermal/thermal_helpers.c
+index b1152ad7acc9..2bf8fb8d92ff 100644
+--- a/drivers/thermal/thermal_helpers.c
++++ b/drivers/thermal/thermal_helpers.c
+@@ -54,14 +54,28 @@ static bool thermal_instance_present(struct thermal_zone_device *tz,
+ 	return false;
+ }
+ 
++bool thermal_trip_is_bound_to_cdev_locked(struct thermal_zone_device *tz,
++					  const struct thermal_trip *trip,
++					  struct thermal_cooling_device *cdev)
++{
++	lockdep_assert_held(&tz->lock);
++
++	if (!cdev)
++		return false;
++
++	guard(cooling_dev)(cdev);
++
++	return thermal_instance_present(tz, cdev, trip);
++}
++EXPORT_SYMBOL_GPL(thermal_trip_is_bound_to_cdev_locked);
++
+ bool thermal_trip_is_bound_to_cdev(struct thermal_zone_device *tz,
+ 				   const struct thermal_trip *trip,
+ 				   struct thermal_cooling_device *cdev)
+ {
+ 	guard(thermal_zone)(tz);
+-	guard(cooling_dev)(cdev);
+ 
+-	return thermal_instance_present(tz, cdev, trip);
++	return thermal_trip_is_bound_to_cdev_locked(tz, trip, cdev);
+ }
+ EXPORT_SYMBOL_GPL(thermal_trip_is_bound_to_cdev);
+ 
+diff --git a/include/linux/thermal.h b/include/linux/thermal.h
+index 306ad17aed89..8ca2af27faab 100644
+--- a/include/linux/thermal.h
++++ b/include/linux/thermal.h
+@@ -307,6 +307,9 @@ struct thermal_zone_device *thermal_zone_get_zone_by_name(const char *name);
+ int thermal_zone_get_temp(struct thermal_zone_device *tz, int *temp);
+ int thermal_zone_get_slope(struct thermal_zone_device *tz);
+ int thermal_zone_get_offset(struct thermal_zone_device *tz);
++bool thermal_trip_is_bound_to_cdev_locked(struct thermal_zone_device *tz,
++					  const struct thermal_trip *trip,
++					  struct thermal_cooling_device *cdev);
+ bool thermal_trip_is_bound_to_cdev(struct thermal_zone_device *tz,
+ 				   const struct thermal_trip *trip,
+ 				   struct thermal_cooling_device *cdev);
+-- 
+2.25.1
 
-[Severity: Medium]
-Does splitting err_pm_disable here leave the
-devm_of_dp_aux_populate_ep_devices() error path leaking the runtime PM
-reference?
-
-drivers/gpu/drm/tegra/dpaux.c:tegra_dpaux_probe() {
-    ...
-	err =3D devm_of_dp_aux_populate_ep_devices(&dpaux->aux);
-	if (err < 0) {
-		dev_err(dpaux->dev, "failed to populate AUX bus: %d\n", err);
-		goto err_pm_disable;
-	}
-    ...
-}
-
-When devm_of_dp_aux_populate_ep_devices() fails, jumping to err_pm_disable
-skips pm_runtime_put_sync(), so tegra_dpaux_suspend() never runs and the
-clocks stay enabled.  device_unbind_cleanup() -> pm_runtime_reinit() then
-forces RPM_SUSPENDED without resetting usage_count, leaking the PM ref.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20270101074555.132-=
-1-liu1298662399@gmail.com?part=3D2
